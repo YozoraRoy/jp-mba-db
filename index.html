@@ -640,6 +640,7 @@ const I18N = {
 
 let currentLang = "en";
 let payloadData = null;
+let excludedData = null;
 let schools = [];
 
 function detectInitialLang() {
@@ -740,10 +741,16 @@ function applyLanguageUI() {
     : (payloadData?.referencePeriod || "");
   document.getElementById("header-period").textContent = period ? `${t.periodPrefix}${period}` : "";
 
-  const excl = currentLang === "en"
-    ? (payloadData?.excludedNoteEn || payloadData?.excludedNote || "")
-    : (payloadData?.excludedNote || "");
-  document.getElementById("excludeNoteText").textContent = excl;
+  const excl = (excludedData && Array.isArray(excludedData.excluded) && excludedData.excluded.length > 0)
+    ? excludedData.excluded.map(e => {
+        const n = currentLang === "en" ? (e.nameEn || e.name) : e.name;
+        const r = currentLang === "en" ? (e.reasonEn || e.reason) : e.reason;
+        return `<strong>${escapeHtml(n)}</strong>（${escapeHtml(r)}）`;
+      }).join(currentLang === "en" ? "; " : "、")
+    : escapeHtml(currentLang === "en"
+        ? (payloadData?.excludedNoteEn || payloadData?.excludedNote || "")
+        : (payloadData?.excludedNote || ""));
+  document.getElementById("excludeNoteText").innerHTML = excl;
 }
 
 function updateKPIs() {
@@ -884,9 +891,15 @@ async function init() {
   currentLang = detectInitialLang();
   applyLanguageUI();
   try {
-    const res = await fetch(`./data/schools.json?v=${Date.now()}`);
+    const [res, exRes] = await Promise.all([
+      fetch(`./data/schools.json?v=${Date.now()}`),
+      fetch(`./data/excluded_schools.json?v=${Date.now()}`).catch(() => null),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     payloadData = await res.json();
+    if (exRes && exRes.ok) {
+      excludedData = await exRes.json();
+    }
     schools = Array.isArray(payloadData.schools) ? payloadData.schools : [];
     applyLanguageUI();
     updateKPIs();

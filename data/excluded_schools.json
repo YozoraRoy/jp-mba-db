@@ -1,0 +1,61 @@
+{
+  "lastUpdated": "2026-11-29",
+  "excluded": [
+    {
+      "id": "sbi-graduate",
+      "name": "SBI 大學院大學",
+      "nameEn": "SBI Graduate School",
+      "reason": "純線上／通信制大學院，依法不核發日本留學簽證（COE）",
+      "reasonEn": "100% online / correspondence program; ineligible for Japanese Student Visa (COE)",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "bbt-graduate",
+      "name": "BBT 大學院",
+      "nameEn": "BBT University Graduate School",
+      "reason": "純線上／通信制大學院，不核發日本留學簽證（COE）",
+      "reasonEn": "100% online / correspondence program; ineligible for Japanese Student Visa (COE)",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "hiroshima-hbms",
+      "name": "縣立廣島大學 HBMS",
+      "nameEn": "Prefectural University of Hiroshima (HBMS)",
+      "reason": "在職夜間／週末專班，不核發留學簽證（COE）",
+      "reasonEn": "Evening/weekend working-professional track; does not sponsor Student Visa (COE)",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "nucb-jp-weekend",
+      "name": "名古屋商科大學 NUCB（日語週末班）",
+      "nameEn": "NUCB Business School (Japanese Weekend Track)",
+      "reason": "日語週末班不核發留學簽證（僅全英語全日制課程可辦 COE）",
+      "reasonEn": "Japanese weekend track does not sponsor COE (English full-time track only)",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "globis-jp",
+      "name": "GLOBIS 經營大學院（日語部）",
+      "nameEn": "GLOBIS University (Japanese Track)",
+      "reason": "日語在職／Part-time 課程不核發留學簽證（僅全英語 1 年全日制可辦 COE）",
+      "reasonEn": "Japanese part-time track does not sponsor COE (English 1-yr full-time track only)",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "waseda-wbs-evening",
+      "name": "早稻田大學 WBS（夜間主）",
+      "nameEn": "Waseda University WBS (Evening Track)",
+      "reason": "夜間主專班不支援海外申請留學簽證（COE）",
+      "reasonEn": "Evening track does not support overseas Student Visa (COE) sponsorship",
+      "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "aoyama-abs-evening",
+      "name": "青山學院大學 ABS（夜間制）",
+      "nameEn": "Aoyama Gakuin University ABS (Evening Track)",
+      "reason": "夜間制不核發留學簽證（僅日間全日制可辦 COE）",
+      "reasonEn": "Evening track does not sponsor COE (daytime full-time track only)",
+      "lastVerified": "2026-11-29"
+    }
+  ]
+}
