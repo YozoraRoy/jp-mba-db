@@ -4,11 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Japan MBA / MOT Program Database (Student Visa COE Eligible Only)</title>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5VJQXSQ"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
 </script>
 <style>
   :root {
@@ -872,8 +873,9 @@ function renderTable() {
 
 function trackEvent(eventName, params) {
   try {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
   } catch {}
 }
 
