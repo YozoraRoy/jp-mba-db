@@ -14,7 +14,7 @@ A public, bilingual, responsive database of **Japanese MBA & MOT graduate progra
 The site is hosted as a **100% static website** on GitHub Pages. All crawling, PDF archiving, and AI parsing happen inside an isolated private pipeline with human-in-the-loop review before anything goes live.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Sources["1. Official University Sources"]
         U1["20+ Japanese MBA / MOT<br/>Admissions Pages & PDFs"]
     end

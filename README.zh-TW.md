@@ -14,7 +14,7 @@
 本公開網站採用 **100% 純靜態架構** 託管於 GitHub Pages（無伺服器、無資料庫、不存放任何金鑰）。所有爬蟲、PDF 歸檔與 AI 簡章解析皆隔離在私有自動化管線中執行，並經過「人工審核 PR」後才同步發布。
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Sources["1. 日本各大學官方來源"]
         U1["20+ 所日本 MBA / MOT<br/>官方招生頁與簡章 PDF"]
     end
