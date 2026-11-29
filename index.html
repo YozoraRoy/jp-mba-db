@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Japan MBA / MOT Program Database (Student Visa COE Eligible Only)</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5VJQXSQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <style>
   :root {
     --primary: #1a56db;
@@ -529,7 +535,7 @@ const I18N = {
       1. <strong>Data Freshness</strong>: Admission guidelines, deadlines, exam formats, tuition estimates, and MOJ designated university listings are compiled as of <strong>${escapeHtml(updated)}</strong>. Universities and the Immigration Services Agency of Japan (ISA) may revise policies at any time; always verify with the latest official guidelines before applying.<br />
       2. <strong>Competition Ratios</strong>: Listed acceptance ratios are strategic estimates compiled from recent 1–2 years of public data and reference statistics, for informational purposes only.<br />
       3. <strong>Visa & Legal Compliance</strong>: HSP point calculations and COE eligibility are summarized from current public regulations; final assessment rests solely with the Immigration Services Agency of Japan. This site provides informational aggregation only and does not constitute legal advice. For individual visa filings or complex cases, please consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong>.<br />
-      4. <strong>Feedback & Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>.
+      4. <strong>Feedback & Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>. This site uses Google Analytics / Google Tag Manager for anonymous traffic statistics only.
     `
   },
   "zh-Hant": {
@@ -633,7 +639,7 @@ const I18N = {
       1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>${escapeHtml(updated)}</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />
       2. <strong>推估數據說明</strong>：表內所列之「估計倍率」係彙整近 1～2 年官方公開數據與坊間統計所作之策略推估，僅供選校參考，不代表實際錄取率或保證錄取。<br />
       3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）積分計算係依現行制度彙整，最終點數採認、在留資格認定證明書（COE）審查及留學／工作簽證核發，均以日本出入國在留管理廳之實務審查結果為準。本網站僅提供資訊整理，不構成法律意見或簽證代辦服務；涉及具體簽證申請、疑難個案認定或正式法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />
-      4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。
+      4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics / Google Tag Manager 進行匿名瀏覽流量統計。
     `
   }
 };
@@ -840,7 +846,7 @@ function renderTable() {
       s.designated === "yes" ? `<span class="badge b-blue">${t.badgeDesigYes}</span>` :
       `<span class="badge b-gray">${t.badgeDesigNo}</span>`;
     const sourceLinkHtml = s.sourceUrl
-      ? `<a class="source-link" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t.officialLink}</a>`
+      ? `<a class="source-link" data-school-id="${escapeHtml(s.id || '')}" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t.officialLink}</a>`
       : "";
 
     return `
@@ -864,12 +870,30 @@ function renderTable() {
   }).join("");
 }
 
+function trackEvent(eventName, params) {
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+  } catch {}
+}
+
 function setLanguage(lang) {
   currentLang = lang === "zh-Hant" ? "zh-Hant" : "en";
   try { localStorage.setItem("jpmba_ui_lang", currentLang); } catch {}
+  trackEvent("language_switch", { ui_lang: currentLang });
   applyLanguageUI();
   renderTable();
 }
+
+document.getElementById("tableBody").addEventListener("click", (e) => {
+  const link = e.target.closest("a.source-link");
+  if (link) {
+    trackEvent("click_official_site", {
+      school_id: link.getAttribute("data-school-id") || "",
+      ui_lang: currentLang,
+    });
+  }
+});
 
 document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
 document.getElementById("btn-lang-zh").addEventListener("click", () => setLanguage("zh-Hant"));
