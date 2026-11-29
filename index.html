@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>日本留學 MBA / MOT 選校資料庫（僅限可申請學生簽證 COE）</title>
+<title>Japan MBA / MOT Program Database (Student Visa COE Eligible Only)</title>
 <style>
   :root {
     --primary: #1a56db;
@@ -44,19 +44,56 @@
   header {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
-    padding: 26px 24px;
+    padding: 24px;
     border-radius: 14px;
     margin-bottom: 18px;
   }
-  header h1 { font-size: 1.6rem; margin-bottom: 8px; line-height: 1.35; }
-  header p { font-size: 0.94rem; color: #cbd5e1; max-width: 980px; }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-title-wrap {
+    flex: 1;
+    min-width: 260px;
+  }
+  header h1 { font-size: 1.58rem; margin-bottom: 8px; line-height: 1.35; }
+  header p { font-size: 0.93rem; color: #cbd5e1; max-width: 980px; }
   .header-meta {
     margin-top: 10px;
     font-size: 0.82rem;
     color: #93c5fd;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
 
   .kpi-grid {
@@ -277,140 +314,313 @@
 <body>
 <div class="container">
   <header>
-    <h1>日本留學 MBA / MOT 選校資料庫（僅收錄可申請學生簽證 COE 課程）</h1>
-    <p>本資料庫以「能否合法申請日本留學在留資格（COE）」為唯一收錄紅線，嚴格排除純線上通信制與明確不核發學生簽證之在職課程，定期追蹤各校官方招生簡章，提供最新招生時程、筆試門檻、學費與高度人才（HSP）學歷加分檢核。</p>
-    <div class="header-meta">
-      <span id="header-updated">最後更新日期：載入中...</span>
-      <span id="header-period"></span>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1 id="title-h1">Japan MBA / MOT Program Database (Student Visa COE Eligible Only)</h1>
+        <p id="title-desc"></p>
+        <div class="header-meta">
+          <span id="header-updated"></span>
+          <span id="header-period"></span>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh" data-lang="zh-Hant">繁中</button>
+      </div>
     </div>
   </header>
 
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">收錄具 COE 資格／潛力課程</div>
+      <div class="kpi-label" id="kpi-label-total"></div>
       <div class="kpi-value" id="kpi-total">0</div>
-      <div class="kpi-sub">涵蓋日語及全英語實體課程</div>
+      <div class="kpi-sub" id="kpi-sub-total"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">尚可申請且免現場筆試</div>
+      <div class="kpi-label" id="kpi-label-open"></div>
       <div class="kpi-value" id="kpi-open-noexam">0</div>
-      <div class="kpi-sub" id="kpi-updated-sub">資料基準日：載入中...</div>
+      <div class="kpi-sub" id="kpi-updated-sub"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">法務大臣指定校（+10 分）</div>
+      <div class="kpi-label" id="kpi-label-desig"></div>
       <div class="kpi-value" id="kpi-designated">0</div>
-      <div class="kpi-sub">可與日本大學院修了 (+10) 合法疊加</div>
+      <div class="kpi-sub" id="kpi-sub-desig"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">高度人才（HSP）學歷最高上限</div>
-      <div class="kpi-value">45 分</div>
-      <div class="kpi-sub">專門職 25 + 日本學歷 10 + 指定校 10</div>
+      <div class="kpi-label" id="kpi-label-hsp"></div>
+      <div class="kpi-value" id="kpi-hsp-val">45 pts</div>
+      <div class="kpi-sub" id="kpi-sub-hsp"></div>
     </div>
   </div>
 
-  <div class="hsp-box">
-    <strong>高度人才（1 號ロ 高度專門・技術）學歷配分速查：</strong>
-    經營管理專門職學位（MBA／MOT）計 <strong>25 分</strong>（一般修士計 <strong>20 分</strong>）；「日本大學院修了（+10）」與「法務大臣指定校（+10）」可合法疊加。70 分門檻須在日就職滿 3 年申請永住，80 分門檻滿 1 年申請永住（留學期間不計入永住年資，畢業後須取得日本企業內定且年薪達法定 300 萬日圓以上）。
-  </div>
+  <div class="hsp-box" id="hsp-box"></div>
 
   <div class="controls">
     <div class="control-group">
-      <label for="search">關鍵字搜尋（校名／地區／課程）</label>
-      <input type="text" id="search" placeholder="例如：東京、國立、MOT、1年..." />
+      <label for="search" id="lbl-search"></label>
+      <input type="text" id="search" />
     </div>
     <div class="control-group">
-      <label for="lang">授課語言</label>
-      <select id="lang">
-        <option value="all">全部語言</option>
-        <option value="日語">日語授課</option>
-        <option value="全英語">全英語授課</option>
-      </select>
+      <label for="lang" id="lbl-lang"></label>
+      <select id="lang"></select>
     </div>
     <div class="control-group">
-      <label for="status">當期申請狀態</label>
-      <select id="status">
-        <option value="all">全部狀態</option>
-        <option value="open_spring">春季（4 月）入學尚可申請</option>
-        <option value="open_fall">秋季（9–10 月）／多梯次受理中</option>
-        <option value="closed">本期已截止（供下年度參考）</option>
-      </select>
+      <label for="status" id="lbl-status"></label>
+      <select id="status"></select>
     </div>
     <div class="control-group">
-      <label for="exam">現場筆試要求</label>
-      <select id="exam">
-        <option value="all">全部</option>
-        <option value="no">免現場筆試</option>
-        <option value="yes">須現場筆試／小論文</option>
-      </select>
+      <label for="exam" id="lbl-exam"></label>
+      <select id="exam"></select>
     </div>
     <div class="control-group">
-      <label for="designated">法務大臣指定校 (+10)</label>
-      <select id="designated">
-        <option value="all">全部</option>
-        <option value="yes">有指定校 (+10)</option>
-        <option value="no">無指定校 (0)</option>
-      </select>
+      <label for="designated" id="lbl-designated"></label>
+      <select id="designated"></select>
     </div>
     <div class="control-group">
-      <label for="coe">學生簽證 COE 狀態</label>
-      <select id="coe">
-        <option value="all">全部</option>
-        <option value="confirmed">官方明確可辦 COE</option>
-        <option value="check">須事前發信確認 COE</option>
-      </select>
+      <label for="coe" id="lbl-coe"></label>
+      <select id="coe"></select>
     </div>
     <div class="control-group">
-      <label for="sort">排序方式</label>
-      <select id="sort">
-        <option value="default">預設分類排序</option>
-        <option value="tuitionAsc">學費：由低到高</option>
-        <option value="tuitionDesc">學費：由高到低</option>
-        <option value="hspDesc">學歷加分：由高到低</option>
-      </select>
+      <label for="sort" id="lbl-sort"></label>
+      <select id="sort"></select>
     </div>
     <div class="control-group">
-      <button class="btn-reset" id="resetBtn">重設篩選</button>
+      <button class="btn-reset" id="resetBtn"></button>
     </div>
   </div>
 
   <div class="result-bar">
-    <span id="resultCount">載入資料中...</span>
-    <span>※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。</span>
+    <span id="resultCount"></span>
+    <span id="coeNotice"></span>
   </div>
 
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th style="width:19%;">學校與專攻</th>
-          <th style="width:15%;">出願期限與狀態</th>
-          <th style="width:16%;">選考方式與筆試</th>
-          <th style="width:15%;">COE 簽證狀態</th>
-          <th style="width:10%;">預估總學費</th>
-          <th style="width:11%;">HSP 學歷分<br>(含指定校)</th>
-          <th style="width:14%;">估計倍率與核心課程</th>
+          <th style="width:19%;" id="th-school"></th>
+          <th style="width:15%;" id="th-deadline"></th>
+          <th style="width:16%;" id="th-exam"></th>
+          <th style="width:15%;" id="th-coe"></th>
+          <th style="width:10%;" id="th-tuition"></th>
+          <th style="width:11%;" id="th-hsp"></th>
+          <th style="width:14%;" id="th-focus"></th>
         </tr>
       </thead>
       <tbody id="tableBody"></tbody>
     </table>
-    <div id="emptyState" class="empty-state" style="display:none;">沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。</div>
+    <div id="emptyState" class="empty-state" style="display:none;"></div>
   </div>
 
   <div class="exclude-note">
-    <h3>本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）</h3>
-    <p id="excludeNoteText">載入中...</p>
+    <h3 id="excludeTitle"></h3>
+    <p id="excludeNoteText"></p>
   </div>
 
-  <footer class="disclaimer">
-    <strong>【資料基準與免責聲明】</strong><br />
-    1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong id="footer-updated">載入中...</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />
-    2. <strong>推估數據說明</strong>：表內所列之「估計倍率」係彙整近 1～2 年官方公開數據與坊間統計所作之策略推估，僅供選校參考，不代表實際錄取率或保證錄取。<br />
-    3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）積分計算係依現行制度彙整，最終點數採認、在留資格認定證明書（COE）審查及留學／工作簽證核發，均以日本出入國在留管理廳之實務審查結果為準。本網站僅提供資訊整理，不構成法律意見或簽證代辦服務；涉及具體簽證申請、疑難個案認定或正式法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。
-  </footer>
+  <footer class="disclaimer" id="footerDisclaimer"></footer>
 </div>
 
 <script>
+const I18N = {
+  en: {
+    docTitle: "Japan MBA / MOT Program Database (Student Visa COE Eligible Only)",
+    h1: "Japan MBA / MOT Program Database (Student Visa COE Eligible Only)",
+    desc: "Strictly filtered by eligibility to sponsor a Japanese Student Visa (COE). 100% online and non-COE evening/weekend programs are excluded. Regularly updated from official admission guidelines with deadlines, exam requirements, tuition, and HSP visa points.",
+    lastUpdatedPrefix: "Last Updated: ",
+    periodPrefix: "Tracking: ",
+    kpiTotalLabel: "COE-Eligible / Potential Programs",
+    kpiTotalSub: "Japanese- and English-taught on-campus programs",
+    kpiOpenLabel: "Open Now & No Written Exam",
+    kpiUpdatedPrefix: "Data baseline: ",
+    kpiDesigLabel: "MOJ Designated Schools (+10 pts)",
+    kpiDesigSub: "Stackable with JP Graduate Degree (+10 pts)",
+    kpiHspLabel: "Max HSP Academic Points",
+    kpiHspVal: "45 pts",
+    kpiHspSub: "Professional 25 + JP Grad 10 + Designated 10",
+    hspBoxHtml: "<strong>Highly Skilled Professional (HSP 1-b) Academic Points Guide:</strong> Professional business degrees (MBA / MOT) grant <strong>25 pts</strong> (general Master's: <strong>20 pts</strong>). Both <em>Japanese Graduate School Completion (+10)</em> and <em>MOJ Designated University (+10)</em> stack legally. 70+ pts enables PR after 3 years of work in Japan; 80+ pts enables PR after 1 year (study years do not count; post-grad job offer with ≥ ¥3M salary required).",
+    lblSearch: "Keyword Search (School / City / Focus)",
+    searchPlaceholder: "e.g. Tokyo, National, MOT, 1-yr...",
+    lblLang: "Teaching Language",
+    langOpts: [
+      { v: "all", t: "All Languages" },
+      { v: "日語", t: "Japanese-taught" },
+      { v: "全英語", t: "English-taught" }
+    ],
+    lblStatus: "Admission Status",
+    statusOpts: [
+      { v: "all", t: "All Statuses" },
+      { v: "open_spring", t: "Spring (Apr) Intake Open" },
+      { v: "open_fall", t: "Fall (Sep–Oct) / Rolling Open" },
+      { v: "closed", t: "Closed (Reference for Next Cycle)" }
+    ],
+    lblExam: "Written Exam Requirement",
+    examOpts: [
+      { v: "all", t: "All" },
+      { v: "no", t: "No On-Campus Written Exam" },
+      { v: "yes", t: "Written Exam / Essay Required" }
+    ],
+    lblDesig: "MOJ Designated School (+10)",
+    desigOpts: [
+      { v: "all", t: "All" },
+      { v: "yes", t: "Designated (+10 pts)" },
+      { v: "no", t: "Non-designated (0 pts)" }
+    ],
+    lblCoe: "Student Visa (COE) Status",
+    coeOpts: [
+      { v: "all", t: "All" },
+      { v: "confirmed", t: "COE Explicitly Supported" },
+      { v: "check", t: "Confirm COE in Advance" }
+    ],
+    lblSort: "Sort By",
+    sortOpts: [
+      { v: "default", t: "Default Order" },
+      { v: "tuitionAsc", t: "Tuition: Low to High" },
+      { v: "tuitionDesc", t: "Tuition: High to Low" },
+      { v: "hspDesc", t: "HSP Points: High to Low" }
+    ],
+    resetBtn: "Reset Filters",
+    resultCount: (shown, total) => `Showing ${shown} / ${total} programs`,
+    coeNotice: "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
+    thSchool: "University & Program",
+    thDeadline: "Deadlines & Status",
+    thExam: "Screening & Exams",
+    thCoe: "Student Visa (COE)",
+    thTuition: "Est. Total Tuition",
+    thHsp: "HSP Academic Pts<br>(incl. Designated)",
+    thFocus: "Competition & Core Focus",
+    dlSchool: "University & Program",
+    dlDeadline: "Deadlines & Status",
+    dlExam: "Screening & Exams",
+    dlCoe: "Student Visa (COE)",
+    dlTuition: "Est. Total Tuition",
+    dlHsp: "HSP Academic Pts",
+    dlFocus: "Competition & Core Focus",
+    officialLink: "Official Admissions ↗",
+    badgeNoExam: "No Written Exam",
+    badgeYesExam: "Written Exam",
+    badgeCoeOk: "COE Supported",
+    badgeCoeCheck: "Confirm COE",
+    badgeDesigYes: "Designated +10",
+    badgeDesigNo: "Non-designated",
+    ratioPrefix: "Ratio: ",
+    emptyState: "No matching programs found. Please broaden your filters or click Reset Filters.",
+    loadError: "Failed to load data/schools.json. Please open via GitHub Pages or an HTTP server.",
+    excludeTitle: "Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
+    footerHtml: (updated) => `
+      <strong>[Data Baseline & Disclaimer]</strong><br />
+      1. <strong>Data Freshness</strong>: Admission guidelines, deadlines, exam formats, tuition estimates, and MOJ designated university listings are compiled as of <strong>${escapeHtml(updated)}</strong>. Universities and the Immigration Services Agency of Japan (ISA) may revise policies at any time; always verify with the latest official guidelines before applying.<br />
+      2. <strong>Competition Ratios</strong>: Listed acceptance ratios are strategic estimates compiled from recent 1–2 years of public data and reference statistics, for informational purposes only.<br />
+      3. <strong>Visa & Legal Compliance</strong>: HSP point calculations and COE eligibility are summarized from current public regulations; final assessment rests solely with the Immigration Services Agency of Japan. This site provides informational aggregation only and does not constitute legal advice. For individual visa filings or complex cases, please consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong>.
+    `
+  },
+  "zh-Hant": {
+    docTitle: "日本留學 MBA / MOT 選校資料庫（僅限可申請學生簽證 COE）",
+    h1: "日本留學 MBA / MOT 選校資料庫（僅收錄可申請學生簽證 COE 課程）",
+    desc: "本資料庫以「能否合法申請日本留學在留資格（COE）」為唯一收錄紅線，嚴格排除純線上通信制與明確不核發學生簽證之在職課程，定期追蹤各校官方招生簡章，提供最新招生時程、筆試門檻、學費與高度人才（HSP）學歷加分檢核。",
+    lastUpdatedPrefix: "最後更新日期：",
+    periodPrefix: "追蹤範圍：",
+    kpiTotalLabel: "收錄具 COE 資格／潛力課程",
+    kpiTotalSub: "涵蓋日語及全英語實體課程",
+    kpiOpenLabel: "尚可申請且免現場筆試",
+    kpiUpdatedPrefix: "資料基準日：",
+    kpiDesigLabel: "法務大臣指定校（+10 分）",
+    kpiDesigSub: "可與日本大學院修了 (+10) 合法疊加",
+    kpiHspLabel: "高度人才（HSP）學歷最高上限",
+    kpiHspVal: "45 分",
+    kpiHspSub: "專門職 25 + 日本學歷 10 + 指定校 10",
+    hspBoxHtml: "<strong>高度人才（1 號ロ 高度專門・技術）學歷配分速查：</strong>經營管理專門職學位（MBA／MOT）計 <strong>25 分</strong>（一般修士計 <strong>20 分</strong>）；「日本大學院修了（+10）」與「法務大臣指定校（+10）」可合法疊加。70 分門檻須在日就職滿 3 年申請永住，80 分門檻滿 1 年申請永住（留學期間不計入永住年資，畢業後須取得日本企業內定且年薪達法定 300 萬日圓以上）。",
+    lblSearch: "關鍵字搜尋（校名／地區／課程）",
+    searchPlaceholder: "例如：東京、國立、MOT、1年...",
+    lblLang: "授課語言",
+    langOpts: [
+      { v: "all", t: "全部語言" },
+      { v: "日語", t: "日語授課" },
+      { v: "全英語", t: "全英語授課" }
+    ],
+    lblStatus: "當期申請狀態",
+    statusOpts: [
+      { v: "all", t: "全部狀態" },
+      { v: "open_spring", t: "春季（4 月）入學尚可申請" },
+      { v: "open_fall", t: "秋季（9–10 月）／多梯次受理中" },
+      { v: "closed", t: "本期已截止（供下年度參考）" }
+    ],
+    lblExam: "現場筆試要求",
+    examOpts: [
+      { v: "all", t: "全部" },
+      { v: "no", t: "免現場筆試" },
+      { v: "yes", t: "須現場筆試／小論文" }
+    ],
+    lblDesig: "法務大臣指定校 (+10)",
+    desigOpts: [
+      { v: "all", t: "全部" },
+      { v: "yes", t: "有指定校 (+10)" },
+      { v: "no", t: "無指定校 (0)" }
+    ],
+    lblCoe: "學生簽證 COE 狀態",
+    coeOpts: [
+      { v: "all", t: "全部" },
+      { v: "confirmed", t: "官方明確可辦 COE" },
+      { v: "check", t: "須事前發信確認 COE" }
+    ],
+    lblSort: "排序方式",
+    sortOpts: [
+      { v: "default", t: "預設分類排序" },
+      { v: "tuitionAsc", t: "學費：由低到高" },
+      { v: "tuitionDesc", t: "學費：由高到低" },
+      { v: "hspDesc", t: "學歷加分：由高到低" }
+    ],
+    resetBtn: "重設篩選",
+    resultCount: (shown, total) => `顯示 ${shown} / ${total} 筆課程`,
+    coeNotice: "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
+    thSchool: "學校與專攻",
+    thDeadline: "出願期限與狀態",
+    thExam: "選考方式與筆試",
+    thCoe: "COE 簽證狀態",
+    thTuition: "預估總學費",
+    thHsp: "HSP 學歷分<br>(含指定校)",
+    thFocus: "估計倍率與核心課程",
+    dlSchool: "學校與專攻",
+    dlDeadline: "出願期限與狀態",
+    dlExam: "選考方式與筆試",
+    dlCoe: "COE 簽證狀態",
+    dlTuition: "預估總學費",
+    dlHsp: "HSP 學歷分 (含指定校)",
+    dlFocus: "估計倍率與核心課程",
+    officialLink: "官方招生頁 ↗",
+    badgeNoExam: "免現場筆試",
+    badgeYesExam: "須現場筆試",
+    badgeCoeOk: "明確可辦 COE",
+    badgeCoeCheck: "須事前確認 COE",
+    badgeDesigYes: "指定校 +10",
+    badgeDesigNo: "無指定校",
+    ratioPrefix: "倍率：",
+    emptyState: "沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。",
+    loadError: "無法載入 data/schools.json，請透過 GitHub Pages 或本機 HTTP 伺服器開啟本頁。",
+    excludeTitle: "本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
+    footerHtml: (updated) => `
+      <strong>【資料基準與免責聲明】</strong><br />
+      1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>${escapeHtml(updated)}</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />
+      2. <strong>推估數據說明</strong>：表內所列之「估計倍率」係彙整近 1～2 年官方公開數據與坊間統計所作之策略推估，僅供選校參考，不代表實際錄取率或保證錄取。<br />
+      3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）積分計算係依現行制度彙整，最終點數採認、在留資格認定證明書（COE）審查及留學／工作簽證核發，均以日本出入國在留管理廳之實務審查結果為準。本網站僅提供資訊整理，不構成法律意見或簽證代辦服務；涉及具體簽證申請、疑難個案認定或正式法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。
+    `
+  }
+};
+
+let currentLang = "en";
+let payloadData = null;
 let schools = [];
+
+function detectInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  if (urlLang === "zh" || urlLang === "zh-Hant" || urlLang === "zh-TW") return "zh-Hant";
+  if (urlLang === "en") return "en";
+  try {
+    const saved = localStorage.getItem("jpmba_ui_lang");
+    if (saved === "en" || saved === "zh-Hant") return saved;
+  } catch {}
+  return "en";
+}
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -421,7 +631,88 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function updateKPIs(lastUpdated) {
+function getField(school, key) {
+  if (currentLang === "en" && school.en && school.en[key]) {
+    return school.en[key];
+  }
+  return school[key] ?? "";
+}
+
+function fillSelect(id, options) {
+  const el = document.getElementById(id);
+  const prev = el.value || options[0].v;
+  el.innerHTML = options.map(o => `<option value="${escapeHtml(o.v)}">${escapeHtml(o.t)}</option>`).join("");
+  el.value = options.some(o => o.v === prev) ? prev : options[0].v;
+}
+
+function applyLanguageUI() {
+  const t = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.title = t.docTitle;
+
+  document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+  document.getElementById("btn-lang-zh").classList.toggle("active", currentLang === "zh-Hant");
+
+  document.getElementById("title-h1").textContent = t.h1;
+  document.getElementById("title-desc").textContent = t.desc;
+
+  document.getElementById("kpi-label-total").textContent = t.kpiTotalLabel;
+  document.getElementById("kpi-sub-total").textContent = t.kpiTotalSub;
+  document.getElementById("kpi-label-open").textContent = t.kpiOpenLabel;
+  document.getElementById("kpi-label-desig").textContent = t.kpiDesigLabel;
+  document.getElementById("kpi-sub-desig").textContent = t.kpiDesigSub;
+  document.getElementById("kpi-label-hsp").textContent = t.kpiHspLabel;
+  document.getElementById("kpi-hsp-val").textContent = t.kpiHspVal;
+  document.getElementById("kpi-sub-hsp").textContent = t.kpiHspSub;
+
+  document.getElementById("hsp-box").innerHTML = t.hspBoxHtml;
+
+  document.getElementById("lbl-search").textContent = t.lblSearch;
+  document.getElementById("search").placeholder = t.searchPlaceholder;
+  document.getElementById("lbl-lang").textContent = t.lblLang;
+  document.getElementById("lbl-status").textContent = t.lblStatus;
+  document.getElementById("lbl-exam").textContent = t.lblExam;
+  document.getElementById("lbl-designated").textContent = t.lblDesig;
+  document.getElementById("lbl-coe").textContent = t.lblCoe;
+  document.getElementById("lbl-sort").textContent = t.lblSort;
+  document.getElementById("resetBtn").textContent = t.resetBtn;
+
+  fillSelect("lang", t.langOpts);
+  fillSelect("status", t.statusOpts);
+  fillSelect("exam", t.examOpts);
+  fillSelect("designated", t.desigOpts);
+  fillSelect("coe", t.coeOpts);
+  fillSelect("sort", t.sortOpts);
+
+  document.getElementById("coeNotice").textContent = t.coeNotice;
+  document.getElementById("th-school").textContent = t.thSchool;
+  document.getElementById("th-deadline").textContent = t.thDeadline;
+  document.getElementById("th-exam").textContent = t.thExam;
+  document.getElementById("th-coe").textContent = t.thCoe;
+  document.getElementById("th-tuition").textContent = t.thTuition;
+  document.getElementById("th-hsp").innerHTML = t.thHsp;
+  document.getElementById("th-focus").textContent = t.thFocus;
+
+  document.getElementById("excludeTitle").textContent = t.excludeTitle;
+  document.getElementById("emptyState").textContent = t.emptyState;
+
+  const updated = payloadData?.lastUpdated || "—";
+  document.getElementById("header-updated").textContent = `${t.lastUpdatedPrefix}${updated}`;
+  document.getElementById("kpi-updated-sub").textContent = `${t.kpiUpdatedPrefix}${updated}`;
+  document.getElementById("footerDisclaimer").innerHTML = t.footerHtml(updated);
+
+  const period = currentLang === "en"
+    ? (payloadData?.referencePeriodEn || payloadData?.referencePeriod || "")
+    : (payloadData?.referencePeriod || "");
+  document.getElementById("header-period").textContent = period ? `${t.periodPrefix}${period}` : "";
+
+  const excl = currentLang === "en"
+    ? (payloadData?.excludedNoteEn || payloadData?.excludedNote || "")
+    : (payloadData?.excludedNote || "");
+  document.getElementById("excludeNoteText").textContent = excl;
+}
+
+function updateKPIs() {
   document.getElementById("kpi-total").textContent = schools.length;
   document.getElementById("kpi-open-noexam").textContent = schools.filter(
     s => (s.status === "open_spring" || s.status === "open_fall") && s.exam === "no"
@@ -429,14 +720,10 @@ function updateKPIs(lastUpdated) {
   document.getElementById("kpi-designated").textContent = schools.filter(
     s => s.designated === "yes"
   ).length;
-  if (lastUpdated) {
-    document.getElementById("header-updated").textContent = `最後更新日期：${lastUpdated}`;
-    document.getElementById("kpi-updated-sub").textContent = `資料基準日：${lastUpdated}`;
-    document.getElementById("footer-updated").textContent = lastUpdated;
-  }
 }
 
 function renderTable() {
+  const t = I18N[currentLang];
   const q = document.getElementById("search").value.trim().toLowerCase();
   const lang = document.getElementById("lang").value;
   const status = document.getElementById("status").value;
@@ -452,7 +739,11 @@ function renderTable() {
     if (designated !== "all" && s.designated !== designated) return false;
     if (coe !== "all" && s.coe !== coe) return false;
     if (q) {
-      const hay = `${s.name} ${s.meta} ${s.deadline} ${s.examText} ${s.coeText} ${s.focus}`.toLowerCase();
+      const en = s.en || {};
+      const hay = [
+        s.name, s.meta, s.deadline, s.examText, s.coeText, s.focus,
+        en.name, en.meta, en.deadline, en.examText, en.coeText, en.focus
+      ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -464,7 +755,7 @@ function renderTable() {
 
   const tbody = document.getElementById("tableBody");
   const empty = document.getElementById("emptyState");
-  document.getElementById("resultCount").textContent = `顯示 ${filtered.length} / ${schools.length} 筆課程`;
+  document.getElementById("resultCount").textContent = t.resultCount(filtered.length, schools.length);
 
   if (filtered.length === 0) {
     tbody.innerHTML = "";
@@ -474,43 +765,54 @@ function renderTable() {
   empty.style.display = "none";
 
   tbody.innerHTML = filtered.map(s => {
+    const statusLabel = getField(s, "statusLabel");
     const statusBadge =
-      s.status === "open_spring" ? `<span class="badge b-green">${escapeHtml(s.statusLabel)}</span>` :
-      s.status === "open_fall" ? `<span class="badge b-blue">${escapeHtml(s.statusLabel)}</span>` :
-      `<span class="badge b-gray">${escapeHtml(s.statusLabel)}</span>`;
+      s.status === "open_spring" ? `<span class="badge b-green">${escapeHtml(statusLabel)}</span>` :
+      s.status === "open_fall" ? `<span class="badge b-blue">${escapeHtml(statusLabel)}</span>` :
+      `<span class="badge b-gray">${escapeHtml(statusLabel)}</span>`;
     const examBadge =
-      s.exam === "no" ? `<span class="badge b-green">免現場筆試</span>` :
-      `<span class="badge b-amber">須現場筆試</span>`;
+      s.exam === "no" ? `<span class="badge b-green">${t.badgeNoExam}</span>` :
+      `<span class="badge b-amber">${t.badgeYesExam}</span>`;
     const coeBadge =
-      s.coe === "confirmed" ? `<span class="badge b-green">明確可辦 COE</span>` :
-      `<span class="badge b-amber">須事前確認 COE</span>`;
+      s.coe === "confirmed" ? `<span class="badge b-green">${t.badgeCoeOk}</span>` :
+      `<span class="badge b-amber">${t.badgeCoeCheck}</span>`;
     const desigBadge =
-      s.designated === "yes" ? `<span class="badge b-blue">指定校 +10</span>` :
-      `<span class="badge b-gray">無指定校</span>`;
+      s.designated === "yes" ? `<span class="badge b-blue">${t.badgeDesigYes}</span>` :
+      `<span class="badge b-gray">${t.badgeDesigNo}</span>`;
     const sourceLinkHtml = s.sourceUrl
-      ? `<a class="source-link" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">官方招生頁 ↗</a>`
+      ? `<a class="source-link" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t.officialLink}</a>`
       : "";
 
     return `
       <tr>
-        <td data-label="學校與專攻">
-          <div class="school-name">${escapeHtml(s.name)}</div>
-          <div class="school-meta">${escapeHtml(s.meta)}</div>
+        <td data-label="${escapeHtml(t.dlSchool)}">
+          <div class="school-name">${escapeHtml(getField(s, "name"))}</div>
+          <div class="school-meta">${escapeHtml(getField(s, "meta"))}</div>
           ${sourceLinkHtml}
         </td>
-        <td data-label="出願期限與狀態">${statusBadge}<div style="margin-top:4px;">${escapeHtml(s.deadline)}</div></td>
-        <td data-label="選考方式與筆試">${examBadge}<div style="margin-top:4px;">${escapeHtml(s.examText)}</div></td>
-        <td data-label="COE 簽證狀態">${coeBadge}<div style="margin-top:4px;">${escapeHtml(s.coeText)}</div></td>
-        <td data-label="預估總學費"><strong>${escapeHtml(s.tuitionText)}</strong></td>
-        <td data-label="HSP 學歷分 (含指定校)">${desigBadge}<div style="margin-top:4px;font-size:0.8rem;">${escapeHtml(s.hspDetail)}</div></td>
-        <td data-label="估計倍率與核心課程">
-          <div style="font-weight:600;color:#334155;">倍率：${escapeHtml(s.ratio)}</div>
-          <div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(s.focus)}</div>
+        <td data-label="${escapeHtml(t.dlDeadline)}">${statusBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
+        <td data-label="${escapeHtml(t.dlExam)}">${examBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "examText"))}</div></td>
+        <td data-label="${escapeHtml(t.dlCoe)}">${coeBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "coeText"))}</div></td>
+        <td data-label="${escapeHtml(t.dlTuition)}"><strong>${escapeHtml(getField(s, "tuitionText"))}</strong></td>
+        <td data-label="${escapeHtml(t.dlHsp)}">${desigBadge}<div style="margin-top:4px;font-size:0.8rem;">${escapeHtml(getField(s, "hspDetail"))}</div></td>
+        <td data-label="${escapeHtml(t.dlFocus)}">
+          <div style="font-weight:600;color:#334155;">${t.ratioPrefix}${escapeHtml(getField(s, "ratio"))}</div>
+          <div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(getField(s, "focus"))}</div>
         </td>
       </tr>
     `;
   }).join("");
 }
+
+function setLanguage(lang) {
+  currentLang = lang === "zh-Hant" ? "zh-Hant" : "en";
+  try { localStorage.setItem("jpmba_ui_lang", currentLang); } catch {}
+  applyLanguageUI();
+  renderTable();
+}
+
+document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
+document.getElementById("btn-lang-zh").addEventListener("click", () => setLanguage("zh-Hant"));
 
 ["search", "lang", "status", "exam", "designated", "coe", "sort"].forEach(id => {
   document.getElementById(id).addEventListener("input", renderTable);
@@ -526,24 +828,20 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 });
 
 async function init() {
+  currentLang = detectInitialLang();
+  applyLanguageUI();
   try {
     const res = await fetch(`./data/schools.json?v=${Date.now()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const payload = await res.json();
-    schools = Array.isArray(payload.schools) ? payload.schools : [];
-    if (payload.referencePeriod) {
-      document.getElementById("header-period").textContent = `追蹤範圍：${payload.referencePeriod}`;
-    }
-    if (payload.excludedNote) {
-      document.getElementById("excludeNoteText").textContent = payload.excludedNote;
-    }
-    updateKPIs(payload.lastUpdated || "未知");
+    payloadData = await res.json();
+    schools = Array.isArray(payloadData.schools) ? payloadData.schools : [];
+    applyLanguageUI();
+    updateKPIs();
     renderTable();
   } catch (err) {
-    console.error("載入學校資料失敗：", err);
-    document.getElementById("resultCount").textContent = "資料載入失敗";
+    console.error("Failed to load schools.json:", err);
     const empty = document.getElementById("emptyState");
-    empty.textContent = "無法載入 data/schools.json，請透過 GitHub Pages 或本機 HTTP 伺服器開啟本頁。";
+    empty.textContent = I18N[currentLang].loadError;
     empty.style.display = "block";
   }
 }

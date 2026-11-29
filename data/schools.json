@@ -23,7 +23,19 @@
       "ratio": "約 3.8 倍（2026 實測 3.84 倍）",
       "focus": "綜合企業經營、策略管理、財務金融、組織領導（1 年高密度）",
       "sourceUrl": "https://www.waseda.jp/fcom/wbs/admission",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Waseda University WBS (1-Year Full-Time MBA)",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Winter Round: Dec 7–14, 2026 (On-campus interview: Feb 14)",
+        "examText": "No written exam: Document screening + on-campus interview (3+ yrs work exp.)",
+        "coeText": "COE supported (handled by Waseda CIE; evening track excluded)",
+        "tuitionText": "1-yr ¥3.321M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 3.8x (2026 actual: 3.84x)",
+        "focus": "General management, corporate strategy, finance, leadership (intensive 1-yr)"
+      }
     },
     {
       "id": "kyushu-qbs",
@@ -45,7 +57,19 @@
       "ratio": "約 1.7～2.4 倍（推估）",
       "focus": "技術經營（MOT）、亞洲商業、企業變革與新事業價值創造",
       "sourceUrl": "https://qbs.kyushu-u.ac.jp/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Kyushu University QBS (Special Selection)",
+        "meta": "National · Fukuoka | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Dec 21, 2026–Jan 4, 2027 (Originals due Jan 8)",
+        "examText": "No written exam: Document screening (2,000-char essay) + oral interview (TOEIC 700+ waives English test & allows online interview)",
+        "coeText": "COE supported (National university full-time program; supports overseas online screening)",
+        "tuitionText": "2-yr approx. ¥1.354M (Admission ¥282k + ¥535.8k/yr × 2)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.7–2.4x (est.)",
+        "focus": "MOT, Asian business strategy, corporate transformation & new venture creation"
+      }
     },
     {
       "id": "aoyama-abs",
@@ -67,7 +91,19 @@
       "ratio": "約 3.5～4.7 倍（坊間統計）",
       "focus": "國際經營、社會責任與創造性領導力、企業戰略、行銷與財務創新",
       "sourceUrl": "https://www.aoyamabs.jp/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Aoyama Gakuin University ABS (Daytime Full-Time)",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Round 3: Jan 8–19, 2027 (Interview: Feb 6–7)",
+        "examText": "No written exam: Document screening + pre-assignment + interview",
+        "coeText": "Daytime track supports COE (Feb 12 result is tight for Apr entry; evening track excluded)",
+        "tuitionText": "2-yr approx. ¥3.416M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 3.5–4.7x (est.)",
+        "focus": "Global strategy, marketing innovation, financial analysis & change management"
+      }
     },
     {
       "id": "meiji-mbs",
@@ -89,7 +125,19 @@
       "ratio": "約 2.0～2.5 倍（2025 實測 2.47 倍）",
       "focus": "企業與組織管理、家族企業傳承、新創與第二創業、實務商管策略與領導力",
       "sourceUrl": "https://www.meiji.ac.jp/mbs/exam/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Meiji University MBS (Round II)",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Jan 8–18, 2027 (Eligibility check due Dec 10; Interview: Feb 6)",
+        "examText": "No written exam: Research plan screening + interview (No English score required)",
+        "coeText": "COE supported (September intake also available)",
+        "tuitionText": "2-yr approx. ¥3.266M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 2.0–2.5x (2025 actual: 2.47x)",
+        "focus": "Practical management, digital & organizational innovation, finance & leadership"
+      }
     },
     {
       "id": "doshisha-dbs",
@@ -111,7 +159,19 @@
       "ratio": "約 1.5～2.1 倍（2025 實測 2.05 倍）",
       "focus": "企業策略、創新管理、行銷、財務會計與組織領導",
       "sourceUrl": "https://bs.doshisha.ac.jp/bs/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Doshisha University DBS (Spring Round)",
+        "meta": "Private · Kyoto | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Jan 6–13, 2027 (Interview: Feb 13–14)",
+        "examText": "No written exam: Document screening + oral exam (3+ yrs work exp. & JLPT N1 required)",
+        "coeText": "COE supported (Note: Spring round requires Japan residency without COE; overseas COE applicants should apply in Fall)",
+        "tuitionText": "2-yr approx. ¥2.978M (¥1.489M/yr × 2 + ¥25k alumni fee)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.5–2.1x (2025 actual: 2.05x)",
+        "focus": "Corporate strategy, innovation management, marketing, finance & leadership"
+      }
     },
     {
       "id": "chuo-cbs",
@@ -133,7 +193,19 @@
       "ratio": "約 2.0 倍（2026 實測 2.04 倍）",
       "focus": "戰略、行銷、人力資源管理、財務金融、經營法務",
       "sourceUrl": "https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/mba/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Chuo University CBS",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Jan Round: Dec 18, 2026–Jan 12, 2027 (Feb Round: Jan 22–Feb 2)",
+        "examText": "No written exam: Document screening + interview",
+        "coeText": "Confirm COE in advance (primarily weekday evenings & Saturdays)",
+        "tuitionText": "2-yr ¥3.40M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 2.0x (2026 actual: 2.04x)",
+        "focus": "Strategic management, accounting & finance, marketing, HR & organization"
+      }
     },
     {
       "id": "kitakyushu-k2bs",
@@ -155,7 +227,19 @@
       "ratio": "約 1.2 倍（2026 實測 1.17 倍）",
       "focus": "現代經濟與經營會計領域（管理會計、經營組織論、企業經營戰略、產業組織與經濟數據分析），培養實務經營與政策分析之高度專門人才",
       "sourceUrl": "https://www.kitakyu-u.ac.jp/entrance-exam/graduate/guideline.html",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "University of Kitakyushu K²BS (Winter Round)",
+        "meta": "Public · Fukuoka | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Jan 4–14, 2027 (On-campus interview: Feb 11)",
+        "examText": "No written exam: Working professional track (Document screening + 30-min on-campus interview; 2+ yrs exp.)",
+        "coeText": "COE supported by university (short-stay bridge cases exist if visa delays before Apr)",
+        "tuitionText": "2-yr ¥1.495M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10; added Nov 2026)",
+        "ratio": "Approx. 1.2x (2026 actual: 1.17x)",
+        "focus": "Practical business management, regional industry revitalization & SME management"
+      }
     },
     {
       "id": "yamaguchi-mot",
@@ -177,7 +261,19 @@
       "ratio": "約 1.2～1.6 倍（推估）",
       "focus": "技術經營（MOT）：研發（R&D）管理、智財戰略、開放式創新、技術行銷、TRIZ 解決方案",
       "sourceUrl": "https://mot.yamaguchi-u.ac.jp/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Yamaguchi University MOT",
+        "meta": "National · Yamaguchi / Fukuoka & Hiroshima | Japanese-taught",
+        "statusLabel": "Open for Apr 2027 (Round 2)",
+        "deadline": "Apr 2027 Round 2: Jan 18–22, 2027 (Pre-screening: Dec 7–9, 2026)",
+        "examText": "No written exam: Document screening + online video interview (~30 min incl. 10-min PPT)",
+        "coeText": "Not specified in guide; confirm COE policy for satellite campuses & class format",
+        "tuitionText": "2-yr approx. ¥1.568M (Admission ¥282k + ¥642.96k/yr × 2)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.2–1.6x (est.)",
+        "focus": "MOT: R&D management, IP strategy, open innovation, tech marketing & TRIZ"
+      }
     },
     {
       "id": "hosei-im",
@@ -199,7 +295,19 @@
       "ratio": "約 1.5 倍（推估）",
       "focus": "創新管理、企業實務與策略分析（設有 1 年制與 2 年制 MBA、中小企業診斷士養成課程）",
       "sourceUrl": "https://www.im.i.hosei.ac.jp/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Hosei University IM (1-Yr / 2-Yr)",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Round 3: Jan 13–20, 2027; Round 4: Feb 3–10, 2027",
+        "examText": "Written essay (JP) + oral exam (AO waives written exam; international track adds JP oral)",
+        "coeText": "COE supported after enrollment (overseas residents without Japan address cannot apply in Rounds 3–4)",
+        "tuitionText": "1-yr ¥2.924M / 2-yr ¥3.124M (Special 1-yr MBA ¥3.124M)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.5x (est.)",
+        "focus": "Innovation management, practical strategy & SME consultant training (1-yr & 2-yr tracks)"
+      }
     },
     {
       "id": "rikkyo-mba",
@@ -221,7 +329,19 @@
       "ratio": "約 1.6 倍（2026 實測 1.60 倍）",
       "focus": "商業設計、組織策略與企業實務經營",
       "sourceUrl": "https://business-school.rikkyo.ac.jp/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Rikkyo University MBA (Graduate School of Business Design)",
+        "meta": "Private · Tokyo | Japanese-taught",
+        "statusLabel": "Open for Apr 2027",
+        "deadline": "Spring Round: Jan 8–12, 2027 (Results: Feb 26)",
+        "examText": "No written exam: Pre-submitted essay + oral exam (No English requirement)",
+        "coeText": "Confirm COE in advance (primarily evening classes)",
+        "tuitionText": "2-yr approx. ¥2.318M",
+        "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.6x (2026 actual: 1.60x)",
+        "focus": "Business design, organizational strategy & practical corporate management"
+      }
     },
     {
       "id": "otaru-obs",
@@ -243,7 +363,19 @@
       "ratio": "全年 1.08～1.28 倍（後期社會人約 2.5 倍）",
       "focus": "創業新事業創出、組織革新、中小企業經營與地方創生實務",
       "sourceUrl": "https://nyushi.otaru-uc.ac.jp/graduate/gguide/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Otaru University of Commerce OBS (Entrepreneurship)",
+        "meta": "National · Hokkaido (Sapporo / Otaru) | Japanese-taught",
+        "statusLabel": "Late Round Opening Soon (Apr 2027)",
+        "deadline": "Late Round: Dec 14, 2026–Jan 5, 2027 (On-campus exam: Jan 31, 2027)",
+        "examText": "On-campus exam required. General: written (current affairs) + interview; Working: essay + oral (10-min PPT + 15-min Q&A)",
+        "coeText": "Supports student visa, but evening attendance requires registering a local advisor in Japan; confirm COE timeline before applying",
+        "tuitionText": "2-yr approx. ¥1.354M (Admission ¥282k + ¥535.8k/yr × 2)",
+        "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
+        "ratio": "Overall 1.08–1.28x (Late working track ~2.5x)",
+        "focus": "Entrepreneurship, new venture creation, organizational renewal & regional revitalization"
+      }
     },
     {
       "id": "ritsumeikan-rbs",
@@ -265,7 +397,19 @@
       "ratio": "約 1.59 倍（2026 參考）",
       "focus": "實務商管、財務分析、組織創新、事業承繼與策略規劃",
       "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Ritsumeikan University RBS (MBA · International RJ Track)",
+        "meta": "Private · Osaka Umeda | Japanese-taught",
+        "statusLabel": "Apr 2027 RJ Closed",
+        "deadline": "RJ track held in Sep & Nov (closed; reference for next cycle)",
+        "examText": "Written essay + interview (Overseas applicants needing new COE must apply via RJ track)",
+        "coeText": "COE supported via RJ track (Feb round does not support new overseas student visa)",
+        "tuitionText": "2-yr approx. ¥3.041M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.59x (2026 ref.)",
+        "focus": "Practical management, financial analysis, innovation, business succession & strategy"
+      }
     },
     {
       "id": "ritsumeikan-mot",
@@ -287,7 +431,19 @@
       "ratio": "依各梯次公告",
       "focus": "技術經營：研發與技術策略、AI／數據創新落地、產品與專案管理",
       "sourceUrl": "https://www.ritsumei.ac.jp/mot/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Ritsumeikan University MOT (International RJ Track)",
+        "meta": "Private · Osaka Ibaraki | Japanese-taught",
+        "statusLabel": "Apr 2027 Pre-check Closed (Fall Open)",
+        "deadline": "Apr 2027 Feb round pre-check closed; Sep intake also available",
+        "examText": "90-min written essay (assigned book) + interview (RJ track mandatory for COE)",
+        "coeText": "COE supported via International RJ track",
+        "tuitionText": "2-yr approx. ¥2.0–2.2M",
+        "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
+        "ratio": "Varies by round",
+        "focus": "MOT: R&D and tech strategy, AI/data innovation, product & project management"
+      }
     },
     {
       "id": "kyoto-gsm",
@@ -309,7 +465,19 @@
       "ratio": "高（一線名校）",
       "focus": "商業領導力、服務・觀光・藝術、專案與營運管理、金融與會計",
       "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/admissions/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Kyoto University GSM (MBA)",
+        "meta": "National · Kyoto | Japanese-taught",
+        "statusLabel": "Apr 2027 Closed",
+        "deadline": "Closed Nov 4–10, 2026 (Reference for Apr 2028)",
+        "examText": "Document screening, written exam/essay & oral interview per track",
+        "coeText": "COE supported (Top national university with mature international support)",
+        "tuitionText": "National standard (2-yr approx. ¥1.354M)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "High (Top-tier)",
+        "focus": "Corporate management, finance, project management & global business"
+      }
     },
     {
       "id": "kobe-mba",
@@ -331,7 +499,19 @@
       "ratio": "高（關西國立名校）",
       "focus": "實踐型專案研究、企業策略與組織管理",
       "sourceUrl": "https://b.kobe-u.ac.jp/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Kobe University MBA",
+        "meta": "National · Hyogo Kobe | Japanese-taught",
+        "statusLabel": "Apr 2027 Closed",
+        "deadline": "Closed Nov 12, 2026 (Reference for Apr 2028)",
+        "examText": "Document screening, written exam & oral interview per guidelines",
+        "coeText": "COE supported (National university)",
+        "tuitionText": "National standard (2-yr approx. ¥1.354M)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "High (Top Kansai National)",
+        "focus": "Project-based research, corporate strategy & organizational management"
+      }
     },
     {
       "id": "tsukuba-mba",
@@ -353,7 +533,19 @@
       "ratio": "中高",
       "focus": "經營策略、組織管理，核心涵蓋 Business Project（企業專案 ICP、創業計畫 BPD、學術論文 IRR、海外/境內實習 OI/JI）",
       "sourceUrl": "https://www.mbaib.gsbs.tsukuba.ac.jp/admissionindex/admission-information/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "University of Tsukuba MBA (Tokyo Campus)",
+        "meta": "National · Tokyo | Japanese-taught",
+        "statusLabel": "Apr 2027 Closed",
+        "deadline": "Closed Sep 26, 2026 (Reference for next cycle)",
+        "examText": "Document screening (Essays 1–3 & Business Project plan) + interview",
+        "coeText": "Not specified in guide; confirm overseas COE eligibility for evening/working tracks",
+        "tuitionText": "National standard (2-yr approx. ¥1.354M)",
+        "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
+        "ratio": "Medium-High",
+        "focus": "Strategy, organization & Business Project (ICP, BPD, IRR, OI/JI internships)"
+      }
     },
     {
       "id": "hitotsubashi-ics",
@@ -375,7 +567,19 @@
       "ratio": "高（國立商管頂峰）",
       "focus": "國際企業策略、全球領導力與日本商業模式",
       "sourceUrl": "https://www.ics.hub.hit-u.ac.jp/mba/how-to-apply",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "Hitotsubashi ICS (1-Yr / 2-Yr MBA)",
+        "meta": "National · Tokyo | English-taught",
+        "statusLabel": "Open for Sep 2027",
+        "deadline": "Round 2: Nov 9, 2026–Feb 4, 2027 14:59 JST (Online interview: Mar 18)",
+        "examText": "No written exam: Document screening + Essays + Online video interview (TOEFL/IELTS req., GMAT/GRE rec.)",
+        "coeText": "COE explicitly supported by university",
+        "tuitionText": "1-yr approx. ¥930k / 2-yr approx. ¥1.568M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "High (Premier National)",
+        "focus": "International corporate strategy, global leadership & Japanese business models"
+      }
     },
     {
       "id": "iuj-gsim",
@@ -397,7 +601,19 @@
       "ratio": "依各輪次審查",
       "focus": "全英語國際商管、跨國企業經營與數位轉型",
       "sourceUrl": "https://www.iuj.ac.jp/admis/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "International University of Japan (IUJ GSIM)",
+        "meta": "Private · Niigata | English-taught",
+        "statusLabel": "Open for Sep 2027",
+        "deadline": "R1 Dec 10, 2026 | R2 Feb 11, 2027 | R3 Apr 14, 2027",
+        "examText": "No written exam: Document screening + online interview (GMAT/GRE may waive interview)",
+        "coeText": "COE explicitly supported (mature international student & dorm support)",
+        "tuitionText": "2-yr ¥6.70M",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Reviewed per round",
+        "focus": "Global management, multinational business & digital transformation (100% English)"
+      }
     },
     {
       "id": "nucb-english",
@@ -419,7 +635,19 @@
       "ratio": "約 1.3 倍（參考）",
       "focus": "100% 哈佛式個案教學（Case Method）、全球策略與領導力",
       "sourceUrl": "https://mba.nucba.ac.jp/en/admission/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "NUCB Business School (English Full-Time Only)",
+        "meta": "Private · Nagoya | English-taught",
+        "statusLabel": "Rolling Rounds Open",
+        "deadline": "1-Year MBA / Global MBA rolling rounds per official site",
+        "examText": "No written exam: Document screening + interview (English full-time only; JP weekend excluded)",
+        "coeText": "COE supported (English full-time programs only)",
+        "tuitionText": "1-yr ¥2.88M / 2-yr ¥3.45M",
+        "hspDetail": "30–35 pts (Non-designated; confirm if Immigration counts degree as 20 or 25 pts)",
+        "ratio": "Approx. 1.3x (ref.)",
+        "focus": "100% Harvard Case Method, global strategy & leadership"
+      }
     },
     {
       "id": "globis-english",
@@ -441,7 +669,21 @@
       "ratio": "依各輪次審查",
       "focus": "1年全日制實務商管、科技變革（Technovate）、志向領導力（Kokorozashi）與企業實習（ILP）",
       "sourceUrl": "https://www.globis.ac.jp/admission-fees/",
-      "lastVerified": "2026-11-29"
+      "lastVerified": "2026-11-29",
+      "en": {
+        "name": "GLOBIS University (English 1-Yr Full-Time Only)",
+        "meta": "Private · Tokyo | English-taught",
+        "statusLabel": "Rolling Rounds Open",
+        "deadline": "Full-time MBA international rounds per official site",
+        "examText": "No written exam: Document screening + Essays + online interview (JP track excluded)",
+        "coeText": "COE supported (English 1-yr full-time program only)",
+        "tuitionText": "1-yr ¥4.725M",
+        "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
+        "ratio": "Reviewed per round",
+        "focus": "Practical management, Technovate (Tech + Innovation) & leadership"
+      }
     }
-  ]
+  ],
+  "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",
+  "excludedNoteEn": "To avoid misleading study-abroad planning, programs that cannot sponsor a Japanese Student Visa (COE) from overseas are strictly excluded: 100% online/correspondence programs (SBI Graduate School, BBT University) and non-COE evening/weekend tracks (HBMS Hiroshima, NUCB Japanese Weekend, GLOBIS Japanese track, Waseda WBS Evening, Aoyama ABS Evening)."
 }
