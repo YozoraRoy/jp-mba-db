@@ -2,8 +2,8 @@
 
 [English](./README.md) | [繁體中文](./README.zh-TW.md)
 
-🌐 **Live Website**: [https://yozoraroy.github.io/jp-mba-db/](https://yozoraroy.github.io/jp-mba-db/)  
-🌐 **繁體中文直連**: [https://yozoraroy.github.io/jp-mba-db/?lang=zh-Hant](https://yozoraroy.github.io/jp-mba-db/?lang=zh-Hant)
+🌐 **Live Website**: [https://mba.vestential.com/](https://mba.vestential.com/)  
+🌐 **繁體中文直連**: [https://mba.vestential.com/?lang=zh-Hant](https://mba.vestential.com/?lang=zh-Hant)
 
 A public, bilingual, responsive database of **Japanese MBA & MOT graduate programs** filtered strictly by **Student Visa (Certificate of Eligibility / COE) sponsorship eligibility**. 100% online programs and non-COE evening/weekend tracks are excluded.
 
@@ -77,6 +77,12 @@ jp-mba-db/
 ├── README.md           # Documentation (English)
 └── README.zh-TW.md     # Documentation (Traditional Chinese)
 ```
+
+---
+
+## Contact & Feedback
+
+If you have any questions, data corrections, or suggestions, please email **[mba@vestential.com](mailto:mba@vestential.com)**.
 
 ---
 

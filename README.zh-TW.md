@@ -2,8 +2,8 @@
 
 [English](./README.md) | [繁體中文](./README.zh-TW.md)
 
-🌐 **公開網站（英文預設）**：[https://yozoraroy.github.io/jp-mba-db/](https://yozoraroy.github.io/jp-mba-db/)  
-🌐 **公開網站（繁體中文）**：[https://yozoraroy.github.io/jp-mba-db/?lang=zh-Hant](https://yozoraroy.github.io/jp-mba-db/?lang=zh-Hant)
+🌐 **公開網站（英文預設）**：[https://mba.vestential.com/](https://mba.vestential.com/)  
+🌐 **公開網站（繁體中文）**：[https://mba.vestential.com/?lang=zh-Hant](https://mba.vestential.com/?lang=zh-Hant)
 
 這是一個公開、支援中英雙語與手機版 RWD 的 **日本大學院 MBA / MOT 選校資料庫**。本專案以「**能否合法申請日本留學簽證（在留資格認定證明書 COE）**」為唯一收錄紅線，嚴格排除純線上通信制與不核發學生簽證的夜間／週末專班。
 
@@ -77,6 +77,12 @@ jp-mba-db/
 ├── README.md           # 說明文件（英文版）
 └── README.zh-TW.md     # 說明文件（繁體中文版）
 ```
+
+---
+
+## 問題回報與聯絡方式
+
+如有任何資料勘誤、問題或建議，歡迎寄信至 **[mba@vestential.com](mailto:mba@vestential.com)**。
 
 ---
 
