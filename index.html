@@ -493,10 +493,15 @@ const I18N = {
     lblSort: "Sort By",
     sortOpts: [
       { v: "default", t: "Default Order" },
+      { v: "deadlineAsc", t: "Deadline: Soonest First" },
       { v: "tuitionAsc", t: "Tuition: Low to High" },
       { v: "tuitionDesc", t: "Tuition: High to Low" },
       { v: "hspDesc", t: "HSP Points: High to Low" }
     ],
+    urgencyUrgent: (d) => d === 0 ? "🔴 Due Today!" : `🔴 Urgent · ${d}d left`,
+    urgencyTight: (d) => `🟠 Tight · ${d}d left`,
+    urgencyPlenty: (d) => `🟢 Plenty · ${d}d left`,
+    urgencyRolling: "⚪ Rolling / Check Site",
     resetBtn: "Reset Filters",
     resultCount: (shown, total) => `Showing ${shown} / ${total} programs`,
     coeNotice: "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
@@ -597,10 +602,15 @@ const I18N = {
     lblSort: "排序方式",
     sortOpts: [
       { v: "default", t: "預設分類排序" },
+      { v: "deadlineAsc", t: "截止時間：最近優先" },
       { v: "tuitionAsc", t: "學費：由低到高" },
       { v: "tuitionDesc", t: "學費：由高到低" },
       { v: "hspDesc", t: "學歷加分：由高到低" }
     ],
+    urgencyUrgent: (d) => d === 0 ? "🔴 今天截止" : `🔴 緊急 · 剩 ${d} 天`,
+    urgencyTight: (d) => `🟠 有點趕 · 剩 ${d} 天`,
+    urgencyPlenty: (d) => `🟢 充裕 · 剩 ${d} 天`,
+    urgencyRolling: "⚪ 滾動／依官網梯次",
     resetBtn: "重設篩選",
     resultCount: (shown, total) => `顯示 ${shown} / ${total} 筆課程`,
     coeNotice: "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
@@ -669,6 +679,30 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function getUrgencyInfo(school) {
+  const dates = Array.isArray(school.deadlineDates) ? school.deadlineDates : [];
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  let minDays = Infinity;
+  for (const dStr of dates) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dStr))) continue;
+    const [y, m, d] = dStr.split("-").map(Number);
+    const diff = Math.round((Date.UTC(y, m - 1, d) - todayUtc) / 86400000);
+    if (diff >= 0 && diff < minDays) {
+      minDays = diff;
+    }
+  }
+  if (minDays !== Infinity) {
+    if (minDays <= 14) return { level: "urgent", daysLeft: minDays, cls: "b-red" };
+    if (minDays <= 45) return { level: "tight", daysLeft: minDays, cls: "b-amber" };
+    return { level: "plenty", daysLeft: minDays, cls: "b-green" };
+  }
+  if (school.status !== "closed") {
+    return { level: "rolling", daysLeft: 9998, cls: "b-gray" };
+  }
+  return { level: "closed", daysLeft: 9999, cls: "b-gray" };
 }
 
 function getField(school, key) {
@@ -807,6 +841,7 @@ function renderTable() {
     return true;
   });
 
+  if (sort === "deadlineAsc") filtered.sort((a, b) => getUrgencyInfo(a).daysLeft - getUrgencyInfo(b).daysLeft);
   if (sort === "tuitionAsc") filtered.sort((a, b) => (a.tuitionNum || 0) - (b.tuitionNum || 0));
   if (sort === "tuitionDesc") filtered.sort((a, b) => (b.tuitionNum || 0) - (a.tuitionNum || 0));
   if (sort === "hspDesc") filtered.sort((a, b) => (b.hspMax || 0) - (a.hspMax || 0));
@@ -828,6 +863,12 @@ function renderTable() {
       s.status === "open_spring" ? `<span class="badge b-green">${escapeHtml(statusLabel)}</span>` :
       s.status === "open_fall" ? `<span class="badge b-blue">${escapeHtml(statusLabel)}</span>` :
       `<span class="badge b-gray">${escapeHtml(statusLabel)}</span>`;
+    const urg = getUrgencyInfo(s);
+    let urgencyBadge = "";
+    if (urg.level === "urgent") urgencyBadge = `<span class="badge b-red">${escapeHtml(t.urgencyUrgent(urg.daysLeft))}</span>`;
+    else if (urg.level === "tight") urgencyBadge = `<span class="badge b-amber">${escapeHtml(t.urgencyTight(urg.daysLeft))}</span>`;
+    else if (urg.level === "plenty") urgencyBadge = `<span class="badge b-green">${escapeHtml(t.urgencyPlenty(urg.daysLeft))}</span>`;
+    else if (urg.level === "rolling") urgencyBadge = `<span class="badge b-gray">${escapeHtml(t.urgencyRolling)}</span>`;
     const exW = s.examWorking || s.exam;
     const exG = s.examGeneral || (s.applicantTrack === "working_only" ? "na" : s.exam);
     const workingBadge =
@@ -857,7 +898,7 @@ function renderTable() {
           <div class="school-meta">${escapeHtml(getField(s, "meta"))}</div>
           ${sourceLinkHtml}
         </td>
-        <td data-label="${escapeHtml(t.dlDeadline)}">${statusBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
+        <td data-label="${escapeHtml(t.dlDeadline)}">${statusBadge}${urgencyBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
         <td data-label="${escapeHtml(t.dlExam)}">${examBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "examText"))}</div></td>
         <td data-label="${escapeHtml(t.dlCoe)}">${coeBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "coeText"))}</div></td>
         <td data-label="${escapeHtml(t.dlTuition)}"><strong>${escapeHtml(getField(s, "tuitionText"))}</strong></td>

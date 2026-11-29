@@ -38,7 +38,10 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2026-12-14"
+      ]
     },
     {
       "id": "kyushu-qbs",
@@ -75,7 +78,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "no"
+      "examGeneral": "no",
+      "deadlineDates": [
+        "2027-01-04"
+      ]
     },
     {
       "id": "aoyama-abs",
@@ -112,7 +118,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "no"
+      "examGeneral": "no",
+      "deadlineDates": [
+        "2027-01-19"
+      ]
     },
     {
       "id": "meiji-mbs",
@@ -149,7 +158,10 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2027-01-18"
+      ]
     },
     {
       "id": "doshisha-dbs",
@@ -186,7 +198,10 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2027-01-13"
+      ]
     },
     {
       "id": "chuo-cbs",
@@ -223,7 +238,11 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2027-01-12",
+        "2027-02-02"
+      ]
     },
     {
       "id": "kitakyushu-k2bs",
@@ -260,7 +279,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": [
+        "2027-01-14"
+      ]
     },
     {
       "id": "yamaguchi-mot",
@@ -297,7 +319,11 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2027-01-22",
+        "2027-05-06"
+      ]
     },
     {
       "id": "hosei-im",
@@ -334,7 +360,11 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": [
+        "2027-01-20",
+        "2027-02-10"
+      ]
     },
     {
       "id": "rikkyo-mba",
@@ -371,7 +401,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "no"
+      "examGeneral": "no",
+      "deadlineDates": [
+        "2027-01-12"
+      ]
     },
     {
       "id": "otaru-obs",
@@ -408,7 +441,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "yes",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": [
+        "2027-01-05"
+      ]
     },
     {
       "id": "ritsumeikan-rbs",
@@ -445,7 +481,8 @@
       },
       "applicantTrack": "both",
       "examWorking": "yes",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": []
     },
     {
       "id": "ritsumeikan-mot",
@@ -482,7 +519,10 @@
       },
       "applicantTrack": "both",
       "examWorking": "yes",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": [
+        "2027-01-21"
+      ]
     },
     {
       "id": "kyoto-gsm",
@@ -519,7 +559,8 @@
       },
       "applicantTrack": "both",
       "examWorking": "yes",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": []
     },
     {
       "id": "kobe-mba",
@@ -556,7 +597,8 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "yes",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": []
     },
     {
       "id": "tsukuba-mba",
@@ -593,7 +635,8 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "yes"
+      "examGeneral": "yes",
+      "deadlineDates": []
     },
     {
       "id": "hitotsubashi-ics",
@@ -630,7 +673,10 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2027-02-04"
+      ]
     },
     {
       "id": "iuj-gsim",
@@ -667,7 +713,12 @@
       },
       "applicantTrack": "both",
       "examWorking": "no",
-      "examGeneral": "no"
+      "examGeneral": "no",
+      "deadlineDates": [
+        "2026-12-10",
+        "2027-02-11",
+        "2027-04-14"
+      ]
     },
     {
       "id": "nucb-english",
@@ -704,7 +755,10 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": [
+        "2026-12-12"
+      ]
     },
     {
       "id": "globis-english",
@@ -741,7 +795,8 @@
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
-      "examGeneral": "na"
+      "examGeneral": "na",
+      "deadlineDates": []
     },
     {
       "id": "keio-kbs",
@@ -778,7 +833,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.0–4.0x (ref.)",
         "focus": "Full-time Case Method, general management, global exchange & corporate strategy"
-      }
+      },
+      "deadlineDates": [
+        "2027-01-12"
+      ]
     },
     {
       "id": "isct-mot",
@@ -815,7 +873,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top National Tech)",
         "focus": "Management of Technology (MOT): R&D commercialization, IP & tech innovation"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "kwansei-iba-imc",
@@ -852,7 +911,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (est.)",
         "focus": "Global business management, international marketing, sustainability & leadership"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "tus-mot",
@@ -889,7 +949,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (ref.)",
         "focus": "MOT: Tech venture creation, DX & manufacturing strategy, IP & R&D management"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "tsukuba-mba-ib",
@@ -926,7 +987,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0x (ref.)",
         "focus": "International business strategy, global management & Japanese corporate practice"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "kyoto-imba",
@@ -963,7 +1025,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top-tier)",
         "focus": "Business leadership, service & hospitality, finance & accounting, sustainability"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "waseda-imba",
@@ -1000,7 +1063,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Popular English MBA)",
         "focus": "2-year English global management, Asia-Pacific strategy & cross-cultural leadership"
-      }
+      },
+      "deadlineDates": []
     },
     {
       "id": "hitotsubashi-sba",
@@ -1037,7 +1101,8 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Premier National)",
         "focus": "Business analytics, corporate strategy, finance & empirical management"
-      }
+      },
+      "deadlineDates": []
     }
   ],
   "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",
