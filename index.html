@@ -371,6 +371,10 @@
       <select id="status"></select>
     </div>
     <div class="control-group">
+      <label for="track" id="lbl-track"></label>
+      <select id="track"></select>
+    </div>
+    <div class="control-group">
       <label for="exam" id="lbl-exam"></label>
       <select id="exam"></select>
     </div>
@@ -455,6 +459,12 @@ const I18N = {
       { v: "open_fall", t: "Fall (Sep–Oct) / Rolling Open" },
       { v: "closed", t: "Closed (Reference for Next Cycle)" }
     ],
+    lblTrack: "Applicant Track",
+    trackOpts: [
+      { v: "all", t: "All Tracks" },
+      { v: "working", t: "Working Professionals (2+ yrs exp.)" },
+      { v: "general", t: "General / Fresh Graduates" }
+    ],
     lblExam: "Written Exam Requirement",
     examOpts: [
       { v: "all", t: "All" },
@@ -500,6 +510,12 @@ const I18N = {
     officialLink: "Official Admissions ↗",
     badgeNoExam: "No Written Exam",
     badgeYesExam: "Written Exam",
+    badgeTrackWorkingOnly: "Working Only",
+    badgeTrackBoth: "Working & General",
+    badgeWorkingNoExam: "Working: No Exam",
+    badgeWorkingYesExam: "Working: Exam",
+    badgeGeneralNoExam: "General: No Exam",
+    badgeGeneralYesExam: "General: Exam",
     badgeCoeOk: "COE Supported",
     badgeCoeCheck: "Confirm COE",
     badgeDesigYes: "Designated +10",
@@ -547,6 +563,12 @@ const I18N = {
       { v: "open_fall", t: "秋季（9–10 月）／多梯次受理中" },
       { v: "closed", t: "本期已截止（供下年度參考）" }
     ],
+    lblTrack: "報考身分",
+    trackOpts: [
+      { v: "all", t: "全部身分" },
+      { v: "working", t: "社會人（具工作經驗）" },
+      { v: "general", t: "一般／進學者（無須多年職歷）" }
+    ],
     lblExam: "現場筆試要求",
     examOpts: [
       { v: "all", t: "全部" },
@@ -592,6 +614,12 @@ const I18N = {
     officialLink: "官方招生頁 ↗",
     badgeNoExam: "免現場筆試",
     badgeYesExam: "須現場筆試",
+    badgeTrackWorkingOnly: "僅限社會人",
+    badgeTrackBoth: "社會人・進學者皆可",
+    badgeWorkingNoExam: "社會人免筆試",
+    badgeWorkingYesExam: "社會人須筆試",
+    badgeGeneralNoExam: "進學者免筆試",
+    badgeGeneralYesExam: "進學者須筆試",
     badgeCoeOk: "明確可辦 COE",
     badgeCoeCheck: "須事前確認 COE",
     badgeDesigYes: "指定校 +10",
@@ -675,6 +703,7 @@ function applyLanguageUI() {
   document.getElementById("search").placeholder = t.searchPlaceholder;
   document.getElementById("lbl-lang").textContent = t.lblLang;
   document.getElementById("lbl-status").textContent = t.lblStatus;
+  document.getElementById("lbl-track").textContent = t.lblTrack;
   document.getElementById("lbl-exam").textContent = t.lblExam;
   document.getElementById("lbl-designated").textContent = t.lblDesig;
   document.getElementById("lbl-coe").textContent = t.lblCoe;
@@ -683,6 +712,7 @@ function applyLanguageUI() {
 
   fillSelect("lang", t.langOpts);
   fillSelect("status", t.statusOpts);
+  fillSelect("track", t.trackOpts);
   fillSelect("exam", t.examOpts);
   fillSelect("designated", t.desigOpts);
   fillSelect("coe", t.coeOpts);
@@ -731,6 +761,7 @@ function renderTable() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const lang = document.getElementById("lang").value;
   const status = document.getElementById("status").value;
+  const track = document.getElementById("track").value;
   const exam = document.getElementById("exam").value;
   const designated = document.getElementById("designated").value;
   const coe = document.getElementById("coe").value;
@@ -739,7 +770,16 @@ function renderTable() {
   let filtered = schools.filter(s => {
     if (lang !== "all" && s.lang !== lang) return false;
     if (status !== "all" && s.status !== status) return false;
-    if (exam !== "all" && s.exam !== exam) return false;
+    if (track === "general" && s.applicantTrack === "working_only") return false;
+    if (exam !== "all") {
+      if (track === "working") {
+        if ((s.examWorking || s.exam) !== exam) return false;
+      } else if (track === "general") {
+        if (s.examGeneral !== exam) return false;
+      } else {
+        if (s.exam !== exam) return false;
+      }
+    }
     if (designated !== "all" && s.designated !== designated) return false;
     if (coe !== "all" && s.coe !== coe) return false;
     if (q) {
@@ -774,9 +814,18 @@ function renderTable() {
       s.status === "open_spring" ? `<span class="badge b-green">${escapeHtml(statusLabel)}</span>` :
       s.status === "open_fall" ? `<span class="badge b-blue">${escapeHtml(statusLabel)}</span>` :
       `<span class="badge b-gray">${escapeHtml(statusLabel)}</span>`;
-    const examBadge =
-      s.exam === "no" ? `<span class="badge b-green">${t.badgeNoExam}</span>` :
-      `<span class="badge b-amber">${t.badgeYesExam}</span>`;
+    const exW = s.examWorking || s.exam;
+    const exG = s.examGeneral || (s.applicantTrack === "working_only" ? "na" : s.exam);
+    const workingBadge =
+      exW === "no" ? `<span class="badge b-green">${t.badgeWorkingNoExam}</span>` :
+      `<span class="badge b-amber">${t.badgeWorkingYesExam}</span>`;
+    const generalBadge =
+      s.applicantTrack === "working_only" || exG === "na"
+        ? `<span class="badge b-gray">${t.badgeTrackWorkingOnly}</span>`
+        : exG === "no"
+          ? `<span class="badge b-blue">${t.badgeGeneralNoExam}</span>`
+          : `<span class="badge b-amber">${t.badgeGeneralYesExam}</span>`;
+    const examBadge = `${workingBadge}${generalBadge}`;
     const coeBadge =
       s.coe === "confirmed" ? `<span class="badge b-green">${t.badgeCoeOk}</span>` :
       `<span class="badge b-amber">${t.badgeCoeCheck}</span>`;
@@ -818,14 +867,14 @@ function setLanguage(lang) {
 document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
 document.getElementById("btn-lang-zh").addEventListener("click", () => setLanguage("zh-Hant"));
 
-["search", "lang", "status", "exam", "designated", "coe", "sort"].forEach(id => {
+["search", "lang", "status", "track", "exam", "designated", "coe", "sort"].forEach(id => {
   document.getElementById(id).addEventListener("input", renderTable);
   document.getElementById(id).addEventListener("change", renderTable);
 });
 
 document.getElementById("resetBtn").addEventListener("click", () => {
   document.getElementById("search").value = "";
-  ["lang", "status", "exam", "designated", "coe", "sort"].forEach(id => {
+  ["lang", "status", "track", "exam", "designated", "coe", "sort"].forEach(id => {
     document.getElementById(id).value = id === "sort" ? "default" : "all";
   });
   renderTable();

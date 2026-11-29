@@ -35,7 +35,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.8x (2026 actual: 3.84x)",
         "focus": "General management, corporate strategy, finance, leadership (intensive 1-yr)"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "kyushu-qbs",
@@ -69,7 +72,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.7–2.4x (est.)",
         "focus": "MOT, Asian business strategy, corporate transformation & new venture creation"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "no"
     },
     {
       "id": "aoyama-abs",
@@ -103,7 +109,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.5–4.7x (est.)",
         "focus": "Global strategy, marketing innovation, financial analysis & change management"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "no"
     },
     {
       "id": "meiji-mbs",
@@ -137,7 +146,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0–2.5x (2025 actual: 2.47x)",
         "focus": "Practical management, digital & organizational innovation, finance & leadership"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "doshisha-dbs",
@@ -171,7 +183,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.1x (2025 actual: 2.05x)",
         "focus": "Corporate strategy, innovation management, marketing, finance & leadership"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "chuo-cbs",
@@ -205,7 +220,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0x (2026 actual: 2.04x)",
         "focus": "Strategic management, accounting & finance, marketing, HR & organization"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "kitakyushu-k2bs",
@@ -213,33 +231,36 @@
       "meta": "公立・福岡｜日語授課",
       "lang": "日語",
       "status": "open_spring",
-      "statusLabel": "2027/4 尚可報名（冬期）",
-      "deadline": "2026/11/30–12/4（冬期日程；2027/1/31 現場考試）",
-      "exam": "yes",
-      "examText": "須現場筆試及面試：包含專門科目論文試驗與個人面試；現代經濟專攻一般選拔另需TOEIC L&R 500分以上；出願前必須透過線上表單與指導教員進行事前面談。",
+      "statusLabel": "2027/4 冬期尚可申請",
+      "deadline": "線上登錄：2026/12/21–2027/1/14；文件提交：2027/1/4–1/14（2/11 北方校區面試）",
+      "exam": "no",
+      "examText": "【社會人組免現場筆試】書審＋30 分鐘面試（須滿 2 年職歷；一般進學者須依簡章選考；官方嚴禁使用生成式 AI 撰寫出願書類）",
       "coe": "confirmed",
-      "coeText": "官方確認可辦理COE（簡章明定海外在住合格者須於2027年2月26日前完成手續以核發在留資格認定證明書COE）",
+      "coeText": "官方確認代辦 COE（4 月前未下簽有短期滯在銜接開學實例；須確認面試是否須赴北方校區）",
       "tuitionNum": 149.5,
-      "tuitionText": "2年約¥149.5萬（市外入學金¥42.3萬＋年間授業料¥53.58萬×2，不含保險與學會等諸費）",
+      "tuitionText": "2 年 ¥149.5 萬",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10，2026/11 新納入法務大臣指定校名單）",
       "ratio": "約 1.2 倍（2026 實測 1.17 倍）",
-      "focus": "現代經濟與經營會計領域（管理會計、經營組織論、企業經營戰略、產業組織與經濟數據分析），培養實務經營與政策分析之高度專門人才",
+      "focus": "實務企業經營、區域產業振興、中小企業與組織管理（マネジメント研究科・専門職学位課程）",
       "sourceUrl": "https://www.kitakyu-u.ac.jp/entrance-exam/graduate/guideline.html",
       "lastVerified": "2026-11-29",
       "en": {
         "name": "University of Kitakyushu K²BS (Winter Round)",
         "meta": "Public · Fukuoka | Japanese-taught",
-        "statusLabel": "Open for Apr 2027",
-        "deadline": "Jan 4–14, 2027 (On-campus interview: Feb 11)",
-        "examText": "No written exam: Working professional track (Document screening + 30-min on-campus interview; 2+ yrs exp.)",
-        "coeText": "COE supported by university (short-stay bridge cases exist if visa delays before Apr)",
+        "statusLabel": "Open for Apr 2027 (Winter)",
+        "deadline": "Online reg: Dec 21, 2026–Jan 14, 2027; Docs due: Jan 4–14, 2027 (Interview: Feb 11)",
+        "examText": "[Working Track: No Written Exam] Document screening + 30-min interview (2+ yrs exp.; General track differs; Generative AI strictly prohibited for application docs)",
+        "coeText": "COE supported by university (confirm if on-campus interview at Kitagata campus is required)",
         "tuitionText": "2-yr ¥1.495M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10; added Nov 2026)",
         "ratio": "Approx. 1.2x (2026 actual: 1.17x)",
-        "focus": "Practical business management, regional industry revitalization & SME management"
-      }
+        "focus": "Practical business management, regional industry revitalization & SME management (K²BS Professional MBA)"
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "yes"
     },
     {
       "id": "yamaguchi-mot",
@@ -273,7 +294,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.2–1.6x (est.)",
         "focus": "MOT: R&D management, IP strategy, open innovation, tech marketing & TRIZ"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "hosei-im",
@@ -284,7 +308,7 @@
       "statusLabel": "2027/4 尚可申請",
       "deadline": "第 3 回：2027/1/13～1/20；第 4 回：2027/2/3～2/10",
       "exam": "yes",
-      "examText": "筆試小論文（日語）＋口試（AO 入試免筆試；外国人入試加測日語口頭試問）",
+      "examText": "【社會人 AO 免筆試／一般・外國人組須筆試】一般與外國人入試須現場日語小論文＋口試；AO 入試免現場筆試",
       "coe": "confirmed",
       "coeText": "可辦 COE（入學手續完成後校方協助在留手續；海外居住無日本住民票者無法報考 1 月以後之第 3、4 回，考試簽證需自理）",
       "tuitionNum": 292.4,
@@ -301,13 +325,16 @@
         "meta": "Private · Tokyo | Japanese-taught",
         "statusLabel": "Open for Apr 2027",
         "deadline": "Round 3: Jan 13–20, 2027; Round 4: Feb 3–10, 2027",
-        "examText": "Written essay (JP) + oral exam (AO waives written exam; international track adds JP oral)",
+        "examText": "[Working AO: No Written Exam / General: Written Exam] General & international tracks require JP essay + oral; AO track waives written exam",
         "coeText": "COE supported after enrollment (overseas residents without Japan address cannot apply in Rounds 3–4)",
         "tuitionText": "1-yr ¥2.924M / 2-yr ¥3.124M (Special 1-yr MBA ¥3.124M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5x (est.)",
         "focus": "Innovation management, practical strategy & SME consultant training (1-yr & 2-yr tracks)"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "yes"
     },
     {
       "id": "rikkyo-mba",
@@ -341,7 +368,10 @@
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.6x (2026 actual: 1.60x)",
         "focus": "Business design, organizational strategy & practical corporate management"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "no"
     },
     {
       "id": "otaru-obs",
@@ -375,7 +405,10 @@
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Overall 1.08–1.28x (Late working track ~2.5x)",
         "focus": "Entrepreneurship, new venture creation, organizational renewal & regional revitalization"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "yes",
+      "examGeneral": "yes"
     },
     {
       "id": "ritsumeikan-rbs",
@@ -409,7 +442,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.59x (2026 ref.)",
         "focus": "Practical management, financial analysis, innovation, business succession & strategy"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "yes",
+      "examGeneral": "yes"
     },
     {
       "id": "ritsumeikan-mot",
@@ -443,7 +479,10 @@
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Varies by round",
         "focus": "MOT: R&D and tech strategy, AI/data innovation, product & project management"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "yes",
+      "examGeneral": "yes"
     },
     {
       "id": "kyoto-gsm",
@@ -477,7 +516,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top-tier)",
         "focus": "Corporate management, finance, project management & global business"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "yes",
+      "examGeneral": "yes"
     },
     {
       "id": "kobe-mba",
@@ -511,7 +553,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top Kansai National)",
         "focus": "Project-based research, corporate strategy & organizational management"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "yes",
+      "examGeneral": "na"
     },
     {
       "id": "tsukuba-mba",
@@ -521,8 +566,8 @@
       "status": "closed",
       "statusLabel": "2027/4 已截止",
       "deadline": "2026/9/26 已截止（供下年度參考）",
-      "exam": "yes",
-      "examText": "書面審查（含 Essay 1~3、Business Project 計畫）及後續面試",
+      "exam": "no",
+      "examText": "【社會人／MBA-IB 免現場筆試】書面審查（含 Essay 1~3、Business Project 計畫）＋面試（一般進學者組依簡章規定）",
       "coe": "check",
       "coeText": "簡章未明載，須事前發信確認 COE（夜間／在職專案建議向事務室確認海外在留申請資格）",
       "tuitionNum": 135.4,
@@ -539,13 +584,16 @@
         "meta": "National · Tokyo | Japanese-taught",
         "statusLabel": "Apr 2027 Closed",
         "deadline": "Closed Sep 26, 2026 (Reference for next cycle)",
-        "examText": "Document screening (Essays 1–3 & Business Project plan) + interview",
+        "examText": "[Working / MBA-IB: No Written Exam] Document screening (Essays 1–3 & Business Project) + interview (General track per guidelines)",
         "coeText": "Not specified in guide; confirm overseas COE eligibility for evening/working tracks",
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Medium-High",
         "focus": "Strategy, organization & Business Project (ICP, BPD, IRR, OI/JI internships)"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "yes"
     },
     {
       "id": "hitotsubashi-ics",
@@ -579,7 +627,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Premier National)",
         "focus": "International corporate strategy, global leadership & Japanese business models"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "iuj-gsim",
@@ -613,7 +664,10 @@
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Reviewed per round",
         "focus": "Global management, multinational business & digital transformation (100% English)"
-      }
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "no"
     },
     {
       "id": "nucb-english",
@@ -647,7 +701,10 @@
         "hspDetail": "30–35 pts (Non-designated; confirm if Immigration counts degree as 20 or 25 pts)",
         "ratio": "Approx. 1.3x (ref.)",
         "focus": "100% Harvard Case Method, global strategy & leadership"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     },
     {
       "id": "globis-english",
@@ -681,7 +738,10 @@
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Reviewed per round",
         "focus": "Practical management, Technovate (Tech + Innovation) & leadership"
-      }
+      },
+      "applicantTrack": "working_only",
+      "examWorking": "no",
+      "examGeneral": "na"
     }
   ],
   "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",
