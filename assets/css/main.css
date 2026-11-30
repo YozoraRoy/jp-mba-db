@@ -62,6 +62,53 @@ header p { font-size: 0.93rem; color: #cbd5e1; max-width: 980px; }
   flex-wrap: wrap;
   gap: 14px;
 }
+.top-nav {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.top-nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.top-nav a:hover,
+.top-nav a.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.article-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  max-width: 1080px;
+}
+.article-wrap h2 {
+  font-size: 1.2rem;
+  color: #0f172a;
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.article-wrap h2:first-child { margin-top: 0; }
+.article-wrap p { margin-bottom: 12px; color: #334155; font-size: 0.94rem; }
+.article-wrap ul { margin: 8px 0 14px 20px; color: #334155; font-size: 0.92rem; }
+.article-wrap li { margin-bottom: 6px; }
+.article-wrap a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.article-wrap a:hover { text-decoration: underline; }
+.article-table { margin: 12px 0 18px; }
+@media (max-width: 768px) {
+  .article-wrap { padding: 16px; }
+}
 .lang-switch {
   display: inline-flex;
   background: rgba(255, 255, 255, 0.12);

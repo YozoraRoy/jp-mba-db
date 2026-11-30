@@ -16,6 +16,8 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+from content_pages import build_about_page, build_coe_guide, build_no_exam_guide, render_top_nav
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 SCHOOLS_PATH = DATA_DIR / "schools.json"
@@ -461,6 +463,7 @@ def render_page(
           <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
           <span>{html.escape(ui['periodPrefix'] + period) if period else ""}</span>
         </div>
+{render_top_nav(lang, "home")}
       </div>
       <nav class="lang-switch" aria-label="Language Switcher">
         <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
@@ -592,6 +595,12 @@ def build_sitemap(schools_doc: dict[str, Any]) -> str:
     urls = [
         f"{BASE_URL}/",
         f"{BASE_URL}/zh-tw/",
+        f"{BASE_URL}/guides/japan-mba-student-visa-coe/",
+        f"{BASE_URL}/zh-tw/guides/japan-mba-student-visa-coe/",
+        f"{BASE_URL}/guides/japan-mba-no-written-exam/",
+        f"{BASE_URL}/zh-tw/guides/japan-mba-no-written-exam/",
+        f"{BASE_URL}/about/",
+        f"{BASE_URL}/zh-tw/about/",
     ]
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>{lastmod_tag}\n  </url>" for u in urls
@@ -636,6 +645,21 @@ def main() -> None:
         render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date),
         encoding="utf-8",
     )
+
+    # Phase 3: 兩篇雙語指南 + About / Methodology
+    en_disc = I18N_UI["en"]["footerHtml"](updated_str)
+    zh_disc = I18N_UI["zh-Hant"]["footerHtml"](updated_str)
+    pages_to_write = [
+        (ROOT / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide("en", schools_doc, excluded_doc, assets_hash, en_disc)),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide("zh-Hant", schools_doc, excluded_doc, assets_hash, zh_disc)),
+        (ROOT / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide("en", schools_doc, assets_hash, en_disc)),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide("zh-Hant", schools_doc, assets_hash, zh_disc)),
+        (ROOT / "about" / "index.html", build_about_page("en", schools_doc, assets_hash, en_disc)),
+        (ROOT / "zh-tw" / "about" / "index.html", build_about_page("zh-Hant", schools_doc, assets_hash, zh_disc)),
+    ]
+    for out_path, content in pages_to_write:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
 
     (ROOT / "sitemap.xml").write_text(build_sitemap(schools_doc), encoding="utf-8")
     print(f"SSG_BUILD_OK: schools={len(schools_doc.get('schools', []))}, schools_hash={schools_hash}, assets_hash={assets_hash}")
