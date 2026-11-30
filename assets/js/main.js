@@ -223,10 +223,16 @@
         ? `<a class="source-link" data-school-id="${escapeHtml(s.id || "")}" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${LABELS.officialLink}</a>`
         : "";
 
+      const progIds = new Set(["kyushu-qbs", "doshisha-dbs", "keio-kbs"]);
+      const escName = escapeHtml(getField(s, "name"));
+      const nameHtml = progIds.has(s.id)
+        ? `<a href="${pageLang === "en" ? "/programs/" : "/zh-tw/programs/"}${escapeHtml(s.id)}/" style="color:inherit;text-decoration:none;">${escName}</a>`
+        : escName;
+
       return `
         <tr data-school-id="${escapeHtml(s.id || "")}">
           <td data-label="${escapeHtml(LABELS.dlSchool)}">
-            <div class="school-name">${escapeHtml(getField(s, "name"))}</div>
+            <div class="school-name">${nameHtml}</div>
             <div class="school-meta">${escapeHtml(getField(s, "meta"))}</div>
             ${sourceLinkHtml}
           </td>

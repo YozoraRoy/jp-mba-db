@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""
+自動化 SEO 與部署安全驗證腳本（第 15 節）
+檢查項目：
+1. CNAME 存在且內容為 mba.vestential.com
+2. 所有已發布頁面之 Canonical、Hreflang 互相對應、HTTPS 網址、H1 與 Description
+3. 雙語首頁 SSG 預先輸出完整學校資料、無 Date.now()、不依賴 localStorage
+4. JSON 唯一性、中英文欄位對應、Unknown ≠ No 規則
+5. Sitemap XML 格式、無重複 URL、結尾斜線一致、與 Canonical 吻合
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_URL = "https://mba.vestential.com"
+
+PAGE_PAIRS = [
+    ("index.html", "zh-tw/index.html", "/", "/zh-tw/"),
+    ("guides/japan-mba-student-visa-coe/index.html", "zh-tw/guides/japan-mba-student-visa-coe/index.html", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
+    ("guides/japan-mba-no-written-exam/index.html", "zh-tw/guides/japan-mba-no-written-exam/index.html", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
+    ("about/index.html", "zh-tw/about/index.html", "/about/", "/zh-tw/about/"),
+    ("programs/kyushu-qbs/index.html", "zh-tw/programs/kyushu-qbs/index.html", "/programs/kyushu-qbs/", "/zh-tw/programs/kyushu-qbs/"),
+    ("programs/doshisha-dbs/index.html", "zh-tw/programs/doshisha-dbs/index.html", "/programs/doshisha-dbs/", "/zh-tw/programs/doshisha-dbs/"),
+    ("programs/keio-kbs/index.html", "zh-tw/programs/keio-kbs/index.html", "/programs/keio-kbs/", "/zh-tw/programs/keio-kbs/"),
+]
+
+
+def check_page(file_rel: str, expected_lang: str, en_url: str, zh_url: str, own_url: str) -> None:
+    p = ROOT / file_rel
+    assert p.exists(), f"缺少頁面：{file_rel}"
+    html_str = p.read_text(encoding="utf-8")
+    assert f'<html lang="{expected_lang}"' in html_str, f"{file_rel} 語系屬性錯誤"
+    assert f'<link rel="canonical" href="{own_url}"' in html_str, f"{file_rel} Canonical 錯誤"
+    assert f'<link rel="alternate" hreflang="en" href="{en_url}"' in html_str, f"{file_rel} 缺 en hreflang"
+    assert f'<link rel="alternate" hreflang="zh-TW" href="{zh_url}"' in html_str, f"{file_rel} 缺 zh-TW hreflang"
+    assert f'<link rel="alternate" hreflang="x-default" href="{en_url}"' in html_str, f"{file_rel} 缺 x-default hreflang"
+    assert "<h1>" in html_str and "</h1>" in html_str, f"{file_rel} 缺 H1"
+    assert '<meta name="description"' in html_str, f"{file_rel} 缺 Meta Description"
+    assert "og:image" not in html_str, f"{file_rel} 不應設假 og:image"
+    assert "localStorage" not in html_str, f"{file_rel} 不應依賴 localStorage"
+    assert "Date.now()" not in html_str, f"{file_rel} 不應使用 Date.now()"
+
+
+def main() -> int:
+    # 1. CNAME 與檔案安全
+    cname = ROOT / "CNAME"
+    assert cname.exists(), "缺少 CNAME"
+    assert cname.read_text(encoding="utf-8").strip() == "mba.vestential.com", "CNAME 內容被竄改"
+
+    # 2. JSON 檢查
+    schools_doc = json.loads((ROOT / "data" / "schools.json").read_text(encoding="utf-8"))
+    schools = schools_doc.get("schools", [])
+    ids = [s["id"] for s in schools]
+    assert len(ids) == len(set(ids)) and len(ids) >= 28, "學校 ID 重複或數量異常"
+    for s in schools:
+        assert isinstance(s.get("en"), dict) and s["en"].get("name"), f"{s['id']} 缺少英文欄位"
+        assert s.get("sourceUrl", "").startswith("https://"), f"{s['id']} 缺少 HTTPS 官方來源"
+        assert s.get("coe") in ("confirmed", "check"), f"{s['id']} COE 狀態不合法"
+
+    excluded_doc = json.loads((ROOT / "data" / "excluded_schools.json").read_text(encoding="utf-8"))
+    assert len(excluded_doc.get("excluded", [])) >= 7, "excluded_schools.json 資料異常"
+
+    # 3. 雙語頁面 Hreflang / Canonical / HTML 檢查
+    expected_sitemap_urls: list[str] = []
+    for en_rel, zh_rel, en_path, zh_path in PAGE_PAIRS:
+        en_url = f"{BASE_URL}{en_path}"
+        zh_url = f"{BASE_URL}{zh_path}"
+        check_page(en_rel, "en", en_url, zh_url, en_url)
+        check_page(zh_rel, "zh-Hant", en_url, zh_url, zh_url)
+        expected_sitemap_urls.extend([en_url, zh_url])
+
+    # 4. 首頁 SSG 預先輸出檢查
+    for home_rel in ("index.html", "zh-tw/index.html"):
+        home_html = (ROOT / home_rel).read_text(encoding="utf-8")
+        row_count = len(re.findall(r'<tr data-school-id="', home_html))
+        assert row_count == len(schools), f"{home_rel} 預渲染筆數 ({row_count}) 與 JSON ({len(schools)}) 不符"
+        assert "newimmiact_3_index.html" in home_html and "10_00279.html" in home_html, f"{home_rel} 缺 HSP/PR 官方來源"
+
+    # 5. robots.txt & sitemap.xml 檢查
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    assert f"Sitemap: {BASE_URL}/sitemap.xml" in robots, "robots.txt 異常"
+
+    sitemap_str = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    tree = ET.fromstring(sitemap_str)
+    locs = [el.text for el in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert len(locs) == len(set(locs)) == len(expected_sitemap_urls), f"sitemap URL 數量或重複異常: {len(locs)}"
+    assert set(locs) == set(expected_sitemap_urls), "sitemap 與實際 Canonical 清單不一致"
+
+    print(f"ALL_SEO_CHECKS_PASSED: pages={len(locs)}, schools={len(schools)}, cname=mba.vestential.com")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
