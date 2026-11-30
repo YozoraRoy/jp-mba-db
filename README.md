@@ -71,11 +71,30 @@ flowchart TD
 
 ```text
 jp-mba-db/
-├── index.html          # Bilingual responsive frontend (pure HTML/CSS/JS)
+├── CNAME                           # GitHub Pages custom domain (mba.vestential.com)
+├── index.html                      # English homepage (SSG pre-rendered)
+├── zh-tw/
+│   ├── index.html                  # Traditional Chinese homepage (SSG pre-rendered)
+│   ├── guides/                     # Localized guides (COE & No-Written-Exam)
+│   ├── programs/                   # Localized individual program profiles
+│   └── about/                      # Methodology & data policy (zh-TW)
+├── guides/                         # English guides (COE & No-Written-Exam)
+├── programs/                       # English individual program profiles
+├── about/                          # Methodology & data policy (EN)
+├── assets/
+│   ├── css/main.css                # Shared responsive stylesheet
+│   └── js/main.js                  # Shared filter, search & live countdown hydration
 ├── data/
-│   └── schools.json    # Structured bilingual program database
-├── README.md           # Documentation (English)
-└── README.zh-TW.md     # Documentation (Traditional Chinese)
+│   ├── schools.json                # Structured bilingual program database
+│   └── excluded_schools.json       # Structured non-COE excluded program list
+├── scripts/
+│   ├── build_site.py               # Static Site Generator (SSG)
+│   ├── content_pages.py            # Guide, About & Program page templates
+│   └── verify_seo.py               # Automated SEO & deployment safety checks
+├── robots.txt                      # Search crawler directives
+├── sitemap.xml                     # Auto-generated sitemap (with verified lastmod)
+├── README.md                       # Documentation (English)
+└── README.zh-TW.md                 # Documentation (Traditional Chinese)
 ```
 
 ---

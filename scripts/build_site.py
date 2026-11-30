@@ -16,7 +16,15 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from content_pages import build_about_page, build_coe_guide, build_no_exam_guide, render_top_nav
+from content_pages import (
+    PROGRAM_PAGE_IDS,
+    build_about_page,
+    build_coe_guide,
+    build_no_exam_guide,
+    build_program_page,
+    is_program_complete,
+    render_top_nav,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -341,6 +349,11 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
     )
 
     name = html.escape(get_field(school, "name", lang, ui["unknown"]))
+    if school.get("id") in PROGRAM_PAGE_IDS:
+        prog_href = f'/programs/{sid}/' if lang == "en" else f'/zh-tw/programs/{sid}/'
+        name_html = f'<a href="{prog_href}" style="color:inherit;text-decoration:none;">{name}</a>'
+    else:
+        name_html = name
     meta = html.escape(get_field(school, "meta", lang, ui["unknown"]))
     deadline = html.escape(get_field(school, "deadline", lang, ui["unknown"]))
     exam_text = html.escape(get_field(school, "examText", lang, ui["unknown"]))
@@ -352,7 +365,7 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
 
     return f"""        <tr data-school-id="{sid}">
           <td data-label="{html.escape(ui['dlSchool'])}">
-            <div class="school-name">{name}</div>
+            <div class="school-name">{name_html}</div>
             <div class="school-meta">{meta}</div>
             {source_link}
           </td>
@@ -589,21 +602,22 @@ def render_page(
 """
 
 
-def build_sitemap(schools_doc: dict[str, Any]) -> str:
+def build_sitemap(schools_doc: dict[str, Any], program_entries: list[tuple[str, str]]) -> str:
     lastmod = schools_doc.get("lastUpdated") or ""
     lastmod_tag = f"\n    <lastmod>{html.escape(lastmod)}</lastmod>" if lastmod else ""
-    urls = [
-        f"{BASE_URL}/",
-        f"{BASE_URL}/zh-tw/",
-        f"{BASE_URL}/guides/japan-mba-student-visa-coe/",
-        f"{BASE_URL}/zh-tw/guides/japan-mba-student-visa-coe/",
-        f"{BASE_URL}/guides/japan-mba-no-written-exam/",
-        f"{BASE_URL}/zh-tw/guides/japan-mba-no-written-exam/",
-        f"{BASE_URL}/about/",
-        f"{BASE_URL}/zh-tw/about/",
-    ]
+    base_urls = [
+        (f"{BASE_URL}/", lastmod),
+        (f"{BASE_URL}/zh-tw/", lastmod),
+        (f"{BASE_URL}/guides/japan-mba-student-visa-coe/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/japan-mba-student-visa-coe/", lastmod),
+        (f"{BASE_URL}/guides/japan-mba-no-written-exam/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/japan-mba-no-written-exam/", lastmod),
+        (f"{BASE_URL}/about/", lastmod),
+        (f"{BASE_URL}/zh-tw/about/", lastmod),
+    ] + program_entries
     entries = "\n".join(
-        f"  <url>\n    <loc>{u}</loc>{lastmod_tag}\n  </url>" for u in urls
+        f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
+        for u, lm in base_urls
     )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -661,7 +675,23 @@ def main() -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content, encoding="utf-8")
 
-    (ROOT / "sitemap.xml").write_text(build_sitemap(schools_doc), encoding="utf-8")
+    # Phase 4: 3 校一校一頁獨立專頁（嚴格檢查資料完整度）
+    schools_list = schools_doc.get("schools", [])
+    program_sitemap_entries: list[tuple[str, str]] = []
+    for s in schools_list:
+        if s.get("id") in PROGRAM_PAGE_IDS and is_program_complete(s):
+            sid = s["id"]
+            lm = s.get("lastVerified") or updated_str
+            for p_lang, out_dir, disc in [
+                ("en", ROOT / "programs" / sid / "index.html", en_disc),
+                ("zh-Hant", ROOT / "zh-tw" / "programs" / sid / "index.html", zh_disc),
+            ]:
+                out_dir.parent.mkdir(parents=True, exist_ok=True)
+                out_dir.write_text(build_program_page(s, schools_list, p_lang, assets_hash, disc), encoding="utf-8")
+            program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
+            program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
+
+    (ROOT / "sitemap.xml").write_text(build_sitemap(schools_doc, program_sitemap_entries), encoding="utf-8")
     print(f"SSG_BUILD_OK: schools={len(schools_doc.get('schools', []))}, schools_hash={schools_hash}, assets_hash={assets_hash}")
 
 

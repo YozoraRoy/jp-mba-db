@@ -458,3 +458,162 @@ def build_about_page(
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
     )
+
+
+PROGRAM_PAGE_IDS = ("kyushu-qbs", "doshisha-dbs", "keio-kbs")
+
+
+def is_program_complete(school: dict[str, Any]) -> bool:
+    """檢查學校資料是否足夠完整，才生成獨立 Programmatic SEO 專頁。"""
+    required = ("id", "name", "meta", "deadline", "examText", "coeText", "tuitionText", "hspDetail", "focus", "sourceUrl")
+    en = school.get("en") or {}
+    return all(bool(str(school.get(k) or "").strip()) for k in required) and all(
+        bool(str(en.get(k) or "").strip()) for k in ("name", "meta", "deadline", "examText", "coeText", "tuitionText", "hspDetail", "focus")
+    )
+
+
+def build_program_page(
+    school: dict[str, Any],
+    all_schools: list[dict[str, Any]],
+    lang: str,
+    assets_hash: str,
+    disclaimer_html: str,
+) -> str:
+    sid = school["id"]
+    name = _field(school, "name", lang)
+    meta = _field(school, "meta", lang)
+    status_label = _field(school, "statusLabel", lang)
+    deadline = _field(school, "deadline", lang)
+    exam_text = _field(school, "examText", lang)
+    coe_text = _field(school, "coeText", lang)
+    tuition = _field(school, "tuitionText", lang)
+    hsp_detail = _field(school, "hspDetail", lang)
+    ratio = _field(school, "ratio", lang)
+    focus = _field(school, "focus", lang)
+    src = school.get("sourceUrl") or ""
+    last_verified = school.get("lastVerified") or "2026-11-29"
+    teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
+
+    others = [o for o in all_schools if o["id"] in PROGRAM_PAGE_IDS and o["id"] != sid]
+    related_links = "\n".join(
+        f'<li><a href="{("/programs/" if lang == "en" else "/zh-tw/programs/")}{o["id"]}/">{html.escape(_field(o, "name", lang))}</a> — {html.escape(_field(o, "meta", lang))}</li>'
+        for o in others
+    )
+
+    if lang == "en":
+        track_desc = (
+            "Working professionals only"
+            if school.get("applicantTrack") == "working_only"
+            else "Both working professionals and general/fresh graduates (requirements vary by track)"
+        )
+        body = f"""
+<h2>1. Program Overview</h2>
+<p><strong>{html.escape(name)}</strong> ({html.escape(meta)}). Core curriculum focus: {html.escape(focus)}.</p>
+
+<h2>2. Admission Requirements &amp; Applicant Tracks</h2>
+<p><strong>Eligible Tracks:</strong> {html.escape(track_desc)}. Estimated historical ratio: {html.escape(ratio)}.</p>
+
+<h2>3. Application Period &amp; Current Status</h2>
+<p><strong>Status:</strong> {html.escape(status_label)}<br /><strong>Schedule:</strong> {html.escape(deadline)}</p>
+
+<h2>4. Examination &amp; Interview Format</h2>
+<p>{html.escape(exam_text)}</p>
+
+<h2>5. Teaching Language</h2>
+<p>{html.escape(teach_lang)}</p>
+
+<h2>6. Estimated Total Tuition</h2>
+<p><strong>{html.escape(tuition)}</strong> (verify latest enrollment &amp; facility fees in the official guidelines).</p>
+
+<h2>7. Student Visa (COE) Eligibility</h2>
+<p>{html.escape(coe_text)}</p>
+
+<h2>8. Highly Skilled Professional (HSP) Points &amp; PR Reference</h2>
+<p><strong>Academic Points Reference:</strong> {html.escape(hsp_detail)}. Note: Academic points (max 45 pts) are one component of the 70/80-pt HSP total score. Permanent Residency filings follow the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 revised PR guidelines</a> (applied by filing period through Mar 31, 2027 and Apr 1, 2027 onward). See <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA HSP Q&amp;A</a>.</p>
+
+<h2>9. Official Sources</h2>
+<p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+
+<h2>10. Last Verified</h2>
+<p>{html.escape(last_verified)} (compiled from official university admission guidelines).</p>
+
+<h2>11. Related Programs</h2>
+<ul>
+{related_links}
+<li><a href="/">Compare all 28 COE-eligible programs on the main database</a></li>
+<li><a href="/guides/japan-mba-student-visa-coe/">Japan MBA Student Visa (COE) Eligibility Guide</a></li>
+</ul>
+"""
+        return render_article_shell(
+            lang="en",
+            active_nav="home",
+            en_path=f"/programs/{sid}/",
+            zh_path=f"/zh-tw/programs/{sid}/",
+            title=f"{name} | COE, Tuition, Deadlines & HSP Points",
+            description=f"Official 2027 admission details for {name}: Student Visa (COE) eligibility, deadlines, exam/interview format, tuition ({tuition}), and HSP points.",
+            h1=name,
+            subtitle=f"{meta} · Verified 2027 Admission & Student Visa (COE) Profile",
+            updated=last_verified,
+            body_html=body,
+            disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash,
+        )
+
+    track_desc_zh = (
+        "僅限具實務工作經驗之社會人"
+        if school.get("applicantTrack") == "working_only"
+        else "同時開放社會人與一般／進學者報考（各組選考科目不同）"
+    )
+    body = f"""
+<h2>1. 學程總覽（Program Overview）</h2>
+<p><strong>{html.escape(name)}</strong>（{html.escape(meta)}）。核心課程方向：{html.escape(focus)}。</p>
+
+<h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
+<p><strong>適用身分：</strong>{html.escape(track_desc_zh)}。歷史／推估倍率：{html.escape(ratio)}。</p>
+
+<h2>3. 出願期限與當期狀態（Application Period）</h2>
+<p><strong>狀態：</strong>{html.escape(status_label)}<br /><strong>時程摘要：</strong>{html.escape(deadline)}</p>
+
+<h2>4. 選考方式與筆試／面試（Examination &amp; Interview）</h2>
+<p>{html.escape(exam_text)}</p>
+
+<h2>5. 授課語言（Teaching Language）</h2>
+<p>{html.escape(teach_lang)}</p>
+
+<h2>6. 預估總學費（Tuition）</h2>
+<p><strong>{html.escape(tuition)}</strong>（實際學雜費與入學金請以當年度官方募集要項為準）。</p>
+
+<h2>7. 留學簽證（COE）申請資格</h2>
+<p>{html.escape(coe_text)}</p>
+
+<h2>8. 高度人才（HSP）學歷積分與永住規則參考</h2>
+<p><strong>學歷加分參考：</strong>{html.escape(hsp_detail)}。請注意 45 分為「學歷單項上限」，並非 HSP 70／80 分總積分門檻。永住申請須依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">出入國在留管理廳 2026/10/01 永住指引改定</a> 之申請期間判定，並可對照 <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 HSP Q&amp;A（2026/04）</a>。</p>
+
+<h2>9. 官方資料來源（Official Sources）</h2>
+<p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+
+<h2>10. 最後核實日期（Last Verified）</h2>
+<p>{html.escape(last_verified)}（依據大學官方最新招生簡章整理）。</p>
+
+<h2>11. 相關推薦學程與指南（Related Programs）</h2>
+<ul>
+{related_links}
+<li><a href="/zh-tw/">返回選校資料庫比較全部 28 所可辦 COE 學校</a></li>
+<li><a href="/zh-tw/guides/japan-mba-student-visa-coe/">日本 MBA / MOT 留學簽證（COE）申請條件指南</a></li>
+</ul>
+"""
+    return render_article_shell(
+        lang="zh-Hant",
+        active_nav="home",
+        en_path=f"/programs/{sid}/",
+        zh_path=f"/zh-tw/programs/{sid}/",
+        title=f"{name}｜COE 留學簽證、學費、出願期限與 HSP 積分",
+        description=f"彙整 {name} 最新 2027 招生資訊：COE 留學簽證資格、出願期限、免筆試／面試規定、預估學費（{tuition}）與 HSP 學歷積分。",
+        h1=name,
+        subtitle=f"{meta}・2027 年度招生與 COE 簽證完整整理",
+        updated=last_verified,
+        body_html=body,
+        disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash,
+    )
+

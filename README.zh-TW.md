@@ -71,11 +71,30 @@ flowchart TD
 
 ```text
 jp-mba-db/
-├── index.html          # 雙語響應式前端（純 HTML / CSS / JS）
+├── CNAME                           # GitHub Pages 自訂網域（mba.vestential.com）
+├── index.html                      # 英文首頁（SSG 預先生成靜態內容）
+├── zh-tw/
+│   ├── index.html                  # 繁體中文首頁（SSG 預先生成靜態內容）
+│   ├── guides/                     # 繁體中文指南（COE 留學簽證、免現場筆試比較）
+│   ├── programs/                   # 繁體中文一校一頁獨立專頁
+│   └── about/                      # 繁體中文方法論與資料說明頁
+├── guides/                         # 英文指南（COE 留學簽證、免現場筆試比較）
+├── programs/                       # 英文一校一頁獨立專頁
+├── about/                          # 英文方法論與資料說明頁
+├── assets/
+│   ├── css/main.css                # 共用響應式樣式表
+│   └── js/main.js                  # 共用篩選、搜尋與即時倒數互動腳本
 ├── data/
-│   └── schools.json    # 結構化中英雙語選校資料庫
-├── README.md           # 說明文件（英文版）
-└── README.zh-TW.md     # 說明文件（繁體中文版）
+│   ├── schools.json                # 結構化中英雙語選校資料庫
+│   └── excluded_schools.json       # 結構化無 COE 排除課程清單
+├── scripts/
+│   ├── build_site.py               # 靜態網站產生器（SSG）
+│   ├── content_pages.py            # 指南、About 與一校一頁模板模組
+│   └── verify_seo.py               # 自動化 SEO 與部署安全驗證腳本
+├── robots.txt                      # 搜尋引擎爬蟲設定
+├── sitemap.xml                     # 自動生成 Sitemap（含真實 lastmod）
+├── README.md                       # 說明文件（英文版）
+└── README.zh-TW.md                 # 說明文件（繁體中文版）
 ```
 
 ---
