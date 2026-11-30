@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>關於本專案與資料方法論｜日本 MBA／MOT 選校資料庫</title>
+<meta name="description" content="了解 Vestential MBA 如何以 COE 資格為收錄紅線、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。" />
+<link rel="canonical" href="https://mba.vestential.com/zh-tw/about/" />
+<link rel="alternate" hreflang="en" href="https://mba.vestential.com/about/" />
+<link rel="alternate" hreflang="zh-TW" href="https://mba.vestential.com/zh-tw/about/" />
+<link rel="alternate" hreflang="x-default" href="https://mba.vestential.com/about/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="關於本專案與資料方法論｜日本 MBA／MOT 選校資料庫" />
+<meta property="og:description" content="了解 Vestential MBA 如何以 COE 資格為收錄紅線、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。" />
+<meta property="og:url" content="https://mba.vestential.com/zh-tw/about/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="關於本專案與資料方法論｜日本 MBA／MOT 選校資料庫" />
+<meta name="twitter:description" content="了解 Vestential MBA 如何以 COE 資格為收錄紅線、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v=5a123811" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>關於本專案與資料方法論（Methodology）</h1>
+        <p>說明資料來源、SHA-256 變更偵測、人工審核流程與法規更新基準。</p>
+        <div class="header-meta">
+          <span>最後更新日期：2026-11-29</span>
+          <span>適用年度：2027 年度入學參考</span>
+        </div>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="/zh-tw/">選校資料庫</a>
+        <a href="/zh-tw/guides/japan-mba-student-visa-coe/">COE 留學簽證指南</a>
+        <a href="/zh-tw/guides/japan-mba-no-written-exam/">免現場筆試比較</a>
+        <a href="/zh-tw/about/" class="active">關於與方法論</a>
+      </nav>
+      </div>
+      <nav class="lang-switch" aria-label="Language Switcher">
+        <a class="lang-btn" href="/about/" hreflang="en">EN</a>
+        <a class="lang-btn active" href="/zh-tw/about/" hreflang="zh-TW">繁中</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+
+<h2>1. 專案目標與 COE 收錄紅線</h2>
+<p><strong>Vestential MBA</strong>（<a href="https://mba.vestential.com/zh-tw/">mba.vestential.com</a>）是一個專為赴日留學規劃設計的雙語選校資料庫，目前收錄 <strong>28 個日本 MBA / MOT 學程</strong>。本專案以「<strong>能否合法申請日本留學簽證（COE）</strong>」作為核心收錄紅線，明確排除純線上通信制與不發放學生簽證的夜間／週末班。</p>
+
+<h2>2. 資料取得、自動追蹤與人工審核流程</h2>
+<ul>
+<li><strong>官方來源為本</strong>：每筆學校資料皆附上大學官方招生入口網址，以各校當年度正式募集要項 PDF 為準。</li>
+<li><strong>每月排程巡檢與 SHA-256 變更偵測</strong>：每月 1 日自動巡檢各校招生頁，透過 SHA-256 雜湊比對偵測簡章是否改版更新。</li>
+<li><strong>Gemini AI 協助解析＋Human-in-the-loop 人工審核</strong>：僅針對有變動的簡章由 Gemini 解析為中英雙語結構化 JSON，並搭配科系防呆檢查，最終必須經維護者人工審核 Pull Request 才會發布上線。</li>
+<li><strong>純靜態架構（SSG）</strong>：由建置腳本產生英文（<code>/</code>）與繁體中文（<code>/zh-tw/</code>）獨立靜態頁面託管於 GitHub Pages，無後端資料庫、不存放金鑰。</li>
+</ul>
+
+<h2>3. 資料可信度與法規更新原則</h2>
+<ul>
+<li><strong>Unknown ≠ No</strong>：任何無官方來源或尚未確認的欄位皆明確標示為「未確認」，絕不推測或自動轉為「否／不符合」。</li>
+<li><strong>HSP 與永住規則版本管理</strong>：明確區分「學歷加分上限 45 分」與「HSP 總積分門檻（70/80 分）」，並依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">日本出入國在留管理廳 2026/10/01 永住許可指引改定</a> 標示適用申請期間。</li>
+</ul>
+
+<h2>4. 第三方免責聲明與聯絡方式</h2>
+<p>本網站為第三方資訊整理專案，<strong>不代表任何日本大學或日本出入國在留管理廳之官方立場或背書</strong>。報考前請務必以各大學當年度正式募集要項為準；涉及具體簽證申請或法律文書代理，請諮詢日本持牌<strong>「行政書士」</strong>。</p>
+<p>若發現任何資料勘誤或希望補充收錄課程，歡迎來信：<a href="mailto:mba@vestential.com">mba@vestential.com</a>。</p>
+
+  </main>
+
+  <footer class="disclaimer">
+    <strong>【資料基準與免責聲明】</strong><br />1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>2026-11-29</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />2. <strong>推估數據與未確認欄位原則</strong>：表內所列之「估計倍率」若標註推估或參考，僅供選校參考；任何無官方來源或尚未確認之欄位一律標示為「未確認」，絕不會自動視為「否」或「不適用」。<br />3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）學歷積分上限（45 分）及永住許可指引（含 2026/10/01 改定）均依現行公開法規彙整，最終點數採認與簽證核發以日本出入國在留管理廳實務審查為準。本網站為第三方資訊整理，不代表任何大學或官方背書；涉及具體簽證申請或法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。
+  </footer>
+</div>
+</body>
+</html>
