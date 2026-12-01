@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-12-01",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -492,37 +492,37 @@
       "status": "open_spring",
       "statusLabel": "2027/4 入學 2 月梯次出願準備中（2027/1/7–1/21）",
       "deadline": "2027-01-21",
+      "deadlineDates": [
+        "2027-01-21"
+      ],
       "exam": "yes",
-      "examText": "筆試小論文（90分鐘，須事前閱讀指定課題圖書）＋面試（免研究計畫書；語言要求僅限 JLPT N1）",
+      "applicantTrack": "both",
+      "examWorking": "yes",
+      "examGeneral": "yes",
+      "examText": "小論文筆試（90分鐘，須事前研讀官網指定課題圖書）＋面試。免繳交研究計畫書；語言要求僅限 JLPT N1 合格；事前無須聯絡教員相談。",
       "coe": "confirmed",
-      "coeText": "確認可辦理 COE 留學簽證（專屬留學生 RJ 管道；惟 2 月梯次合格者須迅速完成手續以利趕上 4 月赴日）",
+      "coeText": "確認可辦理 COE 留學簽證（專屬留學生 RJ 方式）。簡章提醒：2 月梯次合格者在留手續時程較緊迫，建議盡早準備並於合格後迅速完成手續（或於前年度 7 月/11 月梯次報考）。",
       "tuitionNum": 210.0,
-      "tuitionText": "2 年修業總額約 200–220 萬日圓（依大學院公佈年度學費標準為準）",
+      "tuitionText": "標準修業年限 2 年，總額約 200–220 萬日圓（實際收費依入學年度學費公告為準；支援長期履修制度）。",
       "designated": "yes",
       "hspMax": 40,
       "hspDetail": "40 分（一般修士 20+日 10+指定 10）",
       "ratio": "依各梯次公告",
-      "focus": "技術經營：研發與技術策略、AI／數據創新落地、產品與專案管理",
+      "focus": "技術經營（MOT）：研發管理與技術策略、AI 與數位轉型創新落地、技術商品化、新創事業與專案管理",
       "sourceUrl": "https://www.ritsumei.ac.jp/mot/admission/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-01",
       "en": {
         "name": "Ritsumeikan University MOT (International RJ Track)",
         "meta": "Private · Osaka Ibaraki | Japanese-taught",
-        "statusLabel": "Apr 2027 Pre-check Closed (Fall Open)",
-        "deadline": "Apr 2027 Feb round pre-check closed; Sep intake also available",
-        "examText": "90-min written essay (assigned book) + interview (RJ track mandatory for COE)",
-        "coeText": "COE supported via International RJ track",
-        "tuitionText": "2-yr approx. ¥2.0–2.2M",
+        "statusLabel": "Open for Spring 2027 (Feb Round: Jan 7–21, 2027)",
+        "deadline": "January 21, 2027",
+        "examText": "Written essay exam (90 mins, based on pre-assigned reading books) + interview. Research proposal is not required. Language requirement: JLPT N1 only. Prior faculty contact is not required.",
+        "coeText": "COE student visa supported under the RJ international track. Note: Guidelines advise that February round passers must complete enrollment promptly due to tight visa processing timelines.",
+        "tuitionText": "Approx. JPY 2.0–2.2M for the standard 2-year curriculum (subject to official annual fees; long-term study system available).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Varies by round",
-        "focus": "MOT: R&D and tech strategy, AI/data innovation, product & project management"
-      },
-      "applicantTrack": "both",
-      "examWorking": "yes",
-      "examGeneral": "yes",
-      "deadlineDates": [
-        "2027-01-21"
-      ]
+        "focus": "Management of Technology (MOT): R&D strategy, technology commercialization, AI & DX innovation implementation, and tech venture management."
+      }
     },
     {
       "id": "kyoto-gsm",
