@@ -385,14 +385,10 @@ def build_about_page(
 
     if lang == "en":
         body = f"""
-<h2>1. Why I Built This (From the Maintainer)</h2>
-<p>I am applying to Japanese MBA programs myself. This database started as my own school-selection tool: I needed to know, program by program, which ones can actually sponsor a student visa (COE), which ones need no written exam, and when the deadlines fall — and that information was scattered across Japanese-only guideline PDFs. I built the crawler and this site to answer those questions for my own applications, and opened it up because every applicant I talked to ran into the same wall.</p>
-<p>This is an independent personal project, not a study-abroad agency: no program pays to be listed, and the inclusion criteria below apply equally to the schools I am applying to. If you spot an error, you are helping me as much as every other reader — corrections are very welcome at the contact address below.</p>
-
-<h2>2. Project Mission &amp; COE Inclusion Policy</h2>
+<h2>1. Project Mission &amp; COE Inclusion Policy</h2>
 <p><strong>Vestential MBA</strong> (<a href="https://mba.vestential.com/">mba.vestential.com</a>) is a bilingual, open-access database tracking <strong>{total} Japanese MBA and MOT programs</strong>. Our single strict inclusion criterion is <strong>Student Visa (COE) sponsorship eligibility</strong>: 100% online programs and non-COE evening/weekend tracks are explicitly excluded so overseas applicants do not waste time preparing ineligible applications.</p>
 
-<h2>3. Data Collection &amp; Verification Pipeline</h2>
+<h2>2. Data Collection &amp; Verification Pipeline</h2>
 <ul>
 <li><strong>Official University Sources</strong>: Every program entry links directly to the university's official admissions page or verified guideline PDF.</li>
 <li><strong>Monthly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages on the 1st of each month and compares SHA-256 hashes to detect newly published admission guidelines.</li>
@@ -400,14 +396,14 @@ def build_about_page(
 <li><strong>Static Site Generation (SSG)</strong>: Verified JSON is compiled into static English (<code>/</code>) and Traditional Chinese (<code>/zh-tw/</code>) pages hosted on GitHub Pages with zero backend servers.</li>
 </ul>
 
-<h2>4. Data Integrity &amp; Regulatory References</h2>
+<h2>3. Data Integrity &amp; Regulatory References</h2>
 <ul>
 <li><strong>Unknown ≠ No</strong>: Any missing, null, or unconfirmed field is displayed as <em>Not confirmed</em>—never assumed to mean "No" or "Ineligible".</li>
 <li><strong>Estimated Ratios</strong>: Where official entrance ratios are unavailable, reference estimates are clearly labeled and never fabricated.</li>
 <li><strong>HSP &amp; PR Rules</strong>: Academic point caps (max 45 pts) are kept strictly distinct from HSP total points (70/80 pts). Permanent Residency guidance reflects the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 guideline revision</a>.</li>
 </ul>
 
-<h2>5. Third-Party Disclaimer &amp; Contact</h2>
+<h2>4. Third-Party Disclaimer &amp; Contact</h2>
 <p>This website is an independent third-party compilation and is <strong>not endorsed by or affiliated with any Japanese university or the Immigration Services Agency of Japan</strong>. Always verify details against official university guidelines before applying, and consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa or legal advice.</p>
 <p>For corrections, missing programs, or feedback, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>.</p>
 """
@@ -427,14 +423,10 @@ def build_about_page(
         )
 
     body = f"""
-<h2>1. 站長的話：這是我做給自己用的資料庫</h2>
-<p>我自己正在申請日本 MBA。這個資料庫最初是我個人的選校工具：我想逐間確認哪個學程真的能辦學生簽證（COE）、哪間免筆試、截止日是什麼時候，卻發現這些資訊散落在各校的日文募集要項 PDF 裡。我寫了爬蟲、做了這個站，先是為了自己的申請；開放給大家用，是因為身邊每位申請者都卡在同樣的問題上。</p>
-<p>這是一個獨立的個人專案，不是留學代辦：沒有任何學校付費上架，下列收錄標準對我自己要申請的學校一體適用。若你發現資料有誤，你幫到的不只是其他讀者，也包括我——勘誤來信非常歡迎（聯絡方式見文末）。</p>
-
-<h2>2. 專案目標與 COE 收錄紅線</h2>
+<h2>1. 專案目標與 COE 收錄紅線</h2>
 <p><strong>Vestential MBA</strong>（<a href="https://mba.vestential.com/zh-tw/">mba.vestential.com</a>）是一個專為赴日留學規劃設計的雙語選校資料庫，目前收錄 <strong>{total} 個日本 MBA / MOT 學程</strong>。本專案以「<strong>能否合法申請日本留學簽證（COE）</strong>」作為核心收錄紅線，明確排除純線上通信制與不發放學生簽證的夜間／週末班。</p>
 
-<h2>3. 資料取得、自動追蹤與人工審核流程</h2>
+<h2>2. 資料取得、自動追蹤與人工審核流程</h2>
 <ul>
 <li><strong>官方來源為本</strong>：每筆學校資料皆附上大學官方招生入口網址，以各校當年度正式募集要項 PDF 為準。</li>
 <li><strong>每月排程巡檢與 SHA-256 變更偵測</strong>：每月 1 日自動巡檢各校招生頁，透過 SHA-256 雜湊比對偵測簡章是否改版更新。</li>
@@ -442,13 +434,13 @@ def build_about_page(
 <li><strong>純靜態架構（SSG）</strong>：由建置腳本產生英文（<code>/</code>）與繁體中文（<code>/zh-tw/</code>）獨立靜態頁面託管於 GitHub Pages，無後端資料庫、不存放金鑰。</li>
 </ul>
 
-<h2>4. 資料可信度與法規更新原則</h2>
+<h2>3. 資料可信度與法規更新原則</h2>
 <ul>
 <li><strong>Unknown ≠ No</strong>：任何無官方來源或尚未確認的欄位皆明確標示為「未確認」，絕不推測或自動轉為「否／不符合」。</li>
 <li><strong>HSP 與永住規則版本管理</strong>：明確區分「學歷加分上限 45 分」與「HSP 總積分門檻（70/80 分）」，並依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">日本出入國在留管理廳 2026/10/01 永住許可指引改定</a> 標示適用申請期間。</li>
 </ul>
 
-<h2>5. 第三方免責聲明與聯絡方式</h2>
+<h2>4. 第三方免責聲明與聯絡方式</h2>
 <p>本網站為第三方資訊整理專案，<strong>不代表任何日本大學或日本出入國在留管理廳之官方立場或背書</strong>。報考前請務必以各大學當年度正式募集要項為準；涉及具體簽證申請或法律文書代理，請諮詢日本持牌<strong>「行政書士」</strong>。</p>
 <p>若發現任何資料勘誤或希望補充收錄課程，歡迎來信：<a href="mailto:mba@vestential.com">mba@vestential.com</a>。</p>
 """

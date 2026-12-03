@@ -52,14 +52,10 @@
 
   <main class="article-wrap">
 
-<h2>1. Why I Built This (From the Maintainer)</h2>
-<p>I am applying to Japanese MBA programs myself. This database started as my own school-selection tool: I needed to know, program by program, which ones can actually sponsor a student visa (COE), which ones need no written exam, and when the deadlines fall — and that information was scattered across Japanese-only guideline PDFs. I built the crawler and this site to answer those questions for my own applications, and opened it up because every applicant I talked to ran into the same wall.</p>
-<p>This is an independent personal project, not a study-abroad agency: no program pays to be listed, and the inclusion criteria below apply equally to the schools I am applying to. If you spot an error, you are helping me as much as every other reader — corrections are very welcome at the contact address below.</p>
-
-<h2>2. Project Mission &amp; COE Inclusion Policy</h2>
+<h2>1. Project Mission &amp; COE Inclusion Policy</h2>
 <p><strong>Vestential MBA</strong> (<a href="https://mba.vestential.com/">mba.vestential.com</a>) is a bilingual, open-access database tracking <strong>28 Japanese MBA and MOT programs</strong>. Our single strict inclusion criterion is <strong>Student Visa (COE) sponsorship eligibility</strong>: 100% online programs and non-COE evening/weekend tracks are explicitly excluded so overseas applicants do not waste time preparing ineligible applications.</p>
 
-<h2>3. Data Collection &amp; Verification Pipeline</h2>
+<h2>2. Data Collection &amp; Verification Pipeline</h2>
 <ul>
 <li><strong>Official University Sources</strong>: Every program entry links directly to the university's official admissions page or verified guideline PDF.</li>
 <li><strong>Monthly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages on the 1st of each month and compares SHA-256 hashes to detect newly published admission guidelines.</li>
@@ -67,14 +63,14 @@
 <li><strong>Static Site Generation (SSG)</strong>: Verified JSON is compiled into static English (<code>/</code>) and Traditional Chinese (<code>/zh-tw/</code>) pages hosted on GitHub Pages with zero backend servers.</li>
 </ul>
 
-<h2>4. Data Integrity &amp; Regulatory References</h2>
+<h2>3. Data Integrity &amp; Regulatory References</h2>
 <ul>
 <li><strong>Unknown ≠ No</strong>: Any missing, null, or unconfirmed field is displayed as <em>Not confirmed</em>—never assumed to mean "No" or "Ineligible".</li>
 <li><strong>Estimated Ratios</strong>: Where official entrance ratios are unavailable, reference estimates are clearly labeled and never fabricated.</li>
 <li><strong>HSP &amp; PR Rules</strong>: Academic point caps (max 45 pts) are kept strictly distinct from HSP total points (70/80 pts). Permanent Residency guidance reflects the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 guideline revision</a>.</li>
 </ul>
 
-<h2>5. Third-Party Disclaimer &amp; Contact</h2>
+<h2>4. Third-Party Disclaimer &amp; Contact</h2>
 <p>This website is an independent third-party compilation and is <strong>not endorsed by or affiliated with any Japanese university or the Immigration Services Agency of Japan</strong>. Always verify details against official university guidelines before applying, and consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa or legal advice.</p>
 <p>For corrections, missing programs, or feedback, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>.</p>
 
