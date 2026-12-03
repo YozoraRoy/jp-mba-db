@@ -460,9 +460,8 @@ def build_about_page(
     )
 
 
-# Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間。
-# coe == "check" 的 8 間（chuo-cbs, yamaguchi-mot, rikkyo-mba, otaru-obs,
-# tsukuba-mba, isct-mot, tus-mot, tsukuba-mba-ib）待逐間核對 COE 措辭後於 Batch 2 加入。
+# Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間先行。
+# Batch 2（2026-12-03）：coe == "check" 8 間逐間核對 COE 措辭後加入，共 28 間全數上線。
 PROGRAM_PAGE_IDS = (
     "kyushu-qbs",
     "doshisha-dbs",
@@ -484,6 +483,14 @@ PROGRAM_PAGE_IDS = (
     "kyoto-imba",
     "waseda-imba",
     "hitotsubashi-sba",
+    "chuo-cbs",
+    "yamaguchi-mot",
+    "rikkyo-mba",
+    "otaru-obs",
+    "tsukuba-mba",
+    "isct-mot",
+    "tus-mot",
+    "tsukuba-mba-ib",
 )
 
 
