@@ -796,7 +796,7 @@
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
-      "deadlineDates": []
+      "deadlineDates": ["2027-02-16", "2027-04-13"]
     },
     {
       "id": "keio-kbs",
@@ -912,7 +912,7 @@
         "ratio": "Approx. 1.5–2.0x (est.)",
         "focus": "All-English professional MBA program designed to develop global business leaders equipped with scientific management acumen and strong ethical values."
       },
-      "deadlineDates": []
+      "deadlineDates": ["2027-01-20"]
     },
     {
       "id": "tus-mot",
