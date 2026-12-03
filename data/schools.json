@@ -852,7 +852,7 @@
       "examGeneral": "yes",
       "examText": "【社會人・進學者皆須選考】書類審查＋英語成績＋專業筆試／口頭試問（社会人枠須實務經驗）",
       "coe": "check",
-      "coeText": "國立頂尖大學支援 COE（部分夜間／在職班時程須向入試課事前確認）",
+      "coeText": "國立大學，留學生 COE 支援體制完備；惟本課程含夜間／在職班時程，海外申請者請事前向入試課確認在留資格申請資格",
       "tuitionNum": 135.4,
       "tuitionText": "國立標準（2 年約 ¥135.4 萬）",
       "designated": "yes",
@@ -868,7 +868,7 @@
         "statusLabel": "Check Annual Schedule",
         "deadline": "Per School of Environment and Society MOT Web guidelines",
         "examText": "[Working & General: Exam/Oral] Document screening + English score + written/oral exam",
-        "coeText": "National university supports COE (confirm eligibility for evening/working tracks)",
+        "coeText": "National university with established COE support for international students; the program includes evening / working-professional schedules, so overseas applicants should confirm residence-status eligibility with the admissions office in advance",
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top National Tech)",
@@ -950,7 +950,7 @@
         "ratio": "Approx. 1.5–2.0x (ref.)",
         "focus": "Management of Technology (MOT): Tech-business integration, corporate venturing, IP & R&D management, DX & industrial policy"
       },
-      "deadlineDates": []
+      "deadlineDates": ["2027-01-18", "2027-02-22"]
     },
     {
       "id": "tsukuba-mba-ib",
