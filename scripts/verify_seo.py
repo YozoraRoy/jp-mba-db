@@ -25,6 +25,7 @@ PAGE_PAIRS = [
     ("guides/japan-mba-student-visa-coe/index.html", "zh-tw/guides/japan-mba-student-visa-coe/index.html", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
     ("guides/japan-mba-no-written-exam/index.html", "zh-tw/guides/japan-mba-no-written-exam/index.html", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
     ("about/index.html", "zh-tw/about/index.html", "/about/", "/zh-tw/about/"),
+    ("tools/hsp-calculator/index.html", "zh-tw/tools/hsp-calculator/index.html", "/tools/hsp-calculator/", "/zh-tw/tools/hsp-calculator/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

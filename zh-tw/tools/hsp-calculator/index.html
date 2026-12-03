@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HSP 高度人才積分試算器｜日本 MBA 畢業前後分數對照</title>
+<meta name="description" content="免費試算高度専門職（HSP）積分：選定日本 MBA／MOT 學程，對照目前與畢業後的分數差距，依入管廳公式ポイント計算表逐校推導。" />
+<link rel="canonical" href="https://mba.vestential.com/zh-tw/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="en" href="https://mba.vestential.com/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="zh-TW" href="https://mba.vestential.com/zh-tw/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://mba.vestential.com/tools/hsp-calculator/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="HSP 高度人才積分試算器｜日本 MBA 畢業前後分數對照" />
+<meta property="og:description" content="免費試算高度専門職（HSP）積分：選定日本 MBA／MOT 學程，對照目前與畢業後的分數差距，依入管廳公式ポイント計算表逐校推導。" />
+<meta property="og:url" content="https://mba.vestential.com/zh-tw/tools/hsp-calculator/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="HSP 高度人才積分試算器｜日本 MBA 畢業前後分數對照" />
+<meta name="twitter:description" content="免費試算高度専門職（HSP）積分：選定日本 MBA／MOT 學程，對照目前與畢業後的分數差距，依入管廳公式ポイント計算表逐校推導。" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v=c1e92a86" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>HSP 高度人才積分試算器</h1>
+        <p>高度専門職 1 號（ロ）：目前分數 vs 讀完日本 MBA／MOT 之後的分數。</p>
+        <div class="header-meta">
+          <span>最後更新日期：2026-12-01</span>
+          <span>適用年度：2027 年度入學參考</span>
+        </div>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="/zh-tw/">選校資料庫</a>
+        <a href="/zh-tw/guides/japan-mba-student-visa-coe/">COE 留學簽證指南</a>
+        <a href="/zh-tw/guides/japan-mba-no-written-exam/">免現場筆試比較</a>
+        <a href="/zh-tw/tools/hsp-calculator/" class="active">HSP 積分試算</a>
+        <a href="/zh-tw/about/">關於與方法論</a>
+      </nav>
+      </div>
+      <nav class="lang-switch" aria-label="Language Switcher">
+        <a class="lang-btn" href="/tools/hsp-calculator/" hreflang="en">EN</a>
+        <a class="lang-btn active" href="/zh-tw/tools/hsp-calculator/" hreflang="zh-TW">繁中</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+
+
+<h2>1. 這個試算器在算什麼</h2>
+<p>依<strong>高度専門職 1 號（ロ）</strong>——多數 MBA／MOT 畢業生實際使用的軌道——試算你的高度人才積分<strong>「目前」與「畢業後」</strong>的差異。畢業後欄位會套用目標學校的學位分數（依各校官方學歷積分資料逐校推導）、日本學位加分（+10）、法務大臣指定校加分（+10，適用學校）、並<strong>依修業年限把年齡往後推</strong>：年齡分與年收級距都是以申請當下計算，在學的 1–2 年可能讓你跨過級距。全部運算在你的瀏覽器內完成，不送出、不儲存任何資料。</p>
+
+<form id="hsp-form" class="hsp-form">
+  <div class="hsp-field">
+    <label for="hsp-degree">目前最高學歷</label>
+    <select id="hsp-degree">
+              <option value="0">無學位</option>
+              <option value="10" selected>學士</option>
+              <option value="20">一般修士</option>
+              <option value="25">専門職学位（MBA／MOT 等）</option>
+              <option value="30">博士</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-exp">相關實務職歷</label>
+    <select id="hsp-exp">
+              <option value="0" selected>未滿 3 年</option>
+              <option value="3">3–4 年</option>
+              <option value="5">5–6 年</option>
+              <option value="7">7–9 年</option>
+              <option value="10">10 年以上</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-age">目前年齡</label>
+    <input id="hsp-age" type="number" min="18" max="65" value="30" />
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-income">畢業後預估年收（日本就職）</label>
+    <select id="hsp-income">
+              <option value="0">未滿 300 萬日圓（低於法定門檻）</option>
+              <option value="300">300–399 萬</option>
+              <option value="400">400–499 萬</option>
+              <option value="500">500–599 萬</option>
+              <option value="600" selected>600–699 萬</option>
+              <option value="700">700–799 萬</option>
+              <option value="800">800–899 萬</option>
+              <option value="900">900–999 萬</option>
+              <option value="1000">1,000 萬以上</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-jlpt">日語能力</label>
+    <select id="hsp-jlpt">
+              <option value="0" selected>無／未達 N2</option>
+              <option value="10">JLPT N2（+10）</option>
+              <option value="15">JLPT N1（+15）</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-school">目標學校</label>
+    <select id="hsp-school">
+              <option value="" data-base="25" data-base-max="25" data-designated="no">尚未決定（一般 MBA／MOT 假設）</option>
+              <option value="waseda-wbs" data-base="25" data-base-max="25" data-designated="yes">早稻田大學 WBS（1 年全日制）</option>
+              <option value="kyushu-qbs" data-base="25" data-base-max="25" data-designated="yes">九州大學 QBS（特別選拔）</option>
+              <option value="aoyama-abs" data-base="25" data-base-max="25" data-designated="yes">青山學院大學 ABS（日間全日制）</option>
+              <option value="meiji-mbs" data-base="25" data-base-max="25" data-designated="yes">明治大學 MBS（Ⅱ 期）</option>
+              <option value="doshisha-dbs" data-base="25" data-base-max="25" data-designated="yes">同志社大學 DBS（春期）</option>
+              <option value="chuo-cbs" data-base="25" data-base-max="25" data-designated="yes">中央大學 CBS</option>
+              <option value="kitakyushu-k2bs" data-base="25" data-base-max="25" data-designated="yes">北九州市立大學 K²BS（冬期）</option>
+              <option value="yamaguchi-mot" data-base="25" data-base-max="25" data-designated="yes">山口大學 MOT（技術經營研究科）</option>
+              <option value="hosei-im" data-base="25" data-base-max="25" data-designated="yes">法政大學 IM（1 年／2 年制）</option>
+              <option value="rikkyo-mba" data-base="20" data-base-max="20" data-designated="yes">立教大學 MBA（ビジネスデザイン研究科）</option>
+              <option value="otaru-obs" data-base="25" data-base-max="25" data-designated="no">小樽商科大學 OBS（創業專攻）</option>
+              <option value="ritsumeikan-rbs" data-base="25" data-base-max="25" data-designated="yes">立命館大學 RBS（MBA・外國留學生 RJ 方式）</option>
+              <option value="ritsumeikan-mot" data-base="20" data-base-max="20" data-designated="yes">立命館大學 MOT（技術經營・外國留學生 RJ 方式）</option>
+              <option value="kyoto-gsm" data-base="25" data-base-max="25" data-designated="yes">京都大學 MBA（經營管理大學院）</option>
+              <option value="kobe-mba" data-base="25" data-base-max="25" data-designated="yes">神戶大學 MBA</option>
+              <option value="tsukuba-mba" data-base="20" data-base-max="20" data-designated="yes">筑波大學 經營學（博士前期課程）</option>
+              <option value="hitotsubashi-ics" data-base="25" data-base-max="25" data-designated="yes">一橋大學 Hitotsubashi ICS（1 年／2 年制）</option>
+              <option value="iuj-gsim" data-base="25" data-base-max="25" data-designated="yes">國際大學 IUJ GSIM</option>
+              <option value="nucb-english" data-base="20" data-base-max="25" data-designated="no">名古屋商科大學 NUCB（僅限全英語全日制）</option>
+              <option value="globis-english" data-base="25" data-base-max="25" data-designated="no">GLOBIS 經營大學院（僅限全英語 1 年全日制）</option>
+              <option value="keio-kbs" data-base="25" data-base-max="25" data-designated="yes">慶應義塾大學 KBS（全日制 2 年 MBA）</option>
+              <option value="isct-mot" data-base="25" data-base-max="25" data-designated="yes">東京科學大學（原東工大）MOT（技術經營專門職）</option>
+              <option value="kwansei-iba-imc" data-base="25" data-base-max="25" data-designated="yes">關西學院大學 IBA（國際經營課程 IMC）</option>
+              <option value="tus-mot" data-base="25" data-base-max="25" data-designated="yes">東京理科大學 MOT（技術經營專攻）</option>
+              <option value="tsukuba-mba-ib" data-base="25" data-base-max="25" data-designated="yes">筑波大學 MBA-IB（國際經營專業職・東京校區）</option>
+              <option value="kyoto-imba" data-base="25" data-base-max="25" data-designated="yes">京都大學 GSM i-MBA（全英語國際課程）</option>
+              <option value="waseda-imba" data-base="25" data-base-max="25" data-designated="yes">早稻田大學 WBS（全英語 2 年制 IMBA）</option>
+              <option value="hitotsubashi-sba" data-base="25" data-base-max="25" data-designated="yes">一橋大學 HUB SBA（日語全日制經營管理）</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-duration">修業年限</label>
+    <select id="hsp-duration">
+              <option value="1">1 年</option>
+              <option value="2" selected>2 年</option>
+    </select>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-jp" type="checkbox" />
+    <label for="hsp-jp">目前已持有日本學位</label>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-desig" type="checkbox" />
+    <label for="hsp-desig">已畢業於日本的法務大臣指定校</label>
+  </div>
+  <div class="hsp-field hsp-check" id="hsp-diff-row" style="display:none">
+    <input id="hsp-diff" type="checkbox" />
+    <label for="hsp-diff">MBA 與既有碩／博士學位不同領域（複數學位 +5）</label>
+  </div>
+</form>
+<div id="hsp-warn" class="hsp-warn" style="display:none">警語：高度専門職 1 號（ロ）規定在日本的年收須達 300 萬日圓以上，未達門檻即使分數滿 70 分也無法申請；以下試算僅供參考。</div>
+<div class="hsp-result">
+  <table>
+    <thead><tr><th>項目</th><th>目前</th><th>畢業後</th></tr></thead>
+    <tbody id="hsp-rows"></tbody>
+  </table>
+  <p class="hsp-status" id="hsp-status"></p>
+  <p id="hsp-age-note"></p>
+</div>
+<noscript><p>JavaScript is required for the calculator.</p></noscript>
+
+<h2>2. 計算規則與重要提醒</h2>
+<ul>
+<li><strong>學歷</strong>：博士 30／MBA・MOT 専門職学位 25／一般修士 20／學士 10；只計最高學位，第二個不同領域的碩博士學位 +5。</li>
+<li><strong>職歷</strong>（僅計與預定從事業務相關者）：3 年 5／5 年 10／7 年 15／10 年 20。</li>
+<li><strong>年收</strong>：依入管廳年齡分段表計分，且不得低於 300 萬日圓。<strong>年齡</strong>：29 歲以下 15／30–34 歲 10／35–39 歲 5。</li>
+<li><strong>日語</strong>：JLPT N1 +15／N2 +10。目前已持有的加分，畢業後不會重複計算。</li>
+<li><strong>門檻</strong>：70 分可將永住申請的在留期間要件縮短為 3 年、80 分為 1 年；分數達標不保證永住核准，永住申請須依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">出入國在留管理廳 2026/10/01 永住指引改定</a> 之申請期間判定。官方來源：<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">入管廳ポイント計算表</a>・<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 HSP Q&amp;A</a>。</li>
+<li>本試算僅供留學規劃參考，非法律意見；1 號（イ）／（ハ）、J-Skip、研究實績與國家資格等加分不在本版範圍。</li>
+</ul>
+
+
+  </main>
+
+  <footer class="disclaimer">
+    <strong>【資料基準與免責聲明】</strong><br />1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>2026-12-01</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />2. <strong>推估數據與未確認欄位原則</strong>：表內所列之「估計倍率」若標註推估或參考，僅供選校參考；任何無官方來源或尚未確認之欄位一律標示為「未確認」，絕不會自動視為「否」或「不適用」。<br />3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）學歷積分上限（45 分）及永住許可指引（含 2026/10/01 改定）均依現行公開法規彙整，最終點數採認與簽證核發以日本出入國在留管理廳實務審查為準。本網站為第三方資訊整理，不代表任何大學或官方背書；涉及具體簽證申請或法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。
+  </footer>
+</div>
+<script src="/assets/js/hsp-calculator.js?v=24e970d0" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HSP Points Calculator | Japan MBA &amp; Highly Skilled Professional Points</title>
+<meta name="description" content="Free HSP (Highly Skilled Professional) points calculator for Japan MBA/MOT applicants: compare your points now vs. after graduation, per program, with the official ISA table." />
+<link rel="canonical" href="https://mba.vestential.com/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="en" href="https://mba.vestential.com/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="zh-TW" href="https://mba.vestential.com/zh-tw/tools/hsp-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://mba.vestential.com/tools/hsp-calculator/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="HSP Points Calculator | Japan MBA &amp; Highly Skilled Professional Points" />
+<meta property="og:description" content="Free HSP (Highly Skilled Professional) points calculator for Japan MBA/MOT applicants: compare your points now vs. after graduation, per program, with the official ISA table." />
+<meta property="og:url" content="https://mba.vestential.com/tools/hsp-calculator/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="HSP Points Calculator | Japan MBA &amp; Highly Skilled Professional Points" />
+<meta name="twitter:description" content="Free HSP (Highly Skilled Professional) points calculator for Japan MBA/MOT applicants: compare your points now vs. after graduation, per program, with the official ISA table." />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v=c1e92a86" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>HSP Points Calculator</h1>
+        <p>Highly Skilled Professional Category 1(b): your points now vs. after a Japanese MBA/MOT.</p>
+        <div class="header-meta">
+          <span>Last Updated: 2026-12-01</span>
+          <span>2027 Academic Year Reference</span>
+        </div>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="/">Program Database</a>
+        <a href="/guides/japan-mba-student-visa-coe/">COE Visa Guide</a>
+        <a href="/guides/japan-mba-no-written-exam/">No Written Exam Guide</a>
+        <a href="/tools/hsp-calculator/" class="active">HSP Points Calculator</a>
+        <a href="/about/">About &amp; Methodology</a>
+      </nav>
+      </div>
+      <nav class="lang-switch" aria-label="Language Switcher">
+        <a class="lang-btn active" href="/tools/hsp-calculator/" hreflang="en">EN</a>
+        <a class="lang-btn" href="/zh-tw/tools/hsp-calculator/" hreflang="zh-TW">繁中</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+
+
+<h2>1. What this calculator does</h2>
+<p>Estimate your <strong>Highly Skilled Professional (HSP) points</strong> under <strong>Category 1(b)</strong> — the track most MBA/MOT graduates use — <strong>now vs. after graduating</strong> from one of the programs in this database. The after-graduation column applies the program's degree points (derived per school from its official HSP academic-points data), the Japanese-degree bonus (+10), the MOJ designated-school bonus (+10 where applicable), and <strong>re-ages you by the program duration</strong>, because both age points and the age-banded income table are assessed at application time. Everything runs in your browser; nothing is sent or stored.</p>
+
+<form id="hsp-form" class="hsp-form">
+  <div class="hsp-field">
+    <label for="hsp-degree">Current highest degree</label>
+    <select id="hsp-degree">
+              <option value="0">No degree</option>
+              <option value="10" selected>Bachelor&#x27;s</option>
+              <option value="20">Master&#x27;s (general)</option>
+              <option value="25">Professional degree (MBA/MOT etc.)</option>
+              <option value="30">Doctorate</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-exp">Relevant work experience</label>
+    <select id="hsp-exp">
+              <option value="0" selected>Under 3 years</option>
+              <option value="3">3–4 years</option>
+              <option value="5">5–6 years</option>
+              <option value="7">7–9 years</option>
+              <option value="10">10+ years</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-age">Current age</label>
+    <input id="hsp-age" type="number" min="18" max="65" value="30" />
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-income">Expected annual income in Japan after graduation</label>
+    <select id="hsp-income">
+              <option value="0">Under JPY 3M (below the legal minimum)</option>
+              <option value="300">JPY 3.0–3.99M</option>
+              <option value="400">JPY 4.0–4.99M</option>
+              <option value="500">JPY 5.0–5.99M</option>
+              <option value="600" selected>JPY 6.0–6.99M</option>
+              <option value="700">JPY 7.0–7.99M</option>
+              <option value="800">JPY 8.0–8.99M</option>
+              <option value="900">JPY 9.0–9.99M</option>
+              <option value="1000">JPY 10M+</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-jlpt">Japanese proficiency</label>
+    <select id="hsp-jlpt">
+              <option value="0" selected>None / below N2</option>
+              <option value="10">JLPT N2 (+10)</option>
+              <option value="15">JLPT N1 (+15)</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-school">Target program</label>
+    <select id="hsp-school">
+              <option value="" data-base="25" data-base-max="25" data-designated="no">Not decided yet (generic MBA/MOT)</option>
+              <option value="waseda-wbs" data-base="25" data-base-max="25" data-designated="yes">Waseda University WBS (1-Year Full-Time MBA)</option>
+              <option value="kyushu-qbs" data-base="25" data-base-max="25" data-designated="yes">Kyushu University QBS (Special Selection)</option>
+              <option value="aoyama-abs" data-base="25" data-base-max="25" data-designated="yes">Aoyama Gakuin University ABS (Daytime Full-Time)</option>
+              <option value="meiji-mbs" data-base="25" data-base-max="25" data-designated="yes">Meiji University MBS (Round II)</option>
+              <option value="doshisha-dbs" data-base="25" data-base-max="25" data-designated="yes">Doshisha University DBS (Spring Round)</option>
+              <option value="chuo-cbs" data-base="25" data-base-max="25" data-designated="yes">Chuo University CBS</option>
+              <option value="kitakyushu-k2bs" data-base="25" data-base-max="25" data-designated="yes">University of Kitakyushu K²BS (Winter Round)</option>
+              <option value="yamaguchi-mot" data-base="25" data-base-max="25" data-designated="yes">Yamaguchi University MOT</option>
+              <option value="hosei-im" data-base="25" data-base-max="25" data-designated="yes">Hosei University IM (1-Yr / 2-Yr)</option>
+              <option value="rikkyo-mba" data-base="20" data-base-max="20" data-designated="yes">Rikkyo University MBA (Graduate School of Business Design)</option>
+              <option value="otaru-obs" data-base="25" data-base-max="25" data-designated="no">Otaru University of Commerce OBS (Entrepreneurship)</option>
+              <option value="ritsumeikan-rbs" data-base="25" data-base-max="25" data-designated="yes">Ritsumeikan University RBS (MBA · International RJ Track)</option>
+              <option value="ritsumeikan-mot" data-base="20" data-base-max="20" data-designated="yes">Ritsumeikan University MOT (International RJ Track)</option>
+              <option value="kyoto-gsm" data-base="25" data-base-max="25" data-designated="yes">Kyoto University GSM (MBA)</option>
+              <option value="kobe-mba" data-base="25" data-base-max="25" data-designated="yes">Kobe University MBA</option>
+              <option value="tsukuba-mba" data-base="20" data-base-max="20" data-designated="yes">University of Tsukuba MBA (Tokyo Campus)</option>
+              <option value="hitotsubashi-ics" data-base="25" data-base-max="25" data-designated="yes">Hitotsubashi ICS (1-Yr / 2-Yr MBA)</option>
+              <option value="iuj-gsim" data-base="25" data-base-max="25" data-designated="yes">International University of Japan (IUJ GSIM)</option>
+              <option value="nucb-english" data-base="20" data-base-max="25" data-designated="no">NUCB Business School (English Full-Time Only)</option>
+              <option value="globis-english" data-base="25" data-base-max="25" data-designated="no">GLOBIS University (English 1-Yr Full-Time Only)</option>
+              <option value="keio-kbs" data-base="25" data-base-max="25" data-designated="yes">Keio University KBS (2-Year Full-Time MBA)</option>
+              <option value="isct-mot" data-base="25" data-base-max="25" data-designated="yes">Institute of Science Tokyo (ex-Tokyo Tech) MOT</option>
+              <option value="kwansei-iba-imc" data-base="25" data-base-max="25" data-designated="yes">Kwansei Gakuin University IBA (International Management IMC)</option>
+              <option value="tus-mot" data-base="25" data-base-max="25" data-designated="yes">Tokyo University of Science MOT (Management of Technology)</option>
+              <option value="tsukuba-mba-ib" data-base="25" data-base-max="25" data-designated="yes">University of Tsukuba MBA-IB (International Business)</option>
+              <option value="kyoto-imba" data-base="25" data-base-max="25" data-designated="yes">Kyoto University GSM i-MBA (International MBA)</option>
+              <option value="waseda-imba" data-base="25" data-base-max="25" data-designated="yes">Waseda University WBS (2-Year International MBA)</option>
+              <option value="hitotsubashi-sba" data-base="25" data-base-max="25" data-designated="yes">Hitotsubashi University HUB SBA (Japanese Full-Time MBA)</option>
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-duration">Program duration</label>
+    <select id="hsp-duration">
+              <option value="1">1 year</option>
+              <option value="2" selected>2 years</option>
+    </select>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-jp" type="checkbox" />
+    <label for="hsp-jp">I already hold a Japanese degree</label>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-desig" type="checkbox" />
+    <label for="hsp-desig">I already graduated from an MOJ-designated school in Japan</label>
+  </div>
+  <div class="hsp-field hsp-check" id="hsp-diff-row" style="display:none">
+    <input id="hsp-diff" type="checkbox" />
+    <label for="hsp-diff">The MBA/MOT is in a different field from my existing graduate degree (multiple-degrees bonus +5)</label>
+  </div>
+</form>
+<div id="hsp-warn" class="hsp-warn" style="display:none">Warning: Highly Skilled Professional Category 1(b) requires an annual income of at least JPY 3M in Japan. Below that, the visa cannot be granted regardless of points — the totals below are for reference only.</div>
+<div class="hsp-result">
+  <table>
+    <thead><tr><th>Category</th><th>Now</th><th>After graduation</th></tr></thead>
+    <tbody id="hsp-rows"></tbody>
+  </table>
+  <p class="hsp-status" id="hsp-status"></p>
+  <p id="hsp-age-note"></p>
+</div>
+<noscript><p>JavaScript is required for the calculator.</p></noscript>
+
+<h2>2. Rules applied &amp; important notes</h2>
+<ul>
+<li><strong>Education</strong>: Doctorate 30 / MBA-MOT professional degree 25 / general Master's 20 / Bachelor's 10. Only the highest degree counts; a second graduate degree in a different field adds +5.</li>
+<li><strong>Work experience</strong> (relevant to the intended job only): 3 yrs 5 / 5 yrs 10 / 7 yrs 15 / 10 yrs 20.</li>
+<li><strong>Annual income</strong> is scored on the ISA age-banded table and must be at least JPY 3M. <strong>Age</strong>: ≤29 → 15 / 30–34 → 10 / 35–39 → 5.</li>
+<li><strong>Japanese</strong>: JLPT N1 +15 / N2 +10. Bonuses already held today are never double-counted after graduation.</li>
+<li><strong>Thresholds</strong>: 70 pts shortens the PR residence requirement to 3 years; 80 pts to 1 year. Points alone do not guarantee PR: filings follow the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 revised PR guidelines</a> by application period. Official sources: <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">ISA Points Table</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA HSP Q&amp;A</a>.</li>
+<li>This is a planning estimate, not legal advice. Category 1(a)/(c), J-Skip, research achievements and licence bonuses are out of scope for this version.</li>
+</ul>
+
+
+  </main>
+
+  <footer class="disclaimer">
+    <strong>[Data Baseline &amp; Disclaimer]</strong><br />1. <strong>Data Freshness</strong>: Admission guidelines, deadlines, exam formats, tuition estimates, and MOJ designated university listings are compiled as of <strong>2026-12-01</strong>. Universities and the Immigration Services Agency of Japan (ISA) may revise policies at any time; always verify with the latest official guidelines before applying.<br />2. <strong>Competition &amp; Unconfirmed Fields</strong>: Competition ratios marked as estimates are for reference only. Any unverified or unavailable field is explicitly displayed as "Not confirmed" and never assumed to mean "No" or "Ineligible".<br />3. <strong>Visa &amp; Legal Compliance</strong>: HSP academic point caps (max 45 pts) and PR guidelines (revised Oct 1, 2026) follow current ISA public rules; final assessment rests solely with the Immigration Services Agency of Japan. This site is a third-party aggregation and does not constitute legal advice. Consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa filings.<br />4. <strong>Feedback &amp; Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>. This site uses Google Analytics for anonymous traffic statistics only.
+  </footer>
+</div>
+<script src="/assets/js/hsp-calculator.js?v=24e970d0" defer></script>
+</body>
+</html>

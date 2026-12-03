@@ -358,3 +358,17 @@ footer.disclaimer a:hover { text-decoration: underline; }
   td:first-child::before { display: none; }
   .school-name { font-size: 1.05rem; color: var(--primary); }
 }
+
+/* HSP Calculator */
+.hsp-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 18px; margin: 16px 0; }
+.hsp-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.hsp-field select, .hsp-field input[type="number"] { width: 100%; padding: 7px 9px; }
+.hsp-field .hint { font-size: 0.85em; opacity: 0.75; margin-top: 2px; }
+.hsp-check { display: flex; align-items: center; gap: 8px; }
+.hsp-check label { font-weight: 600; }
+.hsp-result { margin: 20px 0; }
+.hsp-result table { width: 100%; border-collapse: collapse; }
+.hsp-result th, .hsp-result td { border: 1px solid var(--border, #ccc); padding: 6px 10px; text-align: left; }
+.hsp-result td:nth-child(2), .hsp-result td:nth-child(3), .hsp-result th:nth-child(2), .hsp-result th:nth-child(3) { text-align: right; }
+.hsp-status { font-size: 1.05em; margin: 12px 0 4px; }
+.hsp-warn { border: 2px solid #c0392b; color: #c0392b; border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-weight: 600; }
