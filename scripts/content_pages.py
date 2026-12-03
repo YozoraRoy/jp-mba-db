@@ -18,6 +18,7 @@ def render_top_nav(lang: str, active: str) -> str:
             ("home", "/", "Program Database"),
             ("coe", "/guides/japan-mba-student-visa-coe/", "COE Visa Guide"),
             ("exam", "/guides/japan-mba-no-written-exam/", "No Written Exam Guide"),
+            ("hsp", "/tools/hsp-calculator/", "HSP Points Calculator"),
             ("about", "/about/", "About & Methodology"),
         ]
     else:
@@ -25,6 +26,7 @@ def render_top_nav(lang: str, active: str) -> str:
             ("home", "/zh-tw/", "選校資料庫"),
             ("coe", "/zh-tw/guides/japan-mba-student-visa-coe/", "COE 留學簽證指南"),
             ("exam", "/zh-tw/guides/japan-mba-no-written-exam/", "免現場筆試比較"),
+            ("hsp", "/zh-tw/tools/hsp-calculator/", "HSP 積分試算"),
             ("about", "/zh-tw/about/", "關於與方法論"),
         ]
     items = "\n".join(
@@ -48,6 +50,7 @@ def render_article_shell(
     body_html: str,
     disclaimer_html: str,
     assets_hash: str,
+    extra_script: str = "",
 ) -> str:
     canonical = f"{BASE_URL}{en_path if lang == 'en' else zh_path}"
     en_url = f"{BASE_URL}{en_path}"
@@ -111,6 +114,7 @@ def render_article_shell(
     {disclaimer_html}
   </footer>
 </div>
+{extra_script}
 </body>
 </html>
 """
@@ -503,6 +507,198 @@ def is_program_complete(school: dict[str, Any]) -> bool:
     )
 
 
+def _hsp_degree_base(school: dict[str, Any]) -> tuple[int, int]:
+    """由 hspMax 推導該校學位基礎分：hspMax = 學位基礎分 + 日本學位 10 + 指定校 10（若有）。
+    nucb-english 的 hspDetail 標示 30–35 分區間（學位認列 20 或 25 未定），故 base_max = base + 5。"""
+    hsp_max = int(school.get("hspMax") or 0)
+    desig = 10 if school.get("designated") == "yes" else 0
+    base = hsp_max - 10 - desig
+    base_max = base + 5 if school.get("id") == "nucb-english" else base
+    return base, base_max
+
+
+def build_hsp_calculator_page(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    script_hash: str,
+) -> str:
+    updated = schools_doc.get("lastUpdated") or "2026-11-29"
+    schools = schools_doc.get("schools", [])
+    is_en = lang == "en"
+
+    options = []
+    undecided = "Not decided yet (generic MBA/MOT)" if is_en else "尚未決定（一般 MBA／MOT 假設）"
+    options.append(f'<option value="" data-base="25" data-base-max="25" data-designated="no">{undecided}</option>')
+    for s in schools:
+        base, base_max = _hsp_degree_base(s)
+        desig = "yes" if s.get("designated") == "yes" else "no"
+        name = html.escape(_field(s, "name", lang))
+        options.append(
+            f'<option value="{html.escape(s["id"])}" data-base="{base}" data-base-max="{base_max}" data-designated="{desig}">{name}</option>'
+        )
+    options_html = "\n              ".join(options)
+
+    if is_en:
+        labels = {
+            "degree": "Current highest degree", "exp": "Relevant work experience", "age": "Current age",
+            "income": "Expected annual income in Japan after graduation", "jlpt": "Japanese proficiency",
+            "school": "Target program", "duration": "Program duration",
+            "jp": "I already hold a Japanese degree", "desig": "I already graduated from an MOJ-designated school in Japan",
+            "diff": "The MBA/MOT is in a different field from my existing graduate degree (multiple-degrees bonus +5)",
+        }
+        degree_opts = [(0, "No degree"), (10, "Bachelor's"), (20, "Master's (general)"), (25, "Professional degree (MBA/MOT etc.)"), (30, "Doctorate")]
+        exp_opts = [(0, "Under 3 years"), (3, "3–4 years"), (5, "5–6 years"), (7, "7–9 years"), (10, "10+ years")]
+        income_opts = [(0, "Under JPY 3M (below the legal minimum)"), (300, "JPY 3.0–3.99M"), (400, "JPY 4.0–4.99M"), (500, "JPY 5.0–5.99M"), (600, "JPY 6.0–6.99M"), (700, "JPY 7.0–7.99M"), (800, "JPY 8.0–8.99M"), (900, "JPY 9.0–9.99M"), (1000, "JPY 10M+")]
+        jlpt_opts = [(0, "None / below N2"), (10, "JLPT N2 (+10)"), (15, "JLPT N1 (+15)")]
+        duration_opts = [(1, "1 year"), (2, "2 years")]
+        warn = "Warning: Highly Skilled Professional Category 1(b) requires an annual income of at least JPY 3M in Japan. Below that, the visa cannot be granted regardless of points — the totals below are for reference only."
+        th = ("Category", "Now", "After graduation")
+        intro = """
+<h2>1. What this calculator does</h2>
+<p>Estimate your <strong>Highly Skilled Professional (HSP) points</strong> under <strong>Category 1(b)</strong> — the track most MBA/MOT graduates use — <strong>now vs. after graduating</strong> from one of the programs in this database. The after-graduation column applies the program's degree points (derived per school from its official HSP academic-points data), the Japanese-degree bonus (+10), the MOJ designated-school bonus (+10 where applicable), and <strong>re-ages you by the program duration</strong>, because both age points and the age-banded income table are assessed at application time. Everything runs in your browser; nothing is sent or stored.</p>
+"""
+        notes = """
+<h2>2. Rules applied &amp; important notes</h2>
+<ul>
+<li><strong>Education</strong>: Doctorate 30 / MBA-MOT professional degree 25 / general Master's 20 / Bachelor's 10. Only the highest degree counts; a second graduate degree in a different field adds +5.</li>
+<li><strong>Work experience</strong> (relevant to the intended job only): 3 yrs 5 / 5 yrs 10 / 7 yrs 15 / 10 yrs 20.</li>
+<li><strong>Annual income</strong> is scored on the ISA age-banded table and must be at least JPY 3M. <strong>Age</strong>: ≤29 → 15 / 30–34 → 10 / 35–39 → 5.</li>
+<li><strong>Japanese</strong>: JLPT N1 +15 / N2 +10. Bonuses already held today are never double-counted after graduation.</li>
+<li><strong>Thresholds</strong>: 70 pts shortens the PR residence requirement to 3 years; 80 pts to 1 year. Points alone do not guarantee PR: filings follow the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 revised PR guidelines</a> by application period. Official sources: <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">ISA Points Table</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA HSP Q&amp;A</a>.</li>
+<li>This is a planning estimate, not legal advice. Category 1(a)/(c), J-Skip, research achievements and licence bonuses are out of scope for this version.</li>
+</ul>
+"""
+        title = "HSP Points Calculator | Japan MBA & Highly Skilled Professional Points"
+        description = "Free HSP (Highly Skilled Professional) points calculator for Japan MBA/MOT applicants: compare your points now vs. after graduation, per program, with the official ISA table."
+        h1 = "HSP Points Calculator"
+        subtitle = "Highly Skilled Professional Category 1(b): your points now vs. after a Japanese MBA/MOT."
+    else:
+        labels = {
+            "degree": "目前最高學歷", "exp": "相關實務職歷", "age": "目前年齡",
+            "income": "畢業後預估年收（日本就職）", "jlpt": "日語能力",
+            "school": "目標學校", "duration": "修業年限",
+            "jp": "目前已持有日本學位", "desig": "已畢業於日本的法務大臣指定校",
+            "diff": "MBA 與既有碩／博士學位不同領域（複數學位 +5）",
+        }
+        degree_opts = [(0, "無學位"), (10, "學士"), (20, "一般修士"), (25, "専門職学位（MBA／MOT 等）"), (30, "博士")]
+        exp_opts = [(0, "未滿 3 年"), (3, "3–4 年"), (5, "5–6 年"), (7, "7–9 年"), (10, "10 年以上")]
+        income_opts = [(0, "未滿 300 萬日圓（低於法定門檻）"), (300, "300–399 萬"), (400, "400–499 萬"), (500, "500–599 萬"), (600, "600–699 萬"), (700, "700–799 萬"), (800, "800–899 萬"), (900, "900–999 萬"), (1000, "1,000 萬以上")]
+        jlpt_opts = [(0, "無／未達 N2"), (10, "JLPT N2（+10）"), (15, "JLPT N1（+15）")]
+        duration_opts = [(1, "1 年"), (2, "2 年")]
+        warn = "警語：高度専門職 1 號（ロ）規定在日本的年收須達 300 萬日圓以上，未達門檻即使分數滿 70 分也無法申請；以下試算僅供參考。"
+        th = ("項目", "目前", "畢業後")
+        intro = """
+<h2>1. 這個試算器在算什麼</h2>
+<p>依<strong>高度専門職 1 號（ロ）</strong>——多數 MBA／MOT 畢業生實際使用的軌道——試算你的高度人才積分<strong>「目前」與「畢業後」</strong>的差異。畢業後欄位會套用目標學校的學位分數（依各校官方學歷積分資料逐校推導）、日本學位加分（+10）、法務大臣指定校加分（+10，適用學校）、並<strong>依修業年限把年齡往後推</strong>：年齡分與年收級距都是以申請當下計算，在學的 1–2 年可能讓你跨過級距。全部運算在你的瀏覽器內完成，不送出、不儲存任何資料。</p>
+"""
+        notes = """
+<h2>2. 計算規則與重要提醒</h2>
+<ul>
+<li><strong>學歷</strong>：博士 30／MBA・MOT 専門職学位 25／一般修士 20／學士 10；只計最高學位，第二個不同領域的碩博士學位 +5。</li>
+<li><strong>職歷</strong>（僅計與預定從事業務相關者）：3 年 5／5 年 10／7 年 15／10 年 20。</li>
+<li><strong>年收</strong>：依入管廳年齡分段表計分，且不得低於 300 萬日圓。<strong>年齡</strong>：29 歲以下 15／30–34 歲 10／35–39 歲 5。</li>
+<li><strong>日語</strong>：JLPT N1 +15／N2 +10。目前已持有的加分，畢業後不會重複計算。</li>
+<li><strong>門檻</strong>：70 分可將永住申請的在留期間要件縮短為 3 年、80 分為 1 年；分數達標不保證永住核准，永住申請須依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">出入國在留管理廳 2026/10/01 永住指引改定</a> 之申請期間判定。官方來源：<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">入管廳ポイント計算表</a>・<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 HSP Q&amp;A</a>。</li>
+<li>本試算僅供留學規劃參考，非法律意見；1 號（イ）／（ハ）、J-Skip、研究實績與國家資格等加分不在本版範圍。</li>
+</ul>
+"""
+        title = "HSP 高度人才積分試算器｜日本 MBA 畢業前後分數對照"
+        description = "免費試算高度専門職（HSP）積分：選定日本 MBA／MOT 學程，對照目前與畢業後的分數差距，依入管廳公式ポイント計算表逐校推導。"
+        h1 = "HSP 高度人才積分試算器"
+        subtitle = "高度専門職 1 號（ロ）：目前分數 vs 讀完日本 MBA／MOT 之後的分數。"
+
+    def _opts(pairs, selected):
+        return "\n              ".join(
+            f'<option value="{v}"{" selected" if v == selected else ""}>{html.escape(t)}</option>' for v, t in pairs
+        )
+
+    body = f"""
+{intro}
+<form id="hsp-form" class="hsp-form">
+  <div class="hsp-field">
+    <label for="hsp-degree">{labels["degree"]}</label>
+    <select id="hsp-degree">
+              {_opts(degree_opts, 10)}
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-exp">{labels["exp"]}</label>
+    <select id="hsp-exp">
+              {_opts(exp_opts, 0)}
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-age">{labels["age"]}</label>
+    <input id="hsp-age" type="number" min="18" max="65" value="30" />
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-income">{labels["income"]}</label>
+    <select id="hsp-income">
+              {_opts(income_opts, 600)}
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-jlpt">{labels["jlpt"]}</label>
+    <select id="hsp-jlpt">
+              {_opts(jlpt_opts, 0)}
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-school">{labels["school"]}</label>
+    <select id="hsp-school">
+              {options_html}
+    </select>
+  </div>
+  <div class="hsp-field">
+    <label for="hsp-duration">{labels["duration"]}</label>
+    <select id="hsp-duration">
+              {_opts(duration_opts, 2)}
+    </select>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-jp" type="checkbox" />
+    <label for="hsp-jp">{labels["jp"]}</label>
+  </div>
+  <div class="hsp-field hsp-check">
+    <input id="hsp-desig" type="checkbox" />
+    <label for="hsp-desig">{labels["desig"]}</label>
+  </div>
+  <div class="hsp-field hsp-check" id="hsp-diff-row" style="display:none">
+    <input id="hsp-diff" type="checkbox" />
+    <label for="hsp-diff">{labels["diff"]}</label>
+  </div>
+</form>
+<div id="hsp-warn" class="hsp-warn" style="display:none">{warn}</div>
+<div class="hsp-result">
+  <table>
+    <thead><tr><th>{th[0]}</th><th>{th[1]}</th><th>{th[2]}</th></tr></thead>
+    <tbody id="hsp-rows"></tbody>
+  </table>
+  <p class="hsp-status" id="hsp-status"></p>
+  <p id="hsp-age-note"></p>
+</div>
+<noscript><p>JavaScript is required for the calculator.</p></noscript>
+{notes}
+"""
+    return render_article_shell(
+        lang=lang,
+        active_nav="hsp",
+        en_path="/tools/hsp-calculator/",
+        zh_path="/zh-tw/tools/hsp-calculator/",
+        title=title,
+        description=description,
+        h1=h1,
+        subtitle=subtitle,
+        updated=updated,
+        body_html=body,
+        disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash,
+        extra_script=f'<script src="/assets/js/hsp-calculator.js?v={script_hash}" defer></script>',
+    )
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -564,6 +760,7 @@ def build_program_page(
 
 <h2>8. Highly Skilled Professional (HSP) Points &amp; PR Reference</h2>
 <p><strong>Academic Points Reference:</strong> {html.escape(hsp_detail)}. Note: Academic points (max 45 pts) are one component of the 70/80-pt HSP total score. Permanent Residency filings follow the <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">ISA Oct 1, 2026 revised PR guidelines</a> (applied by filing period through Mar 31, 2027 and Apr 1, 2027 onward). See <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA HSP Q&amp;A</a>.</p>
+<p><a href="/tools/hsp-calculator/?school={sid}">Calculate your full HSP score with this program →</a></p>
 
 <h2>9. Official Sources</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
@@ -622,6 +819,7 @@ def build_program_page(
 
 <h2>8. 高度人才（HSP）學歷積分與永住規則參考</h2>
 <p><strong>學歷加分參考：</strong>{html.escape(hsp_detail)}。請注意 45 分為「學歷單項上限」，並非 HSP 70／80 分總積分門檻。永住申請須依 <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">出入國在留管理廳 2026/10/01 永住指引改定</a> 之申請期間判定，並可對照 <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 HSP Q&amp;A（2026/04）</a>。</p>
+<p><a href="/zh-tw/tools/hsp-calculator/?school={sid}">用本學程試算你的 HSP 總分 →</a></p>
 
 <h2>9. 官方資料來源（Official Sources）</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>

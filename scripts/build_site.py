@@ -20,6 +20,7 @@ from content_pages import (
     PROGRAM_PAGE_IDS,
     build_about_page,
     build_coe_guide,
+    build_hsp_calculator_page,
     build_no_exam_guide,
     build_program_page,
     is_program_complete,
@@ -614,6 +615,8 @@ def build_sitemap(schools_doc: dict[str, Any], program_entries: list[tuple[str, 
         (f"{BASE_URL}/zh-tw/guides/japan-mba-no-written-exam/", lastmod),
         (f"{BASE_URL}/about/", lastmod),
         (f"{BASE_URL}/zh-tw/about/", lastmod),
+        (f"{BASE_URL}/tools/hsp-calculator/", lastmod),
+        (f"{BASE_URL}/zh-tw/tools/hsp-calculator/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -635,6 +638,7 @@ def main() -> None:
     css_bytes = (ROOT / "assets" / "css" / "main.css").read_bytes()
     js_bytes = (ROOT / "assets" / "js" / "main.js").read_bytes()
     assets_hash = hashlib.sha256(css_bytes + js_bytes).hexdigest()[:8]
+    hsp_js_hash = hashlib.sha256((ROOT / "assets" / "js" / "hsp-calculator.js").read_bytes()).hexdigest()[:8]
 
     excluded_doc = None
     if EXCLUDED_PATH.exists():
@@ -670,6 +674,8 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide("zh-Hant", schools_doc, assets_hash, zh_disc)),
         (ROOT / "about" / "index.html", build_about_page("en", schools_doc, assets_hash, en_disc)),
         (ROOT / "zh-tw" / "about" / "index.html", build_about_page("zh-Hant", schools_doc, assets_hash, zh_disc)),
+        (ROOT / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page("en", schools_doc, assets_hash, en_disc, hsp_js_hash)),
+        (ROOT / "zh-tw" / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page("zh-Hant", schools_doc, assets_hash, zh_disc, hsp_js_hash)),
     ]
     for out_path, content in pages_to_write:
         out_path.parent.mkdir(parents=True, exist_ok=True)
