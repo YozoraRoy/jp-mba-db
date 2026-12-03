@@ -25,9 +25,20 @@ PAGE_PAIRS = [
     ("guides/japan-mba-student-visa-coe/index.html", "zh-tw/guides/japan-mba-student-visa-coe/index.html", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
     ("guides/japan-mba-no-written-exam/index.html", "zh-tw/guides/japan-mba-no-written-exam/index.html", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
     ("about/index.html", "zh-tw/about/index.html", "/about/", "/zh-tw/about/"),
-    ("programs/kyushu-qbs/index.html", "zh-tw/programs/kyushu-qbs/index.html", "/programs/kyushu-qbs/", "/zh-tw/programs/kyushu-qbs/"),
-    ("programs/doshisha-dbs/index.html", "zh-tw/programs/doshisha-dbs/index.html", "/programs/doshisha-dbs/", "/zh-tw/programs/doshisha-dbs/"),
-    ("programs/keio-kbs/index.html", "zh-tw/programs/keio-kbs/index.html", "/programs/keio-kbs/", "/zh-tw/programs/keio-kbs/"),
+]
+
+# Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。
+sys.path.insert(0, str(ROOT / "scripts"))
+from content_pages import PROGRAM_PAGE_IDS  # noqa: E402
+
+PAGE_PAIRS += [
+    (
+        f"programs/{pid}/index.html",
+        f"zh-tw/programs/{pid}/index.html",
+        f"/programs/{pid}/",
+        f"/zh-tw/programs/{pid}/",
+    )
+    for pid in PROGRAM_PAGE_IDS
 ]
 
 

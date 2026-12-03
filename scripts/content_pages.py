@@ -460,7 +460,31 @@ def build_about_page(
     )
 
 
-PROGRAM_PAGE_IDS = ("kyushu-qbs", "doshisha-dbs", "keio-kbs")
+# Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間。
+# coe == "check" 的 8 間（chuo-cbs, yamaguchi-mot, rikkyo-mba, otaru-obs,
+# tsukuba-mba, isct-mot, tus-mot, tsukuba-mba-ib）待逐間核對 COE 措辭後於 Batch 2 加入。
+PROGRAM_PAGE_IDS = (
+    "kyushu-qbs",
+    "doshisha-dbs",
+    "keio-kbs",
+    "waseda-wbs",
+    "aoyama-abs",
+    "meiji-mbs",
+    "kitakyushu-k2bs",
+    "hosei-im",
+    "ritsumeikan-rbs",
+    "ritsumeikan-mot",
+    "kyoto-gsm",
+    "kobe-mba",
+    "hitotsubashi-ics",
+    "iuj-gsim",
+    "nucb-english",
+    "globis-english",
+    "kwansei-iba-imc",
+    "kyoto-imba",
+    "waseda-imba",
+    "hitotsubashi-sba",
+)
 
 
 def is_program_complete(school: dict[str, Any]) -> bool:
@@ -494,7 +518,10 @@ def build_program_page(
     last_verified = school.get("lastVerified") or "2026-11-29"
     teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
 
-    others = [o for o in all_schools if o["id"] in PROGRAM_PAGE_IDS and o["id"] != sid]
+    page_others = [o for o in all_schools if o["id"] in PROGRAM_PAGE_IDS and o["id"] != sid]
+    # Related 最多 5 間：同授課語言優先，其次高度人才指定校；同順位維持資料原始順序。
+    page_others.sort(key=lambda o: (o.get("lang") != school.get("lang"), o.get("designated") != "yes"))
+    others = page_others[:5]
     related_links = "\n".join(
         f'<li><a href="{("/programs/" if lang == "en" else "/zh-tw/programs/")}{o["id"]}/">{html.escape(_field(o, "name", lang))}</a> — {html.escape(_field(o, "meta", lang))}</li>'
         for o in others
