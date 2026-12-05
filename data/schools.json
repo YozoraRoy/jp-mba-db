@@ -1035,7 +1035,7 @@
       "lang": "全英語",
       "status": "open_fall",
       "statusLabel": "9 月／4 月梯次依官網",
-      "deadline": "透過 TAO 系統分輪次申請（GMAT/GRE 與家族企業接班雙軌）",
+      "deadline": "TAO 線上申請（GMAT/GRE 軌）：第 2 輪 2027/01/20、第 3 輪 2027/03/31；家族企業接班軌：2027/03/31（第 1 輪 2026/10/21 已截止）",
       "exam": "no",
       "applicantTrack": "both",
       "examWorking": "no",
@@ -1051,12 +1051,12 @@
       "ratio": "高（熱門英語 MBA）",
       "focus": "2 年制全英語國際商管、亞太商業策略與跨文化管理",
       "sourceUrl": "https://www.waseda.jp/fcom/wbs/en/admission",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-05",
       "en": {
         "name": "Waseda University WBS (2-Year International MBA)",
         "meta": "Private · Tokyo | English-taught",
         "statusLabel": "Spring/Fall TAO Rounds",
-        "deadline": "Multiple rounds via TAO portal (GMAT/GRE & Family Business tracks)",
+        "deadline": "TAO online application (GMAT/GRE track): Round 2 Jan 20, 2027; Round 3 Mar 31, 2027; Family Business Successors track: Mar 31, 2027 (Round 1 Oct 21, 2026 closed)",
         "examText": "[Working & General: No Written Exam] TAO online screening (GMAT/GRE, Essays, Recs) + interview",
         "coeText": "COE explicitly supported (handled by Waseda CIE)",
         "tuitionText": "2-yr approx. ¥3.98M",
@@ -1064,7 +1064,10 @@
         "ratio": "High (Popular English MBA)",
         "focus": "2-year English global management, Asia-Pacific strategy & cross-cultural leadership"
       },
-      "deadlineDates": []
+      "deadlineDates": [
+        "2027-01-20",
+        "2027-03-31"
+      ]
     },
     {
       "id": "hitotsubashi-sba",
