@@ -495,6 +495,7 @@ PROGRAM_PAGE_IDS = (
     "isct-mot",
     "tus-mot",
     "tsukuba-mba-ib",
+    "tuat-mot",
 )
 
 
