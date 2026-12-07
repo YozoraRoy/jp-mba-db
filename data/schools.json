@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-07",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -796,7 +796,10 @@
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
-      "deadlineDates": ["2027-02-16", "2027-04-13"]
+      "deadlineDates": [
+        "2027-02-16",
+        "2027-04-13"
+      ]
     },
     {
       "id": "keio-kbs",
@@ -912,7 +915,9 @@
         "ratio": "Approx. 1.5–2.0x (est.)",
         "focus": "All-English professional MBA program designed to develop global business leaders equipped with scientific management acumen and strong ethical values."
       },
-      "deadlineDates": ["2027-01-20"]
+      "deadlineDates": [
+        "2027-01-20"
+      ]
     },
     {
       "id": "tus-mot",
@@ -920,15 +925,15 @@
       "meta": "私立・東京神樂坂｜日語授課",
       "lang": "日語",
       "status": "open_spring",
-      "statusLabel": "春季招生中（第2〜4期）",
+      "statusLabel": "春季招生中（第3〜4期）",
       "deadline": "2027年春入學：第2期 2026/11/30截止、第3期 2026/12/15～2027/1/18、第4期 2027/1/22～2/22（郵戳為憑）",
       "exam": "no",
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
-      "examText": "【僅限社會人・免筆試】書類審查＋面試（出願資格規定須具備企業或官公廳實務經驗，不含工讀與實習）",
-      "coe": "check",
-      "coeText": "簡章未明載，須事前發信向入試課確認 COE（平日夜間與週六授課，採實體與 Teams 遠距混合模式）",
+      "examText": "【僅限社會人・免筆試】書類審查＋面試（僅限實體，於神樂坂校區舉行，不提供線上面試；出願資格規定須具備企業或官公廳實務經驗，不含工讀與實習）",
+      "coe": "confirmed",
+      "coeText": "校方 2026-12-07 書面回覆確認：合格後可由校方代理申請「留學」在留資格認定證明書（COE）；台灣 4 年制大學畢業符合出願資格，免個別入學資格審查。惟第 3 期（2027/2/7 選考）合格後趕 2027 年 4 月入學之 COE 時程，校方表示無法一概保證，須合格後洽國際支援課",
       "tuitionNum": 314,
       "tuitionText": "2 年總計 314 萬日圓（初年度 167 萬日圓［入學金 20 萬＋授業料 117 萬＋教育充實費 30 萬］、次年度 147 萬日圓）",
       "designated": "yes",
@@ -937,20 +942,23 @@
       "ratio": "約 1.5～2.0 倍（參考）",
       "focus": "技術經營（MOT）：科技與經營融合、創新事業創出、智慧財產與研發管理、DX 與產業政策",
       "sourceUrl": "https://dept.tus.ac.jp/mot/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-07",
       "en": {
         "name": "Tokyo University of Science MOT (Management of Technology)",
         "meta": "Private · Tokyo (Kagurazaka) | Japanese-taught",
-        "statusLabel": "Spring Rounds 2–4 Open",
+        "statusLabel": "Spring Rounds 3–4 Open",
         "deadline": "Spring 2027 Intake: Round 2 deadline Nov 30, 2026; Round 3 Dec 15, 2026 – Jan 18, 2027; Round 4 Jan 22 – Feb 22, 2027 (postmark deadline)",
-        "examText": "[Working Professionals Only / No Written Exam] Document evaluation + interview (requires professional work experience; internships and part-time jobs excluded)",
-        "coeText": "COE issuance not explicitly mentioned; confirm with admissions office in advance (evening/Saturday HyFlex format)",
+        "examText": "[Working Professionals Only / No Written Exam] Document evaluation + interview (in-person only at the Kagurazaka campus; no online interviews. Requires professional work experience; internships and part-time jobs excluded)",
+        "coeText": "Confirmed in writing by the university (Dec 7, 2026): the university will apply for the Certificate of Eligibility (Student status) on behalf of admitted students, and a 4-year bachelor's degree meets the admission eligibility criteria with no individual pre-screening required. Note: for Round 3 (selection on Feb 7, 2027), the university cannot guarantee the COE/visa will be issued in time for April 2027 enrollment — contact its International Support Section after admission.",
         "tuitionText": "2-year total approx. ¥3.14M (Year 1: ¥1.67M [¥200k admission + ¥1.17M tuition + ¥300k facilities], Year 2: ¥1.47M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (ref.)",
         "focus": "Management of Technology (MOT): Tech-business integration, corporate venturing, IP & R&D management, DX & industrial policy"
       },
-      "deadlineDates": ["2027-01-18", "2027-02-22"]
+      "deadlineDates": [
+        "2027-01-18",
+        "2027-02-22"
+      ]
     },
     {
       "id": "tsukuba-mba-ib",
