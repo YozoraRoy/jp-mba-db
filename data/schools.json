@@ -301,10 +301,10 @@
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
-      "ratio": "約 1.2～1.6 倍（推估）",
+      "ratio": "約 1.2 倍（官方實績：定員充足率 2020–2024 平均 1.15 倍；志願倍率未公開）",
       "focus": "技術經營（MOT）：研發（R&D）管理、智財戰略、開放式創新、技術行銷、TRIZ 解決方案",
       "sourceUrl": "https://mot.yamaguchi-u.ac.jp/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-07",
       "en": {
         "name": "Yamaguchi University MOT",
         "meta": "National · Yamaguchi / Fukuoka & Hiroshima | Japanese-taught",
@@ -314,7 +314,7 @@
         "coeText": "Not specified in guide; confirm COE policy for satellite campuses & class format",
         "tuitionText": "2-yr approx. ¥1.568M (Admission ¥282k + ¥642.96k/yr × 2)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
-        "ratio": "Approx. 1.2–1.6x (est.)",
+        "ratio": "Approx. 1.2x (official: enrollment/quota averaged 1.15x in 2020-2024; applicant ratio not published)",
         "focus": "MOT: R&D management, IP strategy, open innovation, tech marketing & TRIZ"
       },
       "applicantTrack": "working_only",
@@ -1114,6 +1114,46 @@
         "focus": "Business analytics, corporate strategy, finance & empirical management"
       },
       "deadlineDates": []
+    },
+    {
+      "id": "tuat-mot",
+      "name": "東京農工大學 MOT（產業技術專攻）",
+      "meta": "國立・東京小金井｜日語授課",
+      "lang": "日語",
+      "status": "open_spring",
+      "statusLabel": "2027年4月第3回可申請（僅社會人）",
+      "deadline": "2027/4 第3回（社會人特別入試）：2027年2月15日～2月18日（第1・2回已截止）",
+      "exam": "yes",
+      "examText": "【一般・社會人皆可】一般：技術經營小論文（約1,000字）＋口述（含簡報）＋英語成績（TOEIC/TOEFL，社會人軌免交）；社會人特別入試：僅口述，須實務經驗3年以上＋所屬長推薦狀與就學許可（出願資格要件）",
+      "coe": "check",
+      "coeText": "要項未明載 COE 代辦，海外申請者須事前向入試課確認；本課程為研究室制，以留學簽證入學者前提為平日白天於研究室受指導，非夜間在職班模式",
+      "tuitionNum": 156.8,
+      "tuitionText": "2年總額約 156.8 萬日圓（入學金 282,000 日圓，每年學費 642,960 日圓）",
+      "designated": "yes",
+      "hspMax": 45,
+      "hspDetail": "45 分（專門職 25+日 10+指定 10）",
+      "ratio": "約 1.5 倍（2026年度官方實績：志願59人／定員40）",
+      "focus": "技術經營（MOT）：以生命、化學、機械、資訊四大工學領域為基礎之研發・產品開發管理與產業技術創新（偏理工背景）",
+      "sourceUrl": "https://mot.tuat.ac.jp/",
+      "lastVerified": "2026-12-07",
+      "en": {
+        "name": "Tokyo University of Agriculture and Technology MOT",
+        "meta": "National · Tokyo (Koganei) | Japanese-taught",
+        "statusLabel": "Open for Apr 2027 (Round 3, Working Professionals Only)",
+        "deadline": "Apr 2027 Round 3 (Working Professionals): Feb 15-18, 2027 (Rounds 1-2 closed)",
+        "examText": "[General & Working] General: MOT essay (~1,000 characters) + oral exam incl. presentation + English score (TOEIC/TOEFL; waived on the working track); Working Professionals track: oral exam only, requires 3+ years of work experience plus an employer recommendation letter and study permission as eligibility requirements",
+        "coeText": "COE proxy application is not stated in the guidelines; overseas applicants should confirm with the admissions office in advance. This is a lab-based program: student-visa holders are expected to receive supervision in a lab on weekday daytime, not an evening program",
+        "tuitionText": "2-yr approx. JPY 1.568M (Admission JPY 282k + JPY 642.96k/yr x 2)",
+        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
+        "ratio": "Approx. 1.5x (2026 official figures: 59 applicants / 40 places)",
+        "focus": "Management of Technology (MOT): R&D and product-development management built on life, chemical, mechanical and information engineering (STEM-oriented)"
+      },
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "yes",
+      "deadlineDates": [
+        "2027-02-18"
+      ]
     }
   ],
   "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",
