@@ -395,7 +395,7 @@ def build_about_page(
 <h2>2. Data Collection &amp; Verification Pipeline</h2>
 <ul>
 <li><strong>Official University Sources</strong>: Every program entry links directly to the university's official admissions page or verified guideline PDF.</li>
-<li><strong>Monthly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages on the 1st of each month and compares SHA-256 hashes to detect newly published admission guidelines.</li>
+<li><strong>Weekly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages every Monday and compares SHA-256 hashes to detect newly published admission guidelines.</li>
 <li><strong>AI-Assisted Extraction + Human-in-the-Loop Review</strong>: Changed PDFs are parsed with Gemini multimodal models into structured bilingual JSON, followed by mandatory human Pull Request review before anything is published.</li>
 <li><strong>Static Site Generation (SSG)</strong>: Verified JSON is compiled into static English (<code>/</code>) and Traditional Chinese (<code>/zh-tw/</code>) pages hosted on GitHub Pages with zero backend servers.</li>
 </ul>
@@ -433,7 +433,7 @@ def build_about_page(
 <h2>2. 資料取得、自動追蹤與人工審核流程</h2>
 <ul>
 <li><strong>官方來源為本</strong>：每筆學校資料皆附上大學官方招生入口網址，以各校當年度正式募集要項 PDF 為準。</li>
-<li><strong>每月排程巡檢與 SHA-256 變更偵測</strong>：每月 1 日自動巡檢各校招生頁，透過 SHA-256 雜湊比對偵測簡章是否改版更新。</li>
+<li><strong>每週排程巡檢與 SHA-256 變更偵測</strong>：每週一自動巡檢各校招生頁，透過 SHA-256 雜湊比對偵測簡章是否改版更新。</li>
 <li><strong>Gemini AI 協助解析＋Human-in-the-loop 人工審核</strong>：僅針對有變動的簡章由 Gemini 解析為中英雙語結構化 JSON，並搭配科系防呆檢查，最終必須經維護者人工審核 Pull Request 才會發布上線。</li>
 <li><strong>純靜態架構（SSG）</strong>：由建置腳本產生英文（<code>/</code>）與繁體中文（<code>/zh-tw/</code>）獨立靜態頁面託管於 GitHub Pages，無後端資料庫、不存放金鑰。</li>
 </ul>

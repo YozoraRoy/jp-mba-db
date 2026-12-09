@@ -19,7 +19,7 @@ flowchart TD
         U1["20+ Japanese MBA / MOT<br/>Admissions Pages & PDFs"]
     end
 
-    subgraph Pipeline["2. Private Automation Pipeline (Monthly)"]
+    subgraph Pipeline["2. Private Automation Pipeline (Weekly)"]
         C1["Scheduled Crawler<br/>HTTP + Headless Browser"]
         H1["SHA-256 Change Detection<br/>Skip Unchanged PDFs"]
         K1["Cloud Key Vault<br/>Managed Identity Auth"]
@@ -50,7 +50,7 @@ flowchart TD
 
 ## How It Works (In Plain English)
 
-1. **Automated Monthly Scan**: A private scheduled crawler checks official Japanese university admissions pages on the 1st of every month and downloads updated admission guideline PDFs.
+1. **Automated Weekly Scan**: A private scheduled crawler checks official Japanese university admissions pages every Monday and downloads updated admission guideline PDFs.
 2. **Smart Change Detection**: Each PDF is hashed (SHA-256). Unchanged documents are skipped to save cost and avoid unnecessary updates.
 3. **AI-Assisted Extraction & COE Filter**: Updated PDFs are analyzed by a multimodal LLM to extract deadlines, exam formats, tuition, and visa rules in both **English and Traditional Chinese**. Programs that do not sponsor a Student Visa (COE) are filtered out.
 4. **Human-in-the-Loop Verification**: Updates are never pushed blindly. The pipeline opens a Pull Request with a clear change summary so every update is reviewed before merging.

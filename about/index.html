@@ -59,7 +59,7 @@
 <h2>2. Data Collection &amp; Verification Pipeline</h2>
 <ul>
 <li><strong>Official University Sources</strong>: Every program entry links directly to the university's official admissions page or verified guideline PDF.</li>
-<li><strong>Monthly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages on the 1st of each month and compares SHA-256 hashes to detect newly published admission guidelines.</li>
+<li><strong>Weekly Automated Crawl &amp; SHA-256 Change Detection</strong>: A scheduled crawler checks official pages every Monday and compares SHA-256 hashes to detect newly published admission guidelines.</li>
 <li><strong>AI-Assisted Extraction + Human-in-the-Loop Review</strong>: Changed PDFs are parsed with Gemini multimodal models into structured bilingual JSON, followed by mandatory human Pull Request review before anything is published.</li>
 <li><strong>Static Site Generation (SSG)</strong>: Verified JSON is compiled into static English (<code>/</code>) and Traditional Chinese (<code>/zh-tw/</code>) pages hosted on GitHub Pages with zero backend servers.</li>
 </ul>
