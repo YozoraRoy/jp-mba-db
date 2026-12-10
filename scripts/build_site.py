@@ -5,6 +5,8 @@ Vestential MBA 靜態網站產生器 (SSG)
 - 產生獨立語系頁面：/index.html (en) 與 /zh-tw/index.html (zh-Hant)
 - 產出包含真實 lastmod 之 sitemap.xml（不每次無關 Build 改寫為當天）
 - 嚴格遵守 Unknown ≠ No、HSP/永住 2026-10-01 規則版本與 CNAME 保護
+- Issue #19 Phase 4：首頁訂閱按鈕 + 確認 Modal、雙語 /manage/ 訂閱管理頁
+  （noindex、不列入 sitemap.xml）；全站產出 HTML 嚴禁 localStorage / Date.now()
 """
 
 from __future__ import annotations
@@ -32,6 +34,12 @@ DATA_DIR = ROOT / "data"
 SCHOOLS_PATH = DATA_DIR / "schools.json"
 EXCLUDED_PATH = DATA_DIR / "excluded_schools.json"
 BASE_URL = "https://mba.vestential.com"
+
+# Issue #19 Phase 4：訂閱 API（Cloudflare Worker）Base URL。
+# 前端只透過 fetch（credentials: "include"）呼叫 Worker，不直接碰 D1 / Resend。
+API_BASE = "https://mba-api.vestential.com"
+# 未登入時暫存待訂閱篩選條件的 sessionStorage key（絕不用 localStorage）。
+PENDING_SUB_KEY = "mba_pending_subscription_v1"
 
 I18N_UI: dict[str, dict[str, Any]] = {
     "en": {
@@ -101,6 +109,46 @@ I18N_UI: dict[str, dict[str, Any]] = {
             ("hspDesc", "HSP Points: High to Low"),
         ],
         "resetBtn": "Reset Filters",
+        # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
+        "subscribeBtn": "🔔 Subscribe to deadline alerts for this filter",
+        "manageLink": "Manage my subscription",
+        "subModalTitle": "Deadline alert subscription",
+        "subModalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.",
+        "subModalDescExisting": "Edit the filters or notification settings for your current subscription.",
+        "subLblMode": "Match scope",
+        "subModeFilters": "Programs matching these filters",
+        "subModeSchools": "Only specific schools",
+        "subLblSchools": "Schools",
+        "subLblEvents": "Notify me about",
+        "subEvT30": "30 days before a deadline",
+        "subEvT7": "7 days before a deadline",
+        "subEvT1": "1 day before a deadline",
+        "subEvNew": "New programs added",
+        "subEvChanged": "Deadline changes",
+        "subSave": "Save subscription",
+        "subSaving": "Saving…",
+        "subSaved": "Subscription saved.",
+        "subClose": "Close",
+        "subPause": "Pause alerts",
+        "subResume": "Resume alerts",
+        "subUnsub": "Cancel subscription",
+        "subUnsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.",
+        "subPickSchool": "Please select at least one school.",
+        "subError": "Something went wrong. Please try again.",
+        "subLoginFailed": "Google sign-in did not complete. Please try again.",
+        "subSignedInAs": "Signed in as ",
+        "subStatusPrefix": "Status: ",
+        "subStatusActive": "Active",
+        "subStatusPaused": "Paused",
+        "subStatusUnsub": "Cancelled",
+        "subManageTitle": "Manage Deadline Alerts",
+        "subManageDesc": "View or change your deadline alert subscription, or cancel it. Sign in with Google to continue.",
+        "subNotLoggedIn": "You are not signed in.",
+        "subLoginBtn": "Sign in with Google",
+        "subLogoutBtn": "Sign out",
+        "subLoading": "Loading…",
+        "subNoSub": "You don't have an active subscription yet. Choose your filters below and save to start receiving alerts.",
+        "subNote": "Alerts are sent from Japan MBA DB (notify@mba.vestential.com). You can unsubscribe anytime from any alert email or from this page.",
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
@@ -209,6 +257,46 @@ I18N_UI: dict[str, dict[str, Any]] = {
             ("hspDesc", "學歷加分：由高到低"),
         ],
         "resetBtn": "重設篩選",
+        # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
+        "subscribeBtn": "🔔 訂閱此篩選的截止提醒",
+        "manageLink": "管理我的訂閱",
+        "subModalTitle": "截止提醒訂閱",
+        "subModalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。",
+        "subModalDescExisting": "修改目前訂閱的篩選條件或通知設定。",
+        "subLblMode": "比對範圍",
+        "subModeFilters": "符合以下篩選條件的課程",
+        "subModeSchools": "僅指定學校",
+        "subLblSchools": "學校",
+        "subLblEvents": "提醒項目",
+        "subEvT30": "截止前 30 天",
+        "subEvT7": "截止前 7 天",
+        "subEvT1": "截止前 1 天",
+        "subEvNew": "新課程上架",
+        "subEvChanged": "截止日異動",
+        "subSave": "儲存訂閱",
+        "subSaving": "儲存中…",
+        "subSaved": "訂閱已儲存。",
+        "subClose": "關閉",
+        "subPause": "暫停提醒",
+        "subResume": "恢復提醒",
+        "subUnsub": "取消訂閱",
+        "subUnsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。",
+        "subPickSchool": "請至少選擇一所學校。",
+        "subError": "發生錯誤，請再試一次。",
+        "subLoginFailed": "Google 登入未完成，請再試一次。",
+        "subSignedInAs": "登入帳號：",
+        "subStatusPrefix": "狀態：",
+        "subStatusActive": "啟用中",
+        "subStatusPaused": "已暫停",
+        "subStatusUnsub": "已取消",
+        "subManageTitle": "管理截止提醒",
+        "subManageDesc": "查看或修改你的截止提醒訂閱，或取消訂閱。請先使用 Google 登入。",
+        "subNotLoggedIn": "尚未登入。",
+        "subLoginBtn": "使用 Google 登入",
+        "subLogoutBtn": "登出",
+        "subLoading": "載入中…",
+        "subNoSub": "你目前沒有啟用的訂閱。請在下方選擇篩選條件並儲存，即可開始收到提醒。",
+        "subNote": "提醒信由 Japan MBA DB（notify@mba.vestential.com）寄出。你可以隨時從提醒信或本頁取消訂閱。",
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
@@ -386,6 +474,601 @@ def render_options(opts: list[tuple[str, str]]) -> str:
     return "\n".join(f'        <option value="{html.escape(v)}">{html.escape(t)}</option>' for v, t in opts)
 
 
+# ---------------------------------------------------------------------------
+# Issue #19 Phase 4：訂閱前端（首頁 Modal + /manage/ 管理頁共用）
+#
+# 設計要點（對照規格 §四、§五、§七）：
+# - 篩選維度與值與站上現有篩選器完全一致：lang（all/日語/全英語）、
+#   applicantTrack（all/working/general）、exam（all/no/yes）、coe
+#   （all/confirmed/check）、designated（all/yes/no），另加 mode / schoolIds
+#   （mode=schools 時僅比對勾選學校，上限 30 校由 Worker 端 enforced）。
+# - 未登入：當下篩選條件暫存於 sessionStorage（PENDING_SUB_KEY），再導向
+#   Worker Google OAuth start（returnTo 僅允許相對路徑）；登入回來後自動
+#   彈出確認 Modal。已登入：直接開編輯 Modal。
+# - 讀寫訂閱一律呼叫 Worker API（GET/PUT /api/subscriptions/me，帶
+#   credentials: "include"）；登出呼叫 POST /api/auth/logout。
+# - 全站產出 HTML 嚴禁 localStorage / Date.now()：以下 JS 只用 sessionStorage，
+#   且不取用目前時間（截止天數由後端 JST 計算，前端不算）。
+# ---------------------------------------------------------------------------
+
+SUBSCRIPTION_JS = r"""
+(function () {
+  "use strict";
+  var API_BASE = "__API_BASE__";
+  var PAGE_LANG = "__LANG__";
+  var STR = __STRINGS__;
+  var PENDING_KEY = "__PENDING_KEY__";
+
+  function $(id) { return document.getElementById(id); }
+
+  function authStartUrl(returnTo) {
+    return API_BASE + "/api/auth/google/start?returnTo=" + encodeURIComponent(returnTo);
+  }
+
+  function defaultFilters() {
+    return {
+      mode: "filters", schoolIds: [],
+      lang: "all", applicantTrack: "all", exam: "all", coe: "all", designated: "all",
+      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true }
+    };
+  }
+
+  // 首頁當下篩選列的條件（select id 與 assets/js/main.js 一致）。
+  function homeFilters() {
+    function v(id) { var el = $(id); return el ? el.value : "all"; }
+    var f = defaultFilters();
+    f.lang = v("lang");
+    f.applicantTrack = v("track");
+    f.exam = v("exam");
+    f.coe = v("coe");
+    f.designated = v("designated");
+    return f;
+  }
+
+  function collectFormFilters() {
+    var mode = "filters";
+    var radios = document.querySelectorAll('input[name="sub-mode"]');
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { mode = radios[i].value; } }
+    var schoolIds = [];
+    var boxes = document.querySelectorAll('input[name="sub-school"]:checked');
+    for (var j = 0; j < boxes.length; j++) { schoolIds.push(boxes[j].value); }
+    function fv(id, dflt) { var el = $(id); return el ? el.value : dflt; }
+    function cv(id) { var el = $(id); return el ? el.checked : true; }
+    return {
+      mode: mode, schoolIds: schoolIds,
+      lang: fv("sub-lang", "all"), applicantTrack: fv("sub-track", "all"),
+      exam: fv("sub-exam", "all"), coe: fv("sub-coe", "all"), designated: fv("sub-designated", "all"),
+      notifyEvents: {
+        deadlineT30: cv("sub-ev-t30"), deadlineT7: cv("sub-ev-t7"), deadlineT1: cv("sub-ev-t1"),
+        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed")
+      }
+    };
+  }
+
+  function toggleSchoolList() {
+    var wrap = $("sub-school-wrap");
+    if (!wrap) return;
+    var r = $("sub-mode-schools");
+    wrap.style.display = (r && r.checked) ? "" : "none";
+  }
+
+  function applyFiltersToForm(f) {
+    if (!f) return;
+    function sv(id, val) { var el = $(id); if (el && val !== undefined && val !== null) { el.value = val; } }
+    sv("sub-lang", f.lang);
+    sv("sub-track", f.applicantTrack);
+    sv("sub-exam", f.exam);
+    sv("sub-coe", f.coe);
+    sv("sub-designated", f.designated);
+    var mode = (f.mode === "schools") ? "schools" : "filters";
+    var r = $("sub-mode-" + mode);
+    if (r) { r.checked = true; }
+    toggleSchoolList();
+    var ids = {};
+    (f.schoolIds || []).forEach(function (id) { ids[id] = true; });
+    var boxes = document.querySelectorAll('input[name="sub-school"]');
+    for (var i = 0; i < boxes.length; i++) { boxes[i].checked = !!ids[boxes[i].value]; }
+    var ev = f.notifyEvents || {};
+    function sc(id, val) { var el = $(id); if (el) { el.checked = val !== false; } }
+    sc("sub-ev-t30", ev.deadlineT30);
+    sc("sub-ev-t7", ev.deadlineT7);
+    sc("sub-ev-t1", ev.deadlineT1);
+    sc("sub-ev-new", ev.newSchool);
+    sc("sub-ev-changed", ev.deadlineChanged);
+  }
+
+  function setMsg(text, isError) {
+    ["sub-msg", "sub-btn-msg"].forEach(function (id) {
+      var m = $(id);
+      if (!m) return;
+      m.textContent = text || "";
+      m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+    });
+  }
+
+  function statusLabel(status) {
+    if (status === "paused") return STR.statusPaused;
+    if (status === "unsubscribed") return STR.statusUnsub;
+    return STR.statusActive;
+  }
+
+  // Worker 可能回傳 filters（已解析物件）或 filters_json（字串），兩者都接受。
+  function subFilters(sub) {
+    if (!sub) return null;
+    var f = sub.filters || sub.filters_json || null;
+    if (typeof f === "string") {
+      try { f = JSON.parse(f); } catch (e) { return null; }
+    }
+    return f;
+  }
+
+  function apiMe() {
+    return fetch(API_BASE + "/api/subscriptions/me", { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 401) { return { loggedIn: false }; }
+        if (!res.ok) { throw new Error("me:" + res.status); }
+        return res.json().then(function (data) { return { loggedIn: true, data: data }; });
+      });
+  }
+
+  function apiSave(filters, status) {
+    return fetch(API_BASE + "/api/subscriptions/me", {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale: PAGE_LANG, status: status, filters: filters })
+    }).then(function (res) {
+      if (!res.ok) { throw new Error("save:" + res.status); }
+      return res.json();
+    });
+  }
+
+  var currentSub = null;
+  var currentUser = null;
+
+  function refreshStateUI() {
+    var account = $("sub-account");
+    if (account) {
+      if (currentUser && currentUser.email) {
+        account.textContent = STR.signedInAs + currentUser.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var statusLine = $("sub-status-line");
+    if (statusLine) {
+      if (currentSub) {
+        statusLine.textContent = STR.statusPrefix + statusLabel(currentSub.status);
+        statusLine.hidden = false;
+      } else { statusLine.hidden = true; }
+    }
+    var pauseBtn = $("sub-pause-btn");
+    var resumeBtn = $("sub-resume-btn");
+    var unsubBtn = $("sub-unsub-btn");
+    if (pauseBtn) { pauseBtn.hidden = !(currentSub && currentSub.status === "active"); }
+    if (resumeBtn) { resumeBtn.hidden = !(currentSub && currentSub.status === "paused"); }
+    if (unsubBtn) { unsubBtn.hidden = !(currentSub && currentSub.status !== "unsubscribed"); }
+    var desc = $("sub-desc");
+    if (desc) { desc.textContent = currentSub ? STR.modalDescExisting : STR.modalDesc; }
+    var noSub = $("sub-no-sub");
+    if (noSub) { noSub.hidden = !!currentSub; }
+  }
+
+  function openModal(prefill) {
+    var modal = $("sub-modal");
+    if (!modal) return;
+    if (prefill) { applyFiltersToForm(prefill); }
+    else {
+      var f = subFilters(currentSub);
+      if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(homeFilters()); }
+    }
+    refreshStateUI();
+    setMsg("");
+    modal.hidden = false;
+  }
+
+  function closeModal() {
+    var modal = $("sub-modal");
+    if (modal) { modal.hidden = true; }
+  }
+
+  function afterSave(result) {
+    if (result && result.subscription) {
+      currentSub = result.subscription;
+      return Promise.resolve();
+    }
+    return apiMe().then(function (me) {
+      if (me.loggedIn && me.data) {
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+      }
+    });
+  }
+
+  function saveCurrent(status) {
+    var filters = collectFormFilters();
+    if (filters.mode === "schools" && filters.schoolIds.length === 0) {
+      setMsg(STR.pickSchool, true);
+      return;
+    }
+    setMsg(STR.saving);
+    apiSave(filters, status || (currentSub ? currentSub.status : "active"))
+      .then(afterSave)
+      .then(function () { refreshStateUI(); setMsg(STR.saved); })
+      .catch(function () { setMsg(STR.error, true); });
+  }
+
+  // 取出登入前暫存的篩選條件（用後即刪；解析失敗視為無暫存）。
+  function takePending() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
+    if (!raw) return null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try {
+      var p = JSON.parse(raw);
+      return (p && p.filters) ? p.filters : null;
+    } catch (e) { return null; }
+  }
+
+  // --- 首頁：訂閱按鈕 ---
+  var subBtn = $("subscribe-btn");
+  if (subBtn) {
+    subBtn.addEventListener("click", function () {
+      setMsg("");
+      apiMe().then(function (me) {
+        if (!me.loggedIn) {
+          try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ filters: homeFilters(), locale: PAGE_LANG })); } catch (e) {}
+          window.location.href = authStartUrl(window.location.pathname || "/");
+          return;
+        }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(homeFilters());
+      }).catch(function () { setMsg(STR.error, true); });
+    });
+  }
+
+  // --- 首頁：Google 登入回來後，自動彈出確認 Modal ---
+  var modalEl = $("sub-modal");
+  if (modalEl) {
+    var pending = takePending();
+    if (pending) {
+      apiMe().then(function (me) {
+        if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(pending);
+      }).catch(function () { setMsg(STR.error, true); });
+    }
+  }
+
+  // --- /manage/：載入登入狀態與訂閱 ---
+  var manageWrap = $("sub-manage-wrap");
+  if (manageWrap) {
+    // 信件一鍵退訂：Worker GET /api/subscriptions/unsubscribe 會導向
+    // /manage/?unsubscribe=confirm&token=...；GET 本身不退訂（防郵件掃描器預載），
+    // 由本頁確認後以 POST 完成退訂。
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get("unsubscribe") !== "confirm") { return; }
+      var token = q.get("token") || "";
+      if (!token) { setMsg(STR.error, true); return; }
+      if (!window.confirm(STR.unsubConfirm)) { return; }
+      fetch(API_BASE + "/api/subscriptions/unsubscribe?token=" + encodeURIComponent(token), { method: "POST" })
+        .then(function (res) { if (!res.ok) { throw new Error("unsubscribe:" + res.status); } setMsg(STR.saved); })
+        .catch(function () { setMsg(STR.error, true); });
+    })();
+    var loadingEl = $("sub-loading");
+    var loginBox = $("sub-login-box");
+    apiMe().then(function (me) {
+      if (loadingEl) { loadingEl.hidden = true; }
+      if (!me.loggedIn) {
+        if (loginBox) { loginBox.hidden = false; }
+        return;
+      }
+      currentUser = me.data.user || null;
+      currentSub = me.data.subscription || null;
+      var pendingFilters = takePending();
+      if (pendingFilters) { applyFiltersToForm(pendingFilters); }
+      else {
+        var f = subFilters(currentSub);
+        if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(defaultFilters()); }
+      }
+      refreshStateUI();
+      manageWrap.hidden = false;
+    }).catch(function () {
+      if (loadingEl) { loadingEl.hidden = true; }
+      setMsg(STR.error, true);
+    });
+  }
+
+  // --- 共用按鈕綁定（元素不存在的頁面自動跳過） ---
+  var saveBtn = $("sub-save-btn");
+  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub ? currentSub.status : "active"); }); }
+  var pauseBtn = $("sub-pause-btn");
+  if (pauseBtn) { pauseBtn.addEventListener("click", function () { saveCurrent("paused"); }); }
+  var resumeBtn = $("sub-resume-btn");
+  if (resumeBtn) { resumeBtn.addEventListener("click", function () { saveCurrent("active"); }); }
+  var unsubBtn = $("sub-unsub-btn");
+  if (unsubBtn) {
+    unsubBtn.addEventListener("click", function () {
+      if (!window.confirm(STR.unsubConfirm)) return;
+      saveCurrent("unsubscribed");
+    });
+  }
+  var closeBtn = $("sub-close-btn");
+  if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  if (modalEl) {
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) { closeModal(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); } });
+  }
+  var form = $("sub-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      saveCurrent(currentSub ? currentSub.status : "active");
+    });
+  }
+  var modeRadios = document.querySelectorAll('input[name="sub-mode"]');
+  for (var k = 0; k < modeRadios.length; k++) {
+    modeRadios[k].addEventListener("change", toggleSchoolList);
+  }
+  var loginBtn = $("sub-login-btn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var logoutBtn = $("sub-logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      fetch(API_BASE + "/api/auth/logout", { method: "POST", credentials: "include" })
+        .then(function () { window.location.reload(); })
+        .catch(function () { setMsg(STR.error, true); });
+    });
+  }
+})();
+"""
+
+
+def subscription_styles() -> str:
+    return """<style>
+.sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
+.sub-btn:hover{background:#0d5c56}
+.sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
+.sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.sub-modal[hidden]{display:none}
+.sub-modal-card{background:#fff;border-radius:12px;max-width:660px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(15,23,42,.25)}
+.sub-modal-card h2{margin:0 0 8px;font-size:1.25rem}
+.sub-desc,.sub-note{color:#475569;font-size:.9rem}
+.sub-account{font-size:.9rem;color:#0f766e;font-weight:600}
+.sub-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sub-form-grid .control-group{display:flex;flex-direction:column;gap:4px}
+.sub-form-grid label{font-weight:600;font-size:.9rem}
+.sub-form-grid select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem}
+.sub-mode-row{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px;font-size:.95rem}
+.sub-mode-row legend{font-weight:600;font-size:.9rem;margin-bottom:4px}
+.sub-school-list{max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 12px;font-size:.9rem}
+.sub-events{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px;font-size:.95rem}
+.sub-events-title{font-weight:600;font-size:.9rem}
+.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sub-actions button{padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:.95rem}
+.sub-actions .btn-sub-primary{background:#0f766e;color:#fff;border-color:#0f766e}
+.sub-actions .btn-sub-danger{color:#b91c1c;border-color:#fecaca}
+.sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
+.sub-msg-error{color:#b91c1c}
+.sub-manage-box{max-width:760px;margin:0 auto}
+@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}}
+</style>"""
+
+
+def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list[dict[str, Any]]) -> str:
+    def opts(key: str) -> str:
+        return "\n".join(
+            f'          <option value="{html.escape(v)}">{html.escape(t)}</option>' for v, t in ui[key]
+        )
+
+    school_boxes = "\n".join(
+        f'        <label><input type="checkbox" name="sub-school" value="{html.escape(str(s.get("id") or ""))}" /> {html.escape(get_field(s, "name", lang, ui["unknown"]))}</label>'
+        for s in schools
+    )
+    return f"""<div class="sub-form-grid">
+      <div class="control-group">
+        <label for="sub-lang">{html.escape(ui['lblLang'])}</label>
+        <select id="sub-lang">
+{opts('langOpts')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-track">{html.escape(ui['lblTrack'])}</label>
+        <select id="sub-track">
+{opts('trackOpts')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-exam">{html.escape(ui['lblExam'])}</label>
+        <select id="sub-exam">
+{opts('examOpts')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-coe">{html.escape(ui['lblCoe'])}</label>
+        <select id="sub-coe">
+{opts('coeOpts')}
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-designated">{html.escape(ui['lblDesig'])}</label>
+        <select id="sub-designated">
+{opts('desigOpts')}
+        </select>
+      </div>
+    </div>
+    <fieldset class="sub-mode-row">
+      <legend>{html.escape(ui['subLblMode'])}</legend>
+      <label><input type="radio" name="sub-mode" id="sub-mode-filters" value="filters" checked /> {html.escape(ui['subModeFilters'])}</label>
+      <label><input type="radio" name="sub-mode" id="sub-mode-schools" value="schools" /> {html.escape(ui['subModeSchools'])}</label>
+    </fieldset>
+    <div id="sub-school-wrap" style="display:none;">
+      <p class="sub-desc">{html.escape(ui['subLblSchools'])}</p>
+      <div class="sub-school-list">
+{school_boxes}
+      </div>
+    </div>
+    <div class="sub-events">
+      <span class="sub-events-title">{html.escape(ui['subLblEvents'])}</span>
+      <label><input type="checkbox" id="sub-ev-t30" checked /> {html.escape(ui['subEvT30'])}</label>
+      <label><input type="checkbox" id="sub-ev-t7" checked /> {html.escape(ui['subEvT7'])}</label>
+      <label><input type="checkbox" id="sub-ev-t1" checked /> {html.escape(ui['subEvT1'])}</label>
+      <label><input type="checkbox" id="sub-ev-new" checked /> {html.escape(ui['subEvNew'])}</label>
+      <label><input type="checkbox" id="sub-ev-changed" checked /> {html.escape(ui['subEvChanged'])}</label>
+    </div>"""
+
+
+def render_subscription_script(lang: str, ui: dict[str, Any]) -> str:
+    strings = {
+        "saving": ui["subSaving"],
+        "saved": ui["subSaved"],
+        "error": ui["subError"],
+        "loginFailed": ui["subLoginFailed"],
+        "unsubConfirm": ui["subUnsubConfirm"],
+        "signedInAs": ui["subSignedInAs"],
+        "statusPrefix": ui["subStatusPrefix"],
+        "statusActive": ui["subStatusActive"],
+        "statusPaused": ui["subStatusPaused"],
+        "statusUnsub": ui["subStatusUnsub"],
+        "modalDesc": ui["subModalDesc"],
+        "modalDescExisting": ui["subModalDescExisting"],
+        "pickSchool": ui["subPickSchool"],
+    }
+    js = (
+        SUBSCRIPTION_JS.replace("__API_BASE__", API_BASE)
+        .replace("__LANG__", lang)
+        .replace("__PENDING_KEY__", PENDING_SUB_KEY)
+        .replace("__STRINGS__", json.dumps(strings, ensure_ascii=False))
+    )
+    return "<script>\n" + js + "\n</script>"
+
+
+def render_subscription_modal(lang: str, ui: dict[str, Any], schools: list[dict[str, Any]]) -> str:
+    manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    fields = render_subscription_form_fields(lang, ui, schools)
+    return f"""<div id="sub-modal" class="sub-modal" hidden>
+  <div class="sub-modal-card" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+    <h2 id="sub-modal-title">{html.escape(ui['subModalTitle'])}</h2>
+    <p id="sub-account" class="sub-account" hidden></p>
+    <p id="sub-desc" class="sub-desc">{html.escape(ui['subModalDesc'])}</p>
+    <form id="sub-form">
+{fields}
+    </form>
+    <div id="sub-msg" class="sub-msg" role="status" aria-live="polite"></div>
+    <div class="sub-actions">
+      <button type="button" class="btn-sub-primary" id="sub-save-btn">{html.escape(ui['subSave'])}</button>
+      <button type="button" id="sub-pause-btn" hidden>{html.escape(ui['subPause'])}</button>
+      <button type="button" id="sub-resume-btn" hidden>{html.escape(ui['subResume'])}</button>
+      <button type="button" class="btn-sub-danger" id="sub-unsub-btn" hidden>{html.escape(ui['subUnsub'])}</button>
+      <button type="button" id="sub-close-btn">{html.escape(ui['subClose'])}</button>
+    </div>
+    <p class="sub-note">{html.escape(ui['subNote'])} <a href="{manage_href}">{html.escape(ui['manageLink'])}</a></p>
+  </div>
+</div>"""
+
+
+def render_manage_page(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    updated: str,
+) -> str:
+    """Issue #19 Phase 4：雙語訂閱管理頁。noindex、且不列入 sitemap.xml。"""
+    ui = I18N_UI[lang]
+    schools = schools_doc.get("schools", [])
+    manage_path = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    en_path = "/manage/"
+    zh_path = "/zh-tw/manage/"
+    en_active = " active" if lang == "en" else ""
+    zh_active = " active" if lang == "zh-Hant" else ""
+    fields = render_subscription_form_fields(lang, ui, schools)
+    return f"""<!DOCTYPE html>
+<html lang="{ui['htmlLang']}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{html.escape(ui['subManageTitle'])} | Japan MBA DB</title>
+<meta name="description" content="{html.escape(ui['subManageDesc'])}" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="{BASE_URL}{manage_path}" />
+<link rel="alternate" hreflang="en" href="{BASE_URL}{en_path}" />
+<link rel="alternate" hreflang="zh-TW" href="{BASE_URL}{zh_path}" />
+<link rel="alternate" hreflang="x-default" href="{BASE_URL}{en_path}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{html.escape(ui['subManageTitle'])} | Japan MBA DB" />
+<meta property="og:description" content="{html.escape(ui['subManageDesc'])}" />
+<meta property="og:url" content="{BASE_URL}{manage_path}" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
+{subscription_styles()}
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>{html.escape(ui['subManageTitle'])}</h1>
+        <p>{html.escape(ui['subManageDesc'])}</p>
+        <div class="header-meta">
+          <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
+        </div>
+{render_top_nav(lang, "manage")}
+      </div>
+      <nav class="lang-switch" aria-label="Language Switcher">
+        <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
+        <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sub-manage-box">
+    <p id="sub-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
+    <div id="sub-login-box" hidden>
+      <p>{html.escape(ui['subNotLoggedIn'])}</p>
+      <button type="button" class="sub-btn" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
+    </div>
+    <div id="sub-manage-wrap" hidden>
+      <p id="sub-account" class="sub-account" hidden></p>
+      <p id="sub-status-line" class="sub-account" hidden></p>
+      <p id="sub-no-sub" class="sub-desc" hidden>{html.escape(ui['subNoSub'])}</p>
+      <p id="sub-desc" class="sub-desc">{html.escape(ui['subManageDesc'])}</p>
+      <form id="sub-form">
+{fields}
+      </form>
+      <div id="sub-msg" class="sub-msg" role="status" aria-live="polite"></div>
+      <div class="sub-actions">
+        <button type="button" class="btn-sub-primary" id="sub-save-btn">{html.escape(ui['subSave'])}</button>
+        <button type="button" id="sub-pause-btn" hidden>{html.escape(ui['subPause'])}</button>
+        <button type="button" id="sub-resume-btn" hidden>{html.escape(ui['subResume'])}</button>
+        <button type="button" class="btn-sub-danger" id="sub-unsub-btn" hidden>{html.escape(ui['subUnsub'])}</button>
+        <button type="button" id="sub-logout-btn">{html.escape(ui['subLogoutBtn'])}</button>
+      </div>
+      <p class="sub-note">{html.escape(ui['subNote'])}</p>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    {ui['footerHtml'](updated)}
+  </footer>
+</div>
+{render_subscription_script(lang, ui)}
+</body>
+</html>
+"""
+
+
 def render_page(
     lang: str,
     schools_doc: dict[str, Any],
@@ -438,6 +1121,7 @@ def render_page(
 
     en_active = " active" if lang == "en" else ""
     zh_active = " active" if lang == "zh-Hant" else ""
+    manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
 
     return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}" data-schools-hash="{schools_hash}">
@@ -465,6 +1149,7 @@ def render_page(
   gtag('config', 'G-4CQC6TWRVX');
 </script>
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
+{subscription_styles()}
 </head>
 <body>
 <div class="container">
@@ -561,6 +1246,11 @@ def render_page(
     <div class="control-group">
       <button type="button" class="btn-reset" id="resetBtn">{html.escape(ui['resetBtn'])}</button>
     </div>
+    <div class="control-group">
+      <button type="button" class="sub-btn" id="subscribe-btn">{html.escape(ui['subscribeBtn'])}</button>
+      <a class="sub-manage-link" href="{manage_href}">{html.escape(ui['manageLink'])}</a>
+      <span id="sub-btn-msg" class="sub-msg" role="status"></span>
+    </div>
   </div>
 
   <div class="result-bar">
@@ -598,6 +1288,8 @@ def render_page(
   </footer>
 </div>
 <script src="/assets/js/main.js?v={assets_hash}" defer></script>
+{render_subscription_modal(lang, ui, schools)}
+{render_subscription_script(lang, ui)}
 </body>
 </html>
 """
@@ -678,6 +1370,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page("zh-Hant", schools_doc, assets_hash, zh_disc, hsp_js_hash)),
     ]
     for out_path, content in pages_to_write:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
+
+    # Issue #19 Phase 4：雙語訂閱管理頁（noindex、不列入 sitemap.xml）
+    manage_pages = [
+        (ROOT / "manage" / "index.html", render_manage_page("en", schools_doc, assets_hash, updated_str)),
+        (ROOT / "zh-tw" / "manage" / "index.html", render_manage_page("zh-Hant", schools_doc, assets_hash, updated_str)),
+    ]
+    for out_path, content in manage_pages:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content, encoding="utf-8")
 
