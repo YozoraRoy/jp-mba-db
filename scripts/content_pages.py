@@ -16,6 +16,7 @@ def render_top_nav(lang: str, active: str) -> str:
     if lang == "en":
         links = [
             ("home", "/", "Program Database"),
+            ("prep", "/prep/", "Prep"),
             ("coe", "/guides/japan-mba-student-visa-coe/", "COE Visa Guide"),
             ("exam", "/guides/japan-mba-no-written-exam/", "No Written Exam Guide"),
             ("hsp", "/tools/hsp-calculator/", "HSP Points Calculator"),
@@ -24,6 +25,7 @@ def render_top_nav(lang: str, active: str) -> str:
     else:
         links = [
             ("home", "/zh-tw/", "選校資料庫"),
+            ("prep", "/zh-tw/prep/", "準備工作台"),
             ("coe", "/zh-tw/guides/japan-mba-student-visa-coe/", "COE 留學簽證指南"),
             ("exam", "/zh-tw/guides/japan-mba-no-written-exam/", "免現場筆試比較"),
             ("hsp", "/zh-tw/tools/hsp-calculator/", "HSP 積分試算"),
