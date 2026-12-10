@@ -93,6 +93,61 @@ function makeIdToken({ privateKey, kid, payload }) {
   return `${header}.${body}.${sigB64}`;
 }
 
+test('Google JWKS 輪換：快取找不到 kid 時強制重抓一次再試，命中則只抓一次', async () => {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const jwk = publicKey.export({ format: 'jwk' });
+  jwk.kid = 'google-key-new';
+  jwk.alg = 'RS256';
+  jwk.use = 'sig';
+  const base = {
+    iss: 'https://accounts.google.com',
+    aud: 'google-client-id-123',
+    sub: 'google-sub-999',
+    email: 'user@example.com',
+    email_verified: true,
+    name: 'Test User',
+    iat: Math.floor(NOW / 1000),
+    exp: Math.floor(NOW / 1000) + 3600,
+  };
+  const token = makeIdToken({ privateKey, kid: 'google-key-new', payload: base });
+
+  // 第 1 次回舊 key（無新 kid）→ 觸發強制重抓；第 2 次回新 key → 驗證通過。
+  let calls = 0;
+  const rotatingFetchJwks = async (force) => {
+    calls++;
+    if (calls === 1) {
+      assert.equal(force, undefined); // 第 1 次為一般呼叫，不帶 force
+      return { keys: [{ ...jwk, kid: 'google-key-old' }] };
+    }
+    assert.equal(force, true); // 第 2 次為強制重抓
+    return { keys: [jwk] };
+  };
+  const claims = await verifyGoogleIdToken(token, {
+    audience: 'google-client-id-123', fetchJwks: rotatingFetchJwks, nowMs: NOW,
+  });
+  assert.equal(claims.sub, 'google-sub-999');
+  assert.equal(calls, 2);
+
+  // kid 本來就在第 1 次回應內：只抓一次，不重抓。
+  let singleCalls = 0;
+  const stableFetchJwks = async () => { singleCalls++; return { keys: [jwk] }; };
+  await verifyGoogleIdToken(token, {
+    audience: 'google-client-id-123', fetchJwks: stableFetchJwks, nowMs: NOW,
+  });
+  assert.equal(singleCalls, 1);
+
+  // 重抓後仍找不到 kid：仍報 unknown_kid（共抓 2 次）。
+  let missCalls = 0;
+  const missFetchJwks = async () => { missCalls++; return { keys: [{ ...jwk, kid: 'google-key-old' }] }; };
+  await assert.rejects(
+    verifyGoogleIdToken(token, {
+      audience: 'google-client-id-123', fetchJwks: missFetchJwks, nowMs: NOW,
+    }),
+    /unknown_kid/,
+  );
+  assert.equal(missCalls, 2);
+});
+
 test('Google id_token：JWKS 簽章驗證通過，且核對 iss / aud / exp / email_verified', async () => {
   const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const jwk = publicKey.export({ format: 'jwk' });
