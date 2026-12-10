@@ -33,7 +33,7 @@
 .header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .header-manage-link{font-size:.85rem;color:#93c5fd}
 .header-manage-link:hover{color:#fff}
-.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden]{display:none}
+.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden],.hero-cta-sub[hidden],#home-register[hidden]{display:none}
 @media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
 .sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
 .sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
@@ -58,7 +58,24 @@
 .sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
 .sub-msg-error{color:#b91c1c}
 .sub-manage-box{max-width:760px;margin:0 auto}
-@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hero-cta-main{font-weight:700;text-decoration:none}
+.hero-cta-sub{background:#fff;color:#0f766e;border:1px solid #0f766e;text-decoration:none}
+.hero-cta-sub:hover{background:#f0fdfa}
+.trust-bar{margin:14px 0 10px;padding:10px 14px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:8px;color:#134e4a;font-size:.92rem;text-align:center}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.feature-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
+.feature-cell:hover{border-color:#0f766e}
+.feature-title{font-weight:700;color:#0f766e;font-size:.95rem}
+.feature-sub{font-size:.85rem;color:#475569}
+.hsp-details{margin:0 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
+.hsp-details summary{cursor:pointer;font-weight:700;color:#0f766e}
+.hsp-details .hsp-box{margin-top:10px}
+.home-register{margin:18px 0;padding:20px;border:1px solid #ccfbf1;border-radius:12px;background:#f0fdfa;text-align:center}
+.home-register h2{margin:0 0 8px;font-size:1.2rem}
+.home-register p{margin:0 0 12px;color:#475569}
+.home-register-note{font-size:.85rem;color:#64748b;margin:12px 0 0}
+@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -66,11 +83,16 @@
   <header>
     <div class="header-top">
       <div class="header-title-wrap">
-        <h1>日本留學 MBA / MOT 選校資料庫（僅收錄可申請學生簽證 COE 課程）</h1>
-        <p>本資料庫以「能否合法申請日本留學在留資格（COE）」為唯一收錄紅線，嚴格排除純線上通信制與明確不核發學生簽證之在職課程，定期追蹤各校官方招生簡章，提供最新招生時程、筆試門檻、學費與高度人才（HSP）學歷加分檢核。</p>
+        <h1>日本留學 MBA／MOT 申請準備平台（僅收錄可辦 COE 課程）</h1>
+        <p>從 29 所官方簡章選校、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。</p>
         <div class="header-meta">
           <span>最後更新日期：2026-12-07</span>
           <span>追蹤範圍：2027 年度入學（動態更新）</span>
+        </div>
+        <div class="hero-cta">
+          <a class="sub-btn hero-cta-main" href="#filters">開始篩選學校 ↓</a>
+          <button type="button" class="sub-btn hero-cta-sub" id="hero-signin-btn">免費 Google 登入</button>
+          <a class="sub-btn hero-cta-sub" id="hero-manage-cta" href="/zh-tw/manage/" hidden>我的訂閱</a>
         </div>
       <nav class="top-nav" aria-label="Primary Navigation">
         <a href="/zh-tw/" class="active">選校資料庫</a>
@@ -94,32 +116,33 @@
     </div>
   </header>
 
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">收錄具 COE 資格／潛力課程</div>
-      <div class="kpi-value">29</div>
-      <div class="kpi-sub">涵蓋日語及全英語實體課程</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">尚可申請且免現場筆試</div>
-      <div class="kpi-value">15</div>
-      <div class="kpi-sub">資料基準日：2026-12-07</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">法務大臣指定校（+10 分）</div>
-      <div class="kpi-value">26</div>
-      <div class="kpi-sub">可與日本大學院修了 (+10) 合法疊加</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">HSP 學歷加分上限（非總分）</div>
-      <div class="kpi-value">45 分</div>
-      <div class="kpi-sub">專門職 25 + 日本學歷 10 + 指定校 10</div>
-    </div>
+  <div class="trust-bar">29 所 COE 課程 · 15 所免筆試 · 26 所指定校 · HSP 最高 45 分</div>
+
+  <div class="feature-strip">
+    <a class="feature-cell" href="#filters">
+      <span class="feature-title">選校比較</span>
+      <span class="feature-sub">29 所已驗證課程</span>
+    </a>
+    <button type="button" class="feature-cell" id="feature-subscribe">
+      <span class="feature-title">截止提醒訂閱</span>
+      <span class="feature-sub">截止前 30／7／1 天寄信提醒</span>
+    </button>
+    <a class="feature-cell" href="/zh-tw/tools/hsp-calculator/">
+      <span class="feature-title">HSP 積分試算</span>
+      <span class="feature-sub">試算你的學歷加分</span>
+    </a>
+    <a class="feature-cell" href="/zh-tw/guides/japan-mba-student-visa-coe/">
+      <span class="feature-title">COE／免筆試指南</span>
+      <span class="feature-sub">簽證規則一次看懂</span>
+    </a>
   </div>
 
-  <div class="hsp-box"><strong>高度人才（1 號ロ）學歷加分與永住許可規則（含 2026/10/01 改定）：</strong>依入管廳 2026 年 4 月版 Q&amp;A，須由經營管理相關「專門職大學院」修了並取得專門職學位者方計 <strong>25 分</strong>（一般修士 <strong>20 分</strong>），可疊加「日本大學院修了（+10）」與「法務大臣指定校（+10）」，<strong>學歷單項上限為 45 分</strong>（請勿與 70／80 分之 HSP 總積分門檻混淆）。<div class="hsp-meta"><strong>永住許可指引改定（2026 年 10 月 1 日生效）：</strong>2026/03/31 前申請適用舊制；2026/04/01–2027/03/31 原則適用 2026/02/24 指引（收入要件適用 2026/10/01 改定指引）；2027/04/01 起申請全面適用 2026/10/01 新版指引。取得 MBA 或 HSP 80 分並不保證永住核准。官方來源：<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_index.html" target="_blank" rel="noopener noreferrer">高度人材ポイント制</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 Q&amp;A（2026/04）</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">積分計算表</a> · <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">2026/10 永住指引改定</a>。</div></div>
+  <details class="hsp-details">
+    <summary>HSP 學歷加分與永住規則說明</summary>
+    <div class="hsp-box"><strong>高度人才（1 號ロ）學歷加分與永住許可規則（含 2026/10/01 改定）：</strong>依入管廳 2026 年 4 月版 Q&amp;A，須由經營管理相關「專門職大學院」修了並取得專門職學位者方計 <strong>25 分</strong>（一般修士 <strong>20 分</strong>），可疊加「日本大學院修了（+10）」與「法務大臣指定校（+10）」，<strong>學歷單項上限為 45 分</strong>（請勿與 70／80 分之 HSP 總積分門檻混淆）。<div class="hsp-meta"><strong>永住許可指引改定（2026 年 10 月 1 日生效）：</strong>2026/03/31 前申請適用舊制；2026/04/01–2027/03/31 原則適用 2026/02/24 指引（收入要件適用 2026/10/01 改定指引）；2027/04/01 起申請全面適用 2026/10/01 新版指引。取得 MBA 或 HSP 80 分並不保證永住核准。官方來源：<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_index.html" target="_blank" rel="noopener noreferrer">高度人材ポイント制</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">官方 Q&amp;A（2026/04）</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">積分計算表</a> · <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">2026/10 永住指引改定</a>。</div></div>
+  </details>
 
-  <div class="controls">
+  <div class="controls" id="filters">
     <div class="control-group">
       <label for="search">關鍵字搜尋（校名／地區／課程）</label>
       <input type="text" id="search" placeholder="例如：東京、國立、MOT、1年..." />
@@ -681,6 +704,13 @@
     <div id="emptyState" class="empty-state" style="display:none;">沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。</div>
   </div>
 
+  <section class="home-register" id="home-register">
+    <h2>免費登入，訂閱跟著帳號走</h2>
+    <p>截止提醒寄到你的信箱，換手機、換電腦都能繼續管理訂閱。</p>
+    <button type="button" class="sub-btn" id="register-signin-btn">使用 Google 登入</button>
+    <p class="home-register-note">即將推出：申請材料清單與書類題目庫，敬請期待。</p>
+  </section>
+
   <div class="exclude-note">
     <h2>本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）</h2>
     <p><strong>SBI 大學院大學</strong>（純線上／通信制大學院，依法不核發日本留學簽證（COE））、<strong>BBT 大學院</strong>（純線上／通信制大學院，不核發日本留學簽證（COE））、<strong>縣立廣島大學 HBMS</strong>（在職夜間／週末專班，不核發留學簽證（COE））、<strong>名古屋商科大學 NUCB（日語週末班）</strong>（日語週末班不核發留學簽證（僅全英語全日制課程可辦 COE））、<strong>GLOBIS 經營大學院（日語部）</strong>（日語在職／Part-time 課程不核發留學簽證（僅全英語 1 年全日制可辦 COE））、<strong>早稻田大學 WBS（夜間主）</strong>（夜間主專班不支援海外申請留學簽證（COE））、<strong>青山學院大學 ABS（夜間制）</strong>（夜間制不核發留學簽證（僅日間全日制可辦 COE））</p>
@@ -962,6 +992,12 @@
     if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
     var homeManage = $("home-manage-link");
     if (homeManage) { homeManage.hidden = !loggedIn; }
+    var heroSignin = $("hero-signin-btn");
+    if (heroSignin) { heroSignin.hidden = loggedIn; }
+    var heroManage = $("hero-manage-cta");
+    if (heroManage) { heroManage.hidden = !loggedIn; }
+    var homeRegister = $("home-register");
+    if (homeRegister) { homeRegister.hidden = loggedIn; }
   }
 
   var currentSub = null;
@@ -1183,6 +1219,25 @@
   if (headerLoginBtn) {
     headerLoginBtn.addEventListener("click", function () {
       window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var heroSigninBtn = $("hero-signin-btn");
+  if (heroSigninBtn) {
+    heroSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var registerSigninBtn = $("register-signin-btn");
+  if (registerSigninBtn) {
+    registerSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var featureSubscribe = $("feature-subscribe");
+  if (featureSubscribe) {
+    featureSubscribe.addEventListener("click", function () {
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
     });
   }
   var logoutBtn = $("sub-logout-btn");
