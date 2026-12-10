@@ -15,6 +15,7 @@ import {
   defaultFilters,
   diffDays,
   eventLabel,
+  isSafeHttpUrl,
   isSafeReturnTo,
   logKey,
   matchesFilters,
@@ -323,6 +324,55 @@ test('Welcome 信含退訂標頭；eventLabel 雙語', () => {
   assert.ok(mail.headers['List-Unsubscribe'].includes('token=tok-x'));
   assert.equal(eventLabel('T1', 'zh-Hant'), '明天截止');
   assert.equal(eventLabel('NEW_SCHOOL', 'en'), 'New school listed');
+});
+
+test('Email 管理連結依 locale：zh-Hant 導向 /zh-tw/manage/，en 維持 /manage/（Digest 與 Welcome 皆同）', () => {
+  const events = [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }];
+  const s = school({ id: 's1' });
+  const zh = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' },
+    events, schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(zh.html, /https:\/\/mba\.vestential\.com\/zh-tw\/manage\//);
+  assert.match(zh.text, /https:\/\/mba\.vestential\.com\/zh-tw\/manage\//);
+  const zhWelcome = buildWelcomeEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' } });
+  assert.match(zhWelcome.html, /\/zh-tw\/manage\//);
+  const en = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok-abc' },
+    events, schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(en.html, /https:\/\/mba\.vestential\.com\/manage\//);
+  assert.doesNotMatch(en.html, /zh-tw\/manage/);
+});
+
+test('URL 協議白名單：javascript:/data: 等不安全 URL 不輸出為連結，文字版亦不輸出裸 URL', () => {
+  assert.equal(isSafeHttpUrl('https://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('http://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('HTTPS://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeHttpUrl('data:text/html,<script>'), false);
+  assert.equal(isSafeHttpUrl('ftp://example.ac.jp/a.pdf'), false);
+  assert.equal(isSafeHttpUrl('//example.ac.jp/a.pdf'), false);
+  assert.equal(isSafeHttpUrl(''), false);
+  assert.equal(isSafeHttpUrl(null), false);
+  assert.equal(isSafeHttpUrl(undefined), false);
+
+  const evil = school({
+    id: 's1', sourceUrl: 'javascript:alert(1)',
+    guidelinePdfUrls: ['https://example.ac.jp/guideline.pdf', 'data:text/html,x'],
+  });
+  const mail = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' },
+    events: [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }],
+    schoolsById: new Map([['s1', evil]]),
+  });
+  assert.doesNotMatch(mail.html, /javascript:/);
+  assert.doesNotMatch(mail.html, /data:text\/html/);
+  assert.doesNotMatch(mail.text, /javascript:/);
+  assert.doesNotMatch(mail.text, /data:text\/html/);
+  // 安全的 PDF 連結仍保留；不安全的 sourceUrl 只剩文字（無 href）。
+  assert.match(mail.html, /https:\/\/example\.ac\.jp\/guideline\.pdf/);
+  assert.match(mail.text, /https:\/\/example\.ac\.jp\/guideline\.pdf/);
 });
 
 // ---------------------------------------------------------------------------
