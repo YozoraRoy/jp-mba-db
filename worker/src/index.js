@@ -1,7 +1,7 @@
 /**
  * index.js — Issue #19 v2.1 Worker 進入點（Cloudflare Workers + D1 + Resend + Google OAuth）。
  *
- * 規格：~/workspace/jp-mba-db-issue-19-spec-v2.1.md §五、§六
+ * 規格：Issue #19 comment #7577850705 §五、§六
  * 純邏輯（篩選、JST、事件、JWT、JWKS 驗證、信件組裝）見 core.js，本檔只做 I/O：
  * D1 讀寫、Resend 寄信、Google token 交換、Cookie / CORS / CSRF。
  *
@@ -272,9 +272,13 @@ async function loadSentKeys(db) {
 }
 
 async function countTodaySent(db, today) {
+  // 計「實際寄出的 Digest 封數」，而非 notification_logs 事件列數：
+  // 同一封 Digest 含多個事件、共用同一個 provider_msg_id，以 DISTINCT 計 1 封。
+  // 歡迎信（PUT /me 首次轉 active）不寫 notification_logs，故不在此計數內，
+  // 今日實際寄信數可能比此值略高（上限誤差 = 當日新訂閱者數）。
   // sent_at 以 ISO UTC 存；以 SQLite date(..., '+9 hours') 換算 JST 日期比對。
   const row = await db.prepare(
-    "SELECT COUNT(*) AS n FROM notification_logs WHERE status = 'sent' AND date(sent_at, '+9 hours') = ?",
+    "SELECT COUNT(DISTINCT provider_msg_id) AS n FROM notification_logs WHERE status = 'sent' AND provider_msg_id IS NOT NULL AND date(sent_at, '+9 hours') = ?",
   ).bind(today).first();
   return row ? Number(row.n) : 0;
 }
@@ -346,17 +350,22 @@ export async function runScheduled(env, opts = {}) {
     )),
   })).filter((d) => d.events.length > 0);
 
-  // 4. 額度控管。
+  // 4. 額度控管（todaySent 為今日已寄 Digest 封數，見 countTodaySent）。
   const activeCount = subscriptions.length;
   const todaySent = await countTodaySent(env.DB, today);
+  let preAlertSent = false;
   if (activeCount >= ALERT_ACTIVE_SUBSCRIBERS || todaySent >= ALERT_DAILY_SENT) {
     await sendAlert(env, fetchImpl, 'Resend 額度告警',
       `active 訂閱者 ${activeCount} 人（門檻 ${ALERT_ACTIVE_SUBSCRIBERS}）、今日已寄 ${todaySent} 封（門檻 ${ALERT_DAILY_SENT}）。免費額度為 100 封/天、3,000 封/月，請評估升級 Resend Pro（US$20/月）或切換 Brevo Free（300 封/天）。`);
+    preAlertSent = true;
   }
-  const { toSend, deferred } = applyDailyCap(digests, DAILY_SEND_CAP);
+  // 剩餘額度 = 每日上限 − 今日已寄（主班已寄 60 封時，備援班上限只剩 35 封，
+  // 避免兩班各以 95 封為上限合計爆掉 Resend 100 封/天限制）。
+  const remainingCap = Math.max(0, DAILY_SEND_CAP - todaySent);
+  const { toSend, deferred } = applyDailyCap(digests, remainingCap);
   if (deferred.length > 0) {
     await sendAlert(env, fetchImpl, '單日寄信超過 95 封降級保護',
-      `排程 ${today} 待發 ${digests.length} 封，超過每日上限 ${DAILY_SEND_CAP} 封，已依 T1 優先寄出前 ${DAILY_SEND_CAP} 封，其餘 ${deferred.length} 封記為 failed（備援班不會自動補寄超量部分，需升級額度後處理）。`);
+      `排程 ${today} 待發 ${digests.length} 封，今日已寄 ${todaySent} 封，剩餘額度 ${remainingCap} 封，已依 T1 優先寄出前 ${toSend.length} 封，其餘 ${deferred.length} 封記為 failed（備援班不會自動補寄超量部分，需升級額度後處理）。`);
     for (const d of deferred) {
       for (const e of d.events) {
         await insertLog(env.DB, {
@@ -403,6 +412,13 @@ export async function runScheduled(env, opts = {}) {
     }
   }
 
+  // 寄完後再檢查一次：本輪寄送使今日已寄跨過 80 封告警門檻，且寄信前尚未告警時補寄。
+  // （寄信前已達門檻者已在步驟 4 告警過，不重複寄。）
+  if (!preAlertSent && todaySent < ALERT_DAILY_SENT && todaySent + sentDigests >= ALERT_DAILY_SENT) {
+    await sendAlert(env, fetchImpl, 'Resend 額度告警',
+      `active 訂閱者 ${activeCount} 人（門檻 ${ALERT_ACTIVE_SUBSCRIBERS}）、今日已寄 ${todaySent + sentDigests} 封（門檻 ${ALERT_DAILY_SENT}，本輪新寄 ${sentDigests} 封）。免費額度為 100 封/天、3,000 封/月，請評估升級 Resend Pro（US$20/月）或切換 Brevo Free（300 封/天）。`);
+  }
+
   // 5. 全部處理完成後更新快照。
   for (const snap of newSnapshots) await upsertSnapshot(env.DB, snap);
 
@@ -410,6 +426,7 @@ export async function runScheduled(env, opts = {}) {
     today, isFirstRun, schools: schools.length, activeSubscribers: activeCount,
     digestsSent: sentDigests, eventsSent: sentEvents, digestsFailed: failedDigests,
     deferredDigests: deferred.length, todaySentBefore: todaySent,
+    todaySentAfter: todaySent + sentDigests,
   };
   console.log(`[scheduled] done ${JSON.stringify(summary)}`);
   return summary;
@@ -419,9 +436,9 @@ export async function runScheduled(env, opts = {}) {
 // Google OAuth
 // ---------------------------------------------------------------------------
 
-async function fetchJwks() {
+async function fetchJwks(force = false) {
   const now = Date.now();
-  if (jwksCache && now - jwksCacheAt < JWKS_TTL_MS) return jwksCache;
+  if (!force && jwksCache && now - jwksCacheAt < JWKS_TTL_MS) return jwksCache;
   const res = await fetch(GOOGLE_JWKS_URL);
   if (!res.ok) throw new Error('jwks_fetch_failed');
   jwksCache = await res.json();
@@ -570,19 +587,27 @@ async function handlePutMe(env, request) {
   }
   const validated = validateFilters(body.filters ?? JSON.parse(session.row.filters_json || '{}'));
   if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
+  // status 由前端傳入（儲存 'active'、暫停 'paused'、取消 'unsubscribed'）；
+  // 未傳預設 'active'；非法值直接 400，絕不寫死 'active'。
+  const nextStatus = body.status === undefined ? 'active' : body.status;
+  if (nextStatus !== 'active' && nextStatus !== 'paused' && nextStatus !== 'unsubscribed') {
+    return jsonResponse({ error: 'invalid_status' }, 400);
+  }
 
   const nowIso = new Date().toISOString();
   const wasActive = session.row.status === 'active';
+  const becameActive = nextStatus === 'active' && !wasActive;
   let row = session.row;
   if (row) {
     await env.DB.prepare(
-      "UPDATE subscriptions SET locale = ?, status = 'active', filters_json = ?, unsubscribed_at = NULL, updated_at = ? WHERE google_sub = ?",
-    ).bind(locale, JSON.stringify(validated.filters), nowIso, session.payload.sub).run();
-    row = { ...row, locale, status: 'active', filters_json: JSON.stringify(validated.filters) };
+      'UPDATE subscriptions SET locale = ?, status = ?, filters_json = ?, unsubscribed_at = ?, updated_at = ? WHERE google_sub = ?',
+    ).bind(locale, nextStatus, JSON.stringify(validated.filters), nextStatus === 'unsubscribed' ? nowIso : null, nowIso, session.payload.sub).run();
+    row = { ...row, locale, status: nextStatus, filters_json: JSON.stringify(validated.filters), unsubscribed_at: nextStatus === 'unsubscribed' ? nowIso : null };
   }
-  // 首次轉為 active（新建或自 unsubscribed/paused 恢復）寄 1 封訂閱啟用確認信。
+  // 首次轉為 active（新建或自 unsubscribed/paused 恢復）寄 1 封訂閱啟用確認信；
+  // 轉為 paused / unsubscribed 時不寄。
   // 寄信失敗不影響訂閱建立本身（前端仍回 200；失敗記 log，Roy 可由 Resend 後台查核）。
-  if (!wasActive) {
+  if (becameActive) {
     try {
       const mail = buildWelcomeEmail({ subscription: row, siteOrigin, apiOrigin });
       await sendResend(env, fetch, {
