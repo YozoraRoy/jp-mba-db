@@ -39,15 +39,18 @@ function makeFakeDb() {
           throw new Error(`fakeDb.all: unsupported SQL: ${sql}`);
         },
         async first() {
-          if (sql.includes('COUNT(*)')) {
+          if (sql.includes('COUNT(DISTINCT provider_msg_id)')) {
             const [today] = stmt._args;
-            const n = state.logs.filter((r) => {
-              if (r.status !== 'sent') return false;
+            // 與 production SQL 同義：只計 status='sent'、provider_msg_id 非 NULL、
+            // JST 日期為 today 的「相異 provider_msg_id」數（即實際寄出的 Digest 封數）。
+            const ids = new Set();
+            for (const r of state.logs) {
+              if (r.status !== 'sent' || !r.provider_msg_id) continue;
               const jst = new Date(new Date(r.sent_at).getTime() + 9 * 3600 * 1000)
                 .toISOString().slice(0, 10);
-              return jst === today;
-            }).length;
-            return { n };
+              if (jst === today) ids.add(r.provider_msg_id);
+            }
+            return { n: ids.size };
           }
           throw new Error(`fakeDb.first: unsupported SQL: ${sql}`);
         },
@@ -289,4 +292,120 @@ test('排程：未訂閱者（status != active）絕對不會收到信', async (
   const r = await runScheduled(env, { fetchImpl: mockFetch, now: NOW });
   assert.equal(r.digestsSent, 0);
   assert.equal(sentTo, null);
+});
+
+// ---------------------------------------------------------------------------
+// Blocking 3：countTodaySent 計 Digest 封數、備援班上限扣除已寄數、寄完跨門檻補告警
+// ---------------------------------------------------------------------------
+
+// 記錄每次 Resend 呼叫（digest 與告警分開計）；每封回唯一 msg id。
+function makeResendRecorder(payload) {
+  const calls = [];
+  let n = 0;
+  const fetchImpl = async (url, opts) => {
+    if (String(url).includes('schools.json')) {
+      return { ok: true, json: async () => payload };
+    }
+    if (String(url).includes('api.resend.com')) {
+      const body = JSON.parse(opts.body);
+      calls.push({ to: Array.isArray(body.to) ? body.to[0] : body.to, subject: body.subject });
+      n++;
+      return { ok: true, json: async () => ({ id: `re_${n}` }) };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  return { calls, fetchImpl };
+}
+
+function t1Payload() {
+  return {
+    lastUpdated: '2026-12-07',
+    schools: [
+      {
+        id: 'school-a', name: 'A 大', lang: '日語', status: 'open_spring',
+        exam: 'no', examText: '免筆試', coe: 'confirmed', designated: 'yes',
+        applicantTrack: 'both', examWorking: 'no', examGeneral: 'no',
+        deadlineDates: ['2026-12-11'], // T1（today 2026-12-10）
+        sourceUrl: 'https://a.example/', lastUpdated: '2026-12-07',
+      },
+      ...fillerSchools(15),
+    ],
+  };
+}
+
+function seedSentLogs(db, count, { msgPerDigest = 1, subPrefix = 'seed', eventType = 'T7', targetDate = '2026-12-17' } = {}) {
+  // 每位訂閱者 1 封 Digest 可含多個事件（共用同一個 provider_msg_id）。
+  // msgPerDigest=1 時每位 1 個事件；>1 時同一封 Digest 含多個事件列。
+  for (let i = 0; i < count; i++) {
+    for (let k = 0; k < msgPerDigest; k++) {
+      db.state.logs.push({
+        id: `seed-${subPrefix}-${i}-${k}`, subscription_id: `${subPrefix}-${i}`,
+        school_id: 'school-seed', event_type: eventType, target_date: targetDate,
+        status: 'sent', provider_msg_id: `re_${subPrefix}_${i}`,
+        error_message: null, sent_at: '2026-12-10T00:00:00Z', // JST 2026-12-10 09:00
+      });
+    }
+  }
+}
+
+test('Blocking 3：多事件同一封 Digest 只計 1 封——16 位訂閱者各 5 事件 = 16 封，不誤觸 80 封告警', async () => {
+  const db = makeFakeDb();
+  const subs = Array.from({ length: 16 }, (_, i) => ({
+    ...activeSub(), id: `sub-${i}`, google_sub: `google-${i}`, email: `u${i}@example.com`,
+  }));
+  db.state.subscriptions.push(...subs);
+  seedSentLogs(db, 16, { msgPerDigest: 5, subPrefix: 'sub' });
+
+  const { calls, fetchImpl } = makeResendRecorder(t1Payload());
+  const r = await runScheduled(makeEnv(db), { fetchImpl, now: NOW });
+  // 今日已寄 16 封（不是 80 列事件），再寄 16 封後 32 封，皆未達 80 門檻 → 0 告警。
+  assert.equal(r.todaySentBefore, 16);
+  assert.equal(r.digestsSent, 16);
+  assert.equal(r.todaySentAfter, 32);
+  assert.equal(r.deferredDigests, 0);
+  const alerts = calls.filter((c) => c.to === 'mba@vestential.com');
+  assert.equal(alerts.length, 0);
+  assert.equal(calls.length, 16);
+});
+
+test('Blocking 3：備援班上限扣除主班已寄數——主班已寄 60 封，備援班只剩 35 封', async () => {
+  const db = makeFakeDb();
+  seedSentLogs(db, 60, { subPrefix: 'main' });
+  const subs = Array.from({ length: 50 }, (_, i) => ({
+    ...activeSub(), id: `sub-new-${i}`, google_sub: `google-new-${i}`, email: `n${i}@example.com`,
+  }));
+  db.state.subscriptions.push(...subs);
+
+  const { calls, fetchImpl } = makeResendRecorder(t1Payload());
+  const r = await runScheduled(makeEnv(db), { fetchImpl, now: NOW });
+  assert.equal(r.todaySentBefore, 60);
+  assert.equal(r.digestsSent, 35);
+  assert.equal(r.deferredDigests, 15);
+  assert.equal(r.todaySentAfter, 95);
+  const digests = calls.filter((c) => c.to !== 'mba@vestential.com');
+  const alerts = calls.filter((c) => c.to === 'mba@vestential.com');
+  assert.equal(digests.length, 35);
+  // 降級保護告警（超 95 封）+ 寄完跨 80 封門檻補告警，各 1 封。
+  assert.equal(alerts.length, 2);
+  assert.ok(alerts.some((a) => a.subject.includes('95')));
+  assert.ok(alerts.some((a) => a.subject.includes('額度告警')));
+});
+
+test('Blocking 3：寄完跨過 80 封門檻時補寄告警，且寄信前未達門檻時不重複告警', async () => {
+  const db = makeFakeDb();
+  seedSentLogs(db, 70, { subPrefix: 'main' });
+  const subs = Array.from({ length: 20 }, (_, i) => ({
+    ...activeSub(), id: `sub-new-${i}`, google_sub: `google-new-${i}`, email: `n${i}@example.com`,
+  }));
+  db.state.subscriptions.push(...subs);
+
+  const { calls, fetchImpl } = makeResendRecorder(t1Payload());
+  const r = await runScheduled(makeEnv(db), { fetchImpl, now: NOW });
+  assert.equal(r.todaySentBefore, 70);
+  assert.equal(r.digestsSent, 20);
+  assert.equal(r.deferredDigests, 0);
+  assert.equal(r.todaySentAfter, 90);
+  const alerts = calls.filter((c) => c.to === 'mba@vestential.com');
+  assert.equal(alerts.length, 1); // 僅寄完後的補告警；寄信前 70 < 80 未告警
+  assert.ok(alerts[0].subject.includes('額度告警'));
 });
