@@ -111,6 +111,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "resetBtn": "Reset Filters",
         # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
         "subscribeBtn": "🔔 Subscribe to deadline alerts for this filter",
+        "subscribeBtnLogin": "🔔 Sign in to subscribe to deadline alerts",
         "manageLink": "Manage my subscription",
         "subModalTitle": "Deadline alert subscription",
         "subModalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.",
@@ -145,6 +146,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subManageDesc": "View or change your deadline alert subscription, or cancel it. Sign in with Google to continue.",
         "subNotLoggedIn": "You are not signed in.",
         "subLoginBtn": "Sign in with Google",
+        "headerSignIn": "Sign in",
+        "headerMySub": "My subscription",
         "subLogoutBtn": "Sign out",
         "subLoading": "Loading…",
         "subNoSub": "You don't have an active subscription yet. Choose your filters below and save to start receiving alerts.",
@@ -259,6 +262,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "resetBtn": "重設篩選",
         # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
         "subscribeBtn": "🔔 訂閱此篩選的截止提醒",
+        "subscribeBtnLogin": "🔔 登入以訂閱截止提醒",
         "manageLink": "管理我的訂閱",
         "subModalTitle": "截止提醒訂閱",
         "subModalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。",
@@ -293,6 +297,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subManageDesc": "查看或修改你的截止提醒訂閱，或取消訂閱。請先使用 Google 登入。",
         "subNotLoggedIn": "尚未登入。",
         "subLoginBtn": "使用 Google 登入",
+        "headerSignIn": "登入",
+        "headerMySub": "我的訂閱",
         "subLogoutBtn": "登出",
         "subLoading": "載入中…",
         "subNoSub": "你目前沒有啟用的訂閱。請在下方選擇篩選條件並儲存，即可開始收到提醒。",
@@ -623,6 +629,39 @@ SUBSCRIPTION_JS = r"""
     });
   }
 
+  // 首頁載入時查一次登入狀態（決定按鈕文案／頁首入口／管理連結顯示），
+  // 結果在同頁內快取共用：登入回來自動彈 Modal 的分支與 /manage/ 載入分支
+  // 都用同一份，避免重複呼叫。API 失敗時呼叫端一律視為未登入。
+  var initialMePromise = null;
+  function initialMe() {
+    if (!initialMePromise) { initialMePromise = apiMe(); }
+    return initialMePromise;
+  }
+
+  // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
+  // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，
+  // 首頁「管理我的訂閱」連結隱藏。已登入：頁首顯示帳號＋「我的訂閱」連結。
+  // 使用者名稱／email 一律以 textContent 輸出，不拼 HTML。
+  function updateHeaderAuth(me) {
+    var loggedIn = !!(me && me.loggedIn);
+    var user = (loggedIn && me.data) ? (me.data.user || null) : null;
+    var loginBtn = $("header-login-btn");
+    if (loginBtn) { loginBtn.hidden = loggedIn; }
+    var account = $("header-account");
+    if (account) {
+      if (user && (user.displayName || user.email)) {
+        account.textContent = user.displayName || user.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var manageLink = $("header-manage-link");
+    if (manageLink) { manageLink.hidden = !loggedIn; }
+    var subBtn = $("subscribe-btn");
+    if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
+    var homeManage = $("home-manage-link");
+    if (homeManage) { homeManage.hidden = !loggedIn; }
+  }
+
   var currentSub = null;
   var currentUser = null;
 
@@ -736,7 +775,7 @@ SUBSCRIPTION_JS = r"""
   if (modalEl) {
     var pending = takePending();
     if (pending) {
-      apiMe().then(function (me) {
+      initialMe().then(function (me) {
         if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
         currentUser = me.data.user || null;
         currentSub = me.data.subscription || null;
@@ -763,8 +802,9 @@ SUBSCRIPTION_JS = r"""
     })();
     var loadingEl = $("sub-loading");
     var loginBox = $("sub-login-box");
-    apiMe().then(function (me) {
+    initialMe().then(function (me) {
       if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth(me);
       if (!me.loggedIn) {
         if (loginBox) { loginBox.hidden = false; }
         return;
@@ -781,7 +821,22 @@ SUBSCRIPTION_JS = r"""
       manageWrap.hidden = false;
     }).catch(function () {
       if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth({ loggedIn: false });
       setMsg(STR.error, true);
+    });
+  }
+
+  // --- 載入時查登入狀態（只查一次，失敗視為未登入）---
+  // 決定頁首入口、訂閱按鈕文案與「管理我的訂閱」連結顯示。
+  // 失敗時不顯示錯誤、不影響篩選、搜尋與表格渲染。
+  // 點擊訂閱按鈕時仍會即時再查一次（狀態可能已變），此處只做初始顯示。
+  if ($("subscribe-btn") || $("header-login-btn")) {
+    initialMe().then(function (me) {
+      currentUser = (me && me.loggedIn && me.data) ? (me.data.user || null) : null;
+      currentSub = (me && me.loggedIn && me.data) ? (me.data.subscription || null) : null;
+      updateHeaderAuth(me);
+    }).catch(function () {
+      updateHeaderAuth({ loggedIn: false });
     });
   }
 
@@ -822,6 +877,12 @@ SUBSCRIPTION_JS = r"""
       window.location.href = authStartUrl(window.location.pathname || "/");
     });
   }
+  var headerLoginBtn = $("header-login-btn");
+  if (headerLoginBtn) {
+    headerLoginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
   var logoutBtn = $("sub-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
@@ -838,6 +899,14 @@ def subscription_styles() -> str:
     return """<style>
 .sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
 .sub-btn:hover{background:#0d5c56}
+.header-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.header-auth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-height:2em}
+.header-login-btn{padding:7px 14px;font-size:.88rem}
+.header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-manage-link{font-size:.85rem;color:#93c5fd}
+.header-manage-link:hover{color:#fff}
+.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden]{display:none}
+@media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
 .sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
 .sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
 .sub-modal[hidden]{display:none}
@@ -932,6 +1001,8 @@ def render_subscription_script(lang: str, ui: dict[str, Any]) -> str:
     strings = {
         "saving": ui["subSaving"],
         "saved": ui["subSaved"],
+        "subscribeBtn": ui["subscribeBtn"],
+        "subscribeBtnLogin": ui["subscribeBtnLogin"],
         "error": ui["subError"],
         "loginFailed": ui["subLoginFailed"],
         "unsubConfirm": ui["subUnsubConfirm"],
@@ -1030,10 +1101,17 @@ def render_manage_page(
         </div>
 {render_top_nav(lang, "manage")}
       </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
-        <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
-      </nav>
+      <div class="header-side">
+        <nav class="lang-switch" aria-label="Language Switcher">
+          <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
+          <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
+        </nav>
+        <div class="header-auth">
+          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+          <span id="header-account" class="header-account" hidden></span>
+          <a id="header-manage-link" class="header-manage-link" href="{manage_path}" hidden>{html.escape(ui['headerMySub'])}</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1170,10 +1248,17 @@ def render_page(
         </div>
 {render_top_nav(lang, "home")}
       </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
-        <a class="lang-btn{zh_active}" href="/zh-tw/" hreflang="zh-TW">繁中</a>
-      </nav>
+      <div class="header-side">
+        <nav class="lang-switch" aria-label="Language Switcher">
+          <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
+          <a class="lang-btn{zh_active}" href="/zh-tw/" hreflang="zh-TW">繁中</a>
+        </nav>
+        <div class="header-auth">
+          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+          <span id="header-account" class="header-account" hidden></span>
+          <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1253,8 +1338,8 @@ def render_page(
       <button type="button" class="btn-reset" id="resetBtn">{html.escape(ui['resetBtn'])}</button>
     </div>
     <div class="control-group">
-      <button type="button" class="sub-btn" id="subscribe-btn">{html.escape(ui['subscribeBtn'])}</button>
-      <a class="sub-manage-link" href="{manage_href}">{html.escape(ui['manageLink'])}</a>
+      <button type="button" class="sub-btn" id="subscribe-btn">{html.escape(ui['subscribeBtnLogin'])}</button>
+      <a class="sub-manage-link" id="home-manage-link" href="{manage_href}" hidden>{html.escape(ui['manageLink'])}</a>
       <span id="sub-btn-msg" class="sub-msg" role="status"></span>
     </div>
   </div>
