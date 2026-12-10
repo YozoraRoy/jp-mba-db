@@ -1,0 +1,398 @@
+/**
+ * core.test.js — Issue #19 v2.1 Worker 純邏輯單元測試（node:test，無外部套件）。
+ * 執行：node --test src/core.test.js（或於 worker/ 下 node --test）
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  applyDailyCap,
+  b64urlEncode,
+  buildDigestEmail,
+  buildEvents,
+  buildWelcomeEmail,
+  dedupeEvents,
+  defaultFilters,
+  diffDays,
+  eventLabel,
+  isSafeHttpUrl,
+  isSafeReturnTo,
+  logKey,
+  matchesFilters,
+  parseYmd,
+  pkceChallenge,
+  sortDigestEvents,
+  todayJst,
+  validateFilters,
+} from './core.js';
+
+function school(overrides = {}) {
+  return {
+    id: 'test-school',
+    name: '測試大學',
+    lang: '日語',
+    status: 'open_spring',
+    exam: 'no',
+    examText: '免現場筆試',
+    coe: 'confirmed',
+    designated: 'yes',
+    applicantTrack: 'both',
+    examWorking: 'no',
+    examGeneral: 'no',
+    deadlineDates: ['2026-12-14'],
+    sourceUrl: 'https://example.ac.jp/admission',
+    lastUpdated: '2026-12-07',
+    ...overrides,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// JST 與日期
+// ---------------------------------------------------------------------------
+
+test('JST 跨日邊界：UTC 14:59 仍是 JST 當日，15:00 已是 JST 次日', () => {
+  assert.equal(todayJst(new Date('2026-12-10T14:59:59.000Z')), '2026-12-10');
+  assert.equal(todayJst(new Date('2026-12-10T15:00:00.000Z')), '2026-12-11');
+  assert.equal(todayJst(new Date('2026-12-10T00:00:00.000Z')), '2026-12-10');
+});
+
+test('diffDays / parseYmd：非法日期回 null，閏日正確', () => {
+  assert.equal(diffDays('2026-12-14', '2026-12-10'), 4);
+  assert.equal(diffDays('2026-12-10', '2026-12-14'), -4);
+  assert.equal(diffDays('2027-02-01', '2027-01-31'), 1);
+  assert.equal(diffDays('2026-02-30', '2026-02-01'), null);
+  assert.equal(diffDays('2026-13-01', '2026-12-01'), null);
+  assert.equal(diffDays('not-a-date', '2026-12-01'), null);
+  assert.notEqual(parseYmd('2024-02-29'), null);
+  assert.equal(parseYmd('2023-02-29'), null);
+});
+
+// ---------------------------------------------------------------------------
+// 篩選：Unknown ≠ No
+// ---------------------------------------------------------------------------
+
+test('篩選 Unknown ≠ No：未知 / 缺失 / na 絕不匹配 yes 或 no', () => {
+  const f = { ...defaultFilters(), coe: 'confirmed' };
+  assert.equal(matchesFilters(school({ coe: undefined }), f), false);
+  assert.equal(matchesFilters(school({ coe: 'unknown' }), f), false);
+  assert.equal(matchesFilters(school({ coe: 'confirmed' }), f), true);
+
+  const f2 = { ...defaultFilters(), designated: 'yes' };
+  assert.equal(matchesFilters(school({ designated: 'unknown' }), f2), false);
+  assert.equal(matchesFilters(school({ designated: undefined }), f2), false);
+  assert.equal(matchesFilters(school({ designated: 'yes' }), f2), true);
+
+  // examGeneral='na' 不匹配 exam='yes' 也不匹配 'no'（general track）。
+  const f3 = { ...defaultFilters(), applicantTrack: 'general', exam: 'yes' };
+  assert.equal(matchesFilters(school({ applicantTrack: 'both', examGeneral: 'na' }), f3), false);
+  const f4 = { ...defaultFilters(), applicantTrack: 'general', exam: 'no' };
+  assert.equal(matchesFilters(school({ applicantTrack: 'both', examGeneral: 'na' }), f4), false);
+  assert.equal(matchesFilters(school({ applicantTrack: 'both', examGeneral: 'no' }), f4), true);
+});
+
+test('篩選 applicantTrack × exam 聯動', () => {
+  const workingOnly = school({ applicantTrack: 'working_only', examWorking: 'no', examGeneral: 'na', exam: 'no' });
+  const both = school({ applicantTrack: 'both', examWorking: 'yes', examGeneral: 'no', exam: 'yes' });
+
+  // working：working_only 與 both 皆可，exam 比 examWorking。
+  assert.equal(matchesFilters(workingOnly, { ...defaultFilters(), applicantTrack: 'working' }), true);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'working', exam: 'yes' }), true);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'working', exam: 'no' }), false);
+  // general：僅 both，exam 比 examGeneral。
+  assert.equal(matchesFilters(workingOnly, { ...defaultFilters(), applicantTrack: 'general' }), false);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'general', exam: 'no' }), true);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'general', exam: 'yes' }), false);
+  // all：exam 比頂層 school.exam。
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'all', exam: 'yes' }), true);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'all', exam: 'no' }), false);
+  // exam='all' 時不比筆試欄位。
+  assert.equal(matchesFilters(workingOnly, { ...defaultFilters(), applicantTrack: 'general' }), false);
+  assert.equal(matchesFilters(both, { ...defaultFilters(), applicantTrack: 'general', exam: 'all' }), true);
+});
+
+test('篩選 mode=schools 只匹配 schoolIds；lang / coe AND 交集', () => {
+  const f = { ...defaultFilters(), mode: 'schools', schoolIds: ['a', 'b'] };
+  assert.equal(matchesFilters(school({ id: 'a' }), f), true);
+  assert.equal(matchesFilters(school({ id: 'c' }), f), false);
+  const f2 = { ...defaultFilters(), lang: '全英語', coe: 'confirmed' };
+  assert.equal(matchesFilters(school({ lang: '日語' }), f2), false);
+  assert.equal(matchesFilters(school({ lang: '全英語', coe: 'check' }), f2), false);
+  assert.equal(matchesFilters(school({ lang: '全英語', coe: 'confirmed' }), f2), true);
+});
+
+test('validateFilters：schoolIds 上限 30、非法枚舉值拒絕', () => {
+  assert.equal(validateFilters({ schoolIds: Array.from({ length: 31 }, (_, i) => `s${i}`) }).ok, false);
+  assert.equal(validateFilters({ lang: '法語' }).ok, false);
+  assert.equal(validateFilters({ mode: 'schools', schoolIds: [] }).ok, false);
+  assert.equal(validateFilters({ notifyEvents: { deadlineT1: 'yes' } }).ok, false);
+  const r = validateFilters({ lang: '全英語', notifyEvents: { deadlineT30: false } });
+  assert.equal(r.ok, true);
+  assert.equal(r.filters.lang, '全英語');
+  assert.equal(r.filters.notifyEvents.deadlineT30, false);
+  assert.equal(r.filters.notifyEvents.deadlineT1, true);
+});
+
+// ---------------------------------------------------------------------------
+// 事件產生：多輪截止日、首次快照、closed 跳過
+// ---------------------------------------------------------------------------
+
+function sub(overrides = {}) {
+  return {
+    id: 'sub-1', email: 'a@example.com', locale: 'zh-Hant',
+    status: 'active', filters: defaultFilters(), unsubscribe_token: 'tok-1',
+    ...overrides,
+  };
+}
+
+test('多輪截止日各自獨立 target_date：同校多輪次互不覆蓋', () => {
+  const s = school({ id: 'chuo-cbs', deadlineDates: ['2027-01-12', '2027-02-02'] });
+  const { perSubscription } = buildEvents({
+    schools: [s], lastUpdated: '2026-12-07',
+    subscriptions: [sub()], snapshots: new Map([['chuo-cbs', { deadline_dates: ['2027-01-12', '2027-02-02'], status: 'open_spring' }]]),
+    today: '2027-01-11',
+  });
+  // 2027-01-12 是 T1；2027-02-02 還差 22 天，不發。
+  assert.deepEqual(
+    perSubscription[0].events.map((e) => [e.eventType, e.targetDate]),
+    [['T1', '2027-01-12']],
+  );
+  const r2 = buildEvents({
+    schools: [s], lastUpdated: '2026-12-07',
+    subscriptions: [sub()], snapshots: new Map([['chuo-cbs', { deadline_dates: ['2027-01-12', '2027-02-02'], status: 'open_spring' }]]),
+    today: '2027-02-01',
+  });
+  assert.deepEqual(
+    r2.perSubscription[0].events.map((e) => [e.eventType, e.targetDate]),
+    [['T1', '2027-02-02']],
+  );
+});
+
+test('T-30 / T-7 / T-1 各自以該輪次日期為 target_date；status closed 跳過', () => {
+  const s = school({ id: 's1', deadlineDates: ['2026-12-11', '2026-12-17', '2027-01-09'] });
+  const { perSubscription } = buildEvents({
+    schools: [s], lastUpdated: '2026-12-07', subscriptions: [sub()],
+    snapshots: new Map([['s1', { deadline_dates: ['2026-12-11', '2026-12-17', '2027-01-09'], status: 'open_spring' }]]),
+    today: '2026-12-10',
+  });
+  assert.deepEqual(
+    perSubscription[0].events.map((e) => [e.eventType, e.targetDate, e.daysLeft]),
+    [['T1', '2026-12-11', 1], ['T7', '2026-12-17', 7], ['T30', '2027-01-09', 30]],
+  );
+  const closed = buildEvents({
+    schools: [school({ id: 's1', status: 'closed', deadlineDates: ['2026-12-11'] })],
+    lastUpdated: '2026-12-07', subscriptions: [sub()],
+    snapshots: new Map([['s1', { deadline_dates: ['2026-12-11'], status: 'closed' }]]),
+    today: '2026-12-10',
+  });
+  assert.deepEqual(closed.perSubscription[0].events, []);
+});
+
+test('首次快照不群發 NEW_SCHOOL / DEADLINE_CHANGED，但 T 事件照常發', () => {
+  const s = school({ id: 'new-1', deadlineDates: ['2026-12-11'] });
+  const { perSubscription, isFirstRun } = buildEvents({
+    schools: [s], lastUpdated: '2026-12-07', subscriptions: [sub()],
+    snapshots: new Map(), today: '2026-12-10',
+  });
+  assert.equal(isFirstRun, true);
+  assert.deepEqual(
+    perSubscription[0].events.map((e) => [e.eventType, e.targetDate]),
+    [['T1', '2026-12-11']],
+  );
+});
+
+test('異動偵測：新學校 NEW_SCHOOL、新增未來截止日 DEADLINE_CHANGED（過去日期不發）', () => {
+  const schools = [
+    school({ id: 'old-1', deadlineDates: ['2026-12-14', '2027-03-01', '2026-11-01'] }),
+    school({ id: 'brand-new', deadlineDates: ['2027-05-01'], lastUpdated: '2026-12-09' }),
+  ];
+  const snapshots = new Map([['old-1', { deadline_dates: ['2026-12-14'], status: 'open_spring' }]]);
+  const { perSubscription, isFirstRun } = buildEvents({
+    schools, lastUpdated: '2026-12-07', subscriptions: [sub()], snapshots, today: '2026-12-10',
+  });
+  assert.equal(isFirstRun, false);
+  const got = perSubscription[0].events.map((e) => [e.schoolId, e.eventType, e.targetDate]);
+  assert.ok(got.some(([id, t, d]) => id === 'brand-new' && t === 'NEW_SCHOOL' && d === '2026-12-09'));
+  assert.ok(got.some(([id, t, d]) => id === 'old-1' && t === 'DEADLINE_CHANGED' && d === '2027-03-01'));
+  // 2026-11-01 雖是新增日期但已過去，不發 DEADLINE_CHANGED。
+  assert.ok(!got.some(([, , d]) => d === '2026-11-01'));
+  // 2026-12-14 差 4 天，無 T 事件。
+  assert.ok(!got.some(([id, t]) => id === 'old-1' && ['T30', 'T7', 'T1'].includes(t)));
+});
+
+test('notifyEvents 關閉的事件類型不產生', () => {
+  const s = school({ id: 's1', deadlineDates: ['2026-12-11'] });
+  const filters = { ...defaultFilters(), notifyEvents: { ...defaultFilters().notifyEvents, deadlineT1: false } };
+  const { perSubscription } = buildEvents({
+    schools: [s], lastUpdated: '2026-12-07', subscriptions: [sub({ filters })],
+    snapshots: new Map([['s1', { deadline_dates: ['2026-12-11'], status: 'open_spring' }]]),
+    today: '2026-12-10',
+  });
+  assert.deepEqual(perSubscription[0].events, []);
+});
+
+// ---------------------------------------------------------------------------
+// 冪等、排序、額度
+// ---------------------------------------------------------------------------
+
+test('同日重跑不重寄：只排除 status=sent，failed 可重試', () => {
+  const events = [
+    { subscriptionId: 'sub-1', schoolId: 'a', eventType: 'T1', targetDate: '2026-12-11' },
+    { subscriptionId: 'sub-1', schoolId: 'b', eventType: 'T7', targetDate: '2026-12-17' },
+  ];
+  const sent = new Set([logKey('sub-1', 'a', 'T1', '2026-12-11')]);
+  assert.deepEqual(dedupeEvents(events, sent), [events[1]]);
+  // failed 不在 sentKeys 內 → 保留，備援班可重試（呼叫端只把 sent 傳進來）。
+  assert.deepEqual(dedupeEvents(events, new Set()), events);
+});
+
+test('Digest 排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL', () => {
+  const events = [
+    { schoolId: 's1', eventType: 'NEW_SCHOOL', targetDate: '2026-12-09' },
+    { schoolId: 's2', eventType: 'T30', targetDate: '2027-01-09' },
+    { schoolId: 's3', eventType: 'T1', targetDate: '2026-12-11' },
+    { schoolId: 's4', eventType: 'DEADLINE_CHANGED', targetDate: '2027-02-01' },
+    { schoolId: 's5', eventType: 'T7', targetDate: '2026-12-17' },
+    { schoolId: 's6', eventType: 'T1', targetDate: '2026-12-10' },
+  ];
+  assert.deepEqual(
+    sortDigestEvents(events).map((e) => e.eventType + ':' + e.schoolId),
+    ['T1:s6', 'T1:s3', 'T7:s5', 'T30:s2', 'DEADLINE_CHANGED:s4', 'NEW_SCHOOL:s1'],
+  );
+});
+
+test('Resend 95 封降級保護：超過 95 封時 T1 優先，其餘 deferred', () => {
+  const digests = [];
+  for (let i = 0; i < 100; i++) {
+    const type = i < 10 ? 'T1' : i < 50 ? 'T7' : 'NEW_SCHOOL';
+    digests.push({
+      subscription: { id: `sub-${String(i).padStart(3, '0')}` },
+      events: [{ schoolId: 's', eventType: type, targetDate: '2026-12-11' }],
+    });
+  }
+  const { toSend, deferred } = applyDailyCap(digests, 95);
+  assert.equal(toSend.length, 95);
+  assert.equal(deferred.length, 5);
+  // 10 封 T1 全數在 toSend 內；deferred 全是 NEW_SCHOOL。
+  assert.equal(toSend.filter((d) => d.events[0].eventType === 'T1').length, 10);
+  assert.ok(deferred.every((d) => d.events[0].eventType === 'NEW_SCHOOL'));
+  // 未超量時全部寄出。
+  assert.deepEqual(applyDailyCap(digests.slice(0, 95), 95).deferred, []);
+});
+
+// ---------------------------------------------------------------------------
+// 信件組裝
+// ---------------------------------------------------------------------------
+
+test('Digest 信件：含提醒標籤、筆試摘要、sourceUrl、guideline PDF、免責聲明、退訂連結與標頭', () => {
+  const s = school({
+    id: 's1', name: '測試大學', examText: '免現場筆試：書審＋面試',
+    sourceUrl: 'https://example.ac.jp/admission',
+    guidelinePdfUrls: ['https://example.ac.jp/guideline.pdf'],
+    en: { name: 'Test University', examText: 'No written exam' },
+  });
+  const subscription = { locale: 'zh-Hant', unsubscribe_token: 'tok-abc-123' };
+  const mail = buildDigestEmail({
+    subscription,
+    events: [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }],
+    schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(mail.subject, /截止提醒/);
+  assert.match(mail.html, /明天截止/);
+  assert.match(mail.html, /免現場筆試/);
+  assert.match(mail.html, /https:\/\/example\.ac\.jp\/admission/);
+  assert.match(mail.html, /https:\/\/example\.ac\.jp\/guideline\.pdf/);
+  assert.match(mail.html, /以官方最新簡章為準/);
+  assert.match(mail.html, /token=tok-abc-123/);
+  assert.equal(mail.headers['List-Unsubscribe'], '<https://mba-api.vestential.com/api/subscriptions/unsubscribe?token=tok-abc-123>');
+  assert.equal(mail.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
+  assert.match(mail.text, /管理訂閱/);
+
+  const en = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok-abc-123' },
+    events: [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }],
+    schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(en.subject, /Deadline reminder/);
+  assert.match(en.html, /Deadline tomorrow/);
+  assert.match(en.html, /Test University/);
+  assert.match(en.html, /latest official guidelines/);
+});
+
+test('Welcome 信含退訂標頭；eventLabel 雙語', () => {
+  const mail = buildWelcomeEmail({ subscription: { locale: 'en', unsubscribe_token: 'tok-x' } });
+  assert.match(mail.subject, /Subscription activated/);
+  assert.ok(mail.headers['List-Unsubscribe'].includes('token=tok-x'));
+  assert.equal(eventLabel('T1', 'zh-Hant'), '明天截止');
+  assert.equal(eventLabel('NEW_SCHOOL', 'en'), 'New school listed');
+});
+
+test('Email 管理連結依 locale：zh-Hant 導向 /zh-tw/manage/，en 維持 /manage/（Digest 與 Welcome 皆同）', () => {
+  const events = [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }];
+  const s = school({ id: 's1' });
+  const zh = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' },
+    events, schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(zh.html, /https:\/\/mba\.vestential\.com\/zh-tw\/manage\//);
+  assert.match(zh.text, /https:\/\/mba\.vestential\.com\/zh-tw\/manage\//);
+  const zhWelcome = buildWelcomeEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' } });
+  assert.match(zhWelcome.html, /\/zh-tw\/manage\//);
+  const en = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok-abc' },
+    events, schoolsById: new Map([['s1', s]]),
+  });
+  assert.match(en.html, /https:\/\/mba\.vestential\.com\/manage\//);
+  assert.doesNotMatch(en.html, /zh-tw\/manage/);
+});
+
+test('URL 協議白名單：javascript:/data: 等不安全 URL 不輸出為連結，文字版亦不輸出裸 URL', () => {
+  assert.equal(isSafeHttpUrl('https://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('http://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('HTTPS://example.ac.jp/a.pdf'), true);
+  assert.equal(isSafeHttpUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeHttpUrl('data:text/html,<script>'), false);
+  assert.equal(isSafeHttpUrl('ftp://example.ac.jp/a.pdf'), false);
+  assert.equal(isSafeHttpUrl('//example.ac.jp/a.pdf'), false);
+  assert.equal(isSafeHttpUrl(''), false);
+  assert.equal(isSafeHttpUrl(null), false);
+  assert.equal(isSafeHttpUrl(undefined), false);
+
+  const evil = school({
+    id: 's1', sourceUrl: 'javascript:alert(1)',
+    guidelinePdfUrls: ['https://example.ac.jp/guideline.pdf', 'data:text/html,x'],
+  });
+  const mail = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok-abc' },
+    events: [{ schoolId: 's1', eventType: 'T1', targetDate: '2026-12-11' }],
+    schoolsById: new Map([['s1', evil]]),
+  });
+  assert.doesNotMatch(mail.html, /javascript:/);
+  assert.doesNotMatch(mail.html, /data:text\/html/);
+  assert.doesNotMatch(mail.text, /javascript:/);
+  assert.doesNotMatch(mail.text, /data:text\/html/);
+  // 安全的 PDF 連結仍保留；不安全的 sourceUrl 只剩文字（無 href）。
+  assert.match(mail.html, /https:\/\/example\.ac\.jp\/guideline\.pdf/);
+  assert.match(mail.text, /https:\/\/example\.ac\.jp\/guideline\.pdf/);
+});
+
+// ---------------------------------------------------------------------------
+// 其他純函式
+// ---------------------------------------------------------------------------
+
+test('isSafeReturnTo：僅允許單一 / 開頭的相對路徑', () => {
+  assert.equal(isSafeReturnTo('/manage/'), true);
+  assert.equal(isSafeReturnTo('/manage/?a=1'), true);
+  assert.equal(isSafeReturnTo('https://evil.example/'), false);
+  assert.equal(isSafeReturnTo('//evil.example/'), false);
+  assert.equal(isSafeReturnTo('/\\evil'), false);
+  assert.equal(isSafeReturnTo(''), false);
+  assert.equal(isSafeReturnTo(null), false);
+});
+
+test('PKCE S256 challenge 與獨立計算一致', async () => {
+  const verifier = 'test-verifier-abcdefghijklmnopqrstuvwxyz0123456789';
+  const expected = createHash('sha256').update(verifier).digest('base64')
+    .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  assert.equal(await pkceChallenge(verifier), expected);
+  assert.equal(b64urlEncode('hello'), 'aGVsbG8');
+});

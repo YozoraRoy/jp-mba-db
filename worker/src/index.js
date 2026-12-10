@@ -1,0 +1,735 @@
+/**
+ * index.js — Issue #19 v2.1 Worker 進入點（Cloudflare Workers + D1 + Resend + Google OAuth）。
+ *
+ * 規格：Issue #19 comment #7577850705 §五、§六
+ * 純邏輯（篩選、JST、事件、JWT、JWKS 驗證、信件組裝）見 core.js，本檔只做 I/O：
+ * D1 讀寫、Resend 寄信、Google token 交換、Cookie / CORS / CSRF。
+ *
+ * 密鑰一律來自環境變數（wrangler secret），本檔與 repo 內絕無真實密鑰：
+ * RESEND_API_KEY、GOOGLE_CLIENT_ID、GOOGLE_CLIENT_SECRET、
+ * SESSION_SECRET、SESSION_SECRET_PREV。
+ */
+
+import {
+  ALERT_ACTIVE_SUBSCRIBERS,
+  ALERT_DAILY_SENT,
+  ALERT_TO_DEFAULT,
+  API_ORIGIN_DEFAULT,
+  DAILY_SEND_CAP,
+  FETCH_RETRY_DELAYS_MS,
+  FETCH_TIMEOUT_MS,
+  MAIL_FROM_DEFAULT,
+  MAIL_REPLY_TO_DEFAULT,
+  SCHOOLS_JSON_URL_DEFAULT,
+  SCHOOLS_MIN_COUNT,
+  SITE_ORIGIN_DEFAULT,
+  applyDailyCap,
+  b64urlDecodeJson,
+  b64urlEncode,
+  buildAlertEmail,
+  buildDigestEmail,
+  buildEvents,
+  buildWelcomeEmail,
+  dedupeEvents,
+  defaultFilters,
+  isSafeReturnTo,
+  isSessionRevoked,
+  logKey,
+  newUuid,
+  pkceChallenge,
+  randomToken,
+  signSessionJwt,
+  sortDigestEvents,
+  todayJst,
+  validateFilters,
+  verifyGoogleIdToken,
+  verifySessionJwt,
+} from './core.js';
+
+const SESSION_COOKIE = 'mba_session';
+const OAUTH_COOKIE = 'mba_oauth';
+const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
+const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const GOOGLE_JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
+
+// JWKS 快取（Worker 全域存活期間重用，減少每次 callback 都抓一次；key 很少輪換）。
+let jwksCache = null;
+let jwksCacheAt = 0;
+const JWKS_TTL_MS = 60 * 60 * 1000;
+
+// ---------------------------------------------------------------------------
+// HTTP / Cookie / CORS / CSRF 小工具
+// ---------------------------------------------------------------------------
+
+function envOr(env, key, fallback) {
+  return env[key] ?? fallback;
+}
+
+function jsonResponse(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
+  });
+}
+
+function corsHeaders(origin) {
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Credentials': 'true',
+    'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
+function withCors(request, response, siteOrigin) {
+  const origin = request.headers.get('Origin');
+  if (origin === siteOrigin) {
+    for (const [k, v] of Object.entries(corsHeaders(siteOrigin))) response.headers.set(k, v);
+  }
+  return response;
+}
+
+function parseCookies(request) {
+  const out = {};
+  const header = request.headers.get('Cookie') || '';
+  for (const part of header.split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return out;
+}
+
+function sessionCookie(value, maxAgeSec) {
+  // First-Party HttpOnly Cookie，Domain=.vestential.com（規格 §五）。
+  return `${SESSION_COOKIE}=${encodeURIComponent(value)}; HttpOnly; Secure; SameSite=Lax; Domain=.vestential.com; Path=/; Max-Age=${maxAgeSec}`;
+}
+
+function clearSessionCookie() {
+  return `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Domain=.vestential.com; Path=/; Max-Age=0`;
+}
+
+function oauthCookie(value) {
+  return `${OAUTH_COOKIE}=${encodeURIComponent(value)}; HttpOnly; Secure; SameSite=Lax; Domain=.vestential.com; Path=/api/auth; Max-Age=600`;
+}
+
+function clearOauthCookie() {
+  return `${OAUTH_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Domain=.vestential.com; Path=/api/auth; Max-Age=0`;
+}
+
+/**
+ * CSRF：所有寫入端點（除 RFC 8058 退訂外）檢查 Origin === https://mba.vestential.com。
+ * 瀏覽器跨站表單不會帶正確 Origin；同站 fetch 一律帶 Origin。
+ */
+function checkOrigin(request, siteOrigin) {
+  return request.headers.get('Origin') === siteOrigin;
+}
+
+function publicSubscription(row) {
+  if (!row) return null;
+  let filters = null;
+  try { filters = JSON.parse(row.filters_json); } catch { filters = defaultFilters(); }
+  return {
+    id: row.id,
+    email: row.email,
+    displayName: row.display_name,
+    locale: row.locale,
+    status: row.status,
+    filters,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Session 驗票：JWT 簽章（雙密鑰）+ jwt.sv === db.session_version
+// ---------------------------------------------------------------------------
+
+async function getSession(env, request) {
+  const cookies = parseCookies(request);
+  const token = cookies[SESSION_COOKIE];
+  if (!token) return null;
+  let payload;
+  try {
+    payload = await verifySessionJwt(token, [env.SESSION_SECRET, env.SESSION_SECRET_PREV]);
+  } catch {
+    return null;
+  }
+  const row = await env.DB.prepare(
+    'SELECT * FROM subscriptions WHERE google_sub = ?',
+  ).bind(payload.sub).first();
+  if (!row || isSessionRevoked(payload, row)) return null;
+  return { payload, row };
+}
+
+async function requireSession(env, request) {
+  const session = await getSession(env, request);
+  if (!session) return { error: jsonResponse({ error: 'unauthorized' }, 401) };
+  return { session };
+}
+
+// ---------------------------------------------------------------------------
+// Resend
+// ---------------------------------------------------------------------------
+
+async function sendResend(env, fetchImpl, { to, subject, html, text, headers = {} }) {
+  if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
+  const res = await fetchImpl('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: envOr(env, 'MAIL_FROM', MAIL_FROM_DEFAULT),
+      reply_to: envOr(env, 'MAIL_REPLY_TO', MAIL_REPLY_TO_DEFAULT),
+      to: [to],
+      subject,
+      html,
+      text,
+      headers,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`resend_error_${res.status}: ${data.message || JSON.stringify(data)}`);
+  return data.id || null;
+}
+
+async function sendAlert(env, fetchImpl, title, body) {
+  const mail = buildAlertEmail({ title, body });
+  try {
+    await sendResend(env, fetchImpl, {
+      to: envOr(env, 'ALERT_TO', ALERT_TO_DEFAULT),
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
+      headers: mail.headers,
+    });
+    console.log(`[alert] sent: ${title}`);
+  } catch (e) {
+    // 告警本身失敗不可拖垮主流程，只記 log（排程下一次備援班仍會再試）。
+    console.error(`[alert] failed: ${title}: ${e.message}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// schools.json 抓取（逾時 10 秒、指數退避重試：初次 + 3 次重試，間隔 0s/5s/15s）
+// ---------------------------------------------------------------------------
+
+export async function fetchSchoolsJson(fetchImpl, url, delays = FETCH_RETRY_DELAYS_MS) {
+  let lastError = null;
+  for (let attempt = 0; attempt < delays.length + 1; attempt++) {
+    if (attempt > 0) {
+      const waitMs = delays[attempt - 1] ?? 0;
+      if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+    }
+    try {
+      const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`schools_json_http_${res.status}`);
+      const data = await res.json();
+      return data;
+    } catch (e) {
+      lastError = e;
+      console.error(`[scheduled] fetch schools.json attempt ${attempt + 1} failed: ${e.message}`);
+    }
+  }
+  throw lastError || new Error('schools_json_fetch_failed');
+}
+
+// ---------------------------------------------------------------------------
+// D1 存取（SQL 字串刻意保持簡單穩定，見 src/scheduled.test.js 的 fake D1）
+// ---------------------------------------------------------------------------
+
+async function loadActiveSubscriptions(db) {
+  const { results } = await db.prepare(
+    "SELECT id, google_sub, email, display_name, locale, status, filters_json, unsubscribe_token FROM subscriptions WHERE status = 'active'",
+  ).all();
+  return (results || []).map((row) => {
+    let filters = defaultFilters();
+    try { filters = JSON.parse(row.filters_json); } catch { /* 用預設值 */ }
+    return { ...row, filters };
+  });
+}
+
+async function loadSnapshots(db) {
+  const { results } = await db.prepare(
+    'SELECT school_id, deadline_dates, status FROM school_snapshots',
+  ).all();
+  const map = new Map();
+  for (const row of results || []) {
+    let dates = [];
+    try { dates = JSON.parse(row.deadline_dates); } catch { dates = []; }
+    map.set(row.school_id, { deadline_dates: dates, status: row.status });
+  }
+  return map;
+}
+
+async function loadSentKeys(db) {
+  const { results } = await db.prepare(
+    "SELECT subscription_id, school_id, event_type, target_date FROM notification_logs WHERE status = 'sent'",
+  ).all();
+  return new Set((results || []).map((r) => logKey(r.subscription_id, r.school_id, r.event_type, r.target_date)));
+}
+
+async function countTodaySent(db, today) {
+  // 計「實際寄出的 Digest 封數」，而非 notification_logs 事件列數：
+  // 同一封 Digest 含多個事件、共用同一個 provider_msg_id，以 DISTINCT 計 1 封。
+  // 歡迎信（PUT /me 首次轉 active）不寫 notification_logs，故不在此計數內，
+  // 今日實際寄信數可能比此值略高（上限誤差 = 當日新訂閱者數）。
+  // sent_at 以 ISO UTC 存；以 SQLite date(..., '+9 hours') 換算 JST 日期比對。
+  const row = await db.prepare(
+    "SELECT COUNT(DISTINCT provider_msg_id) AS n FROM notification_logs WHERE status = 'sent' AND provider_msg_id IS NOT NULL AND date(sent_at, '+9 hours') = ?",
+  ).bind(today).first();
+  return row ? Number(row.n) : 0;
+}
+
+async function insertLog(db, { id, subscriptionId, schoolId, eventType, targetDate, status, providerMsgId, errorMessage, sentAt }) {
+  await db.prepare(
+    `INSERT INTO notification_logs (id, subscription_id, school_id, event_type, target_date, status, provider_msg_id, error_message, sent_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(subscription_id, school_id, event_type, target_date) DO UPDATE SET
+       status = excluded.status, provider_msg_id = excluded.provider_msg_id,
+       error_message = excluded.error_message, sent_at = excluded.sent_at`,
+  ).bind(id, subscriptionId, schoolId, eventType, targetDate, status, providerMsgId, errorMessage, sentAt).run();
+}
+
+async function upsertSnapshot(db, snap) {
+  await db.prepare(
+    `INSERT INTO school_snapshots (school_id, deadline_dates, status, last_seen_at)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(school_id) DO UPDATE SET
+       deadline_dates = excluded.deadline_dates, status = excluded.status, last_seen_at = excluded.last_seen_at`,
+  ).bind(snap.school_id, JSON.stringify(snap.deadline_dates), snap.status, snap.last_seen_at).run();
+}
+
+// ---------------------------------------------------------------------------
+// 排程主流程（規格 §六）
+// ---------------------------------------------------------------------------
+
+/**
+ * @param {Object} env Worker env（DB、RESEND_API_KEY、各 *_ORIGIN / URL vars）
+ * @param {Object} opts { fetchImpl = fetch, now = new Date() }（測試注入用）
+ * @returns 執行摘要；抓取失敗或筆數不足時回傳 { aborted: true, reason }（已寄告警）。
+ */
+export async function runScheduled(env, opts = {}) {
+  const fetchImpl = opts.fetchImpl || fetch;
+  const now = opts.now || new Date();
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
+  const schoolsUrl = envOr(env, 'SCHOOLS_JSON_URL', SCHOOLS_JSON_URL_DEFAULT);
+  const today = todayJst(now);
+
+  // 1. 抓取與重試；仍失敗或筆數 < 15 則寄系統告警並中止，交由備援班重跑。
+  let data;
+  try {
+    data = await fetchSchoolsJson(fetchImpl, schoolsUrl);
+  } catch (e) {
+    await sendAlert(env, fetchImpl, 'schools.json 抓取失敗', `排程 ${today} 抓取 ${schoolsUrl} 在重試後仍失敗：${e.message}。已中止本輪，備援班將重跑。`);
+    return { aborted: true, reason: 'fetch_failed', today };
+  }
+  const schools = Array.isArray(data?.schools) ? data.schools : [];
+  if (schools.length < SCHOOLS_MIN_COUNT) {
+    await sendAlert(env, fetchImpl, 'schools.json 筆數異常', `排程 ${today} 抓到 schools.json 僅 ${schools.length} 筆（下限 ${SCHOOLS_MIN_COUNT} 筆），疑似資料不完整，已中止本輪，備援班將重跑。`);
+    return { aborted: true, reason: 'too_few_schools', today, count: schools.length };
+  }
+  const lastUpdated = typeof data.lastUpdated === 'string' ? data.lastUpdated : today;
+
+  // 2–3. 基準日、事件產生、冪等去重。
+  const subscriptions = await loadActiveSubscriptions(env.DB);
+  const snapshots = await loadSnapshots(env.DB);
+  const sentKeys = await loadSentKeys(env.DB);
+  const { perSubscription, isFirstRun, newSnapshots } = buildEvents({
+    schools, lastUpdated, subscriptions, snapshots, today,
+  });
+  const schoolsById = new Map(schools.map((s) => [s.id, s]));
+  let digests = perSubscription.map(({ subscription, events }) => ({
+    subscription,
+    events: sortDigestEvents(dedupeEvents(
+      events.map((e) => ({ ...e, subscriptionId: subscription.id })),
+      sentKeys,
+    )),
+  })).filter((d) => d.events.length > 0);
+
+  // 4. 額度控管（todaySent 為今日已寄 Digest 封數，見 countTodaySent）。
+  const activeCount = subscriptions.length;
+  const todaySent = await countTodaySent(env.DB, today);
+  let preAlertSent = false;
+  if (activeCount >= ALERT_ACTIVE_SUBSCRIBERS || todaySent >= ALERT_DAILY_SENT) {
+    await sendAlert(env, fetchImpl, 'Resend 額度告警',
+      `active 訂閱者 ${activeCount} 人（門檻 ${ALERT_ACTIVE_SUBSCRIBERS}）、今日已寄 ${todaySent} 封（門檻 ${ALERT_DAILY_SENT}）。免費額度為 100 封/天、3,000 封/月，請評估升級 Resend Pro（US$20/月）或切換 Brevo Free（300 封/天）。`);
+    preAlertSent = true;
+  }
+  // 剩餘額度 = 每日上限 − 今日已寄（主班已寄 60 封時，備援班上限只剩 35 封，
+  // 避免兩班各以 95 封為上限合計爆掉 Resend 100 封/天限制）。
+  const remainingCap = Math.max(0, DAILY_SEND_CAP - todaySent);
+  const { toSend, deferred } = applyDailyCap(digests, remainingCap);
+  if (deferred.length > 0) {
+    await sendAlert(env, fetchImpl, '單日寄信超過 95 封降級保護',
+      `排程 ${today} 待發 ${digests.length} 封，今日已寄 ${todaySent} 封，剩餘額度 ${remainingCap} 封，已依 T1 優先寄出前 ${toSend.length} 封，其餘 ${deferred.length} 封記為 failed（備援班不會自動補寄超量部分，需升級額度後處理）。`);
+    for (const d of deferred) {
+      for (const e of d.events) {
+        await insertLog(env.DB, {
+          id: newUuid(), subscriptionId: d.subscription.id, schoolId: e.schoolId,
+          eventType: e.eventType, targetDate: e.targetDate, status: 'failed',
+          providerMsgId: null, errorMessage: 'daily_cap_95_deferred', sentAt: new Date().toISOString(),
+        });
+      }
+    }
+  }
+  digests = toSend;
+
+  // 寄送每封 Daily Digest；成功記 sent、失敗記 failed（備援班可重試）。
+  let sentDigests = 0;
+  let sentEvents = 0;
+  let failedDigests = 0;
+  for (const d of digests) {
+    const mail = buildDigestEmail({
+      subscription: d.subscription, events: d.events, schoolsById, siteOrigin, apiOrigin,
+    });
+    try {
+      const msgId = await sendResend(env, fetchImpl, {
+        to: d.subscription.email, subject: mail.subject, html: mail.html, text: mail.text, headers: mail.headers,
+      });
+      for (const e of d.events) {
+        await insertLog(env.DB, {
+          id: newUuid(), subscriptionId: d.subscription.id, schoolId: e.schoolId,
+          eventType: e.eventType, targetDate: e.targetDate, status: 'sent',
+          providerMsgId: msgId, errorMessage: null, sentAt: new Date().toISOString(),
+        });
+      }
+      sentDigests++;
+      sentEvents += d.events.length;
+    } catch (e) {
+      failedDigests++;
+      console.error(`[scheduled] digest to ${d.subscription.id} failed: ${e.message}`);
+      for (const ev of d.events) {
+        await insertLog(env.DB, {
+          id: newUuid(), subscriptionId: d.subscription.id, schoolId: ev.schoolId,
+          eventType: ev.eventType, targetDate: ev.targetDate, status: 'failed',
+          providerMsgId: null, errorMessage: String(e.message).slice(0, 500), sentAt: new Date().toISOString(),
+        });
+      }
+    }
+  }
+
+  // 寄完後再檢查一次：本輪寄送使今日已寄跨過 80 封告警門檻，且寄信前尚未告警時補寄。
+  // （寄信前已達門檻者已在步驟 4 告警過，不重複寄。）
+  if (!preAlertSent && todaySent < ALERT_DAILY_SENT && todaySent + sentDigests >= ALERT_DAILY_SENT) {
+    await sendAlert(env, fetchImpl, 'Resend 額度告警',
+      `active 訂閱者 ${activeCount} 人（門檻 ${ALERT_ACTIVE_SUBSCRIBERS}）、今日已寄 ${todaySent + sentDigests} 封（門檻 ${ALERT_DAILY_SENT}，本輪新寄 ${sentDigests} 封）。免費額度為 100 封/天、3,000 封/月，請評估升級 Resend Pro（US$20/月）或切換 Brevo Free（300 封/天）。`);
+  }
+
+  // 5. 全部處理完成後更新快照。
+  for (const snap of newSnapshots) await upsertSnapshot(env.DB, snap);
+
+  const summary = {
+    today, isFirstRun, schools: schools.length, activeSubscribers: activeCount,
+    digestsSent: sentDigests, eventsSent: sentEvents, digestsFailed: failedDigests,
+    deferredDigests: deferred.length, todaySentBefore: todaySent,
+    todaySentAfter: todaySent + sentDigests,
+  };
+  console.log(`[scheduled] done ${JSON.stringify(summary)}`);
+  return summary;
+}
+
+// ---------------------------------------------------------------------------
+// Google OAuth
+// ---------------------------------------------------------------------------
+
+async function fetchJwks(force = false) {
+  const now = Date.now();
+  if (!force && jwksCache && now - jwksCacheAt < JWKS_TTL_MS) return jwksCache;
+  const res = await fetch(GOOGLE_JWKS_URL);
+  if (!res.ok) throw new Error('jwks_fetch_failed');
+  jwksCache = await res.json();
+  jwksCacheAt = now;
+  return jwksCache;
+}
+
+async function handleGoogleStart(request, env, url) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
+  const returnTo = url.searchParams.get('returnTo') || '/manage/';
+  if (!isSafeReturnTo(returnTo)) {
+    return jsonResponse({ error: 'invalid_returnTo' }, 400);
+  }
+  const state = randomToken(16);
+  const verifier = b64urlEncode(randomToken(32));
+  const challenge = await pkceChallenge(verifier);
+  const oauthState = b64urlEncode(JSON.stringify({ state, verifier, returnTo }));
+  const authUrl = new URL(GOOGLE_AUTH_URL);
+  authUrl.searchParams.set('client_id', env.GOOGLE_CLIENT_ID || '');
+  authUrl.searchParams.set('redirect_uri', `${apiOrigin}/api/auth/google/callback`);
+  authUrl.searchParams.set('response_type', 'code');
+  authUrl.searchParams.set('scope', 'openid email profile');
+  authUrl.searchParams.set('state', state);
+  authUrl.searchParams.set('code_challenge', challenge);
+  authUrl.searchParams.set('code_challenge_method', 'S256');
+  return new Response(null, {
+    status: 302,
+    headers: { Location: authUrl.toString(), 'Set-Cookie': oauthCookie(oauthState) },
+  });
+}
+
+async function handleGoogleCallback(request, env, url) {
+  const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state');
+  const cookies = parseCookies(request);
+  let saved = null;
+  try {
+    saved = b64urlDecodeJson(cookies[OAUTH_COOKIE] || '');
+  } catch { saved = null; }
+  if (!code || !state || !saved || saved.state !== state || !saved.verifier) {
+    return jsonResponse({ error: 'invalid_oauth_state' }, 400);
+  }
+  if (!isSafeReturnTo(saved.returnTo)) {
+    return jsonResponse({ error: 'invalid_returnTo' }, 400);
+  }
+
+  // 交換 code → tokens。
+  const tokenRes = await fetch(GOOGLE_TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID || '',
+      client_secret: env.GOOGLE_CLIENT_SECRET || '',
+      redirect_uri: `${apiOrigin}/api/auth/google/callback`,
+      grant_type: 'authorization_code',
+      code_verifier: saved.verifier,
+    }),
+  });
+  const tokenData = await tokenRes.json().catch(() => ({}));
+  if (!tokenRes.ok || !tokenData.id_token) {
+    console.error(`[auth] token exchange failed: ${tokenRes.status}`);
+    return jsonResponse({ error: 'token_exchange_failed' }, 502);
+  }
+
+  // 驗證 id_token 簽章（WebCrypto + Google JWKS）與 email_verified。
+  let claims;
+  try {
+    claims = await verifyGoogleIdToken(tokenData.id_token, {
+      audience: env.GOOGLE_CLIENT_ID,
+      fetchJwks,
+    });
+  } catch (e) {
+    console.error(`[auth] id_token verification failed: ${e.message}`);
+    return jsonResponse({ error: 'invalid_id_token' }, 401);
+  }
+
+  // 已知邊緣問題採納方案：callback 時即 upsert 一列 subscriptions
+  //（status='unsubscribed'、filters_json 為預設值、session_version=1），
+  //PUT /me 再將其轉為 active；登出／撤銷在訂閱建立前也能生效，
+  //且未訂閱者（status != 'active'）絕對不會收到信。
+  const nowIso = new Date().toISOString();
+  const existing = await env.DB.prepare(
+    'SELECT * FROM subscriptions WHERE google_sub = ?',
+  ).bind(claims.sub).first();
+  let row = existing;
+  if (!existing) {
+    const id = newUuid();
+    await env.DB.prepare(
+      `INSERT INTO subscriptions (id, google_sub, email, display_name, locale, status, session_version, filters_json, unsubscribe_token, unsubscribed_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 'zh-Hant', 'unsubscribed', 1, ?, ?, NULL, ?, ?)`,
+    ).bind(id, claims.sub, claims.email, claims.name, JSON.stringify(defaultFilters()), randomToken(32), nowIso, nowIso).run();
+    row = await env.DB.prepare('SELECT * FROM subscriptions WHERE google_sub = ?').bind(claims.sub).first();
+  } else if (existing.email !== claims.email || existing.display_name !== claims.name) {
+    await env.DB.prepare(
+      'UPDATE subscriptions SET email = ?, display_name = ?, updated_at = ? WHERE google_sub = ?',
+    ).bind(claims.email, claims.name, nowIso, claims.sub).run();
+    row = { ...existing, email: claims.email, display_name: claims.name };
+  }
+
+  const sessionJwt = await signSessionJwt({
+    googleSub: claims.sub,
+    sessionVersion: row.session_version,
+    email: claims.email,
+    displayName: claims.name,
+    secret: env.SESSION_SECRET,
+  });
+  const redirectTo = `${siteOrigin}${saved.returnTo}`;
+  // 注意：Set-Cookie 不可用逗號合併成一條 header，必須分兩次 append。
+  const headers = new Headers({ Location: redirectTo });
+  headers.append('Set-Cookie', sessionCookie(sessionJwt, 30 * 24 * 3600));
+  headers.append('Set-Cookie', clearOauthCookie());
+  return new Response(null, { status: 302, headers });
+}
+
+// ---------------------------------------------------------------------------
+// 訂閱 API
+// ---------------------------------------------------------------------------
+
+async function handleGetMe(env, request) {
+  const { session, error } = await requireSession(env, request);
+  if (error) return error;
+  return jsonResponse({
+    user: { email: session.row.email, displayName: session.row.display_name },
+    subscription: publicSubscription(session.row),
+  });
+}
+
+async function handlePutMe(env, request) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
+  if (!checkOrigin(request, siteOrigin)) {
+    return jsonResponse({ error: 'bad_origin' }, 403);
+  }
+  const { session, error } = await requireSession(env, request);
+  if (error) return error;
+
+  let body = {};
+  try { body = await request.json(); } catch { return jsonResponse({ error: 'invalid_json' }, 400); }
+  const locale = body.locale ?? session.row.locale;
+  if (locale !== 'zh-Hant' && locale !== 'en') {
+    return jsonResponse({ error: 'invalid_locale' }, 400);
+  }
+  const validated = validateFilters(body.filters ?? JSON.parse(session.row.filters_json || '{}'));
+  if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
+  // status 由前端傳入（儲存 'active'、暫停 'paused'、取消 'unsubscribed'）；
+  // 未傳預設 'active'；非法值直接 400，絕不寫死 'active'。
+  const nextStatus = body.status === undefined ? 'active' : body.status;
+  if (nextStatus !== 'active' && nextStatus !== 'paused' && nextStatus !== 'unsubscribed') {
+    return jsonResponse({ error: 'invalid_status' }, 400);
+  }
+
+  const nowIso = new Date().toISOString();
+  const wasActive = session.row.status === 'active';
+  const becameActive = nextStatus === 'active' && !wasActive;
+  let row = session.row;
+  if (row) {
+    await env.DB.prepare(
+      'UPDATE subscriptions SET locale = ?, status = ?, filters_json = ?, unsubscribed_at = ?, updated_at = ? WHERE google_sub = ?',
+    ).bind(locale, nextStatus, JSON.stringify(validated.filters), nextStatus === 'unsubscribed' ? nowIso : null, nowIso, session.payload.sub).run();
+    row = { ...row, locale, status: nextStatus, filters_json: JSON.stringify(validated.filters), unsubscribed_at: nextStatus === 'unsubscribed' ? nowIso : null };
+  }
+  // 首次轉為 active（新建或自 unsubscribed/paused 恢復）寄 1 封訂閱啟用確認信；
+  // 轉為 paused / unsubscribed 時不寄。
+  // 寄信失敗不影響訂閱建立本身（前端仍回 200；失敗記 log，Roy 可由 Resend 後台查核）。
+  if (becameActive) {
+    try {
+      const mail = buildWelcomeEmail({ subscription: row, siteOrigin, apiOrigin });
+      await sendResend(env, fetch, {
+        to: row.email, subject: mail.subject, html: mail.html, text: mail.text, headers: mail.headers,
+      });
+    } catch (e) {
+      console.error(`[subscriptions] welcome email failed for ${row.id}: ${e.message}`);
+    }
+  }
+  return jsonResponse({
+    user: { email: row.email, displayName: row.display_name },
+    subscription: publicSubscription(row),
+  });
+}
+
+async function handleLogout(env, request) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  if (!checkOrigin(request, siteOrigin)) {
+    return jsonResponse({ error: 'bad_origin' }, 403);
+  }
+  const session = await getSession(env, request);
+  if (session) {
+    // session_version + 1，立即作廢舊 JWT。
+    await env.DB.prepare(
+      'UPDATE subscriptions SET session_version = session_version + 1, updated_at = ? WHERE google_sub = ?',
+    ).bind(new Date().toISOString(), session.payload.sub).run();
+  }
+  return new Response(JSON.stringify({ ok: true }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Set-Cookie': clearSessionCookie() },
+  });
+}
+
+async function handleUnsubscribe(env, request, url) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  const token = url.searchParams.get('token');
+  if (!token) return jsonResponse({ error: 'missing_token' }, 400);
+  const row = await env.DB.prepare(
+    'SELECT * FROM subscriptions WHERE unsubscribe_token = ?',
+  ).bind(token).first();
+  if (!row) return jsonResponse({ error: 'invalid_token' }, 404);
+  if (row.status !== 'unsubscribed') {
+    await env.DB.prepare(
+      "UPDATE subscriptions SET status = 'unsubscribed', unsubscribed_at = ?, session_version = session_version + 1, updated_at = ? WHERE id = ?",
+    ).bind(new Date().toISOString(), new Date().toISOString(), row.id).run();
+  }
+  return jsonResponse({ ok: true });
+}
+
+async function handleHealth(env) {
+  const activeRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM subscriptions WHERE status = 'active'",
+  ).bind().first().catch(() => null);
+  const lastRunRow = await env.DB.prepare(
+    'SELECT MAX(sent_at) AS t FROM notification_logs',
+  ).bind().first().catch(() => null);
+  const lastSeenRow = !lastRunRow?.t
+    ? await env.DB.prepare('SELECT MAX(last_seen_at) AS t FROM school_snapshots').bind().first().catch(() => null)
+    : null;
+  return jsonResponse({
+    ok: true,
+    lastRunAt: lastRunRow?.t || lastSeenRow?.t || null,
+    activeSubscribers: activeRow ? Number(activeRow.n) : 0,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 路由
+// ---------------------------------------------------------------------------
+
+export default {
+  async fetch(request, env, ctx) {
+    const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+    const url = new URL(request.url);
+
+    // CORS preflight（僅允許本站 Origin）。
+    if (request.method === 'OPTIONS') {
+      const res = new Response(null, { status: 204 });
+      return withCors(request, res, siteOrigin);
+    }
+
+    let response;
+    try {
+      if (request.method === 'GET' && url.pathname === '/api/health') {
+        response = await handleHealth(env);
+      } else if (request.method === 'GET' && url.pathname === '/api/auth/google/start') {
+        response = await handleGoogleStart(request, env, url);
+      } else if (request.method === 'GET' && url.pathname === '/api/auth/google/callback') {
+        response = await handleGoogleCallback(request, env, url);
+      } else if (request.method === 'POST' && url.pathname === '/api/auth/logout') {
+        response = await handleLogout(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
+        response = await handleGetMe(env, request);
+      } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {
+        response = await handlePutMe(env, request);
+      } else if (url.pathname === '/api/subscriptions/unsubscribe') {
+        // RFC 8058：一鍵退訂免登入、免 Origin。
+        // POST 立即退訂；GET 導向靜態確認頁（防郵件掃描器預載誤觸）。
+        if (request.method === 'POST') {
+          response = await handleUnsubscribe(env, request, url);
+        } else if (request.method === 'GET') {
+          const token = url.searchParams.get('token') || '';
+          response = new Response(null, {
+            status: 302,
+            headers: { Location: `${siteOrigin}/manage/?unsubscribe=confirm&token=${encodeURIComponent(token)}` },
+          });
+        } else {
+          response = jsonResponse({ error: 'method_not_allowed' }, 405);
+        }
+      } else {
+        response = jsonResponse({ error: 'not_found' }, 404);
+      }
+    } catch (e) {
+      console.error(`[fetch] ${request.method} ${url.pathname}: ${e.stack || e.message}`);
+      response = jsonResponse({ error: 'internal_error' }, 500);
+    }
+    return withCors(request, response, siteOrigin);
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runScheduled(env).catch((e) => {
+      console.error(`[scheduled] fatal: ${e.stack || e.message}`);
+    }));
+  },
+};
