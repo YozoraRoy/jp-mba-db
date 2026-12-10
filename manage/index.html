@@ -25,6 +25,14 @@
 <style>
 .sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
 .sub-btn:hover{background:#0d5c56}
+.header-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.header-auth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-height:2em}
+.header-login-btn{padding:7px 14px;font-size:.88rem}
+.header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-manage-link{font-size:.85rem;color:#93c5fd}
+.header-manage-link:hover{color:#fff}
+.sub-manage-link[hidden],.header-account[hidden],.header-manage-link[hidden]{display:none}
+@media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
 .sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
 .sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
 .sub-modal[hidden]{display:none}
@@ -69,10 +77,17 @@
         <a href="/about/">About &amp; Methodology</a>
       </nav>
       </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn active" href="/manage/" hreflang="en">EN</a>
-        <a class="lang-btn" href="/zh-tw/manage/" hreflang="zh-TW">繁中</a>
-      </nav>
+      <div class="header-side">
+        <nav class="lang-switch" aria-label="Language Switcher">
+          <a class="lang-btn active" href="/manage/" hreflang="en">EN</a>
+          <a class="lang-btn" href="/zh-tw/manage/" hreflang="zh-TW">繁中</a>
+        </nav>
+        <div class="header-auth">
+          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">Sign in</button>
+          <span id="header-account" class="header-account" hidden></span>
+          <a id="header-manage-link" class="header-manage-link" href="/manage/" hidden>My subscription</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -202,7 +217,7 @@
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"saving": "Saving…", "saved": "Subscription saved.", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."};
+  var STR = {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "🔔 Subscribe to deadline alerts for this filter", "subscribeBtnLogin": "🔔 Sign in to subscribe to deadline alerts", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."};
   var PENDING_KEY = "mba_pending_subscription_v1";
 
   function $(id) { return document.getElementById(id); }
@@ -329,6 +344,39 @@
     });
   }
 
+  // 首頁載入時查一次登入狀態（決定按鈕文案／頁首入口／管理連結顯示），
+  // 結果在同頁內快取共用：登入回來自動彈 Modal 的分支與 /manage/ 載入分支
+  // 都用同一份，避免重複呼叫。API 失敗時呼叫端一律視為未登入。
+  var initialMePromise = null;
+  function initialMe() {
+    if (!initialMePromise) { initialMePromise = apiMe(); }
+    return initialMePromise;
+  }
+
+  // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
+  // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，
+  // 首頁「管理我的訂閱」連結隱藏。已登入：頁首顯示帳號＋「我的訂閱」連結。
+  // 使用者名稱／email 一律以 textContent 輸出，不拼 HTML。
+  function updateHeaderAuth(me) {
+    var loggedIn = !!(me && me.loggedIn);
+    var user = (loggedIn && me.data) ? (me.data.user || null) : null;
+    var loginBtn = $("header-login-btn");
+    if (loginBtn) { loginBtn.hidden = loggedIn; }
+    var account = $("header-account");
+    if (account) {
+      if (user && (user.displayName || user.email)) {
+        account.textContent = user.displayName || user.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var manageLink = $("header-manage-link");
+    if (manageLink) { manageLink.hidden = !loggedIn; }
+    var subBtn = $("subscribe-btn");
+    if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
+    var homeManage = $("home-manage-link");
+    if (homeManage) { homeManage.hidden = !loggedIn; }
+  }
+
   var currentSub = null;
   var currentUser = null;
 
@@ -442,7 +490,7 @@
   if (modalEl) {
     var pending = takePending();
     if (pending) {
-      apiMe().then(function (me) {
+      initialMe().then(function (me) {
         if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
         currentUser = me.data.user || null;
         currentSub = me.data.subscription || null;
@@ -469,8 +517,9 @@
     })();
     var loadingEl = $("sub-loading");
     var loginBox = $("sub-login-box");
-    apiMe().then(function (me) {
+    initialMe().then(function (me) {
       if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth(me);
       if (!me.loggedIn) {
         if (loginBox) { loginBox.hidden = false; }
         return;
@@ -487,7 +536,22 @@
       manageWrap.hidden = false;
     }).catch(function () {
       if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth({ loggedIn: false });
       setMsg(STR.error, true);
+    });
+  }
+
+  // --- 載入時查登入狀態（只查一次，失敗視為未登入）---
+  // 決定頁首入口、訂閱按鈕文案與「管理我的訂閱」連結顯示。
+  // 失敗時不顯示錯誤、不影響篩選、搜尋與表格渲染。
+  // 點擊訂閱按鈕時仍會即時再查一次（狀態可能已變），此處只做初始顯示。
+  if ($("subscribe-btn") || $("header-login-btn")) {
+    initialMe().then(function (me) {
+      currentUser = (me && me.loggedIn && me.data) ? (me.data.user || null) : null;
+      currentSub = (me && me.loggedIn && me.data) ? (me.data.subscription || null) : null;
+      updateHeaderAuth(me);
+    }).catch(function () {
+      updateHeaderAuth({ loggedIn: false });
     });
   }
 
@@ -525,6 +589,12 @@
   var loginBtn = $("sub-login-btn");
   if (loginBtn) {
     loginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var headerLoginBtn = $("header-login-btn");
+  if (headerLoginBtn) {
+    headerLoginBtn.addEventListener("click", function () {
       window.location.href = authStartUrl(window.location.pathname || "/");
     });
   }
