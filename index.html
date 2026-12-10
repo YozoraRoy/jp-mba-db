@@ -44,7 +44,7 @@
 .header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .header-manage-link{font-size:.85rem;color:#93c5fd}
 .header-manage-link:hover{color:#fff}
-.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden]{display:none}
+.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden],.hero-cta-sub[hidden],#home-register[hidden]{display:none}
 @media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
 .sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
 .sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
@@ -69,7 +69,24 @@
 .sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
 .sub-msg-error{color:#b91c1c}
 .sub-manage-box{max-width:760px;margin:0 auto}
-@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hero-cta-main{font-weight:700;text-decoration:none}
+.hero-cta-sub{background:#fff;color:#0f766e;border:1px solid #0f766e;text-decoration:none}
+.hero-cta-sub:hover{background:#f0fdfa}
+.trust-bar{margin:14px 0 10px;padding:10px 14px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:8px;color:#134e4a;font-size:.92rem;text-align:center}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.feature-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
+.feature-cell:hover{border-color:#0f766e}
+.feature-title{font-weight:700;color:#0f766e;font-size:.95rem}
+.feature-sub{font-size:.85rem;color:#475569}
+.hsp-details{margin:0 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
+.hsp-details summary{cursor:pointer;font-weight:700;color:#0f766e}
+.hsp-details .hsp-box{margin-top:10px}
+.home-register{margin:18px 0;padding:20px;border:1px solid #ccfbf1;border-radius:12px;background:#f0fdfa;text-align:center}
+.home-register h2{margin:0 0 8px;font-size:1.2rem}
+.home-register p{margin:0 0 12px;color:#475569}
+.home-register-note{font-size:.85rem;color:#64748b;margin:12px 0 0}
+@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -77,11 +94,16 @@
   <header>
     <div class="header-top">
       <div class="header-title-wrap">
-        <h1>Japan MBA / MOT Program Database (Student Visa COE Eligible Only)</h1>
-        <p>Strictly filtered by eligibility to sponsor a Japanese Student Visa (COE). 100% online and non-COE evening/weekend programs are excluded. Regularly updated from official admission guidelines with deadlines, exam requirements, tuition, and HSP academic point references.</p>
+        <h1>All-in-One Japan MBA &amp; MOT Admissions Hub (COE-Eligible Only)</h1>
+        <p>Compare 29 verified COE-eligible programs, set deadline alerts, and calculate HSP points in one place.</p>
         <div class="header-meta">
           <span>Last Updated: 2026-12-07</span>
           <span>Tracking: 2027 Academic Year Intake (Auto-updated)</span>
+        </div>
+        <div class="hero-cta">
+          <a class="sub-btn hero-cta-main" href="#filters">Start comparing schools ↓</a>
+          <button type="button" class="sub-btn hero-cta-sub" id="hero-signin-btn">Sign in free with Google</button>
+          <a class="sub-btn hero-cta-sub" id="hero-manage-cta" href="/manage/" hidden>My subscription</a>
         </div>
       <nav class="top-nav" aria-label="Primary Navigation">
         <a href="/" class="active">Program Database</a>
@@ -105,32 +127,33 @@
     </div>
   </header>
 
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">COE-Eligible / Potential Programs</div>
-      <div class="kpi-value">29</div>
-      <div class="kpi-sub">Japanese- and English-taught on-campus programs</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Open Now &amp; No Written Exam</div>
-      <div class="kpi-value">15</div>
-      <div class="kpi-sub">Data baseline: 2026-12-07</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">MOJ Designated Schools (+10 pts)</div>
-      <div class="kpi-value">26</div>
-      <div class="kpi-sub">Stackable with JP Graduate Degree (+10 pts)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Max HSP Academic Points (Not Total Score)</div>
-      <div class="kpi-value">45 pts</div>
-      <div class="kpi-sub">Professional 25 + JP Grad 10 + Designated 10</div>
-    </div>
+  <div class="trust-bar">29 COE-eligible programs · 15 no written exam · 26 designated schools · HSP up to 45 pts</div>
+
+  <div class="feature-strip">
+    <a class="feature-cell" href="#filters">
+      <span class="feature-title">Compare schools</span>
+      <span class="feature-sub">29 verified programs</span>
+    </a>
+    <button type="button" class="feature-cell" id="feature-subscribe">
+      <span class="feature-title">Deadline alerts</span>
+      <span class="feature-sub">Email reminders T-30 / T-7 / T-1</span>
+    </button>
+    <a class="feature-cell" href="/tools/hsp-calculator/">
+      <span class="feature-title">HSP points calculator</span>
+      <span class="feature-sub">Estimate your academic points</span>
+    </a>
+    <a class="feature-cell" href="/guides/japan-mba-student-visa-coe/">
+      <span class="feature-title">COE &amp; no-exam guides</span>
+      <span class="feature-sub">Visa rules, explained</span>
+    </a>
   </div>
 
-  <div class="hsp-box"><strong>HSP (1-b) Academic Points vs. Permanent Residency (PR) Rules:</strong> Professional degrees from MEXT-accredited MBA/MOT schools count for <strong>25 pts</strong> (general Master's: <strong>20 pts</strong>), plus <em>Japanese Graduate Completion (+10)</em> and <em>MOJ Designated University (+10)</em> — up to <strong>45 academic points</strong> (note: this is the <em>academic category cap</em>, not the 70/80-pt HSP total score threshold which also includes age, work experience, and salary). <div class="hsp-meta"><strong>2026/10/01 PR Guideline Revision:</strong> Under Japan's Immigration Services Agency (ISA) revised PR guidelines (effective Oct 1, 2026): filings up to 2026/03/31 follow prior rules; 2026/04/01–2027/03/31 follow the 2026/02/24 guidelines (with revised income rules from 2026/10/01); filings from 2027/04/01 onward apply the full 2026/10/01 guidelines. An MBA or 80 HSP points does not guarantee PR approval. Official ISA sources: <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_index.html" target="_blank" rel="noopener noreferrer">HSP System</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA Q&amp;A (Apr 2026)</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">Points Table</a> · <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">PR Revision (Oct 2026)</a>.</div></div>
+  <details class="hsp-details">
+    <summary>HSP academic points &amp; PR rules</summary>
+    <div class="hsp-box"><strong>HSP (1-b) Academic Points vs. Permanent Residency (PR) Rules:</strong> Professional degrees from MEXT-accredited MBA/MOT schools count for <strong>25 pts</strong> (general Master's: <strong>20 pts</strong>), plus <em>Japanese Graduate Completion (+10)</em> and <em>MOJ Designated University (+10)</em> — up to <strong>45 academic points</strong> (note: this is the <em>academic category cap</em>, not the 70/80-pt HSP total score threshold which also includes age, work experience, and salary). <div class="hsp-meta"><strong>2026/10/01 PR Guideline Revision:</strong> Under Japan's Immigration Services Agency (ISA) revised PR guidelines (effective Oct 1, 2026): filings up to 2026/03/31 follow prior rules; 2026/04/01–2027/03/31 follow the 2026/02/24 guidelines (with revised income rules from 2026/10/01); filings from 2027/04/01 onward apply the full 2026/10/01 guidelines. An MBA or 80 HSP points does not guarantee PR approval. Official ISA sources: <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_index.html" target="_blank" rel="noopener noreferrer">HSP System</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html" target="_blank" rel="noopener noreferrer">ISA Q&amp;A (Apr 2026)</a> · <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">Points Table</a> · <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noopener noreferrer">PR Revision (Oct 2026)</a>.</div></div>
+  </details>
 
-  <div class="controls">
+  <div class="controls" id="filters">
     <div class="control-group">
       <label for="search">Keyword Search (School / City / Focus)</label>
       <input type="text" id="search" placeholder="e.g. Tokyo, National, MOT, 1-yr..." />
@@ -692,6 +715,13 @@
     <div id="emptyState" class="empty-state" style="display:none;">No matching programs found. Please broaden your filters or click Reset Filters.</div>
   </div>
 
+  <section class="home-register" id="home-register">
+    <h2>Sign in free — your alerts follow your account</h2>
+    <p>Deadline alerts land in your inbox, and your subscription stays with your Google account on any device.</p>
+    <button type="button" class="sub-btn" id="register-signin-btn">Sign in with Google</button>
+    <p class="home-register-note">Coming soon: application material checklists &amp; essay topic bank.</p>
+  </section>
+
   <div class="exclude-note">
     <h2>Excluded Programs (Do Not Sponsor Japanese Student Visa COE)</h2>
     <p><strong>SBI Graduate School</strong>（100% online / correspondence program; ineligible for Japanese Student Visa (COE)）; <strong>BBT University Graduate School</strong>（100% online / correspondence program; ineligible for Japanese Student Visa (COE)）; <strong>Prefectural University of Hiroshima (HBMS)</strong>（Evening/weekend working-professional track; does not sponsor Student Visa (COE)）; <strong>NUCB Business School (Japanese Weekend Track)</strong>（Japanese weekend track does not sponsor COE (English full-time track only)）; <strong>GLOBIS University (Japanese Track)</strong>（Japanese part-time track does not sponsor COE (English 1-yr full-time track only)）; <strong>Waseda University WBS (Evening Track)</strong>（Evening track does not support overseas Student Visa (COE) sponsorship）; <strong>Aoyama Gakuin University ABS (Evening Track)</strong>（Evening track does not sponsor COE (daytime full-time track only)）</p>
@@ -973,6 +1003,12 @@
     if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
     var homeManage = $("home-manage-link");
     if (homeManage) { homeManage.hidden = !loggedIn; }
+    var heroSignin = $("hero-signin-btn");
+    if (heroSignin) { heroSignin.hidden = loggedIn; }
+    var heroManage = $("hero-manage-cta");
+    if (heroManage) { heroManage.hidden = !loggedIn; }
+    var homeRegister = $("home-register");
+    if (homeRegister) { homeRegister.hidden = loggedIn; }
   }
 
   var currentSub = null;
@@ -1194,6 +1230,25 @@
   if (headerLoginBtn) {
     headerLoginBtn.addEventListener("click", function () {
       window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var heroSigninBtn = $("hero-signin-btn");
+  if (heroSigninBtn) {
+    heroSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var registerSigninBtn = $("register-signin-btn");
+  if (registerSigninBtn) {
+    registerSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var featureSubscribe = $("feature-subscribe");
+  if (featureSubscribe) {
+    featureSubscribe.addEventListener("click", function () {
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
     });
   }
   var logoutBtn = $("sub-logout-btn");
