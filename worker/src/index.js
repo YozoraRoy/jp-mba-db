@@ -20,6 +20,7 @@ import {
   FETCH_TIMEOUT_MS,
   MAIL_FROM_DEFAULT,
   MAIL_REPLY_TO_DEFAULT,
+  PREP_PROGRESS_MAX_ITEMS,
   SCHOOLS_JSON_URL_DEFAULT,
   SCHOOLS_MIN_COUNT,
   SITE_ORIGIN_DEFAULT,
@@ -42,6 +43,7 @@ import {
   sortDigestEvents,
   todayJst,
   validateFilters,
+  validatePrepProgress,
   verifyGoogleIdToken,
   verifySessionJwt,
 } from './core.js';
@@ -657,6 +659,74 @@ async function handleUnsubscribe(env, request, url) {
   return jsonResponse({ ok: true });
 }
 
+// ---------------------------------------------------------------------------
+// Issue #23 Phase 1：申請準備工作台進度 API（沿用 #19 Session 與 session_version 撤銷）
+// ---------------------------------------------------------------------------
+
+/**
+ * GET /api/prep/progress → { todayJst, items: [{ schoolId, itemId, status, updatedAt }] }。
+ * todayJst 由 Worker 既有的 todayJst() 算出 JST 日期，前端以它減 deadlineDates
+ * 算倒數（Roy review #23 缺口 4：與提醒信 T-30/T-7/T-1 零時差，不碰 Date.now()）。
+ */
+async function handleGetPrepProgress(env, request) {
+  const { session, error } = await requireSession(env, request);
+  if (error) return error;
+  const { results } = await env.DB.prepare(
+    'SELECT school_id, item_id, status, updated_at FROM prep_progress WHERE google_sub = ? ORDER BY school_id, item_id',
+  ).bind(session.payload.sub).all();
+  return jsonResponse({
+    todayJst: todayJst(),
+    items: (results || []).map((r) => ({
+      schoolId: r.school_id,
+      itemId: r.item_id,
+      status: r.status,
+      updatedAt: r.updated_at,
+    })),
+  });
+}
+
+/**
+ * PUT /api/prep/progress，body { schoolId, itemId, status } 單項 upsert。
+ * 只做格式驗證（Roy review #23 缺口 2：不每次抓 prep.json 做存在性驗證）：
+ * schoolId / itemId 須合 /^[a-z0-9][a-z0-9_-]{0,63}$/，status ∈ {todo, doing, done}，
+ * 不合法回 400；每帳號最多 500 筆，新增超過上限回 409（更新既有項目不計入上限）。
+ */
+async function handlePutPrepProgress(env, request) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  if (!checkOrigin(request, siteOrigin)) {
+    return jsonResponse({ error: 'bad_origin' }, 403);
+  }
+  const { session, error } = await requireSession(env, request);
+  if (error) return error;
+
+  let body = {};
+  try { body = await request.json(); } catch { return jsonResponse({ error: 'invalid_json' }, 400); }
+  const validated = validatePrepProgress(body);
+  if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
+  const { schoolId, itemId, status } = validated.value;
+
+  const existing = await env.DB.prepare(
+    'SELECT status FROM prep_progress WHERE google_sub = ? AND school_id = ? AND item_id = ?',
+  ).bind(session.payload.sub, schoolId, itemId).first();
+  if (!existing) {
+    const countRow = await env.DB.prepare(
+      'SELECT COUNT(*) AS n FROM prep_progress WHERE google_sub = ?',
+    ).bind(session.payload.sub).first();
+    if (Number(countRow?.n || 0) >= PREP_PROGRESS_MAX_ITEMS) {
+      return jsonResponse({ error: 'prep_progress_limit' }, 409);
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO prep_progress (google_sub, school_id, item_id, status, updated_at)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(google_sub, school_id, item_id) DO UPDATE SET
+       status = excluded.status, updated_at = excluded.updated_at`,
+  ).bind(session.payload.sub, schoolId, itemId, status, nowIso).run();
+  return jsonResponse({ schoolId, itemId, status, updatedAt: nowIso });
+}
+
 async function handleHealth(env) {
   const activeRow = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM subscriptions WHERE status = 'active'",
@@ -699,6 +769,10 @@ export default {
         response = await handleGoogleCallback(request, env, url);
       } else if (request.method === 'POST' && url.pathname === '/api/auth/logout') {
         response = await handleLogout(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/progress') {
+        response = await handleGetPrepProgress(env, request);
+      } else if (request.method === 'PUT' && url.pathname === '/api/prep/progress') {
+        response = await handlePutPrepProgress(env, request);
       } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
         response = await handleGetMe(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {
