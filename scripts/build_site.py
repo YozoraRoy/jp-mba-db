@@ -690,8 +690,12 @@ SUBSCRIPTION_JS = r"""
       setMsg(STR.pickSchool, true);
       return;
     }
+    // 未指定狀態時：目前為 paused 保留 paused，其餘（包含首次登入、callback
+    // 先建的 unsubscribed 列）一律傳 active，避免新用戶第一次儲存反而送出
+    // "unsubscribed" 而永遠無法啟用。
+    var nextStatus = status || (currentSub && currentSub.status === "paused" ? "paused" : "active");
     setMsg(STR.saving);
-    apiSave(filters, status || (currentSub ? currentSub.status : "active"))
+    apiSave(filters, nextStatus)
       .then(afterSave)
       .then(function () { refreshStateUI(); setMsg(STR.saved); })
       .catch(function () { setMsg(STR.error, true); });
@@ -783,7 +787,7 @@ SUBSCRIPTION_JS = r"""
 
   // --- 共用按鈕綁定（元素不存在的頁面自動跳過） ---
   var saveBtn = $("sub-save-btn");
-  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub ? currentSub.status : "active"); }); }
+  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active"); }); }
   var pauseBtn = $("sub-pause-btn");
   if (pauseBtn) { pauseBtn.addEventListener("click", function () { saveCurrent("paused"); }); }
   var resumeBtn = $("sub-resume-btn");
@@ -805,7 +809,7 @@ SUBSCRIPTION_JS = r"""
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      saveCurrent(currentSub ? currentSub.status : "active");
+      saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active");
     });
   }
   var modeRadios = document.querySelectorAll('input[name="sub-mode"]');
@@ -1034,6 +1038,9 @@ def render_manage_page(
   </header>
 
   <main class="sub-manage-box">
+    <!-- #sub-msg 刻意放在 #sub-manage-wrap 外面：未登入者點信件退訂連結
+         /manage/?unsubscribe=confirm&token=... 時 wrap 是隱藏的，訊息必須仍可見。 -->
+    <div id="sub-msg" class="sub-msg" role="status" aria-live="polite"></div>
     <p id="sub-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
     <div id="sub-login-box" hidden>
       <p>{html.escape(ui['subNotLoggedIn'])}</p>
@@ -1047,7 +1054,6 @@ def render_manage_page(
       <form id="sub-form">
 {fields}
       </form>
-      <div id="sub-msg" class="sub-msg" role="status" aria-live="polite"></div>
       <div class="sub-actions">
         <button type="button" class="btn-sub-primary" id="sub-save-btn">{html.escape(ui['subSave'])}</button>
         <button type="button" id="sub-pause-btn" hidden>{html.escape(ui['subPause'])}</button>
