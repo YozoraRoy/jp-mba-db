@@ -9,6 +9,10 @@ name = "mba-api"
 main = "src/index.js"
 compatibility_date = "2026-12-10"
 
+routes = [
+  { pattern = "mba-api.vestential.com", custom_domain = true }
+]
+
 [vars]
 SITE_ORIGIN = "https://mba.vestential.com"
 API_ORIGIN = "https://mba-api.vestential.com"
@@ -20,8 +24,7 @@ ALERT_TO = "mba@vestential.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "mba-db"
-# Roy 部署前以 `wrangler d1 create mba-db` 取得的真實 ID 取代此佔位符（見 README.md）。
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "76554565-364c-4ea1-820d-7f5678152f0c"
 
 [triggers]
 crons = ["30 23 * * *", "30 3 * * *"]
