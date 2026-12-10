@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>申請準備工作台 | Japan MBA DB</title>
+<meta name="description" content="一次追蹤目標學校的截止倒數、申請材料與書類題目。請先使用 Google 登入。" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://mba.vestential.com/zh-tw/prep/" />
+<link rel="alternate" hreflang="en" href="https://mba.vestential.com/prep/" />
+<link rel="alternate" hreflang="zh-TW" href="https://mba.vestential.com/zh-tw/prep/" />
+<link rel="alternate" hreflang="x-default" href="https://mba.vestential.com/prep/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="申請準備工作台 | Japan MBA DB" />
+<meta property="og:description" content="一次追蹤目標學校的截止倒數、申請材料與書類題目。請先使用 Google 登入。" />
+<meta property="og:url" content="https://mba.vestential.com/zh-tw/prep/" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v=fcee693d" />
+
+<style>
+.prep-box { max-width: 860px; }
+.prep-guide { border: 1px solid #dbeafe; background: #eff6ff; border-radius: 10px; padding: 16px; }
+.prep-guide .prep-guide-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.prep-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
+.prep-card-title { margin: 0 0 4px; font-size: 1.15rem; }
+.prep-card-meta { color: #64748b; font-size: 0.9rem; margin: 0 0 8px; }
+.prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.prep-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.prep-bar-fill { height: 100%; background: #1a56db; }
+.prep-progress-text { font-size: 0.9rem; color: #334155; white-space: nowrap; }
+.prep-next { font-size: 0.95rem; margin: 8px 0; }
+.prep-materials { list-style: none; padding: 0; margin: 8px 0 0; }
+.prep-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-status { flex-shrink: 0; border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer; }
+.prep-st-todo { color: #475569; }
+.prep-st-doing { color: #92400e; border-color: #f59e0b; background: #fffbeb; }
+.prep-st-done { color: #166534; border-color: #22c55e; background: #f0fdf4; }
+.prep-item-name { font-weight: 600; }
+.prep-item-meta { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+.prep-item-notes { font-size: 0.85rem; color: #475569; margin-top: 2px; }
+.prep-timeline { list-style: none; padding: 0; }
+.prep-timeline li { padding: 6px 0; border-top: 1px solid #f1f5f9; }
+.prep-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.prep-filters label { font-size: 0.9rem; color: #334155; }
+.prep-topics { list-style: none; padding: 0; }
+.prep-topic { padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-topic-prompt { margin-top: 4px; }
+.prep-topic-word { font-weight: 400; color: #64748b; font-size: 0.85rem; }
+.prep-section-title { margin-top: 28px; }
+</style>
+
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>申請準備工作台</h1>
+        <p>一次追蹤目標學校的截止倒數、申請材料與書類題目。請先使用 Google 登入。</p>
+        <div class="header-meta">
+          <span>最後更新日期：2026-12-07</span>
+        </div>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="/zh-tw/">選校資料庫</a>
+        <a href="/zh-tw/prep/" class="active">準備工作台</a>
+        <a href="/zh-tw/guides/japan-mba-student-visa-coe/">COE 留學簽證指南</a>
+        <a href="/zh-tw/guides/japan-mba-no-written-exam/">免現場筆試比較</a>
+        <a href="/zh-tw/tools/hsp-calculator/">HSP 積分試算</a>
+        <a href="/zh-tw/about/">關於與方法論</a>
+      </nav>
+      </div>
+      <div class="header-side">
+        <nav class="lang-switch" aria-label="Language Switcher">
+          <a class="lang-btn" href="/prep/" hreflang="en">EN</a>
+          <a class="lang-btn active" href="/zh-tw/prep/" hreflang="zh-TW">繁中</a>
+        </nav>
+        <div class="header-auth">
+          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">登入</button>
+          <span id="header-account" class="header-account" hidden></span>
+          <a id="header-manage-link" class="header-manage-link" href="/zh-tw/manage/" hidden>我的訂閱</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sub-manage-box prep-box">
+    <div id="prep-msg" class="sub-msg" role="status" aria-live="polite"></div>
+    <p id="prep-loading" class="sub-desc">載入中…</p>
+    <div id="prep-login-box" hidden>
+      <p>尚未登入。 登入後即可查看你的申請準備工作台。</p>
+      <button type="button" class="btn-primary" id="sub-login-btn">使用 Google 登入</button>
+    </div>
+    <div id="prep-wrap" hidden>
+      <div id="prep-empty-guide" class="prep-guide" hidden>
+        <h2>尚未設定目標學校</h2>
+        <p>準備工作台會跟著你的截止提醒訂閱走。請先選好目標學校並儲存訂閱，再回來看材料清單與題目庫。</p>
+        <div class="prep-guide-actions">
+          <a class="btn-primary" href="/zh-tw/">去選校比較</a>
+          <a class="btn-secondary" href="/zh-tw/manage/">管理我的訂閱</a>
+        </div>
+      </div>
+      <div id="prep-dashboard" hidden>
+        <section>
+          <h2 class="prep-section-title">即將到來的截止日</h2>
+          <ul id="prep-timeline" class="prep-timeline"></ul>
+        </section>
+        <section>
+          <h2 class="prep-section-title">目標學校</h2>
+          <div id="prep-cards"></div>
+        </section>
+        <section>
+          <h2 class="prep-section-title">書類題目庫</h2>
+          <div class="prep-filters">
+            <label>學校 <select id="prep-filter-school"></select></label>
+            <label>年度 <select id="prep-filter-year"></select></label>
+            <label>輪次 <select id="prep-filter-round"></select></label>
+          </div>
+          <ul id="prep-topics" class="prep-topics"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    <strong>【資料基準與免責聲明】</strong><br />1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>2026-12-07</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />2. <strong>推估數據與未確認欄位原則</strong>：表內所列之「估計倍率」若標註推估或參考，僅供選校參考；任何無官方來源或尚未確認之欄位一律標示為「未確認」，絕不會自動視為「否」或「不適用」。<br />3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）學歷積分上限（45 分）及永住許可指引（含 2026/10/01 改定）均依現行公開法規彙整，最終點數採認與簽證核發以日本出入國在留管理廳實務審查為準。本網站為第三方資訊整理，不代表任何大學或官方背書；涉及具體簽證申請或法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。
+  </footer>
+</div>
+<script>
+
+(function () {
+  "use strict";
+  var API_BASE = "https://mba-api.vestential.com";
+  var PAGE_LANG = "zh-Hant";
+  var STR = {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"};
+  var PENDING_KEY = "mba_pending_subscription_v1";
+
+  function $(id) { return document.getElementById(id); }
+
+  function authStartUrl(returnTo) {
+    return API_BASE + "/api/auth/google/start?returnTo=" + encodeURIComponent(returnTo);
+  }
+
+  function defaultFilters() {
+    return {
+      mode: "filters", schoolIds: [],
+      lang: "all", applicantTrack: "all", exam: "all", coe: "all", designated: "all",
+      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true }
+    };
+  }
+
+  // 首頁當下篩選列的條件（select id 與 assets/js/main.js 一致）。
+  function homeFilters() {
+    function v(id) { var el = $(id); return el ? el.value : "all"; }
+    var f = defaultFilters();
+    f.lang = v("lang");
+    f.applicantTrack = v("track");
+    f.exam = v("exam");
+    f.coe = v("coe");
+    f.designated = v("designated");
+    return f;
+  }
+
+  function collectFormFilters() {
+    var mode = "filters";
+    var radios = document.querySelectorAll('input[name="sub-mode"]');
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { mode = radios[i].value; } }
+    var schoolIds = [];
+    var boxes = document.querySelectorAll('input[name="sub-school"]:checked');
+    for (var j = 0; j < boxes.length; j++) { schoolIds.push(boxes[j].value); }
+    function fv(id, dflt) { var el = $(id); return el ? el.value : dflt; }
+    function cv(id) { var el = $(id); return el ? el.checked : true; }
+    return {
+      mode: mode, schoolIds: schoolIds,
+      lang: fv("sub-lang", "all"), applicantTrack: fv("sub-track", "all"),
+      exam: fv("sub-exam", "all"), coe: fv("sub-coe", "all"), designated: fv("sub-designated", "all"),
+      notifyEvents: {
+        deadlineT30: cv("sub-ev-t30"), deadlineT7: cv("sub-ev-t7"), deadlineT1: cv("sub-ev-t1"),
+        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed")
+      }
+    };
+  }
+
+  function toggleSchoolList() {
+    var wrap = $("sub-school-wrap");
+    if (!wrap) return;
+    var r = $("sub-mode-schools");
+    wrap.style.display = (r && r.checked) ? "" : "none";
+  }
+
+  function applyFiltersToForm(f) {
+    if (!f) return;
+    function sv(id, val) { var el = $(id); if (el && val !== undefined && val !== null) { el.value = val; } }
+    sv("sub-lang", f.lang);
+    sv("sub-track", f.applicantTrack);
+    sv("sub-exam", f.exam);
+    sv("sub-coe", f.coe);
+    sv("sub-designated", f.designated);
+    var mode = (f.mode === "schools") ? "schools" : "filters";
+    var r = $("sub-mode-" + mode);
+    if (r) { r.checked = true; }
+    toggleSchoolList();
+    var ids = {};
+    (f.schoolIds || []).forEach(function (id) { ids[id] = true; });
+    var boxes = document.querySelectorAll('input[name="sub-school"]');
+    for (var i = 0; i < boxes.length; i++) { boxes[i].checked = !!ids[boxes[i].value]; }
+    var ev = f.notifyEvents || {};
+    function sc(id, val) { var el = $(id); if (el) { el.checked = val !== false; } }
+    sc("sub-ev-t30", ev.deadlineT30);
+    sc("sub-ev-t7", ev.deadlineT7);
+    sc("sub-ev-t1", ev.deadlineT1);
+    sc("sub-ev-new", ev.newSchool);
+    sc("sub-ev-changed", ev.deadlineChanged);
+  }
+
+  function setMsg(text, isError) {
+    ["sub-msg", "sub-btn-msg"].forEach(function (id) {
+      var m = $(id);
+      if (!m) return;
+      m.textContent = text || "";
+      m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+    });
+  }
+
+  function statusLabel(status) {
+    if (status === "paused") return STR.statusPaused;
+    if (status === "unsubscribed") return STR.statusUnsub;
+    return STR.statusActive;
+  }
+
+  // Worker 可能回傳 filters（已解析物件）或 filters_json（字串），兩者都接受。
+  function subFilters(sub) {
+    if (!sub) return null;
+    var f = sub.filters || sub.filters_json || null;
+    if (typeof f === "string") {
+      try { f = JSON.parse(f); } catch (e) { return null; }
+    }
+    return f;
+  }
+
+  function apiMe() {
+    return fetch(API_BASE + "/api/subscriptions/me", { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 401) { return { loggedIn: false }; }
+        if (!res.ok) { throw new Error("me:" + res.status); }
+        return res.json().then(function (data) { return { loggedIn: true, data: data }; });
+      });
+  }
+
+  function apiSave(filters, status) {
+    return fetch(API_BASE + "/api/subscriptions/me", {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale: PAGE_LANG, status: status, filters: filters })
+    }).then(function (res) {
+      if (!res.ok) { throw new Error("save:" + res.status); }
+      return res.json();
+    });
+  }
+
+  // 首頁載入時查一次登入狀態（決定按鈕文案／頁首入口／管理連結顯示），
+  // 結果在同頁內快取共用：登入回來自動彈 Modal 的分支與 /manage/ 載入分支
+  // 都用同一份，避免重複呼叫。API 失敗時呼叫端一律視為未登入。
+  var initialMePromise = null;
+  function initialMe() {
+    if (!initialMePromise) { initialMePromise = apiMe(); }
+    return initialMePromise;
+  }
+  // Issue #23 Phase 1：/prep/ 與本頁共用同一份登入狀態（快取的 Promise），
+  // 不多發一次 /api/subscriptions/me。prep 頁的獨立 IIFE 透過此掛載點取用。
+  window.mbaInitialMe = initialMe;
+
+  // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
+  // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，
+  // 首頁「管理我的訂閱」連結隱藏。已登入：頁首顯示帳號＋「我的訂閱」連結。
+  // 使用者名稱／email 一律以 textContent 輸出，不拼 HTML。
+  function updateHeaderAuth(me) {
+    var loggedIn = !!(me && me.loggedIn);
+    var user = (loggedIn && me.data) ? (me.data.user || null) : null;
+    var loginBtn = $("header-login-btn");
+    if (loginBtn) { loginBtn.hidden = loggedIn; }
+    var account = $("header-account");
+    if (account) {
+      if (user && (user.displayName || user.email)) {
+        account.textContent = user.displayName || user.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var manageLink = $("header-manage-link");
+    if (manageLink) { manageLink.hidden = !loggedIn; }
+    var subBtn = $("subscribe-btn");
+    if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
+    var homeManage = $("home-manage-link");
+    if (homeManage) { homeManage.hidden = !loggedIn; }
+    var heroSignin = $("hero-signin-btn");
+    if (heroSignin) { heroSignin.hidden = loggedIn; }
+    var heroManage = $("hero-manage-cta");
+    if (heroManage) { heroManage.hidden = !loggedIn; }
+    var homeRegister = $("home-register");
+    if (homeRegister) { homeRegister.hidden = loggedIn; }
+  }
+
+  var currentSub = null;
+  var currentUser = null;
+
+  function refreshStateUI() {
+    var account = $("sub-account");
+    if (account) {
+      if (currentUser && currentUser.email) {
+        account.textContent = STR.signedInAs + currentUser.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var statusLine = $("sub-status-line");
+    if (statusLine) {
+      if (currentSub) {
+        statusLine.textContent = STR.statusPrefix + statusLabel(currentSub.status);
+        statusLine.hidden = false;
+      } else { statusLine.hidden = true; }
+    }
+    var pauseBtn = $("sub-pause-btn");
+    var resumeBtn = $("sub-resume-btn");
+    var unsubBtn = $("sub-unsub-btn");
+    if (pauseBtn) { pauseBtn.hidden = !(currentSub && currentSub.status === "active"); }
+    if (resumeBtn) { resumeBtn.hidden = !(currentSub && currentSub.status === "paused"); }
+    if (unsubBtn) { unsubBtn.hidden = !(currentSub && currentSub.status !== "unsubscribed"); }
+    var desc = $("sub-desc");
+    if (desc) { desc.textContent = currentSub ? STR.modalDescExisting : STR.modalDesc; }
+    var noSub = $("sub-no-sub");
+    if (noSub) { noSub.hidden = !!currentSub; }
+  }
+
+  function openModal(prefill) {
+    var modal = $("sub-modal");
+    if (!modal) return;
+    if (prefill) { applyFiltersToForm(prefill); }
+    else {
+      var f = subFilters(currentSub);
+      if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(homeFilters()); }
+    }
+    refreshStateUI();
+    setMsg("");
+    modal.hidden = false;
+  }
+
+  function closeModal() {
+    var modal = $("sub-modal");
+    if (modal) { modal.hidden = true; }
+  }
+
+  function afterSave(result) {
+    if (result && result.subscription) {
+      currentSub = result.subscription;
+      return Promise.resolve();
+    }
+    return apiMe().then(function (me) {
+      if (me.loggedIn && me.data) {
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+      }
+    });
+  }
+
+  function saveCurrent(status) {
+    var filters = collectFormFilters();
+    if (filters.mode === "schools" && filters.schoolIds.length === 0) {
+      setMsg(STR.pickSchool, true);
+      return;
+    }
+    // 未指定狀態時：目前為 paused 保留 paused，其餘（包含首次登入、callback
+    // 先建的 unsubscribed 列）一律傳 active，避免新用戶第一次儲存反而送出
+    // "unsubscribed" 而永遠無法啟用。
+    var nextStatus = status || (currentSub && currentSub.status === "paused" ? "paused" : "active");
+    setMsg(STR.saving);
+    apiSave(filters, nextStatus)
+      .then(afterSave)
+      .then(function () { refreshStateUI(); setMsg(STR.saved); })
+      .catch(function () { setMsg(STR.error, true); });
+  }
+
+  // 取出登入前暫存的篩選條件（用後即刪；解析失敗視為無暫存）。
+  function takePending() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
+    if (!raw) return null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try {
+      var p = JSON.parse(raw);
+      return (p && p.filters) ? p.filters : null;
+    } catch (e) { return null; }
+  }
+
+  // --- 首頁：訂閱按鈕 ---
+  var subBtn = $("subscribe-btn");
+  if (subBtn) {
+    subBtn.addEventListener("click", function () {
+      setMsg("");
+      apiMe().then(function (me) {
+        if (!me.loggedIn) {
+          try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ filters: homeFilters(), locale: PAGE_LANG })); } catch (e) {}
+          window.location.href = authStartUrl(window.location.pathname || "/");
+          return;
+        }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(homeFilters());
+      }).catch(function () { setMsg(STR.error, true); });
+    });
+  }
+
+  // --- 首頁：Google 登入回來後，自動彈出確認 Modal ---
+  var modalEl = $("sub-modal");
+  if (modalEl) {
+    var pending = takePending();
+    if (pending) {
+      initialMe().then(function (me) {
+        if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(pending);
+      }).catch(function () { setMsg(STR.error, true); });
+    }
+  }
+
+  // --- /manage/：載入登入狀態與訂閱 ---
+  var manageWrap = $("sub-manage-wrap");
+  if (manageWrap) {
+    // 信件一鍵退訂：Worker GET /api/subscriptions/unsubscribe 會導向
+    // /manage/?unsubscribe=confirm&token=...；GET 本身不退訂（防郵件掃描器預載），
+    // 由本頁確認後以 POST 完成退訂。
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get("unsubscribe") !== "confirm") { return; }
+      var token = q.get("token") || "";
+      if (!token) { setMsg(STR.error, true); return; }
+      if (!window.confirm(STR.unsubConfirm)) { return; }
+      fetch(API_BASE + "/api/subscriptions/unsubscribe?token=" + encodeURIComponent(token), { method: "POST" })
+        .then(function (res) { if (!res.ok) { throw new Error("unsubscribe:" + res.status); } setMsg(STR.saved); })
+        .catch(function () { setMsg(STR.error, true); });
+    })();
+    var loadingEl = $("sub-loading");
+    var loginBox = $("sub-login-box");
+    initialMe().then(function (me) {
+      if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth(me);
+      if (!me.loggedIn) {
+        if (loginBox) { loginBox.hidden = false; }
+        return;
+      }
+      currentUser = me.data.user || null;
+      currentSub = me.data.subscription || null;
+      var pendingFilters = takePending();
+      if (pendingFilters) { applyFiltersToForm(pendingFilters); }
+      else {
+        var f = subFilters(currentSub);
+        if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(defaultFilters()); }
+      }
+      refreshStateUI();
+      manageWrap.hidden = false;
+    }).catch(function () {
+      if (loadingEl) { loadingEl.hidden = true; }
+      updateHeaderAuth({ loggedIn: false });
+      setMsg(STR.error, true);
+    });
+  }
+
+  // --- 載入時查登入狀態（只查一次，失敗視為未登入）---
+  // 決定頁首入口、訂閱按鈕文案與「管理我的訂閱」連結顯示。
+  // 失敗時不顯示錯誤、不影響篩選、搜尋與表格渲染。
+  // 點擊訂閱按鈕時仍會即時再查一次（狀態可能已變），此處只做初始顯示。
+  if ($("subscribe-btn") || $("header-login-btn")) {
+    initialMe().then(function (me) {
+      currentUser = (me && me.loggedIn && me.data) ? (me.data.user || null) : null;
+      currentSub = (me && me.loggedIn && me.data) ? (me.data.subscription || null) : null;
+      updateHeaderAuth(me);
+    }).catch(function () {
+      updateHeaderAuth({ loggedIn: false });
+    });
+  }
+
+  // --- 共用按鈕綁定（元素不存在的頁面自動跳過） ---
+  var saveBtn = $("sub-save-btn");
+  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active"); }); }
+  var pauseBtn = $("sub-pause-btn");
+  if (pauseBtn) { pauseBtn.addEventListener("click", function () { saveCurrent("paused"); }); }
+  var resumeBtn = $("sub-resume-btn");
+  if (resumeBtn) { resumeBtn.addEventListener("click", function () { saveCurrent("active"); }); }
+  var unsubBtn = $("sub-unsub-btn");
+  if (unsubBtn) {
+    unsubBtn.addEventListener("click", function () {
+      if (!window.confirm(STR.unsubConfirm)) return;
+      saveCurrent("unsubscribed");
+    });
+  }
+  var closeBtn = $("sub-close-btn");
+  if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  if (modalEl) {
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) { closeModal(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); } });
+  }
+  var form = $("sub-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active");
+    });
+  }
+  var modeRadios = document.querySelectorAll('input[name="sub-mode"]');
+  for (var k = 0; k < modeRadios.length; k++) {
+    modeRadios[k].addEventListener("change", toggleSchoolList);
+  }
+  var loginBtn = $("sub-login-btn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var headerLoginBtn = $("header-login-btn");
+  if (headerLoginBtn) {
+    headerLoginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  // Hero 副 CTA「免費開啟截止提醒」：與訂閱按鈕同一流程（未登入先暫存篩選再登入，
+  // 已登入直接開 Modal），不直接跳 Google 登入。
+  var heroSigninBtn = $("hero-signin-btn");
+  if (heroSigninBtn) {
+    heroSigninBtn.addEventListener("click", function () {
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
+    });
+  }
+  var registerSigninBtn = $("register-signin-btn");
+  if (registerSigninBtn) {
+    registerSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var logoutBtn = $("sub-logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      fetch(API_BASE + "/api/auth/logout", { method: "POST", credentials: "include" })
+        .then(function () { window.location.reload(); })
+        .catch(function () { setMsg(STR.error, true); });
+    });
+  }
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var API_BASE = "https://mba-api.vestential.com";
+  var PAGE_LANG = "zh-Hant";
+  var STR = {"error": "發生錯誤，請再試一次。", "saveFailed": "儲存失敗，已恢復原狀態，請再試一次。", "status_todo": "未開始", "status_doing": "進行中", "status_done": "已完成", "nextTodo": "下一件待辦", "required": "必要", "optional": "選備", "original": "需正本", "translation": "需翻譯", "pendingData": "資料整理中，待下次爬蟲更新後再回來看。", "noTopics": "此篩選條件下尚無題目。", "noDeadlines": "目標學校目前沒有即將到來的截止日。", "closed": "本期已截止", "all": "全部", "pausedBadge": "已暫停", "catStatement": "志望理由書", "catResearch": "研究計畫書", "catEssay": "小論文", "catOther": "其他", "daysLeftToday": "今天截止", "daysLeftTemplate": "剩 {d} 天", "progressTemplate": "已完成 {d}/{t}", "copiesTemplate": "{n} 份", "wordLimitTemplate": "字數上限 {n}"};
+  var SCHOOLS_URL = "/data/schools.json";
+  var PREP_URL = "/data/prep.json";
+  var STATUS_ORDER = ["todo", "doing", "done"];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmt(tpl, map) {
+    var out = tpl;
+    for (var k in map) { out = out.split("{" + k + "}").join(String(map[k])); }
+    return out;
+  }
+
+  // YYYY-MM-DD → UTC 毫秒（嚴格校驗真實日期）；倒數以它相減，不取本機時間。
+  function parseYmd(s) {
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+  function diffDays(a, b) {
+    var pa = parseYmd(a), pb = parseYmd(b);
+    if (pa === null || pb === null) return null;
+    return Math.round((pa - pb) / 86400000);
+  }
+
+  // 與 Worker core.js matchesFilters 同一套邏輯（JS 鏡像）：mode=schools 只比
+  // 勾選學校；mode=filters 時 lang / coe / designated / applicantTrack×exam
+  // 採 AND，unknown 絕不被當成 yes 或 no。
+  function matchesFilters(school, filters) {
+    if (!school || !filters) return false;
+    if (filters.mode === "schools") {
+      return Array.isArray(filters.schoolIds) && filters.schoolIds.indexOf(school.id) !== -1;
+    }
+    if (filters.lang && filters.lang !== "all" && school.lang !== filters.lang) return false;
+    if (filters.coe && filters.coe !== "all" && school.coe !== filters.coe) return false;
+    if (filters.designated && filters.designated !== "all" && school.designated !== filters.designated) return false;
+    var track = filters.applicantTrack || "all";
+    var exam = filters.exam || "all";
+    if (track === "working") {
+      if (school.applicantTrack !== "working_only" && school.applicantTrack !== "both") return false;
+      if (exam !== "all" && school.examWorking !== exam) return false;
+    } else if (track === "general") {
+      if (school.applicantTrack !== "both") return false;
+      if (exam !== "all" && school.examGeneral !== exam) return false;
+    } else {
+      if (exam !== "all" && school.exam !== exam) return false;
+    }
+    return true;
+  }
+
+  var wrap = $("prep-wrap");
+  if (!wrap) return;
+  var todayJst = null;
+  var progress = {}; // "schoolId|itemId" -> status
+  var schoolsById = {};
+  var targetSchools = [];
+  var prepBySchool = {};
+  var allTopics = [];
+  var subscription = null;
+
+  function setMsg(text, isError) {
+    var m = $("prep-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function schoolName(s) {
+    if (PAGE_LANG === "en" && s.en && s.en.name) return s.en.name;
+    return s.name || s.id;
+  }
+  function pickLang(zh, en) {
+    if (PAGE_LANG === "en") return en || zh || "";
+    return zh || en || "";
+  }
+  function daysLabel(days) {
+    if (days === 0) return STR.daysLeftToday;
+    return fmt(STR.daysLeftTemplate, { d: days });
+  }
+  function nextDeadline(school) {
+    if (!todayJst) return null;
+    var best = null;
+    (school.deadlineDates || []).forEach(function (d) {
+      var days = diffDays(d, todayJst);
+      if (days === null || days < 0) return;
+      if (!best || days < best.days) best = { date: d, days: days };
+    });
+    return best;
+  }
+  function statusOf(schoolId, itemId) {
+    return progress[schoolId + "|" + itemId] || "todo";
+  }
+  function cycleStatus(st) {
+    var i = STATUS_ORDER.indexOf(st);
+    return STATUS_ORDER[(i + 1) % STATUS_ORDER.length];
+  }
+
+  function materialMeta(m) {
+    var bits = [];
+    bits.push(m.required ? STR.required : STR.optional);
+    if (m.copies) bits.push(fmt(STR.copiesTemplate, { n: m.copies }));
+    var f = pickLang(m.format, m.formatEn);
+    if (f) bits.push(esc(f));
+    if (m.original) bits.push(STR.original);
+    if (m.translation) bits.push(STR.translation);
+    return bits.join(" · ");
+  }
+
+  function renderCards() {
+    var host = $("prep-cards");
+    if (!host) return;
+    host.innerHTML = targetSchools.map(function (school) {
+      var entry = prepBySchool[school.id];
+      var mats = entry ? (entry.materials || []) : null;
+      var nd = nextDeadline(school);
+      var deadlineHtml = nd
+        ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
+        : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
+      var body = "";
+      if (!mats || mats.length === 0) {
+        // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校。
+        body = '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
+      } else {
+        var done = mats.filter(function (m) { return statusOf(school.id, m.itemId) === "done"; }).length;
+        var pct = Math.round((done / mats.length) * 100);
+        var next = mats.filter(function (m) { return statusOf(school.id, m.itemId) !== "done"; })[0];
+        var items = mats.map(function (m) {
+          var st = statusOf(school.id, m.itemId);
+          var notes = pickLang(m.notes, m.notesEn);
+          return '<li class="prep-item">'
+            + '<button type="button" class="prep-status prep-st-' + st + '" data-school="' + esc(school.id) + '" data-item="' + esc(m.itemId) + '" data-status="' + st + '">' + esc(STR["status_" + st]) + "</button>"
+            + '<div class="prep-item-body"><div class="prep-item-name">' + esc(pickLang(m.name, m.nameEn)) + "</div>"
+            + '<div class="prep-item-meta">' + materialMeta(m) + "</div>"
+            + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "")
+            + "</div></li>";
+        }).join("");
+        body = '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
+          + '<span class="prep-progress-text">' + esc(fmt(STR.progressTemplate, { d: done, t: mats.length })) + "</span></div>"
+          + (next ? '<p class="prep-next">' + esc(STR.nextTodo) + "： " + esc(pickLang(next.name, next.nameEn)) + "</p>" : "")
+          + '<ul class="prep-materials">' + items + "</ul>";
+      }
+      var paused = subscription && subscription.status === "paused"
+        ? ' <span class="badge b-gray">' + esc(STR.pausedBadge) + "</span>" : "";
+      var meta = pickLang(school.meta, school.en && school.en.meta);
+      return '<section class="prep-card" data-school-id="' + esc(school.id) + '">'
+        + '<h2 class="prep-card-title">' + esc(schoolName(school)) + paused + "</h2>"
+        + (meta ? '<p class="prep-card-meta">' + esc(meta) + "</p>" : "")
+        + "<p>" + deadlineHtml + "</p>"
+        + body + "</section>";
+    }).join("");
+  }
+
+  function renderTimeline() {
+    var host = $("prep-timeline");
+    if (!host) return;
+    var rows = [];
+    targetSchools.forEach(function (school) {
+      (school.deadlineDates || []).forEach(function (d) {
+        var days = todayJst ? diffDays(d, todayJst) : null;
+        if (days === null || days < 0) return;
+        rows.push({ school: school, date: d, days: days });
+      });
+    });
+    rows.sort(function (a, b) { return a.days - b.days || (a.date < b.date ? -1 : 1); });
+    if (rows.length === 0) {
+      host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
+    } else {
+      host.innerHTML = rows.map(function (r) {
+        return "<li><strong>" + esc(r.date) + "</strong> · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
+      }).join("");
+    }
+  }
+
+  function topicCategoryLabel(c) {
+    if (c === "statement_of_purpose") return STR.catStatement;
+    if (c === "research_plan") return STR.catResearch;
+    if (c === "essay") return STR.catEssay;
+    return STR.catOther;
+  }
+
+  function fillTopicFilters() {
+    var schoolSel = $("prep-filter-school");
+    var yearSel = $("prep-filter-year");
+    var roundSel = $("prep-filter-round");
+    if (schoolSel) {
+      schoolSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + targetSchools.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(schoolName(s)) + "</option>";
+      }).join("");
+    }
+    var years = [], rounds = [];
+    allTopics.forEach(function (t) {
+      if (years.indexOf(t.year) === -1) years.push(t.year);
+      if (rounds.indexOf(t.round) === -1) rounds.push(t.round);
+    });
+    years.sort(function (a, b) { return b - a; });
+    rounds.sort();
+    if (yearSel) yearSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + years.map(function (y) { return '<option value="' + y + '">' + y + "</option>"; }).join("");
+    if (roundSel) roundSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + rounds.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + "</option>"; }).join("");
+  }
+
+  function renderTopics() {
+    var host = $("prep-topics");
+    if (!host) return;
+    var fs = $("prep-filter-school") ? $("prep-filter-school").value : "all";
+    var fy = $("prep-filter-year") ? $("prep-filter-year").value : "all";
+    var fr = $("prep-filter-round") ? $("prep-filter-round").value : "all";
+    var list = allTopics.filter(function (t) {
+      if (fs !== "all" && t.schoolId !== fs) return false;
+      if (fy !== "all" && String(t.year) !== fy) return false;
+      if (fr !== "all" && t.round !== fr) return false;
+      return true;
+    });
+    if (list.length === 0) {
+      host.innerHTML = '<li class="sub-desc">' + esc(STR.noTopics) + "</li>";
+      return;
+    }
+    host.innerHTML = list.map(function (t) {
+      var school = schoolsById[t.schoolId] || { name: t.schoolId };
+      var word = t.wordLimit ? '<span class="prep-topic-word">' + esc(fmt(STR.wordLimitTemplate, { n: t.wordLimit })) + "</span>" : "";
+      var notes = pickLang(t.notes, t.notesEn);
+      return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(schoolName(school)) + "</strong>"
+        + " · " + esc(String(t.year)) + " · " + esc(t.round) + " · " + esc(topicCategoryLabel(t.category)) + " " + word + "</div>"
+        + '<div class="prep-topic-prompt">' + esc(pickLang(t.prompt, t.promptEn)) + "</div>"
+        + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "") + "</li>";
+    }).join("");
+  }
+
+  // 材料狀態切換：樂觀更新＋重繪，PUT 失敗時回滾並提示。
+  function onCardClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".prep-status") : null;
+    if (!btn) return;
+    var schoolId = btn.getAttribute("data-school");
+    var itemId = btn.getAttribute("data-item");
+    var prev = btn.getAttribute("data-status") || "todo";
+    var next = cycleStatus(prev);
+    progress[schoolId + "|" + itemId] = next;
+    renderCards();
+    fetch(API_BASE + "/api/prep/progress", {
+      method: "PUT", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schoolId: schoolId, itemId: itemId, status: next })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("put:" + res.status);
+    }).catch(function () {
+      progress[schoolId + "|" + itemId] = prev;
+      renderCards();
+      setMsg(STR.saveFailed, true);
+    });
+  }
+
+  function fetchJson(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("fetch:" + res.status);
+      return res.json();
+    });
+  }
+
+  function start() {
+    var meFn = window.mbaInitialMe;
+    if (typeof meFn !== "function") return;
+    meFn().then(function (me) {
+      var loadingEl = $("prep-loading");
+      if (loadingEl) loadingEl.hidden = true;
+      if (!me || !me.loggedIn) {
+        // 未登入：顯示登入提示，不直接跳轉（由使用者點登入按鈕）。
+        var loginBox = $("prep-login-box");
+        if (loginBox) loginBox.hidden = false;
+        return;
+      }
+      subscription = (me.data && me.data.subscription) || null;
+      return Promise.all([
+        fetchJson(SCHOOLS_URL).catch(function () { return { schools: [] }; }),
+        fetchJson(PREP_URL).catch(function () { return { schools: [] }; }),
+        fetch(API_BASE + "/api/prep/progress", { credentials: "include" })
+          .then(function (res) { if (!res.ok) throw new Error("progress:" + res.status); return res.json(); })
+          .catch(function () { setMsg(STR.error, true); return null; })
+      ]).then(function (results) {
+        var schoolsDoc = results[0] || { schools: [] };
+        var prepDoc = results[1] || { schools: [] };
+        var prog = results[2];
+        var schools = schoolsDoc.schools || [];
+        schools.forEach(function (s) { schoolsById[s.id] = s; });
+        (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
+        if (prog) {
+          todayJst = prog.todayJst || null;
+          (prog.items || []).forEach(function (it) { progress[it.schoolId + "|" + it.itemId] = it.status; });
+        }
+        // unsubscribed 或 0 間符合：顯示引導卡片（連到選校／訂閱管理）。
+        var filters = (subscription && subscription.filters) || null;
+        if (!filters || typeof filters !== "object") filters = { mode: "filters" };
+        targetSchools = (!subscription || subscription.status === "unsubscribed")
+          ? []
+          : schools.filter(function (s) { return matchesFilters(s, filters); });
+        // 依最近截止日排序（無未來截止日者排最後，再按 id）。
+        targetSchools.sort(function (a, b) {
+          var na = nextDeadline(a), nb = nextDeadline(b);
+          var da = na ? na.days : 99999, db = nb ? nb.days : 99999;
+          if (da !== db) return da - db;
+          return a.id < b.id ? -1 : 1;
+        });
+        if (targetSchools.length === 0) {
+          var guide = $("prep-empty-guide");
+          if (guide) guide.hidden = false;
+          wrap.hidden = false;
+          return;
+        }
+        // 題目庫：只收目標學校的題目（歷年題目皆保留，由 prep.json upsert 保證）。
+        targetSchools.forEach(function (s) {
+          var entry = prepBySchool[s.id];
+          (entry ? (entry.essayTopics || []) : []).forEach(function (t) {
+            allTopics.push({
+              schoolId: s.id, year: t.year, round: t.round, category: t.category,
+              prompt: t.prompt, promptEn: t.promptEn, wordLimit: t.wordLimit,
+              notes: t.notes, notesEn: t.notesEn
+            });
+          });
+        });
+        renderCards();
+        renderTimeline();
+        fillTopicFilters();
+        renderTopics();
+        var dashboard = $("prep-dashboard");
+        if (dashboard) dashboard.hidden = false;
+        wrap.hidden = false;
+      });
+    }).catch(function () {
+      var loadingEl2 = $("prep-loading");
+      if (loadingEl2) loadingEl2.hidden = true;
+      setMsg(STR.error, true);
+    });
+  }
+
+  var cardsHost = $("prep-cards");
+  if (cardsHost) cardsHost.addEventListener("click", onCardClick);
+  ["prep-filter-school", "prep-filter-year", "prep-filter-round"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("change", renderTopics);
+  });
+  start();
+})();
+
+</script>
+</body>
+</html>

@@ -10,8 +10,10 @@ Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
 |---|---|
 | `wrangler.toml` | Worker 設定：`name = "mba-api"`、D1 binding `DB`、Cron 兩班（UTC 書寫） |
 | `migrations/0001_init.sql` | D1 遷移：`subscriptions` / `notification_logs` / `school_snapshots`（照規格 §三原樣） |
+| `migrations/0002_prep_progress.sql` | Issue #23 Phase 1：`prep_progress`（主鍵 `google_sub + school_id + item_id`，`CREATE TABLE IF NOT EXISTS`） |
 | `src/index.js` | 進入點：HTTP 路由、Google OAuth、訂閱 API、排程 `scheduled`、D1 / Resend I/O |
-| `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝 |
+| `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝、prep 進度格式驗證 |
+| `src/prep.test.js` | Issue #23 Phase 1：GET / PUT `/api/prep/progress` 測試（格式驗證、500 筆上限、撤銷拒絕） |
 | `src/core.test.js` | 篩選 / JST / 事件 / 額度 / 信件測試 |
 | `src/auth.test.js` | JWT 雙密鑰輪換、撤銷、Google id_token 驗證測試 |
 | `src/scheduled.test.js` | 排程端到端測試（記憶體 fake D1 + mock fetch） |
@@ -31,6 +33,8 @@ Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
 | `POST /api/auth/logout` | `session_version + 1` 作廢舊票，清除 Cookie |
 | `GET /api/subscriptions/me` | 讀取登入狀態與訂閱（每次驗票核對 `jwt.sv === db.session_version`） |
 | `PUT /api/subscriptions/me` | 建立或更新訂閱；首次轉為 `active` 寄 1 封啟用確認信 |
+| `GET /api/prep/progress` | Issue #23 Phase 1：讀取自己的材料進度，`{ todayJst, items: [{ schoolId, itemId, status, updatedAt }] }`（todayJst 為 JST 今日，供前端算倒數） |
+| `PUT /api/prep/progress` | Issue #23 Phase 1：單項 upsert `{ schoolId, itemId, status }`；只做格式驗證（id 須合 `/^[a-z0-9][a-z0-9_-]{0,63}$/`、`status ∈ {todo, doing, done}`，不合法回 400），每帳號最多 500 筆（新增超過回 409 `prep_progress_limit`，更新既有項目不受限） |
 | `POST /api/subscriptions/unsubscribe?token=...` | RFC 8058 一鍵退訂（免登入、免 Origin） |
 | `GET /api/subscriptions/unsubscribe?token=...` | 302 導向靜態確認頁（防郵件掃描器預載誤觸） |
 

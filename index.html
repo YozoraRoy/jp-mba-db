@@ -41,6 +41,7 @@
   <a class="topbar-brand" href="/">Japan MBA DB</a>
   <div class="topbar-links">
       <a href="/" class="active">Compare schools</a>
+      <a href="/prep/">Prep</a>
       <a href="/guides/japan-mba-student-visa-coe/">COE Guide</a>
       <a href="/guides/japan-mba-no-written-exam/">No Exam</a>
       <a href="/tools/hsp-calculator/">HSP Calculator</a>
@@ -904,6 +905,9 @@
     if (!initialMePromise) { initialMePromise = apiMe(); }
     return initialMePromise;
   }
+  // Issue #23 Phase 1：/prep/ 與本頁共用同一份登入狀態（快取的 Promise），
+  // 不多發一次 /api/subscriptions/me。prep 頁的獨立 IIFE 透過此掛載點取用。
+  window.mbaInitialMe = initialMe;
 
   // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
   // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，

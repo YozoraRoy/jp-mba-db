@@ -32,6 +32,40 @@ export const FETCH_RETRY_DELAYS_MS = [0, 5000, 15000];
 /** 抓取逾時 10 秒（規格 §六）。 */
 export const FETCH_TIMEOUT_MS = 10000;
 
+// ---------------------------------------------------------------------------
+// Issue #23 Phase 1：申請準備工作台（prep_progress）
+// ---------------------------------------------------------------------------
+
+/** 單一帳號 prep_progress 上限（Roy review #23 comment 7579887520 缺口 2）：防濫用。 */
+export const PREP_PROGRESS_MAX_ITEMS = 500;
+/** 材料狀態三態。 */
+export const PREP_STATUSES = ['todo', 'doing', 'done'];
+/** school_id / item_id 格式（缺口 2）：只做格式驗證，不向外部抓 prep.json 做存在性驗證。 */
+const PREP_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+
+/**
+ * 校驗 PUT /api/prep/progress 的 body；回傳 { ok, value, error }。
+ * 不合法時 ok=false（呼叫端回 400），error 為 invalid_school_id /
+ * invalid_item_id / invalid_status / invalid_body。
+ * itemId 須為 canonical slug（application_form、statement_of_purpose 等，
+ * 見 #23 review 缺口 1）；Worker 端只驗格式，slug 語意由 crawler 端抽取保證。
+ */
+export function validatePrepProgress(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return { ok: false, error: 'invalid_body' };
+  }
+  if (typeof input.schoolId !== 'string' || !PREP_ID_RE.test(input.schoolId)) {
+    return { ok: false, error: 'invalid_school_id' };
+  }
+  if (typeof input.itemId !== 'string' || !PREP_ID_RE.test(input.itemId)) {
+    return { ok: false, error: 'invalid_item_id' };
+  }
+  if (!PREP_STATUSES.includes(input.status)) {
+    return { ok: false, error: 'invalid_status' };
+  }
+  return { ok: true, value: { schoolId: input.schoolId, itemId: input.itemId, status: input.status } };
+}
+
 export const EVENT_TYPES = ['T30', 'T7', 'T1', 'NEW_SCHOOL', 'DEADLINE_CHANGED'];
 /** Daily Digest 內排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL（規格 §六）。 */
 export const EVENT_PRIORITY = { T1: 0, T7: 1, T30: 2, DEADLINE_CHANGED: 3, NEW_SCHOOL: 4};

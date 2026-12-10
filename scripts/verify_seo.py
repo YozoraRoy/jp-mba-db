@@ -44,8 +44,9 @@ PAGE_PAIRS += [
 ]
 
 # Issue #19 Phase 4：訂閱管理頁必須 noindex 且不得列入 sitemap。
+# Issue #23 Phase 1：申請準備工作台 /prep/ 同樣處理。
 # 刻意不加入 PAGE_PAIRS（否則會破壞 sitemap.xml 數量比對），改由獨立檢查段驗證。
-NOINDEX_PAGES = ["manage/index.html", "zh-tw/manage/index.html"]
+NOINDEX_PAGES = ["manage/index.html", "zh-tw/manage/index.html", "prep/index.html", "zh-tw/prep/index.html"]
 
 
 def check_page(file_rel: str, expected_lang: str, en_url: str, zh_url: str, own_url: str) -> None:
@@ -121,7 +122,7 @@ def main() -> int:
     assert len(locs) == len(set(locs)) == len(expected_sitemap_urls), f"sitemap URL 數量或重複異常: {len(locs)}"
     assert set(locs) == set(expected_sitemap_urls), "sitemap 與實際 Canonical 清單不一致"
 
-    # 6. noindex 訂閱管理頁檢查（Issue #19 Phase 4）
+    # 6. noindex 訂閱管理頁與準備工作台檢查（Issue #19 Phase 4、Issue #23 Phase 1）
     for noindex_rel in NOINDEX_PAGES:
         check_noindex_page(noindex_rel, locs)
 
