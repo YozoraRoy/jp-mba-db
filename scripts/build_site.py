@@ -7,6 +7,8 @@ Vestential MBA 靜態網站產生器 (SSG)
 - 嚴格遵守 Unknown ≠ No、HSP/永住 2026-10-01 規則版本與 CNAME 保護
 - Issue #19 Phase 4：首頁訂閱按鈕 + 確認 Modal、雙語 /manage/ 訂閱管理頁
   （noindex、不列入 sitemap.xml）；全站產出 HTML 嚴禁 localStorage / Date.now()
+- Issue #23 Phase 1：雙語 /prep/ 申請準備工作台（noindex、不列入 sitemap.xml；
+  倒數用 Worker 回傳的 todayJst 計算，嚴禁 localStorage / Date.now()）
 """
 
 from __future__ import annotations
@@ -150,6 +152,45 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subLoading": "Loading…",
         "subNoSub": "You don't have an active subscription yet. Choose your filters below and save to start receiving alerts.",
         "subNote": "Alerts are sent from Japan MBA DB (notify@mba.vestential.com). You can unsubscribe anytime from any alert email or from this page.",
+        # Issue #23 Phase 1：申請準備工作台 /prep/
+        "prepNav": "Prep",
+        "prepTitle": "Application Prep Dashboard",
+        "prepDesc": "Track your target schools' deadlines, application materials and essay topics in one place. Sign in with Google to continue.",
+        "prepNotLoggedIn": "You are not signed in.",
+        "prepLoginPrompt": "Sign in to see your prep dashboard.",
+        "prepEmptyTitle": "No target schools yet",
+        "prepEmptyDesc": "Your prep dashboard follows your deadline-alert subscription. Pick your target schools first, then come back to track materials and essay topics.",
+        "prepBrowseSchools": "Browse schools",
+        "prepTimelineTitle": "Upcoming deadlines",
+        "prepNoDeadlines": "No upcoming deadlines for your target schools.",
+        "prepMaterialsTitle": "Application materials",
+        "prepPendingData": "Materials being compiled — check back after the next crawl.",
+        "prepTopicsTitle": "Essay topic bank",
+        "prepFilterSchool": "School",
+        "prepFilterYear": "Year",
+        "prepFilterRound": "Round",
+        "prepAll": "All",
+        "prepTodo": "Not started",
+        "prepDoing": "In progress",
+        "prepDone": "Done",
+        "prepNextTodo": "Next up",
+        "prepRequired": "Required",
+        "prepOptional": "Optional",
+        "prepOriginal": "Original required",
+        "prepTranslation": "Translation required",
+        "prepCopies": lambda n: "1 copy" if n == 1 else f"{n} copies",
+        "prepProgress": lambda d, t: f"{d}/{t} done",
+        "prepDaysLeft": lambda d: "Due today" if d == 0 else f"{d} days left",
+        "prepClosed": "This round has closed",
+        "prepSaveFailed": "Save failed — reverted. Please try again.",
+        "prepNoTopics": "No topics for this filter yet.",
+        "prepWordLimit": lambda n: f"Word limit: {n}",
+        "prepCatStatement": "Statement of Purpose",
+        "prepCatResearch": "Research Plan",
+        "prepCatEssay": "Essay",
+        "prepCatOther": "Other",
+        "prepPausedBadge": "Paused",
+        "prepSchoolsTitle": "Target schools",
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
@@ -299,6 +340,45 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subLoading": "載入中…",
         "subNoSub": "你目前沒有啟用的訂閱。請在下方選擇篩選條件並儲存，即可開始收到提醒。",
         "subNote": "提醒信由 Japan MBA DB（notify@mba.vestential.com）寄出。你可以隨時從提醒信或本頁取消訂閱。",
+        # Issue #23 Phase 1：申請準備工作台 /prep/
+        "prepNav": "準備工作台",
+        "prepTitle": "申請準備工作台",
+        "prepDesc": "一次追蹤目標學校的截止倒數、申請材料與書類題目。請先使用 Google 登入。",
+        "prepNotLoggedIn": "尚未登入。",
+        "prepLoginPrompt": "登入後即可查看你的申請準備工作台。",
+        "prepEmptyTitle": "尚未設定目標學校",
+        "prepEmptyDesc": "準備工作台會跟著你的截止提醒訂閱走。請先選好目標學校並儲存訂閱，再回來看材料清單與題目庫。",
+        "prepBrowseSchools": "去選校比較",
+        "prepTimelineTitle": "即將到來的截止日",
+        "prepNoDeadlines": "目標學校目前沒有即將到來的截止日。",
+        "prepMaterialsTitle": "申請材料",
+        "prepPendingData": "資料整理中，待下次爬蟲更新後再回來看。",
+        "prepTopicsTitle": "書類題目庫",
+        "prepFilterSchool": "學校",
+        "prepFilterYear": "年度",
+        "prepFilterRound": "輪次",
+        "prepAll": "全部",
+        "prepTodo": "未開始",
+        "prepDoing": "進行中",
+        "prepDone": "已完成",
+        "prepNextTodo": "下一件待辦",
+        "prepRequired": "必要",
+        "prepOptional": "選備",
+        "prepOriginal": "需正本",
+        "prepTranslation": "需翻譯",
+        "prepCopies": lambda n: f"{n} 份",
+        "prepProgress": lambda d, t: f"已完成 {d}/{t}",
+        "prepDaysLeft": lambda d: "今天截止" if d == 0 else f"剩 {d} 天",
+        "prepClosed": "本期已截止",
+        "prepSaveFailed": "儲存失敗，已恢復原狀態，請再試一次。",
+        "prepNoTopics": "此篩選條件下尚無題目。",
+        "prepWordLimit": lambda n: f"字數上限 {n}",
+        "prepCatStatement": "志望理由書",
+        "prepCatResearch": "研究計畫書",
+        "prepCatEssay": "小論文",
+        "prepCatOther": "其他",
+        "prepPausedBadge": "已暫停",
+        "prepSchoolsTitle": "目標學校",
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
@@ -633,6 +713,9 @@ SUBSCRIPTION_JS = r"""
     if (!initialMePromise) { initialMePromise = apiMe(); }
     return initialMePromise;
   }
+  // Issue #23 Phase 1：/prep/ 與本頁共用同一份登入狀態（快取的 Promise），
+  // 不多發一次 /api/subscriptions/me。prep 頁的獨立 IIFE 透過此掛載點取用。
+  window.mbaInitialMe = initialMe;
 
   // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
   // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，
@@ -912,6 +995,564 @@ SUBSCRIPTION_JS = r"""
 """
 
 
+# ---------------------------------------------------------------------------
+# Issue #23 Phase 1：申請準備工作台 /prep/ 前端
+#
+# 設計要點（對照 Roy review #23 comment 7579887520）：
+# - 登入狀態沿用同一份 initialMe()（SUBSCRIPTION_JS 以 window.mbaInitialMe 掛出，
+#   快取的 Promise），不增加 /api/subscriptions/me 請求；未登入只顯示登入提示，
+#   不直接跳轉。登入後再讀 GET /api/prep/progress（取 todayJst + 進度）、
+#   /data/schools.json 與 /data/prep.json（靜態 JSON 前端直讀）。
+# - 目標學校：訂閱 status 為 active 或 paused 都顯示，以 matchesFilters
+#   （與 Worker core.js 同一套邏輯的 JS 鏡像）算出，依最近截止日排序；
+#   unsubscribed 或 0 間符合顯示引導卡片（連到選校／訂閱管理）。
+# - 倒數一律用 GET 回傳的 todayJst 減 deadlineDates（缺口 4），不碰 Date.now()；
+#   全站嚴禁 localStorage（本段 JS 完全不用）。
+# - 材料三態 todo/doing/done 經 PUT /api/prep/progress 持久化，樂觀更新＋失敗回滾提示。
+# - 某校在 prep.json 無資料時顯示「資料整理中」，不擋其他學校。
+# ---------------------------------------------------------------------------
+
+PREP_JS = r"""
+(function () {
+  "use strict";
+  var API_BASE = "__API_BASE__";
+  var PAGE_LANG = "__LANG__";
+  var STR = __STRINGS__;
+  var SCHOOLS_URL = "/data/schools.json";
+  var PREP_URL = "/data/prep.json";
+  var STATUS_ORDER = ["todo", "doing", "done"];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmt(tpl, map) {
+    var out = tpl;
+    for (var k in map) { out = out.split("{" + k + "}").join(String(map[k])); }
+    return out;
+  }
+
+  // YYYY-MM-DD → UTC 毫秒（嚴格校驗真實日期）；倒數以它相減，不取本機時間。
+  function parseYmd(s) {
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+  function diffDays(a, b) {
+    var pa = parseYmd(a), pb = parseYmd(b);
+    if (pa === null || pb === null) return null;
+    return Math.round((pa - pb) / 86400000);
+  }
+
+  // 與 Worker core.js matchesFilters 同一套邏輯（JS 鏡像）：mode=schools 只比
+  // 勾選學校；mode=filters 時 lang / coe / designated / applicantTrack×exam
+  // 採 AND，unknown 絕不被當成 yes 或 no。
+  function matchesFilters(school, filters) {
+    if (!school || !filters) return false;
+    if (filters.mode === "schools") {
+      return Array.isArray(filters.schoolIds) && filters.schoolIds.indexOf(school.id) !== -1;
+    }
+    if (filters.lang && filters.lang !== "all" && school.lang !== filters.lang) return false;
+    if (filters.coe && filters.coe !== "all" && school.coe !== filters.coe) return false;
+    if (filters.designated && filters.designated !== "all" && school.designated !== filters.designated) return false;
+    var track = filters.applicantTrack || "all";
+    var exam = filters.exam || "all";
+    if (track === "working") {
+      if (school.applicantTrack !== "working_only" && school.applicantTrack !== "both") return false;
+      if (exam !== "all" && school.examWorking !== exam) return false;
+    } else if (track === "general") {
+      if (school.applicantTrack !== "both") return false;
+      if (exam !== "all" && school.examGeneral !== exam) return false;
+    } else {
+      if (exam !== "all" && school.exam !== exam) return false;
+    }
+    return true;
+  }
+
+  var wrap = $("prep-wrap");
+  if (!wrap) return;
+  var todayJst = null;
+  var progress = {}; // "schoolId|itemId" -> status
+  var schoolsById = {};
+  var targetSchools = [];
+  var prepBySchool = {};
+  var allTopics = [];
+  var subscription = null;
+
+  function setMsg(text, isError) {
+    var m = $("prep-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function schoolName(s) {
+    if (PAGE_LANG === "en" && s.en && s.en.name) return s.en.name;
+    return s.name || s.id;
+  }
+  function pickLang(zh, en) {
+    if (PAGE_LANG === "en") return en || zh || "";
+    return zh || en || "";
+  }
+  function daysLabel(days) {
+    if (days === 0) return STR.daysLeftToday;
+    return fmt(STR.daysLeftTemplate, { d: days });
+  }
+  function nextDeadline(school) {
+    if (!todayJst) return null;
+    var best = null;
+    (school.deadlineDates || []).forEach(function (d) {
+      var days = diffDays(d, todayJst);
+      if (days === null || days < 0) return;
+      if (!best || days < best.days) best = { date: d, days: days };
+    });
+    return best;
+  }
+  function statusOf(schoolId, itemId) {
+    return progress[schoolId + "|" + itemId] || "todo";
+  }
+  function cycleStatus(st) {
+    var i = STATUS_ORDER.indexOf(st);
+    return STATUS_ORDER[(i + 1) % STATUS_ORDER.length];
+  }
+
+  function materialMeta(m) {
+    var bits = [];
+    bits.push(m.required ? STR.required : STR.optional);
+    if (m.copies) bits.push(fmt(STR.copiesTemplate, { n: m.copies }));
+    var f = pickLang(m.format, m.formatEn);
+    if (f) bits.push(esc(f));
+    if (m.original) bits.push(STR.original);
+    if (m.translation) bits.push(STR.translation);
+    return bits.join(" · ");
+  }
+
+  function renderCards() {
+    var host = $("prep-cards");
+    if (!host) return;
+    host.innerHTML = targetSchools.map(function (school) {
+      var entry = prepBySchool[school.id];
+      var mats = entry ? (entry.materials || []) : null;
+      var nd = nextDeadline(school);
+      var deadlineHtml = nd
+        ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
+        : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
+      var body = "";
+      if (!mats || mats.length === 0) {
+        // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校。
+        body = '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
+      } else {
+        var done = mats.filter(function (m) { return statusOf(school.id, m.itemId) === "done"; }).length;
+        var pct = Math.round((done / mats.length) * 100);
+        var next = mats.filter(function (m) { return statusOf(school.id, m.itemId) !== "done"; })[0];
+        var items = mats.map(function (m) {
+          var st = statusOf(school.id, m.itemId);
+          var notes = pickLang(m.notes, m.notesEn);
+          return '<li class="prep-item">'
+            + '<button type="button" class="prep-status prep-st-' + st + '" data-school="' + esc(school.id) + '" data-item="' + esc(m.itemId) + '" data-status="' + st + '">' + esc(STR["status_" + st]) + "</button>"
+            + '<div class="prep-item-body"><div class="prep-item-name">' + esc(pickLang(m.name, m.nameEn)) + "</div>"
+            + '<div class="prep-item-meta">' + materialMeta(m) + "</div>"
+            + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "")
+            + "</div></li>";
+        }).join("");
+        body = '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
+          + '<span class="prep-progress-text">' + esc(fmt(STR.progressTemplate, { d: done, t: mats.length })) + "</span></div>"
+          + (next ? '<p class="prep-next">' + esc(STR.nextTodo) + "： " + esc(pickLang(next.name, next.nameEn)) + "</p>" : "")
+          + '<ul class="prep-materials">' + items + "</ul>";
+      }
+      var paused = subscription && subscription.status === "paused"
+        ? ' <span class="badge b-gray">' + esc(STR.pausedBadge) + "</span>" : "";
+      var meta = pickLang(school.meta, school.en && school.en.meta);
+      return '<section class="prep-card" data-school-id="' + esc(school.id) + '">'
+        + '<h2 class="prep-card-title">' + esc(schoolName(school)) + paused + "</h2>"
+        + (meta ? '<p class="prep-card-meta">' + esc(meta) + "</p>" : "")
+        + "<p>" + deadlineHtml + "</p>"
+        + body + "</section>";
+    }).join("");
+  }
+
+  function renderTimeline() {
+    var host = $("prep-timeline");
+    if (!host) return;
+    var rows = [];
+    targetSchools.forEach(function (school) {
+      (school.deadlineDates || []).forEach(function (d) {
+        var days = todayJst ? diffDays(d, todayJst) : null;
+        if (days === null || days < 0) return;
+        rows.push({ school: school, date: d, days: days });
+      });
+    });
+    rows.sort(function (a, b) { return a.days - b.days || (a.date < b.date ? -1 : 1); });
+    if (rows.length === 0) {
+      host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
+    } else {
+      host.innerHTML = rows.map(function (r) {
+        return "<li><strong>" + esc(r.date) + "</strong> · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
+      }).join("");
+    }
+  }
+
+  function topicCategoryLabel(c) {
+    if (c === "statement_of_purpose") return STR.catStatement;
+    if (c === "research_plan") return STR.catResearch;
+    if (c === "essay") return STR.catEssay;
+    return STR.catOther;
+  }
+
+  function fillTopicFilters() {
+    var schoolSel = $("prep-filter-school");
+    var yearSel = $("prep-filter-year");
+    var roundSel = $("prep-filter-round");
+    if (schoolSel) {
+      schoolSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + targetSchools.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(schoolName(s)) + "</option>";
+      }).join("");
+    }
+    var years = [], rounds = [];
+    allTopics.forEach(function (t) {
+      if (years.indexOf(t.year) === -1) years.push(t.year);
+      if (rounds.indexOf(t.round) === -1) rounds.push(t.round);
+    });
+    years.sort(function (a, b) { return b - a; });
+    rounds.sort();
+    if (yearSel) yearSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + years.map(function (y) { return '<option value="' + y + '">' + y + "</option>"; }).join("");
+    if (roundSel) roundSel.innerHTML = '<option value="all">' + esc(STR.all) + "</option>" + rounds.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + "</option>"; }).join("");
+  }
+
+  function renderTopics() {
+    var host = $("prep-topics");
+    if (!host) return;
+    var fs = $("prep-filter-school") ? $("prep-filter-school").value : "all";
+    var fy = $("prep-filter-year") ? $("prep-filter-year").value : "all";
+    var fr = $("prep-filter-round") ? $("prep-filter-round").value : "all";
+    var list = allTopics.filter(function (t) {
+      if (fs !== "all" && t.schoolId !== fs) return false;
+      if (fy !== "all" && String(t.year) !== fy) return false;
+      if (fr !== "all" && t.round !== fr) return false;
+      return true;
+    });
+    if (list.length === 0) {
+      host.innerHTML = '<li class="sub-desc">' + esc(STR.noTopics) + "</li>";
+      return;
+    }
+    host.innerHTML = list.map(function (t) {
+      var school = schoolsById[t.schoolId] || { name: t.schoolId };
+      var word = t.wordLimit ? '<span class="prep-topic-word">' + esc(fmt(STR.wordLimitTemplate, { n: t.wordLimit })) + "</span>" : "";
+      var notes = pickLang(t.notes, t.notesEn);
+      return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(schoolName(school)) + "</strong>"
+        + " · " + esc(String(t.year)) + " · " + esc(t.round) + " · " + esc(topicCategoryLabel(t.category)) + " " + word + "</div>"
+        + '<div class="prep-topic-prompt">' + esc(pickLang(t.prompt, t.promptEn)) + "</div>"
+        + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "") + "</li>";
+    }).join("");
+  }
+
+  // 材料狀態切換：樂觀更新＋重繪，PUT 失敗時回滾並提示。
+  function onCardClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".prep-status") : null;
+    if (!btn) return;
+    var schoolId = btn.getAttribute("data-school");
+    var itemId = btn.getAttribute("data-item");
+    var prev = btn.getAttribute("data-status") || "todo";
+    var next = cycleStatus(prev);
+    progress[schoolId + "|" + itemId] = next;
+    renderCards();
+    fetch(API_BASE + "/api/prep/progress", {
+      method: "PUT", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schoolId: schoolId, itemId: itemId, status: next })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("put:" + res.status);
+    }).catch(function () {
+      progress[schoolId + "|" + itemId] = prev;
+      renderCards();
+      setMsg(STR.saveFailed, true);
+    });
+  }
+
+  function fetchJson(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("fetch:" + res.status);
+      return res.json();
+    });
+  }
+
+  function start() {
+    var meFn = window.mbaInitialMe;
+    if (typeof meFn !== "function") return;
+    meFn().then(function (me) {
+      var loadingEl = $("prep-loading");
+      if (loadingEl) loadingEl.hidden = true;
+      if (!me || !me.loggedIn) {
+        // 未登入：顯示登入提示，不直接跳轉（由使用者點登入按鈕）。
+        var loginBox = $("prep-login-box");
+        if (loginBox) loginBox.hidden = false;
+        return;
+      }
+      subscription = (me.data && me.data.subscription) || null;
+      return Promise.all([
+        fetchJson(SCHOOLS_URL).catch(function () { return { schools: [] }; }),
+        fetchJson(PREP_URL).catch(function () { return { schools: [] }; }),
+        fetch(API_BASE + "/api/prep/progress", { credentials: "include" })
+          .then(function (res) { if (!res.ok) throw new Error("progress:" + res.status); return res.json(); })
+          .catch(function () { setMsg(STR.error, true); return null; })
+      ]).then(function (results) {
+        var schoolsDoc = results[0] || { schools: [] };
+        var prepDoc = results[1] || { schools: [] };
+        var prog = results[2];
+        var schools = schoolsDoc.schools || [];
+        schools.forEach(function (s) { schoolsById[s.id] = s; });
+        (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
+        if (prog) {
+          todayJst = prog.todayJst || null;
+          (prog.items || []).forEach(function (it) { progress[it.schoolId + "|" + it.itemId] = it.status; });
+        }
+        // unsubscribed 或 0 間符合：顯示引導卡片（連到選校／訂閱管理）。
+        var filters = (subscription && subscription.filters) || null;
+        if (!filters || typeof filters !== "object") filters = { mode: "filters" };
+        targetSchools = (!subscription || subscription.status === "unsubscribed")
+          ? []
+          : schools.filter(function (s) { return matchesFilters(s, filters); });
+        // 依最近截止日排序（無未來截止日者排最後，再按 id）。
+        targetSchools.sort(function (a, b) {
+          var na = nextDeadline(a), nb = nextDeadline(b);
+          var da = na ? na.days : 99999, db = nb ? nb.days : 99999;
+          if (da !== db) return da - db;
+          return a.id < b.id ? -1 : 1;
+        });
+        if (targetSchools.length === 0) {
+          var guide = $("prep-empty-guide");
+          if (guide) guide.hidden = false;
+          wrap.hidden = false;
+          return;
+        }
+        // 題目庫：只收目標學校的題目（歷年題目皆保留，由 prep.json upsert 保證）。
+        targetSchools.forEach(function (s) {
+          var entry = prepBySchool[s.id];
+          (entry ? (entry.essayTopics || []) : []).forEach(function (t) {
+            allTopics.push({
+              schoolId: s.id, year: t.year, round: t.round, category: t.category,
+              prompt: t.prompt, promptEn: t.promptEn, wordLimit: t.wordLimit,
+              notes: t.notes, notesEn: t.notesEn
+            });
+          });
+        });
+        renderCards();
+        renderTimeline();
+        fillTopicFilters();
+        renderTopics();
+        var dashboard = $("prep-dashboard");
+        if (dashboard) dashboard.hidden = false;
+        wrap.hidden = false;
+      });
+    }).catch(function () {
+      var loadingEl2 = $("prep-loading");
+      if (loadingEl2) loadingEl2.hidden = true;
+      setMsg(STR.error, true);
+    });
+  }
+
+  var cardsHost = $("prep-cards");
+  if (cardsHost) cardsHost.addEventListener("click", onCardClick);
+  ["prep-filter-school", "prep-filter-year", "prep-filter-round"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("change", renderTopics);
+  });
+  start();
+})();
+"""
+
+
+def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
+    strings = {
+        "error": ui["subError"],
+        "saveFailed": ui["prepSaveFailed"],
+        "status_todo": ui["prepTodo"],
+        "status_doing": ui["prepDoing"],
+        "status_done": ui["prepDone"],
+        "nextTodo": ui["prepNextTodo"],
+        "required": ui["prepRequired"],
+        "optional": ui["prepOptional"],
+        "original": ui["prepOriginal"],
+        "translation": ui["prepTranslation"],
+        "pendingData": ui["prepPendingData"],
+        "noTopics": ui["prepNoTopics"],
+        "noDeadlines": ui["prepNoDeadlines"],
+        "closed": ui["prepClosed"],
+        "all": ui["prepAll"],
+        "pausedBadge": ui["prepPausedBadge"],
+        "catStatement": ui["prepCatStatement"],
+        "catResearch": ui["prepCatResearch"],
+        "catEssay": ui["prepCatEssay"],
+        "catOther": ui["prepCatOther"],
+        "daysLeftToday": ui["prepDaysLeft"](0),
+        "daysLeftTemplate": ui["prepDaysLeft"](12345).replace("12345", "{d}"),
+        "progressTemplate": ui["prepProgress"](12345, 67890).replace("12345", "{d}").replace("67890", "{t}"),
+        "copiesTemplate": ui["prepCopies"](12345).replace("12345", "{n}"),
+        "wordLimitTemplate": ui["prepWordLimit"](12345).replace("12345", "{n}"),
+    }
+    js = (
+        PREP_JS.replace("__API_BASE__", API_BASE)
+        .replace("__LANG__", lang)
+        .replace("__STRINGS__", json.dumps(strings, ensure_ascii=False))
+    )
+    return "<script>\n" + js + "\n</script>"
+
+
+PREP_PAGE_CSS = """
+<style>
+.prep-box { max-width: 860px; }
+.prep-guide { border: 1px solid #dbeafe; background: #eff6ff; border-radius: 10px; padding: 16px; }
+.prep-guide .prep-guide-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.prep-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
+.prep-card-title { margin: 0 0 4px; font-size: 1.15rem; }
+.prep-card-meta { color: #64748b; font-size: 0.9rem; margin: 0 0 8px; }
+.prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.prep-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.prep-bar-fill { height: 100%; background: #1a56db; }
+.prep-progress-text { font-size: 0.9rem; color: #334155; white-space: nowrap; }
+.prep-next { font-size: 0.95rem; margin: 8px 0; }
+.prep-materials { list-style: none; padding: 0; margin: 8px 0 0; }
+.prep-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-status { flex-shrink: 0; border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer; }
+.prep-st-todo { color: #475569; }
+.prep-st-doing { color: #92400e; border-color: #f59e0b; background: #fffbeb; }
+.prep-st-done { color: #166534; border-color: #22c55e; background: #f0fdf4; }
+.prep-item-name { font-weight: 600; }
+.prep-item-meta { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+.prep-item-notes { font-size: 0.85rem; color: #475569; margin-top: 2px; }
+.prep-timeline { list-style: none; padding: 0; }
+.prep-timeline li { padding: 6px 0; border-top: 1px solid #f1f5f9; }
+.prep-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.prep-filters label { font-size: 0.9rem; color: #334155; }
+.prep-topics { list-style: none; padding: 0; }
+.prep-topic { padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-topic-prompt { margin-top: 4px; }
+.prep-topic-word { font-weight: 400; color: #64748b; font-size: 0.85rem; }
+.prep-section-title { margin-top: 28px; }
+</style>
+"""
+
+
+def render_prep_page(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    updated: str,
+) -> str:
+    """Issue #23 Phase 1：雙語申請準備工作台。noindex、且不列入 sitemap.xml。"""
+    ui = I18N_UI[lang]
+    prep_path = "/prep/" if lang == "en" else "/zh-tw/prep/"
+    en_path = "/prep/"
+    zh_path = "/zh-tw/prep/"
+    en_active = " active" if lang == "en" else ""
+    zh_active = " active" if lang == "zh-Hant" else ""
+    home_href = "/" if lang == "en" else "/zh-tw/"
+    manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    return f"""<!DOCTYPE html>
+<html lang="{ui['htmlLang']}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{html.escape(ui['prepTitle'])} | Japan MBA DB</title>
+<meta name="description" content="{html.escape(ui['prepDesc'])}" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="{BASE_URL}{prep_path}" />
+<link rel="alternate" hreflang="en" href="{BASE_URL}{en_path}" />
+<link rel="alternate" hreflang="zh-TW" href="{BASE_URL}{zh_path}" />
+<link rel="alternate" hreflang="x-default" href="{BASE_URL}{en_path}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{html.escape(ui['prepTitle'])} | Japan MBA DB" />
+<meta property="og:description" content="{html.escape(ui['prepDesc'])}" />
+<meta property="og:url" content="{BASE_URL}{prep_path}" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-4CQC6TWRVX');
+</script>
+<link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
+{PREP_PAGE_CSS}
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <h1>{html.escape(ui['prepTitle'])}</h1>
+        <p>{html.escape(ui['prepDesc'])}</p>
+        <div class="header-meta">
+          <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
+        </div>
+{render_top_nav(lang, "prep")}
+      </div>
+      <div class="header-side">
+        <nav class="lang-switch" aria-label="Language Switcher">
+          <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
+          <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
+        </nav>
+        <div class="header-auth">
+          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+          <span id="header-account" class="header-account" hidden></span>
+          <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sub-manage-box prep-box">
+    <div id="prep-msg" class="sub-msg" role="status" aria-live="polite"></div>
+    <p id="prep-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
+    <div id="prep-login-box" hidden>
+      <p>{html.escape(ui['prepNotLoggedIn'])} {html.escape(ui['prepLoginPrompt'])}</p>
+      <button type="button" class="btn-primary" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
+    </div>
+    <div id="prep-wrap" hidden>
+      <div id="prep-empty-guide" class="prep-guide" hidden>
+        <h2>{html.escape(ui['prepEmptyTitle'])}</h2>
+        <p>{html.escape(ui['prepEmptyDesc'])}</p>
+        <div class="prep-guide-actions">
+          <a class="btn-primary" href="{home_href}">{html.escape(ui['prepBrowseSchools'])}</a>
+          <a class="btn-secondary" href="{manage_href}">{html.escape(ui['manageLink'])}</a>
+        </div>
+      </div>
+      <div id="prep-dashboard" hidden>
+        <section>
+          <h2 class="prep-section-title">{html.escape(ui['prepTimelineTitle'])}</h2>
+          <ul id="prep-timeline" class="prep-timeline"></ul>
+        </section>
+        <section>
+          <h2 class="prep-section-title">{html.escape(ui['prepSchoolsTitle'])}</h2>
+          <div id="prep-cards"></div>
+        </section>
+        <section>
+          <h2 class="prep-section-title">{html.escape(ui['prepTopicsTitle'])}</h2>
+          <div class="prep-filters">
+            <label>{html.escape(ui['prepFilterSchool'])} <select id="prep-filter-school"></select></label>
+            <label>{html.escape(ui['prepFilterYear'])} <select id="prep-filter-year"></select></label>
+            <label>{html.escape(ui['prepFilterRound'])} <select id="prep-filter-round"></select></label>
+          </div>
+          <ul id="prep-topics" class="prep-topics"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    {ui['footerHtml'](updated)}
+  </footer>
+</div>
+{render_subscription_script(lang, ui)}
+{render_prep_script(lang, ui)}
+</body>
+</html>
+"""
+
+
 def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list[dict[str, Any]]) -> str:
     def opts(key: str) -> str:
         return "\n".join(
@@ -1188,11 +1829,13 @@ def render_page(
     hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
     coe_guide_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
     exam_guide_href = "/guides/japan-mba-no-written-exam/" if lang == "en" else "/zh-tw/guides/japan-mba-no-written-exam/"
+    prep_href = "/prep/" if lang == "en" else "/zh-tw/prep/"
     # Hero Pill Badge 只取追蹤年度（去掉「（動態更新）」等括號附註）。
     period_short = period.split("（")[0].split("(")[0].strip()
     if lang == "en":
         topbar_links = [
             (home_href, "Compare schools", True),
+            (prep_href, "Prep", False),
             (coe_guide_href, "COE Guide", False),
             (exam_guide_href, "No Exam", False),
             (hsp_href, "HSP Calculator", False),
@@ -1201,6 +1844,7 @@ def render_page(
     else:
         topbar_links = [
             (home_href, "選校比較", True),
+            (prep_href, "準備工作台", False),
             (coe_guide_href, "COE 指南", False),
             (exam_guide_href, "免筆試", False),
             (hsp_href, "HSP 試算", False),
@@ -1465,6 +2109,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "manage" / "index.html", render_manage_page("zh-Hant", schools_doc, assets_hash, updated_str)),
     ]
     for out_path, content in manage_pages:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
+
+    # Issue #23 Phase 1：雙語申請準備工作台（noindex、不列入 sitemap.xml）
+    prep_pages = [
+        (ROOT / "prep" / "index.html", render_prep_page("en", schools_doc, assets_hash, updated_str)),
+        (ROOT / "zh-tw" / "prep" / "index.html", render_prep_page("zh-Hant", schools_doc, assets_hash, updated_str)),
+    ]
+    for out_path, content in prep_pages:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content, encoding="utf-8")
 
