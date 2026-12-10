@@ -476,8 +476,14 @@ payload = b64urlDecodeJson(payloadB64);
 throw new Error('malformed_id_token');
 }
 if (header.alg!== 'RS256' ||!header.kid) throw new Error('unsupported_id_token_alg');
-const jwks = await fetchJwks();
-const jwk = (jwks.keys || []).find((k) => k.kid === header.kid);
+let jwks = await fetchJwks();
+let jwk = (jwks.keys || []).find((k) => k.kid === header.kid);
+if (!jwk) {
+  // 快取內的 JWKS 可能已過期（Google 輪換金鑰）：強制重抓一次再試；
+  // 仍找不到才報錯。平時 kid 在快取內命中時不重抓。
+  jwks = await fetchJwks(true);
+  jwk = (jwks.keys || []).find((k) => k.kid === header.kid);
+}
 if (!jwk) throw new Error('unknown_kid');
 const key = await crypto.subtle.importKey(
 'jwk',
@@ -588,15 +594,18 @@ const examSummary = examText? escapeHtml(String(examText).slice(0, 120)): '';
 const badges = [];
 if (school.examWorking!== undefined) badges.push(`${t.examWorking}：${examBadge(school.examWorking, locale)}`);
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}：${examBadge(school.examGeneral, locale)}`);
-const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.slice(0, 2): [];
+const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
 const pdfLinks = pdfs.map((u) => `<a href="${escapeHtml(u)}">${t.guideline}</a>`).join(' · ');
 const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: t.deadline;
+const officialLink = isSafeHttpUrl(school.sourceUrl)
+? `<a href="${escapeHtml(school.sourceUrl)}">${t.official}</a>`
+: escapeHtml(t.official);
 return `<div style="border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0;">
 <p style="margin:0 0 6px;"><strong>[${escapeHtml(eventLabel(event.eventType, locale))}] ${escapeHtml(name)}</strong></p>
 <p style="margin:0 0 6px;">${dateLabel}：${escapeHtml(event.targetDate)}</p>
 ${badges.length? `<p style="margin:0 0 6px;">${escapeHtml(badges.join(' · '))}</p>`: ''}
 ${examSummary? `<p style="margin:0 0 6px;">${examSummary}</p>`: ''}
-<p style="margin:0;"><a href="${escapeHtml(school.sourceUrl || '')}">${t.official}</a>${pdfLinks? ` · ${pdfLinks}`: ''}</p>
+<p style="margin:0;">${officialLink}${pdfLinks? ` · ${pdfLinks}`: ''}</p>
 </div>`;
 }
 
@@ -605,21 +614,22 @@ const name = locale === 'en' && school.en?.name? school.en.name: school.name;
 const badges = [];
 if (school.examWorking!== undefined) badges.push(`${t.examWorking}: ${examBadge(school.examWorking, locale)}`);
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}: ${examBadge(school.examGeneral, locale)}`);
-const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.slice(0, 2): [];
+const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
 const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: t.deadline;
 const lines = [
 `[${eventLabel(event.eventType, locale)}] ${name}`,
 `${dateLabel}: ${event.targetDate}`,
 ];
 if (badges.length) lines.push(badges.join(' · '));
-if (school.sourceUrl) lines.push(`${t.official}: ${school.sourceUrl}`);
+if (isSafeHttpUrl(school.sourceUrl)) lines.push(`${t.official}: ${school.sourceUrl}`);
 for (const u of pdfs) lines.push(`${t.guideline}: ${u}`);
 return lines.join('\n');
 }
 
 function emailFooter({ locale, siteOrigin, apiOrigin, unsubscribeToken}) {
 const t = I18N[locale] || I18N['zh-Hant'];
-const manageUrl = `${siteOrigin}/manage/`;
+// 管理頁語系跟訂閱者語系走：zh-Hant 導向 /zh-tw/manage/，en 維持 /manage/。
+const manageUrl = `${siteOrigin}${locale === 'zh-Hant' ? '/zh-tw/manage/' : '/manage/'}`;
 const unsubUrl = `${apiOrigin}/api/subscriptions/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
 return { t, manageUrl, unsubUrl};
 }
@@ -699,6 +709,14 @@ return typeof returnTo === 'string'
 && returnTo.startsWith('/')
 &&!returnTo.startsWith('//')
 &&!returnTo.includes('\\');
+}
+
+/**
+ * URL 協議白名單：只有 http:// 或 https:// 的連結才可放進 <a href> 或信件文字。
+ * 其餘協議（javascript:、data: 等）一律視為不安全、不輸出連結。
+ */
+export function isSafeHttpUrl(url) {
+return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
 }
 
 /** PKCE S256 code_challenge = BASE64URL(SHA-256(code_verifier))。 */
