@@ -35,6 +35,34 @@
   gtag('config', 'G-4CQC6TWRVX');
 </script>
 <link rel="stylesheet" href="/assets/css/main.css?v=c1e92a86" />
+<style>
+.sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
+.sub-btn:hover{background:#0d5c56}
+.sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
+.sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.sub-modal[hidden]{display:none}
+.sub-modal-card{background:#fff;border-radius:12px;max-width:660px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(15,23,42,.25)}
+.sub-modal-card h2{margin:0 0 8px;font-size:1.25rem}
+.sub-desc,.sub-note{color:#475569;font-size:.9rem}
+.sub-account{font-size:.9rem;color:#0f766e;font-weight:600}
+.sub-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sub-form-grid .control-group{display:flex;flex-direction:column;gap:4px}
+.sub-form-grid label{font-weight:600;font-size:.9rem}
+.sub-form-grid select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem}
+.sub-mode-row{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px;font-size:.95rem}
+.sub-mode-row legend{font-weight:600;font-size:.9rem;margin-bottom:4px}
+.sub-school-list{max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 12px;font-size:.9rem}
+.sub-events{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px;font-size:.95rem}
+.sub-events-title{font-weight:600;font-size:.9rem}
+.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sub-actions button{padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:.95rem}
+.sub-actions .btn-sub-primary{background:#0f766e;color:#fff;border-color:#0f766e}
+.sub-actions .btn-sub-danger{color:#b91c1c;border-color:#fecaca}
+.sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
+.sub-msg-error{color:#b91c1c}
+.sub-manage-box{max-width:760px;margin:0 auto}
+@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -153,6 +181,11 @@
     </div>
     <div class="control-group">
       <button type="button" class="btn-reset" id="resetBtn">Reset Filters</button>
+    </div>
+    <div class="control-group">
+      <button type="button" class="sub-btn" id="subscribe-btn">🔔 Subscribe to deadline alerts for this filter</button>
+      <a class="sub-manage-link" href="/manage/">Manage my subscription</a>
+      <span id="sub-btn-msg" class="sub-msg" role="status"></span>
     </div>
   </div>
 
@@ -654,5 +687,455 @@
   </footer>
 </div>
 <script src="/assets/js/main.js?v=c1e92a86" defer></script>
+<div id="sub-modal" class="sub-modal" hidden>
+  <div class="sub-modal-card" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+    <h2 id="sub-modal-title">Deadline alert subscription</h2>
+    <p id="sub-account" class="sub-account" hidden></p>
+    <p id="sub-desc" class="sub-desc">Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.</p>
+    <form id="sub-form">
+<div class="sub-form-grid">
+      <div class="control-group">
+        <label for="sub-lang">Teaching Language</label>
+        <select id="sub-lang">
+          <option value="all">All Languages</option>
+          <option value="日語">Japanese-taught</option>
+          <option value="全英語">English-taught</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-track">Applicant Track</label>
+        <select id="sub-track">
+          <option value="all">All Tracks</option>
+          <option value="working">Working Professionals (2+ yrs exp.)</option>
+          <option value="general">General / Fresh Graduates</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-exam">Written Exam Requirement</label>
+        <select id="sub-exam">
+          <option value="all">All</option>
+          <option value="no">No On-Campus Written Exam</option>
+          <option value="yes">Written Exam / Essay Required</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-coe">Student Visa (COE) Status</label>
+        <select id="sub-coe">
+          <option value="all">All</option>
+          <option value="confirmed">Official COE Confirmed</option>
+          <option value="check">Confirm COE in Advance</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sub-designated">MOJ Designated School (+10)</label>
+        <select id="sub-designated">
+          <option value="all">All</option>
+          <option value="yes">Designated (+10 pts)</option>
+          <option value="no">Non-designated (0 pts)</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="sub-mode-row">
+      <legend>Match scope</legend>
+      <label><input type="radio" name="sub-mode" id="sub-mode-filters" value="filters" checked /> Programs matching these filters</label>
+      <label><input type="radio" name="sub-mode" id="sub-mode-schools" value="schools" /> Only specific schools</label>
+    </fieldset>
+    <div id="sub-school-wrap" style="display:none;">
+      <p class="sub-desc">Schools</p>
+      <div class="sub-school-list">
+        <label><input type="checkbox" name="sub-school" value="waseda-wbs" /> Waseda University WBS (1-Year Full-Time MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="kyushu-qbs" /> Kyushu University QBS (Special Selection)</label>
+        <label><input type="checkbox" name="sub-school" value="aoyama-abs" /> Aoyama Gakuin University ABS (Daytime Full-Time)</label>
+        <label><input type="checkbox" name="sub-school" value="meiji-mbs" /> Meiji University MBS (Round II)</label>
+        <label><input type="checkbox" name="sub-school" value="doshisha-dbs" /> Doshisha University DBS (Spring Round)</label>
+        <label><input type="checkbox" name="sub-school" value="chuo-cbs" /> Chuo University CBS</label>
+        <label><input type="checkbox" name="sub-school" value="kitakyushu-k2bs" /> University of Kitakyushu K²BS (Winter Round)</label>
+        <label><input type="checkbox" name="sub-school" value="yamaguchi-mot" /> Yamaguchi University MOT</label>
+        <label><input type="checkbox" name="sub-school" value="hosei-im" /> Hosei University IM (1-Yr / 2-Yr)</label>
+        <label><input type="checkbox" name="sub-school" value="rikkyo-mba" /> Rikkyo University MBA (Graduate School of Business Design)</label>
+        <label><input type="checkbox" name="sub-school" value="otaru-obs" /> Otaru University of Commerce OBS (Entrepreneurship)</label>
+        <label><input type="checkbox" name="sub-school" value="ritsumeikan-rbs" /> Ritsumeikan University RBS (MBA · International RJ Track)</label>
+        <label><input type="checkbox" name="sub-school" value="ritsumeikan-mot" /> Ritsumeikan University MOT (International RJ Track)</label>
+        <label><input type="checkbox" name="sub-school" value="kyoto-gsm" /> Kyoto University GSM (MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="kobe-mba" /> Kobe University MBA</label>
+        <label><input type="checkbox" name="sub-school" value="tsukuba-mba" /> University of Tsukuba MBA (Tokyo Campus)</label>
+        <label><input type="checkbox" name="sub-school" value="hitotsubashi-ics" /> Hitotsubashi ICS (1-Yr / 2-Yr MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="iuj-gsim" /> International University of Japan (IUJ GSIM)</label>
+        <label><input type="checkbox" name="sub-school" value="nucb-english" /> NUCB Business School (English Full-Time Only)</label>
+        <label><input type="checkbox" name="sub-school" value="globis-english" /> GLOBIS University (English 1-Yr Full-Time Only)</label>
+        <label><input type="checkbox" name="sub-school" value="keio-kbs" /> Keio University KBS (2-Year Full-Time MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="isct-mot" /> Institute of Science Tokyo (ex-Tokyo Tech) MOT</label>
+        <label><input type="checkbox" name="sub-school" value="kwansei-iba-imc" /> Kwansei Gakuin University IBA (International Management IMC)</label>
+        <label><input type="checkbox" name="sub-school" value="tus-mot" /> Tokyo University of Science MOT (Management of Technology)</label>
+        <label><input type="checkbox" name="sub-school" value="tsukuba-mba-ib" /> University of Tsukuba MBA-IB (International Business)</label>
+        <label><input type="checkbox" name="sub-school" value="kyoto-imba" /> Kyoto University GSM i-MBA (International MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="waseda-imba" /> Waseda University WBS (2-Year International MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="hitotsubashi-sba" /> Hitotsubashi University HUB SBA (Japanese Full-Time MBA)</label>
+        <label><input type="checkbox" name="sub-school" value="tuat-mot" /> Tokyo University of Agriculture and Technology MOT</label>
+      </div>
+    </div>
+    <div class="sub-events">
+      <span class="sub-events-title">Notify me about</span>
+      <label><input type="checkbox" id="sub-ev-t30" checked /> 30 days before a deadline</label>
+      <label><input type="checkbox" id="sub-ev-t7" checked /> 7 days before a deadline</label>
+      <label><input type="checkbox" id="sub-ev-t1" checked /> 1 day before a deadline</label>
+      <label><input type="checkbox" id="sub-ev-new" checked /> New programs added</label>
+      <label><input type="checkbox" id="sub-ev-changed" checked /> Deadline changes</label>
+    </div>
+    </form>
+    <div id="sub-msg" class="sub-msg" role="status" aria-live="polite"></div>
+    <div class="sub-actions">
+      <button type="button" class="btn-sub-primary" id="sub-save-btn">Save subscription</button>
+      <button type="button" id="sub-pause-btn" hidden>Pause alerts</button>
+      <button type="button" id="sub-resume-btn" hidden>Resume alerts</button>
+      <button type="button" class="btn-sub-danger" id="sub-unsub-btn" hidden>Cancel subscription</button>
+      <button type="button" id="sub-close-btn">Close</button>
+    </div>
+    <p class="sub-note">Alerts are sent from Japan MBA DB (notify@mba.vestential.com). You can unsubscribe anytime from any alert email or from this page. <a href="/manage/">Manage my subscription</a></p>
+  </div>
+</div>
+<script>
+
+(function () {
+  "use strict";
+  var API_BASE = "https://mba-api.vestential.com";
+  var PAGE_LANG = "en";
+  var STR = {"saving": "Saving…", "saved": "Subscription saved.", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."};
+  var PENDING_KEY = "mba_pending_subscription_v1";
+
+  function $(id) { return document.getElementById(id); }
+
+  function authStartUrl(returnTo) {
+    return API_BASE + "/api/auth/google/start?returnTo=" + encodeURIComponent(returnTo);
+  }
+
+  function defaultFilters() {
+    return {
+      mode: "filters", schoolIds: [],
+      lang: "all", applicantTrack: "all", exam: "all", coe: "all", designated: "all",
+      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true }
+    };
+  }
+
+  // 首頁當下篩選列的條件（select id 與 assets/js/main.js 一致）。
+  function homeFilters() {
+    function v(id) { var el = $(id); return el ? el.value : "all"; }
+    var f = defaultFilters();
+    f.lang = v("lang");
+    f.applicantTrack = v("track");
+    f.exam = v("exam");
+    f.coe = v("coe");
+    f.designated = v("designated");
+    return f;
+  }
+
+  function collectFormFilters() {
+    var mode = "filters";
+    var radios = document.querySelectorAll('input[name="sub-mode"]');
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { mode = radios[i].value; } }
+    var schoolIds = [];
+    var boxes = document.querySelectorAll('input[name="sub-school"]:checked');
+    for (var j = 0; j < boxes.length; j++) { schoolIds.push(boxes[j].value); }
+    function fv(id, dflt) { var el = $(id); return el ? el.value : dflt; }
+    function cv(id) { var el = $(id); return el ? el.checked : true; }
+    return {
+      mode: mode, schoolIds: schoolIds,
+      lang: fv("sub-lang", "all"), applicantTrack: fv("sub-track", "all"),
+      exam: fv("sub-exam", "all"), coe: fv("sub-coe", "all"), designated: fv("sub-designated", "all"),
+      notifyEvents: {
+        deadlineT30: cv("sub-ev-t30"), deadlineT7: cv("sub-ev-t7"), deadlineT1: cv("sub-ev-t1"),
+        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed")
+      }
+    };
+  }
+
+  function toggleSchoolList() {
+    var wrap = $("sub-school-wrap");
+    if (!wrap) return;
+    var r = $("sub-mode-schools");
+    wrap.style.display = (r && r.checked) ? "" : "none";
+  }
+
+  function applyFiltersToForm(f) {
+    if (!f) return;
+    function sv(id, val) { var el = $(id); if (el && val !== undefined && val !== null) { el.value = val; } }
+    sv("sub-lang", f.lang);
+    sv("sub-track", f.applicantTrack);
+    sv("sub-exam", f.exam);
+    sv("sub-coe", f.coe);
+    sv("sub-designated", f.designated);
+    var mode = (f.mode === "schools") ? "schools" : "filters";
+    var r = $("sub-mode-" + mode);
+    if (r) { r.checked = true; }
+    toggleSchoolList();
+    var ids = {};
+    (f.schoolIds || []).forEach(function (id) { ids[id] = true; });
+    var boxes = document.querySelectorAll('input[name="sub-school"]');
+    for (var i = 0; i < boxes.length; i++) { boxes[i].checked = !!ids[boxes[i].value]; }
+    var ev = f.notifyEvents || {};
+    function sc(id, val) { var el = $(id); if (el) { el.checked = val !== false; } }
+    sc("sub-ev-t30", ev.deadlineT30);
+    sc("sub-ev-t7", ev.deadlineT7);
+    sc("sub-ev-t1", ev.deadlineT1);
+    sc("sub-ev-new", ev.newSchool);
+    sc("sub-ev-changed", ev.deadlineChanged);
+  }
+
+  function setMsg(text, isError) {
+    ["sub-msg", "sub-btn-msg"].forEach(function (id) {
+      var m = $(id);
+      if (!m) return;
+      m.textContent = text || "";
+      m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+    });
+  }
+
+  function statusLabel(status) {
+    if (status === "paused") return STR.statusPaused;
+    if (status === "unsubscribed") return STR.statusUnsub;
+    return STR.statusActive;
+  }
+
+  // Worker 可能回傳 filters（已解析物件）或 filters_json（字串），兩者都接受。
+  function subFilters(sub) {
+    if (!sub) return null;
+    var f = sub.filters || sub.filters_json || null;
+    if (typeof f === "string") {
+      try { f = JSON.parse(f); } catch (e) { return null; }
+    }
+    return f;
+  }
+
+  function apiMe() {
+    return fetch(API_BASE + "/api/subscriptions/me", { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 401) { return { loggedIn: false }; }
+        if (!res.ok) { throw new Error("me:" + res.status); }
+        return res.json().then(function (data) { return { loggedIn: true, data: data }; });
+      });
+  }
+
+  function apiSave(filters, status) {
+    return fetch(API_BASE + "/api/subscriptions/me", {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale: PAGE_LANG, status: status, filters: filters })
+    }).then(function (res) {
+      if (!res.ok) { throw new Error("save:" + res.status); }
+      return res.json();
+    });
+  }
+
+  var currentSub = null;
+  var currentUser = null;
+
+  function refreshStateUI() {
+    var account = $("sub-account");
+    if (account) {
+      if (currentUser && currentUser.email) {
+        account.textContent = STR.signedInAs + currentUser.email;
+        account.hidden = false;
+      } else { account.hidden = true; }
+    }
+    var statusLine = $("sub-status-line");
+    if (statusLine) {
+      if (currentSub) {
+        statusLine.textContent = STR.statusPrefix + statusLabel(currentSub.status);
+        statusLine.hidden = false;
+      } else { statusLine.hidden = true; }
+    }
+    var pauseBtn = $("sub-pause-btn");
+    var resumeBtn = $("sub-resume-btn");
+    var unsubBtn = $("sub-unsub-btn");
+    if (pauseBtn) { pauseBtn.hidden = !(currentSub && currentSub.status === "active"); }
+    if (resumeBtn) { resumeBtn.hidden = !(currentSub && currentSub.status === "paused"); }
+    if (unsubBtn) { unsubBtn.hidden = !(currentSub && currentSub.status !== "unsubscribed"); }
+    var desc = $("sub-desc");
+    if (desc) { desc.textContent = currentSub ? STR.modalDescExisting : STR.modalDesc; }
+    var noSub = $("sub-no-sub");
+    if (noSub) { noSub.hidden = !!currentSub; }
+  }
+
+  function openModal(prefill) {
+    var modal = $("sub-modal");
+    if (!modal) return;
+    if (prefill) { applyFiltersToForm(prefill); }
+    else {
+      var f = subFilters(currentSub);
+      if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(homeFilters()); }
+    }
+    refreshStateUI();
+    setMsg("");
+    modal.hidden = false;
+  }
+
+  function closeModal() {
+    var modal = $("sub-modal");
+    if (modal) { modal.hidden = true; }
+  }
+
+  function afterSave(result) {
+    if (result && result.subscription) {
+      currentSub = result.subscription;
+      return Promise.resolve();
+    }
+    return apiMe().then(function (me) {
+      if (me.loggedIn && me.data) {
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+      }
+    });
+  }
+
+  function saveCurrent(status) {
+    var filters = collectFormFilters();
+    if (filters.mode === "schools" && filters.schoolIds.length === 0) {
+      setMsg(STR.pickSchool, true);
+      return;
+    }
+    // 未指定狀態時：目前為 paused 保留 paused，其餘（包含首次登入、callback
+    // 先建的 unsubscribed 列）一律傳 active，避免新用戶第一次儲存反而送出
+    // "unsubscribed" 而永遠無法啟用。
+    var nextStatus = status || (currentSub && currentSub.status === "paused" ? "paused" : "active");
+    setMsg(STR.saving);
+    apiSave(filters, nextStatus)
+      .then(afterSave)
+      .then(function () { refreshStateUI(); setMsg(STR.saved); })
+      .catch(function () { setMsg(STR.error, true); });
+  }
+
+  // 取出登入前暫存的篩選條件（用後即刪；解析失敗視為無暫存）。
+  function takePending() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
+    if (!raw) return null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    try {
+      var p = JSON.parse(raw);
+      return (p && p.filters) ? p.filters : null;
+    } catch (e) { return null; }
+  }
+
+  // --- 首頁：訂閱按鈕 ---
+  var subBtn = $("subscribe-btn");
+  if (subBtn) {
+    subBtn.addEventListener("click", function () {
+      setMsg("");
+      apiMe().then(function (me) {
+        if (!me.loggedIn) {
+          try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ filters: homeFilters(), locale: PAGE_LANG })); } catch (e) {}
+          window.location.href = authStartUrl(window.location.pathname || "/");
+          return;
+        }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(homeFilters());
+      }).catch(function () { setMsg(STR.error, true); });
+    });
+  }
+
+  // --- 首頁：Google 登入回來後，自動彈出確認 Modal ---
+  var modalEl = $("sub-modal");
+  if (modalEl) {
+    var pending = takePending();
+    if (pending) {
+      apiMe().then(function (me) {
+        if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
+        currentUser = me.data.user || null;
+        currentSub = me.data.subscription || null;
+        openModal(pending);
+      }).catch(function () { setMsg(STR.error, true); });
+    }
+  }
+
+  // --- /manage/：載入登入狀態與訂閱 ---
+  var manageWrap = $("sub-manage-wrap");
+  if (manageWrap) {
+    // 信件一鍵退訂：Worker GET /api/subscriptions/unsubscribe 會導向
+    // /manage/?unsubscribe=confirm&token=...；GET 本身不退訂（防郵件掃描器預載），
+    // 由本頁確認後以 POST 完成退訂。
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get("unsubscribe") !== "confirm") { return; }
+      var token = q.get("token") || "";
+      if (!token) { setMsg(STR.error, true); return; }
+      if (!window.confirm(STR.unsubConfirm)) { return; }
+      fetch(API_BASE + "/api/subscriptions/unsubscribe?token=" + encodeURIComponent(token), { method: "POST" })
+        .then(function (res) { if (!res.ok) { throw new Error("unsubscribe:" + res.status); } setMsg(STR.saved); })
+        .catch(function () { setMsg(STR.error, true); });
+    })();
+    var loadingEl = $("sub-loading");
+    var loginBox = $("sub-login-box");
+    apiMe().then(function (me) {
+      if (loadingEl) { loadingEl.hidden = true; }
+      if (!me.loggedIn) {
+        if (loginBox) { loginBox.hidden = false; }
+        return;
+      }
+      currentUser = me.data.user || null;
+      currentSub = me.data.subscription || null;
+      var pendingFilters = takePending();
+      if (pendingFilters) { applyFiltersToForm(pendingFilters); }
+      else {
+        var f = subFilters(currentSub);
+        if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(defaultFilters()); }
+      }
+      refreshStateUI();
+      manageWrap.hidden = false;
+    }).catch(function () {
+      if (loadingEl) { loadingEl.hidden = true; }
+      setMsg(STR.error, true);
+    });
+  }
+
+  // --- 共用按鈕綁定（元素不存在的頁面自動跳過） ---
+  var saveBtn = $("sub-save-btn");
+  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active"); }); }
+  var pauseBtn = $("sub-pause-btn");
+  if (pauseBtn) { pauseBtn.addEventListener("click", function () { saveCurrent("paused"); }); }
+  var resumeBtn = $("sub-resume-btn");
+  if (resumeBtn) { resumeBtn.addEventListener("click", function () { saveCurrent("active"); }); }
+  var unsubBtn = $("sub-unsub-btn");
+  if (unsubBtn) {
+    unsubBtn.addEventListener("click", function () {
+      if (!window.confirm(STR.unsubConfirm)) return;
+      saveCurrent("unsubscribed");
+    });
+  }
+  var closeBtn = $("sub-close-btn");
+  if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  if (modalEl) {
+    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) { closeModal(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); } });
+  }
+  var form = $("sub-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active");
+    });
+  }
+  var modeRadios = document.querySelectorAll('input[name="sub-mode"]');
+  for (var k = 0; k < modeRadios.length; k++) {
+    modeRadios[k].addEventListener("change", toggleSchoolList);
+  }
+  var loginBtn = $("sub-login-btn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var logoutBtn = $("sub-logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      fetch(API_BASE + "/api/auth/logout", { method: "POST", credentials: "include" })
+        .then(function () { window.location.reload(); })
+        .catch(function () { setMsg(STR.error, true); });
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
