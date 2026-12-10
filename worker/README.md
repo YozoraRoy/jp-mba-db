@@ -1,7 +1,7 @@
 # Worker — Japan MBA DB 訂閱通知 API（Issue #19 v2.1，Phase 1–3）
 
 Cloudflare Workers + D1 + Resend + Google OAuth 2.0。規格見
-`~/workspace/jp-mba-db-issue-19-spec-v2.1.md`（§二、§三、§五、§六、§八）。
+Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
 本目錄即 repo 內 `worker/` 的樣子：交由協調者統一開分支 / PR，**不要**自行寫入 GitHub。
 
 ## 檔案結構
