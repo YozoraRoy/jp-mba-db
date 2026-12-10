@@ -48,24 +48,16 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "title": "Japan MBA & MOT Programs | COE, Tuition & Admissions",
         "description": "Compare Japanese MBA and MOT programs for international students. Explore student visa COE eligibility, tuition, admission requirements and application deadlines.",
         "h1": "All-in-One Japan MBA & MOT Admissions Hub (COE-Eligible Only)",
-        "desc": "Compare 29 verified COE-eligible programs, set deadline alerts, and calculate HSP points in one place.",
+        "desc": "Compare {total} verified COE-eligible programs, set deadline alerts, and calculate HSP points in one place.",
         "heroCtaMain": "Start comparing schools \u2193",
-        "heroSignIn": "Sign in free with Google",
+        "heroSubscribe": "Get free deadline alerts",
+        "heroBadgeUpdated": "Last updated",
         "trustBar": "{total} COE-eligible programs \u00b7 {open_noexam} no written exam \u00b7 {desig} designated schools \u00b7 HSP up to 45 pts",
-        "featCompare": "Compare schools",
-        "featCompareSub": "29 verified programs",
-        "featSubscribe": "Deadline alerts",
-        "featSubscribeSub": "Email reminders T-30 / T-7 / T-1",
-        "featHsp": "HSP points calculator",
-        "featHspSub": "Estimate your academic points",
-        "featGuides": "COE & no-exam guides",
-        "featGuidesSub": "Visa rules, explained",
         "hspSummary": "HSP academic points & PR rules",
         "regTitle": "Sign in free \u2014 your alerts follow your account",
         "regDesc": "Deadline alerts land in your inbox, and your subscription stays with your Google account on any device.",
         "regNote": "Coming soon: application material checklists & essay topic bank.",
         "lastUpdatedPrefix": "Last Updated: ",
-        "periodPrefix": "Tracking: ",
         "hspBoxHtml": (
             '<strong>HSP (1-b) Academic Points vs. Permanent Residency (PR) Rules:</strong> '
             'Professional degrees from MEXT-accredited MBA/MOT schools count for <strong>25 pts</strong> (general Master\'s: <strong>20 pts</strong>), '
@@ -116,8 +108,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         ],
         "resetBtn": "Reset Filters",
         # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
-        "subscribeBtn": "🔔 Subscribe to deadline alerts for this filter",
-        "subscribeBtnLogin": "🔔 Sign in to subscribe to deadline alerts",
+        "subscribeBtn": "Subscribe to alerts",
+        "subscribeBtnLogin": "Sign in to subscribe",
         "manageLink": "Manage my subscription",
         "subModalTitle": "Deadline alert subscription",
         "subModalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.",
@@ -208,24 +200,16 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "title": "日本 MBA／MOT 學校比較｜COE 留學簽證、學費與入學條件",
         "description": "比較日本 MBA／MOT 大學院的留學簽證 COE、入學條件、筆試面試、學費與招生期限，附大學官方資料來源。",
         "h1": "日本留學 MBA／MOT 申請準備平台（僅收錄可辦 COE 課程）",
-        "desc": "從 29 所官方簡章選校、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
+        "desc": "從 {total} 所官方簡章選校、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
         "heroCtaMain": "開始篩選學校 ↓",
-        "heroSignIn": "免費 Google 登入",
+        "heroSubscribe": "免費開啟截止提醒",
+        "heroBadgeUpdated": "最後更新",
         "trustBar": "{total} 所 COE 課程 · {open_noexam} 所免筆試 · {desig} 所指定校 · HSP 最高 45 分",
-        "featCompare": "選校比較",
-        "featCompareSub": "29 所已驗證課程",
-        "featSubscribe": "截止提醒訂閱",
-        "featSubscribeSub": "截止前 30／7／1 天寄信提醒",
-        "featHsp": "HSP 積分試算",
-        "featHspSub": "試算你的學歷加分",
-        "featGuides": "COE／免筆試指南",
-        "featGuidesSub": "簽證規則一次看懂",
         "hspSummary": "HSP 學歷加分與永住規則說明",
         "regTitle": "免費登入，訂閱跟著帳號走",
         "regDesc": "截止提醒寄到你的信箱，換手機、換電腦都能繼續管理訂閱。",
         "regNote": "即將推出：申請材料清單與書類題目庫，敬請期待。",
         "lastUpdatedPrefix": "最後更新日期：",
-        "periodPrefix": "追蹤範圍：",
         "hspBoxHtml": (
             '<strong>高度人才（1 號ロ）學歷加分與永住許可規則（含 2026/10/01 改定）：</strong>'
             '依入管廳 2026 年 4 月版 Q&amp;A，須由經營管理相關「專門職大學院」修了並取得專門職學位者方計 <strong>25 分</strong>（一般修士 <strong>20 分</strong>），'
@@ -273,8 +257,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         ],
         "resetBtn": "重設篩選",
         # Issue #19 Phase 4：訂閱（Modal / 管理頁）文案
-        "subscribeBtn": "🔔 訂閱此篩選的截止提醒",
-        "subscribeBtnLogin": "🔔 登入以訂閱截止提醒",
+        "subscribeBtn": "訂閱此篩選的截止提醒",
+        "subscribeBtnLogin": "登入以訂閱",
         "manageLink": "管理我的訂閱",
         "subModalTitle": "截止提醒訂閱",
         "subModalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。",
@@ -901,23 +885,19 @@ SUBSCRIPTION_JS = r"""
       window.location.href = authStartUrl(window.location.pathname || "/");
     });
   }
+  // Hero 副 CTA「免費開啟截止提醒」：與訂閱按鈕同一流程（未登入先暫存篩選再登入，
+  // 已登入直接開 Modal），不直接跳 Google 登入。
   var heroSigninBtn = $("hero-signin-btn");
   if (heroSigninBtn) {
     heroSigninBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
     });
   }
   var registerSigninBtn = $("register-signin-btn");
   if (registerSigninBtn) {
     registerSigninBtn.addEventListener("click", function () {
       window.location.href = authStartUrl(window.location.pathname || "/");
-    });
-  }
-  var featureSubscribe = $("feature-subscribe");
-  if (featureSubscribe) {
-    featureSubscribe.addEventListener("click", function () {
-      var sb = $("subscribe-btn");
-      if (sb) { sb.click(); }
     });
   }
   var logoutBtn = $("sub-logout-btn");
@@ -930,62 +910,6 @@ SUBSCRIPTION_JS = r"""
   }
 })();
 """
-
-
-def subscription_styles() -> str:
-    return """<style>
-.sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
-.sub-btn:hover{background:#0d5c56}
-.header-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
-.header-auth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-height:2em}
-.header-login-btn{padding:7px 14px;font-size:.88rem}
-.header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.header-manage-link{font-size:.85rem;color:#93c5fd}
-.header-manage-link:hover{color:#fff}
-.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden],.hero-cta-sub[hidden],#home-register[hidden]{display:none}
-@media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
-.sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
-.sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
-.sub-modal[hidden]{display:none}
-.sub-modal-card{background:#fff;border-radius:12px;max-width:660px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(15,23,42,.25)}
-.sub-modal-card h2{margin:0 0 8px;font-size:1.25rem}
-.sub-desc,.sub-note{color:#475569;font-size:.9rem}
-.sub-account{font-size:.9rem;color:#0f766e;font-weight:600}
-.sub-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.sub-form-grid .control-group{display:flex;flex-direction:column;gap:4px}
-.sub-form-grid label{font-weight:600;font-size:.9rem}
-.sub-form-grid select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem}
-.sub-mode-row{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px;font-size:.95rem}
-.sub-mode-row legend{font-weight:600;font-size:.9rem;margin-bottom:4px}
-.sub-school-list{max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 12px;font-size:.9rem}
-.sub-events{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px;font-size:.95rem}
-.sub-events-title{font-weight:600;font-size:.9rem}
-.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.sub-actions button{padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:.95rem}
-.sub-actions .btn-sub-primary{background:#0f766e;color:#fff;border-color:#0f766e}
-.sub-actions .btn-sub-danger{color:#b91c1c;border-color:#fecaca}
-.sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
-.sub-msg-error{color:#b91c1c}
-.sub-manage-box{max-width:760px;margin:0 auto}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.hero-cta-main{font-weight:700;text-decoration:none}
-.hero-cta-sub{background:#fff;color:#0f766e;border:1px solid #0f766e;text-decoration:none}
-.hero-cta-sub:hover{background:#f0fdfa}
-.trust-bar{margin:14px 0 10px;padding:10px 14px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:8px;color:#134e4a;font-size:.92rem;text-align:center}
-.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
-.feature-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
-.feature-cell:hover{border-color:#0f766e}
-.feature-title{font-weight:700;color:#0f766e;font-size:.95rem}
-.feature-sub{font-size:.85rem;color:#475569}
-.hsp-details{margin:0 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
-.hsp-details summary{cursor:pointer;font-weight:700;color:#0f766e}
-.hsp-details .hsp-box{margin-top:10px}
-.home-register{margin:18px 0;padding:20px;border:1px solid #ccfbf1;border-radius:12px;background:#f0fdfa;text-align:center}
-.home-register h2{margin:0 0 8px;font-size:1.2rem}
-.home-register p{margin:0 0 12px;color:#475569}
-.home-register-note{font-size:.85rem;color:#64748b;margin:12px 0 0}
-@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}}
-</style>"""
 
 
 def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list[dict[str, Any]]) -> str:
@@ -1141,7 +1065,6 @@ def render_manage_page(
   gtag('config', 'G-4CQC6TWRVX');
 </script>
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
-{subscription_styles()}
 </head>
 <body>
 <div class="container">
@@ -1161,7 +1084,7 @@ def render_manage_page(
           <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
         </nav>
         <div class="header-auth">
-          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
           <span id="header-account" class="header-account" hidden></span>
           <a id="header-manage-link" class="header-manage-link" href="{manage_path}" hidden>{html.escape(ui['headerMySub'])}</a>
         </div>
@@ -1176,7 +1099,7 @@ def render_manage_page(
     <p id="sub-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
     <div id="sub-login-box" hidden>
       <p>{html.escape(ui['subNotLoggedIn'])}</p>
-      <button type="button" class="sub-btn" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
+      <button type="button" class="btn-primary" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
     </div>
     <div id="sub-manage-wrap" hidden>
       <p id="sub-account" class="sub-account" hidden></p>
@@ -1260,8 +1183,33 @@ def render_page(
     en_active = " active" if lang == "en" else ""
     zh_active = " active" if lang == "zh-Hant" else ""
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    home_href = "/" if lang == "en" else "/zh-tw/"
+    about_href = "/about/" if lang == "en" else "/zh-tw/about/"
     hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
     coe_guide_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
+    exam_guide_href = "/guides/japan-mba-no-written-exam/" if lang == "en" else "/zh-tw/guides/japan-mba-no-written-exam/"
+    # Hero Pill Badge 只取追蹤年度（去掉「（動態更新）」等括號附註）。
+    period_short = period.split("（")[0].split("(")[0].strip()
+    if lang == "en":
+        topbar_links = [
+            (home_href, "Compare schools", True),
+            (coe_guide_href, "COE Guide", False),
+            (exam_guide_href, "No Exam", False),
+            (hsp_href, "HSP Calculator", False),
+            (about_href, "About", False),
+        ]
+    else:
+        topbar_links = [
+            (home_href, "選校比較", True),
+            (coe_guide_href, "COE 指南", False),
+            (exam_guide_href, "免筆試", False),
+            (hsp_href, "HSP 試算", False),
+            (about_href, "關於", False),
+        ]
+    topbar_links_html = "\n".join(
+        f'      <a href="{href}"{" class=\"active\"" if active else ""}>{html.escape(label)}</a>'
+        for href, label, active in topbar_links
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}" data-schools-hash="{schools_hash}">
@@ -1289,64 +1237,41 @@ def render_page(
   gtag('config', 'G-4CQC6TWRVX');
 </script>
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
-{subscription_styles()}
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>{html.escape(ui['h1'])}</h1>
-        <p>{html.escape(ui['desc'])}</p>
-        <div class="header-meta">
-          <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
-          <span>{html.escape(ui['periodPrefix'] + period) if period else ""}</span>
-        </div>
-        <div class="hero-cta">
-          <a class="sub-btn hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
-          <button type="button" class="sub-btn hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSignIn'])}</button>
-          <a class="sub-btn hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
-        </div>
-{render_top_nav(lang, "home")}
-      </div>
-      <div class="header-side">
-        <nav class="lang-switch" aria-label="Language Switcher">
-          <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
-          <a class="lang-btn{zh_active}" href="/zh-tw/" hreflang="zh-TW">繁中</a>
-        </nav>
-        <div class="header-auth">
-          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
-          <span id="header-account" class="header-account" hidden></span>
-          <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
-        </div>
-      </div>
+<nav class="topbar" aria-label="Primary Navigation">
+  <a class="topbar-brand" href="{home_href}">Japan MBA DB</a>
+  <div class="topbar-links">
+{topbar_links_html}
+  </div>
+  <div class="topbar-right">
+    <nav class="lang-switch" aria-label="Language Switcher">
+      <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
+      <a class="lang-btn{zh_active}" href="/zh-tw/" hreflang="zh-TW">繁中</a>
+    </nav>
+    <div class="header-auth">
+      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+      <span id="header-account" class="header-account" hidden></span>
+      <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
     </div>
+  </div>
+</nav>
+<div class="container">
+  <header class="hero">
+    <div class="hero-badge">{html.escape(period_short)} · {html.escape(ui['heroBadgeUpdated'])} {html.escape(updated)}</div>
+    <h1>{html.escape(ui['h1'])}</h1>
+    <p>{html.escape(ui['desc'].format(total=len(schools)))}</p>
+    <div class="hero-cta">
+      <a class="btn-primary hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
+      <button type="button" class="btn-secondary hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSubscribe'])}</button>
+      <a class="btn-secondary hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+    </div>
+    <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), open_noexam=open_noexam, desig=desig_count))}</div>
   </header>
 
-  <div class="trust-bar">{html.escape(ui['trustBar'].format(total=len(schools), open_noexam=open_noexam, desig=desig_count))}</div>
-
-  <div class="feature-strip">
-    <a class="feature-cell" href="#filters">
-      <span class="feature-title">{html.escape(ui['featCompare'])}</span>
-      <span class="feature-sub">{html.escape(ui['featCompareSub'])}</span>
-    </a>
-    <button type="button" class="feature-cell" id="feature-subscribe">
-      <span class="feature-title">{html.escape(ui['featSubscribe'])}</span>
-      <span class="feature-sub">{html.escape(ui['featSubscribeSub'])}</span>
-    </button>
-    <a class="feature-cell" href="{hsp_href}">
-      <span class="feature-title">{html.escape(ui['featHsp'])}</span>
-      <span class="feature-sub">{html.escape(ui['featHspSub'])}</span>
-    </a>
-    <a class="feature-cell" href="{coe_guide_href}">
-      <span class="feature-title">{html.escape(ui['featGuides'])}</span>
-      <span class="feature-sub">{html.escape(ui['featGuidesSub'])}</span>
-    </a>
-  </div>
-
-  <details class="hsp-details">
-    <summary>{html.escape(ui['hspSummary'])}</summary>
-    <div class="hsp-box">{ui['hspBoxHtml']}</div>
+  <details class="hsp-accordion">
+    <summary><span>{html.escape(ui['hspSummary'])}</span><span class="hsp-arrow" aria-hidden="true">▸</span></summary>
+    <div class="hsp-content">{ui['hspBoxHtml']}</div>
   </details>
 
   <div class="controls" id="filters">
@@ -1396,19 +1321,18 @@ def render_page(
 {render_options(ui['sortOpts'])}
       </select>
     </div>
-    <div class="control-group">
-      <button type="button" class="btn-reset" id="resetBtn">{html.escape(ui['resetBtn'])}</button>
-    </div>
-    <div class="control-group">
-      <button type="button" class="sub-btn" id="subscribe-btn">{html.escape(ui['subscribeBtnLogin'])}</button>
-      <a class="sub-manage-link" id="home-manage-link" href="{manage_href}" hidden>{html.escape(ui['manageLink'])}</a>
-      <span id="sub-btn-msg" class="sub-msg" role="status"></span>
-    </div>
   </div>
 
-  <div class="result-bar">
-    <span id="resultCount">{html.escape(ui['resultCount'](len(schools)))}</span>
-    <span>{html.escape(ui['coeNotice'])}</span>
+  <div class="action-bar">
+    <div class="action-bar-left">
+      <span id="resultCount">{html.escape(ui['resultCount'](len(schools)))}</span>
+      <button type="button" class="btn-ghost" id="resetBtn">{html.escape(ui['resetBtn'])}</button>
+    </div>
+    <div class="action-bar-right">
+      <button type="button" class="btn-primary" id="subscribe-btn">{html.escape(ui['subscribeBtnLogin'])}</button>
+      <a class="sub-manage-link" id="home-manage-link" href="{manage_href}" hidden>{html.escape(ui['manageLink'])}</a>
+    </div>
+    <span id="sub-btn-msg" class="sub-msg" role="status"></span>
   </div>
 
   <div class="table-wrap">
@@ -1431,10 +1355,12 @@ def render_page(
     <div id="emptyState" class="empty-state" style="display:none;">{html.escape(ui['emptyState'])}</div>
   </div>
 
+  <p class="coe-note">{html.escape(ui['coeNotice'])}</p>
+
   <section class="home-register" id="home-register">
     <h2>{html.escape(ui['regTitle'])}</h2>
     <p>{html.escape(ui['regDesc'])}</p>
-    <button type="button" class="sub-btn" id="register-signin-btn">{html.escape(ui['subLoginBtn'])}</button>
+    <button type="button" class="btn-primary" id="register-signin-btn">{html.escape(ui['subLoginBtn'])}</button>
     <p class="home-register-note">{html.escape(ui['regNote'])}</p>
   </section>
 
