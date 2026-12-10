@@ -47,19 +47,25 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "canonical": f"{BASE_URL}/",
         "title": "Japan MBA & MOT Programs | COE, Tuition & Admissions",
         "description": "Compare Japanese MBA and MOT programs for international students. Explore student visa COE eligibility, tuition, admission requirements and application deadlines.",
-        "h1": "Japan MBA / MOT Program Database (Student Visa COE Eligible Only)",
-        "desc": "Strictly filtered by eligibility to sponsor a Japanese Student Visa (COE). 100% online and non-COE evening/weekend programs are excluded. Regularly updated from official admission guidelines with deadlines, exam requirements, tuition, and HSP academic point references.",
+        "h1": "All-in-One Japan MBA & MOT Admissions Hub (COE-Eligible Only)",
+        "desc": "Compare 29 verified COE-eligible programs, set deadline alerts, and calculate HSP points in one place.",
+        "heroCtaMain": "Start comparing schools \u2193",
+        "heroSignIn": "Sign in free with Google",
+        "trustBar": "{total} COE-eligible programs \u00b7 {open_noexam} no written exam \u00b7 {desig} designated schools \u00b7 HSP up to 45 pts",
+        "featCompare": "Compare schools",
+        "featCompareSub": "29 verified programs",
+        "featSubscribe": "Deadline alerts",
+        "featSubscribeSub": "Email reminders T-30 / T-7 / T-1",
+        "featHsp": "HSP points calculator",
+        "featHspSub": "Estimate your academic points",
+        "featGuides": "COE & no-exam guides",
+        "featGuidesSub": "Visa rules, explained",
+        "hspSummary": "HSP academic points & PR rules",
+        "regTitle": "Sign in free \u2014 your alerts follow your account",
+        "regDesc": "Deadline alerts land in your inbox, and your subscription stays with your Google account on any device.",
+        "regNote": "Coming soon: application material checklists & essay topic bank.",
         "lastUpdatedPrefix": "Last Updated: ",
         "periodPrefix": "Tracking: ",
-        "kpiTotalLabel": "COE-Eligible / Potential Programs",
-        "kpiTotalSub": "Japanese- and English-taught on-campus programs",
-        "kpiOpenLabel": "Open Now & No Written Exam",
-        "kpiUpdatedPrefix": "Data baseline: ",
-        "kpiDesigLabel": "MOJ Designated Schools (+10 pts)",
-        "kpiDesigSub": "Stackable with JP Graduate Degree (+10 pts)",
-        "kpiHspLabel": "Max HSP Academic Points (Not Total Score)",
-        "kpiHspVal": "45 pts",
-        "kpiHspSub": "Professional 25 + JP Grad 10 + Designated 10",
         "hspBoxHtml": (
             '<strong>HSP (1-b) Academic Points vs. Permanent Residency (PR) Rules:</strong> '
             'Professional degrees from MEXT-accredited MBA/MOT schools count for <strong>25 pts</strong> (general Master\'s: <strong>20 pts</strong>), '
@@ -201,19 +207,25 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "canonical": f"{BASE_URL}/zh-tw/",
         "title": "日本 MBA／MOT 學校比較｜COE 留學簽證、學費與入學條件",
         "description": "比較日本 MBA／MOT 大學院的留學簽證 COE、入學條件、筆試面試、學費與招生期限，附大學官方資料來源。",
-        "h1": "日本留學 MBA / MOT 選校資料庫（僅收錄可申請學生簽證 COE 課程）",
-        "desc": "本資料庫以「能否合法申請日本留學在留資格（COE）」為唯一收錄紅線，嚴格排除純線上通信制與明確不核發學生簽證之在職課程，定期追蹤各校官方招生簡章，提供最新招生時程、筆試門檻、學費與高度人才（HSP）學歷加分檢核。",
+        "h1": "日本留學 MBA／MOT 申請準備平台（僅收錄可辦 COE 課程）",
+        "desc": "從 29 所官方簡章選校、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
+        "heroCtaMain": "開始篩選學校 ↓",
+        "heroSignIn": "免費 Google 登入",
+        "trustBar": "{total} 所 COE 課程 · {open_noexam} 所免筆試 · {desig} 所指定校 · HSP 最高 45 分",
+        "featCompare": "選校比較",
+        "featCompareSub": "29 所已驗證課程",
+        "featSubscribe": "截止提醒訂閱",
+        "featSubscribeSub": "截止前 30／7／1 天寄信提醒",
+        "featHsp": "HSP 積分試算",
+        "featHspSub": "試算你的學歷加分",
+        "featGuides": "COE／免筆試指南",
+        "featGuidesSub": "簽證規則一次看懂",
+        "hspSummary": "HSP 學歷加分與永住規則說明",
+        "regTitle": "免費登入，訂閱跟著帳號走",
+        "regDesc": "截止提醒寄到你的信箱，換手機、換電腦都能繼續管理訂閱。",
+        "regNote": "即將推出：申請材料清單與書類題目庫，敬請期待。",
         "lastUpdatedPrefix": "最後更新日期：",
         "periodPrefix": "追蹤範圍：",
-        "kpiTotalLabel": "收錄具 COE 資格／潛力課程",
-        "kpiTotalSub": "涵蓋日語及全英語實體課程",
-        "kpiOpenLabel": "尚可申請且免現場筆試",
-        "kpiUpdatedPrefix": "資料基準日：",
-        "kpiDesigLabel": "法務大臣指定校（+10 分）",
-        "kpiDesigSub": "可與日本大學院修了 (+10) 合法疊加",
-        "kpiHspLabel": "HSP 學歷加分上限（非總分）",
-        "kpiHspVal": "45 分",
-        "kpiHspSub": "專門職 25 + 日本學歷 10 + 指定校 10",
         "hspBoxHtml": (
             '<strong>高度人才（1 號ロ）學歷加分與永住許可規則（含 2026/10/01 改定）：</strong>'
             '依入管廳 2026 年 4 月版 Q&amp;A，須由經營管理相關「專門職大學院」修了並取得專門職學位者方計 <strong>25 分</strong>（一般修士 <strong>20 分</strong>），'
@@ -660,6 +672,12 @@ SUBSCRIPTION_JS = r"""
     if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
     var homeManage = $("home-manage-link");
     if (homeManage) { homeManage.hidden = !loggedIn; }
+    var heroSignin = $("hero-signin-btn");
+    if (heroSignin) { heroSignin.hidden = loggedIn; }
+    var heroManage = $("hero-manage-cta");
+    if (heroManage) { heroManage.hidden = !loggedIn; }
+    var homeRegister = $("home-register");
+    if (homeRegister) { homeRegister.hidden = loggedIn; }
   }
 
   var currentSub = null;
@@ -883,6 +901,25 @@ SUBSCRIPTION_JS = r"""
       window.location.href = authStartUrl(window.location.pathname || "/");
     });
   }
+  var heroSigninBtn = $("hero-signin-btn");
+  if (heroSigninBtn) {
+    heroSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var registerSigninBtn = $("register-signin-btn");
+  if (registerSigninBtn) {
+    registerSigninBtn.addEventListener("click", function () {
+      window.location.href = authStartUrl(window.location.pathname || "/");
+    });
+  }
+  var featureSubscribe = $("feature-subscribe");
+  if (featureSubscribe) {
+    featureSubscribe.addEventListener("click", function () {
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
+    });
+  }
   var logoutBtn = $("sub-logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
@@ -905,7 +942,7 @@ def subscription_styles() -> str:
 .header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .header-manage-link{font-size:.85rem;color:#93c5fd}
 .header-manage-link:hover{color:#fff}
-.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden]{display:none}
+.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden],.hero-cta-sub[hidden],#home-register[hidden]{display:none}
 @media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
 .sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
 .sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
@@ -930,7 +967,24 @@ def subscription_styles() -> str:
 .sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
 .sub-msg-error{color:#b91c1c}
 .sub-manage-box{max-width:760px;margin:0 auto}
-@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hero-cta-main{font-weight:700;text-decoration:none}
+.hero-cta-sub{background:#fff;color:#0f766e;border:1px solid #0f766e;text-decoration:none}
+.hero-cta-sub:hover{background:#f0fdfa}
+.trust-bar{margin:14px 0 10px;padding:10px 14px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:8px;color:#134e4a;font-size:.92rem;text-align:center}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.feature-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
+.feature-cell:hover{border-color:#0f766e}
+.feature-title{font-weight:700;color:#0f766e;font-size:.95rem}
+.feature-sub{font-size:.85rem;color:#475569}
+.hsp-details{margin:0 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
+.hsp-details summary{cursor:pointer;font-weight:700;color:#0f766e}
+.hsp-details .hsp-box{margin-top:10px}
+.home-register{margin:18px 0;padding:20px;border:1px solid #ccfbf1;border-radius:12px;background:#f0fdfa;text-align:center}
+.home-register h2{margin:0 0 8px;font-size:1.2rem}
+.home-register p{margin:0 0 12px;color:#475569}
+.home-register-note{font-size:.85rem;color:#64748b;margin:12px 0 0}
+@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}}
 </style>"""
 
 
@@ -1206,6 +1260,8 @@ def render_page(
     en_active = " active" if lang == "en" else ""
     zh_active = " active" if lang == "zh-Hant" else ""
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
+    coe_guide_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
 
     return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}" data-schools-hash="{schools_hash}">
@@ -1246,6 +1302,11 @@ def render_page(
           <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
           <span>{html.escape(ui['periodPrefix'] + period) if period else ""}</span>
         </div>
+        <div class="hero-cta">
+          <a class="sub-btn hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
+          <button type="button" class="sub-btn hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSignIn'])}</button>
+          <a class="sub-btn hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+        </div>
 {render_top_nav(lang, "home")}
       </div>
       <div class="header-side">
@@ -1262,32 +1323,33 @@ def render_page(
     </div>
   </header>
 
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">{html.escape(ui['kpiTotalLabel'])}</div>
-      <div class="kpi-value">{len(schools)}</div>
-      <div class="kpi-sub">{html.escape(ui['kpiTotalSub'])}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">{html.escape(ui['kpiOpenLabel'])}</div>
-      <div class="kpi-value">{open_noexam}</div>
-      <div class="kpi-sub">{html.escape(ui['kpiUpdatedPrefix'] + updated)}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">{html.escape(ui['kpiDesigLabel'])}</div>
-      <div class="kpi-value">{desig_count}</div>
-      <div class="kpi-sub">{html.escape(ui['kpiDesigSub'])}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">{html.escape(ui['kpiHspLabel'])}</div>
-      <div class="kpi-value">{html.escape(ui['kpiHspVal'])}</div>
-      <div class="kpi-sub">{html.escape(ui['kpiHspSub'])}</div>
-    </div>
+  <div class="trust-bar">{html.escape(ui['trustBar'].format(total=len(schools), open_noexam=open_noexam, desig=desig_count))}</div>
+
+  <div class="feature-strip">
+    <a class="feature-cell" href="#filters">
+      <span class="feature-title">{html.escape(ui['featCompare'])}</span>
+      <span class="feature-sub">{html.escape(ui['featCompareSub'])}</span>
+    </a>
+    <button type="button" class="feature-cell" id="feature-subscribe">
+      <span class="feature-title">{html.escape(ui['featSubscribe'])}</span>
+      <span class="feature-sub">{html.escape(ui['featSubscribeSub'])}</span>
+    </button>
+    <a class="feature-cell" href="{hsp_href}">
+      <span class="feature-title">{html.escape(ui['featHsp'])}</span>
+      <span class="feature-sub">{html.escape(ui['featHspSub'])}</span>
+    </a>
+    <a class="feature-cell" href="{coe_guide_href}">
+      <span class="feature-title">{html.escape(ui['featGuides'])}</span>
+      <span class="feature-sub">{html.escape(ui['featGuidesSub'])}</span>
+    </a>
   </div>
 
-  <div class="hsp-box">{ui['hspBoxHtml']}</div>
+  <details class="hsp-details">
+    <summary>{html.escape(ui['hspSummary'])}</summary>
+    <div class="hsp-box">{ui['hspBoxHtml']}</div>
+  </details>
 
-  <div class="controls">
+  <div class="controls" id="filters">
     <div class="control-group">
       <label for="search">{html.escape(ui['lblSearch'])}</label>
       <input type="text" id="search" placeholder="{html.escape(ui['searchPlaceholder'])}" />
@@ -1368,6 +1430,13 @@ def render_page(
     </table>
     <div id="emptyState" class="empty-state" style="display:none;">{html.escape(ui['emptyState'])}</div>
   </div>
+
+  <section class="home-register" id="home-register">
+    <h2>{html.escape(ui['regTitle'])}</h2>
+    <p>{html.escape(ui['regDesc'])}</p>
+    <button type="button" class="sub-btn" id="register-signin-btn">{html.escape(ui['subLoginBtn'])}</button>
+    <p class="home-register-note">{html.escape(ui['regNote'])}</p>
+  </section>
 
   <div class="exclude-note">
     <h2>{html.escape(ui['excludeTitle'])}</h2>
