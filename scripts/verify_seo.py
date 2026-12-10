@@ -7,6 +7,7 @@
 3. 雙語首頁 SSG 預先輸出完整學校資料、無 Date.now()、不依賴 localStorage
 4. JSON 唯一性、中英文欄位對應、Unknown ≠ No 規則
 5. Sitemap XML 格式、無重複 URL、結尾斜線一致、與 Canonical 吻合
+6. Issue #19 Phase 4：/manage/ 訂閱管理頁為 noindex、不在 sitemap、不含 localStorage / Date.now()
 """
 
 from __future__ import annotations
@@ -42,6 +43,10 @@ PAGE_PAIRS += [
     for pid in PROGRAM_PAGE_IDS
 ]
 
+# Issue #19 Phase 4：訂閱管理頁必須 noindex 且不得列入 sitemap。
+# 刻意不加入 PAGE_PAIRS（否則會破壞 sitemap.xml 數量比對），改由獨立檢查段驗證。
+NOINDEX_PAGES = ["manage/index.html", "zh-tw/manage/index.html"]
+
 
 def check_page(file_rel: str, expected_lang: str, en_url: str, zh_url: str, own_url: str) -> None:
     p = ROOT / file_rel
@@ -57,6 +62,18 @@ def check_page(file_rel: str, expected_lang: str, en_url: str, zh_url: str, own_
     assert "og:image" not in html_str, f"{file_rel} 不應設假 og:image"
     assert "localStorage" not in html_str, f"{file_rel} 不應依賴 localStorage"
     assert "Date.now()" not in html_str, f"{file_rel} 不應使用 Date.now()"
+
+
+def check_noindex_page(file_rel: str, sitemap_locs: list[str]) -> None:
+    """Issue #19 Phase 4：驗證 noindex 訂閱管理頁（存在、noindex、不在 sitemap、無禁用的前端 API）。"""
+    p = ROOT / file_rel
+    assert p.exists(), f"缺少 noindex 頁面：{file_rel}"
+    html_str = p.read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, nofollow" />' in html_str, f"{file_rel} 缺 noindex, nofollow"
+    assert "localStorage" not in html_str, f"{file_rel} 不應依賴 localStorage"
+    assert "Date.now()" not in html_str, f"{file_rel} 不應使用 Date.now()"
+    url_path = "/".join(file_rel.split("/")[:-1])
+    assert f"{BASE_URL}/{url_path}/" not in sitemap_locs, f"{file_rel} 不應列入 sitemap.xml"
 
 
 def main() -> int:
@@ -104,7 +121,11 @@ def main() -> int:
     assert len(locs) == len(set(locs)) == len(expected_sitemap_urls), f"sitemap URL 數量或重複異常: {len(locs)}"
     assert set(locs) == set(expected_sitemap_urls), "sitemap 與實際 Canonical 清單不一致"
 
-    print(f"ALL_SEO_CHECKS_PASSED: pages={len(locs)}, schools={len(schools)}, cname=mba.vestential.com")
+    # 6. noindex 訂閱管理頁檢查（Issue #19 Phase 4）
+    for noindex_rel in NOINDEX_PAGES:
+        check_noindex_page(noindex_rel, locs)
+
+    print(f"ALL_SEO_CHECKS_PASSED: pages={len(locs)}, schools={len(schools)}, noindex_pages={len(NOINDEX_PAGES)}, cname=mba.vestential.com")
     return 0
 
 
