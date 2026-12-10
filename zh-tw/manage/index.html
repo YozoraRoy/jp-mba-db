@@ -21,60 +21,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=c1e92a86" />
-<style>
-.sub-btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95rem;cursor:pointer}
-.sub-btn:hover{background:#0d5c56}
-.header-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
-.header-auth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-height:2em}
-.header-login-btn{padding:7px 14px;font-size:.88rem}
-.header-account{font-size:.85rem;color:#e2e8f0;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.header-manage-link{font-size:.85rem;color:#93c5fd}
-.header-manage-link:hover{color:#fff}
-.sub-manage-link[hidden],.header-login-btn[hidden],.header-account[hidden],.header-manage-link[hidden],.hero-cta-sub[hidden],#home-register[hidden]{display:none}
-@media (max-width:640px){.header-side{align-items:flex-start}.header-auth{justify-content:flex-start}}
-.sub-manage-link{display:block;margin-top:6px;font-size:.82rem;color:#0f766e}
-.sub-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
-.sub-modal[hidden]{display:none}
-.sub-modal-card{background:#fff;border-radius:12px;max-width:660px;width:100%;padding:20px 22px;box-shadow:0 12px 40px rgba(15,23,42,.25)}
-.sub-modal-card h2{margin:0 0 8px;font-size:1.25rem}
-.sub-desc,.sub-note{color:#475569;font-size:.9rem}
-.sub-account{font-size:.9rem;color:#0f766e;font-weight:600}
-.sub-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.sub-form-grid .control-group{display:flex;flex-direction:column;gap:4px}
-.sub-form-grid label{font-weight:600;font-size:.9rem}
-.sub-form-grid select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem}
-.sub-mode-row{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px;font-size:.95rem}
-.sub-mode-row legend{font-weight:600;font-size:.9rem;margin-bottom:4px}
-.sub-school-list{max-height:220px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 12px;font-size:.9rem}
-.sub-events{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px;font-size:.95rem}
-.sub-events-title{font-weight:600;font-size:.9rem}
-.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.sub-actions button{padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:.95rem}
-.sub-actions .btn-sub-primary{background:#0f766e;color:#fff;border-color:#0f766e}
-.sub-actions .btn-sub-danger{color:#b91c1c;border-color:#fecaca}
-.sub-msg{margin-top:10px;font-size:.92rem;color:#0f766e;min-height:1.2em}
-.sub-msg-error{color:#b91c1c}
-.sub-manage-box{max-width:760px;margin:0 auto}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.hero-cta-main{font-weight:700;text-decoration:none}
-.hero-cta-sub{background:#fff;color:#0f766e;border:1px solid #0f766e;text-decoration:none}
-.hero-cta-sub:hover{background:#f0fdfa}
-.trust-bar{margin:14px 0 10px;padding:10px 14px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:8px;color:#134e4a;font-size:.92rem;text-align:center}
-.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
-.feature-cell{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
-.feature-cell:hover{border-color:#0f766e}
-.feature-title{font-weight:700;color:#0f766e;font-size:.95rem}
-.feature-sub{font-size:.85rem;color:#475569}
-.hsp-details{margin:0 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
-.hsp-details summary{cursor:pointer;font-weight:700;color:#0f766e}
-.hsp-details .hsp-box{margin-top:10px}
-.home-register{margin:18px 0;padding:20px;border:1px solid #ccfbf1;border-radius:12px;background:#f0fdfa;text-align:center}
-.home-register h2{margin:0 0 8px;font-size:1.2rem}
-.home-register p{margin:0 0 12px;color:#475569}
-.home-register-note{font-size:.85rem;color:#64748b;margin:12px 0 0}
-@media (max-width:640px){.sub-form-grid{grid-template-columns:1fr}.sub-school-list{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr 1fr}}
-</style>
+<link rel="stylesheet" href="/assets/css/main.css?v=fcee693d" />
 </head>
 <body>
 <div class="container">
@@ -100,7 +47,7 @@
           <a class="lang-btn active" href="/zh-tw/manage/" hreflang="zh-TW">繁中</a>
         </nav>
         <div class="header-auth">
-          <button type="button" class="sub-btn header-login-btn" id="header-login-btn">登入</button>
+          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">登入</button>
           <span id="header-account" class="header-account" hidden></span>
           <a id="header-manage-link" class="header-manage-link" href="/zh-tw/manage/" hidden>我的訂閱</a>
         </div>
@@ -115,7 +62,7 @@
     <p id="sub-loading" class="sub-desc">載入中…</p>
     <div id="sub-login-box" hidden>
       <p>尚未登入。</p>
-      <button type="button" class="sub-btn" id="sub-login-btn">使用 Google 登入</button>
+      <button type="button" class="btn-primary" id="sub-login-btn">使用 Google 登入</button>
     </div>
     <div id="sub-manage-wrap" hidden>
       <p id="sub-account" class="sub-account" hidden></p>
@@ -234,7 +181,7 @@
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "zh-Hant";
-  var STR = {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "🔔 訂閱此篩選的截止提醒", "subscribeBtnLogin": "🔔 登入以訂閱截止提醒", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"};
+  var STR = {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"};
   var PENDING_KEY = "mba_pending_subscription_v1";
 
   function $(id) { return document.getElementById(id); }
@@ -621,23 +568,19 @@
       window.location.href = authStartUrl(window.location.pathname || "/");
     });
   }
+  // Hero 副 CTA「免費開啟截止提醒」：與訂閱按鈕同一流程（未登入先暫存篩選再登入，
+  // 已登入直接開 Modal），不直接跳 Google 登入。
   var heroSigninBtn = $("hero-signin-btn");
   if (heroSigninBtn) {
     heroSigninBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
+      var sb = $("subscribe-btn");
+      if (sb) { sb.click(); }
     });
   }
   var registerSigninBtn = $("register-signin-btn");
   if (registerSigninBtn) {
     registerSigninBtn.addEventListener("click", function () {
       window.location.href = authStartUrl(window.location.pathname || "/");
-    });
-  }
-  var featureSubscribe = $("feature-subscribe");
-  if (featureSubscribe) {
-    featureSubscribe.addEventListener("click", function () {
-      var sb = $("subscribe-btn");
-      if (sb) { sb.click(); }
     });
   }
   var logoutBtn = $("sub-logout-btn");
