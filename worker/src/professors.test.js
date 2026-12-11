@@ -12,7 +12,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { callGeminiProfessorMatch, fetchFacultyPapersJson } from './index.js';
+import worker, { callGeminiProfessorMatch, fetchFacultyPapersJson, reportUsageToControlCenter } from './index.js';
 import {
   groundProfessorMatches,
   parseGeminiMatchResponse,
@@ -616,4 +616,64 @@ test('fetchFacultyPapersJson：記憶體快取以 url 為 key，不同 URL 各�
   assert.equal(calls, 2);
   await fetchFacultyPapersJson(countingFetch, a, { cache: null });
   assert.equal(calls, 2);
+});
+
+test('reportUsageToControlCenter：上報 jpmba / professor-match 用量；未設金鑰略過；失敗不拋錯', async () => {
+  const sent = [];
+  const okFetch = async (url, init) => {
+    sent.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  };
+  const skipped = await reportUsageToControlCenter({}, okFetch, {
+    model: 'gemini-3.8-flash', promptTokens: 100, completionTokens: 50, totalTokens: 150, executionMs: 320,
+  });
+  assert.equal(skipped, false);
+  assert.equal(sent.length, 0);
+
+  const ok = await reportUsageToControlCenter(
+    { AI_CONTROL_INTERNAL_API_KEY: 'ctrl-secret', AI_CONTROL_USAGE_URL: 'https://ai.vestential.com/api/usage/report' },
+    okFetch,
+    { model: 'gemini-3.8-flash', promptTokens: 1200, completionTokens: 300, totalTokens: 1500, executionMs: 842.6 },
+  );
+  assert.equal(ok, true);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, 'https://ai.vestential.com/api/usage/report');
+  assert.equal(sent[0].headers.Authorization, 'Bearer ctrl-secret');
+  assert.deepEqual(sent[0].body, {
+    project: 'jpmba',
+    agent: 'professor-match',
+    model: 'gemini-3.8-flash',
+    usedFallback: 0,
+    promptTokens: 1200,
+    completionTokens: 300,
+    totalTokens: 1500,
+    execution_ms: 843,
+  });
+
+  const failingFetch = async () => new Response('down', { status: 500 });
+  const failed = await reportUsageToControlCenter(
+    { AI_CONTROL_INTERNAL_API_KEY: 'ctrl-secret' },
+    failingFetch,
+    { model: 'gemini-3.8-flash', promptTokens: 10, completionTokens: 5, totalTokens: 15, executionMs: 10 },
+  );
+  assert.equal(failed, false);
+});
+
+test('callGeminiProfessorMatch：透過 onUsage 回傳 usageMetadata token 數', async () => {
+  let captured = null;
+  const fetchImpl = async () => new Response(JSON.stringify({
+    candidates: [{ content: { parts: [{ text: JSON.stringify({ matches: [] }) }] } }],
+    usageMetadata: { promptTokenCount: 410, candidatesTokenCount: 90, totalTokenCount: 500 },
+  }), { status: 200 });
+  const matches = await callGeminiProfessorMatch(
+    { GEMINI_API_KEY: 'k' },
+    fetchImpl,
+    'topic',
+    { onUsage: (u) => { captured = u; } },
+  );
+  assert.deepEqual(matches, []);
+  assert.equal(captured.model, 'gemini-3.8-flash');
+  assert.equal(captured.promptTokens, 410);
+  assert.equal(captured.completionTokens, 90);
+  assert.equal(captured.totalTokens, 500);
 });

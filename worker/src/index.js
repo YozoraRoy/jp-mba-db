@@ -801,11 +801,56 @@ export async function fetchFacultyPapersJson(fetchImpl, url, opts = {}) {
  * 逾時 20 秒；金鑰未設或呼叫失敗時 throw（呼叫端回 502 且不計用量）。
  * @returns Gemini 回傳的原始 matches 陣列（尚未 grounded 驗證）。
  */
-export async function callGeminiProfessorMatch(env, fetchImpl, prompt) {
+export const AI_CONTROL_USAGE_URL_DEFAULT = 'https://ai.vestential.com/api/usage/report';
+const USAGE_REPORT_TIMEOUT_MS = 5000;
+
+/**
+ * 背景上報 Gemini Token 用量至 AI Control Center（依 ai-control-center/AGENTS.md 紅線）。
+ * 未設定 AI_CONTROL_INTERNAL_API_KEY 時略過；任何網路或 HTTP 錯誤僅記錄狀態碼，
+ * 絕不外洩金鑰，亦不中斷或拖慢使用者配對回應。
+ */
+export async function reportUsageToControlCenter(env, fetchImpl, usage) {
+  const apiKey = typeof env?.AI_CONTROL_INTERNAL_API_KEY === 'string'
+    ? env.AI_CONTROL_INTERNAL_API_KEY.trim()
+    : '';
+  if (!apiKey) return false;
+  const url = envOr(env, 'AI_CONTROL_USAGE_URL', AI_CONTROL_USAGE_URL_DEFAULT);
+  try {
+    const res = await fetchImpl(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        project: 'jpmba',
+        agent: 'professor-match',
+        model: usage.model,
+        usedFallback: usage.usedFallback ? 1 : 0,
+        promptTokens: Number(usage.promptTokens) || 0,
+        completionTokens: Number(usage.completionTokens) || 0,
+        totalTokens: Number(usage.totalTokens) || 0,
+        execution_ms: Math.max(0, Math.round(Number(usage.executionMs) || 0)),
+      }),
+      signal: AbortSignal.timeout(USAGE_REPORT_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      console.error(`[usage] report failed: http_${res.status}`);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.error(`[usage] report error: ${e?.name || 'Error'}`);
+    return false;
+  }
+}
+
+export async function callGeminiProfessorMatch(env, fetchImpl, prompt, opts = {}) {
   if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
   const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
     ? env.GEMINI_MODEL.trim()
     : GEMINI_MODEL;
+  const startedAt = Date.now();
   const res = await fetchImpl(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
@@ -820,6 +865,20 @@ export async function callGeminiProfessorMatch(env, fetchImpl, prompt) {
   );
   if (!res.ok) throw new Error(`gemini_http_${res.status}`);
   const data = await res.json().catch(() => null);
+  if (typeof opts.onUsage === 'function') {
+    const meta = data?.usageMetadata || {};
+    const promptTokens = Number(meta.promptTokenCount) || 0;
+    const completionTokens = Number(meta.candidatesTokenCount) || 0;
+    const totalTokens = Number(meta.totalTokenCount) || (promptTokens + completionTokens);
+    opts.onUsage({
+      model,
+      usedFallback: 0,
+      promptTokens,
+      completionTokens,
+      totalTokens,
+      executionMs: Date.now() - startedAt,
+    });
+  }
   const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
   const parsed = parseGeminiMatchResponse(text);
   if (!parsed.ok) throw new Error(parsed.error);
@@ -889,13 +948,27 @@ async function handleProfessorMatch(env, request, opts = {}) {
   }
 
   let rawMatches;
+  let capturedUsage = null;
+  const dispatchUsage = () => {
+    if (!capturedUsage) return;
+    const p = reportUsageToControlCenter(env, fetchImpl, capturedUsage);
+    if (opts.ctx && typeof opts.ctx.waitUntil === 'function') opts.ctx.waitUntil(p);
+    else p.catch(() => {});
+  };
   try {
     const candidates = selectProfessorCandidates(facultyData, schoolIds);
-    rawMatches = await callGeminiProfessorMatch(env, fetchImpl, buildProfessorMatchPrompt(topic, candidates));
+    rawMatches = await callGeminiProfessorMatch(
+      env,
+      fetchImpl,
+      buildProfessorMatchPrompt(topic, candidates),
+      { onUsage: (u) => { capturedUsage = u; } },
+    );
   } catch (e) {
     console.error(`[professors] gemini match failed: ${e.message}`);
+    dispatchUsage();
     return jsonResponse({ error: 'match_service_unavailable' }, 502);
   }
+  dispatchUsage();
 
   const matches = groundProfessorMatches(
     rawMatches,
@@ -962,7 +1035,7 @@ export default {
       } else if (request.method === 'PUT' && url.pathname === '/api/prep/progress') {
         response = await handlePutPrepProgress(env, request);
       } else if (request.method === 'POST' && url.pathname === '/api/prep/professors/match') {
-        response = await handleProfessorMatch(env, request);
+        response = await handleProfessorMatch(env, request, { ctx });
       } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
         response = await handleGetMe(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {
