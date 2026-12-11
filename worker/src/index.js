@@ -59,6 +59,13 @@ import {
   verifyGoogleIdToken,
   verifySessionJwt,
 } from './core.js';
+import { handleMockInterview, handleMockInterviewUsage } from './mock.js';
+import {
+  handleCreateInterviewSubmission,
+  handleListApprovedSubmissions,
+  handleListMySubmissions,
+  handleReviewInterviewSubmission,
+} from './submissions.js';
 
 const SESSION_COOKIE = 'mba_session';
 const OAUTH_COOKIE = 'mba_oauth';
@@ -824,7 +831,7 @@ export async function reportUsageToControlCenter(env, fetchImpl, usage) {
       },
       body: JSON.stringify({
         project: 'jpmba',
-        agent: 'professor-match',
+        agent: usage.agent || 'professor-match',
         model: usage.model,
         usedFallback: usage.usedFallback ? 1 : 0,
         promptTokens: Number(usage.promptTokens) || 0,
@@ -1042,6 +1049,26 @@ export default {
         response = await handlePutPrepProgress(env, request);
       } else if (request.method === 'POST' && url.pathname === '/api/prep/professors/match') {
         response = await handleProfessorMatch(env, request, { ctx });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/mock') {
+        // Issue #25 Phase 3A：AI 模擬口試（見 worker/src/mock.js）。
+        response = await handleMockInterview(env, request, {
+          ctx,
+          reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
+        });
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/usage') {
+        response = await handleMockInterviewUsage(env, request, { ctx });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/submissions') {
+        // Issue #25 Phase 3B：面試投稿（見 worker/src/submissions.js）。
+        response = await handleCreateInterviewSubmission(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/submissions') {
+        response = await handleListApprovedSubmissions(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/submissions/mine') {
+        // 注意順序：/mine 必須在 /:id/review 之前比對，否則 "mine" 會被當成 :id。
+        response = await handleListMySubmissions(env, request);
+      } else if (request.method === 'POST' && url.pathname.startsWith('/api/prep/interview/submissions/')
+        && url.pathname.endsWith('/review')) {
+        const submissionId = decodeURIComponent(url.pathname.split('/')[5]);
+        response = await handleReviewInterviewSubmission(env, request, submissionId);
       } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
         response = await handleGetMe(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {

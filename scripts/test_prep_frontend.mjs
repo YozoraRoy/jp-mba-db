@@ -19,6 +19,10 @@
  *   不綁死 data/interview.json.schools 是否為空。）
  * - 研究主題配對：點按鈕發 POST /api/prep/professors/match，結果顯示
  *   教授姓名、相關度、切入角度、論文依據與剩餘次數。
+ * - Issue #25 Phase 3：面試分頁內的 AI 模擬口試（開始／回答／每輪回饋／
+ *   輪次指示／第 6 輪總結／429 額度訊息／空回答不送出）與題目投稿
+ *   （欄位、CC BY-NC consent 門檻、pending 說明、社群投稿與我的投稿狀態；
+ *   語音按鈕在無 Web Speech API 環境隱藏）。
  *
  * 前置：先跑 `python3 scripts/build_site.py`（測的是產出頁內的實際 JS）。
  * 執行：node scripts/test_prep_frontend.mjs
@@ -85,10 +89,46 @@ const els = {};
 const documentStub = { getElementById(id) { return (els[id] ||= makeEl(id)); } };
 const fetchCalls = [];
 const putCalls = [];
+const postCalls = [];
 async function fetchStub(url, opts = {}) {
   fetchCalls.push(String(url));
   if (opts.method === 'PUT') putCalls.push({ url: String(url), body: JSON.parse(opts.body) });
+  if (opts.method === 'POST') postCalls.push({ url: String(url), body: JSON.parse(opts.body) });
   const ok = (data) => ({ ok: true, status: 200, json: async () => data });
+  // Issue #25 Phase 3：模擬口試／投稿端點 stub（Worker 端由另外兩路實作，
+  // 此處按契約回固定資料，只驗前端行為）。
+  if (String(url).includes('/api/prep/interview/usage')) {
+    return ok({ remainingToday: 1, remainingMonth: 3, bonusMonth: 0, dailyLimit: 1, monthlyLimit: 3 });
+  }
+  if (String(url).includes('/api/prep/interview/mock')) {
+    const body = JSON.parse(opts.body);
+    if (body.action === 'start') {
+      if (body.researchTopic === 'TRIGGER_429') {
+        return { ok: false, status: 429, json: async () => ({ remainingToday: 0, remainingMonth: 0 }) };
+      }
+      return ok({ sessionId: 'mock-1', question: '模擬提問：請自我介紹。', round: 1, maxRounds: 6, remainingToday: 0, remainingMonth: 2 });
+    }
+    if (body.action === 'answer') {
+      if (body.sessionId !== 'mock-1') return { ok: false, status: 400, json: async () => ({}) };
+      if (String(body.answer).includes('結束')) {
+        return ok({ question: null, feedback: '回饋：結尾回答完整。', round: 6, maxRounds: 6, done: true, summary: '總結建議測試：多舉具體例子。' });
+      }
+      return ok({ question: '模擬提問二：你的研究計畫是？', feedback: '回饋：回答具體。', round: 2, maxRounds: 6, done: false });
+    }
+    throw new Error(`unexpected mock action ${body.action}`);
+  }
+  if (String(url).includes('/api/prep/interview/submissions/mine')) {
+    return ok({ submissions: [{ id: 'm1', schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'research', question: '我的投稿題測試', questionEn: '', status: 'pending' }] });
+  }
+  if (String(url).includes('/api/prep/interview/submissions?schoolId=kyushu-qbs')) {
+    return ok({ submissions: [{ id: 's1', schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'school', question: '社群投稿題測試', questionEn: 'Community question test' }] });
+  }
+  if (String(url).includes('/api/prep/interview/submissions?schoolId=')) {
+    return ok({ submissions: [] });
+  }
+  if (String(url).includes('/api/prep/interview/submissions') && opts.method === 'POST') {
+    return ok({ id: 's-new', status: 'pending' });
+  }
   if (String(url).includes('/api/prep/professors/match')) {
     return ok({
       matches: [{
@@ -225,13 +265,92 @@ clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
 assert.ok(detailHtml().includes('面試題目整理中，待下次更新後再回來看。'), 'pending school shows pending');
 assert.ok(!detailHtml().includes('通用面試題目'), 'pending school does not show generic questions');
 assert.ok(!detailHtml().includes('面試形式'), 'pending school has no format summary');
-// tus-mot：interview.json 無該校條目 → 通用題
+// tus-mot：interview.json 無該校條目 → 通用題；模擬口試不顯示開始按鈕
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'tus-mot' }) });
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
 assert.ok(detailHtml().includes('通用面試題目'), 'no-entry school shows generic questions heading');
 assert.ok(detailHtml().includes(interviewDoc.genericQuestions[0].followUps[0]), 'generic interview follow-up shown');
+assert.ok(detailHtml().includes('該校尚無面試資料'), 'no-entry school shows mock unavailable note');
+assert.ok(!detailHtml().includes('開始模擬口試'), 'no-entry school has no mock start button');
 // 後續待辦清單段落以 kyushu-qbs 為對象：切回 kyushu-qbs
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+
+// ---- Issue #25 Phase 3：AI 模擬口試＋面試題目投稿（面試分頁內）----
+// 此時停在 kyushu-qbs 面試分頁；附加資料（用量／社群投稿／我的投稿）已由
+// loadInterviewExtras 抓回並重繪。
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('今日剩餘 1 場'), 'mock quota today shown');
+assert.ok(detailHtml().includes('本月剩餘 3 場'), 'mock quota month shown');
+assert.ok(detailHtml().includes('開始模擬口試'), 'mock start button present');
+assert.ok(detailHtml().includes('id="mock-topic"'), 'mock topic input present');
+assert.ok(detailHtml().includes('maxlength="500"'), 'mock topic 500 char limit');
+assert.ok(detailHtml().includes('社群投稿題測試'), 'approved community submission shown');
+assert.ok(detailHtml().includes('社群投稿'), 'community badge shown');
+assert.ok(detailHtml().includes('我的投稿題測試'), 'my submission shown');
+assert.ok(detailHtml().includes('待審核'), 'my submission pending status shown');
+// 投稿表單欄位與 consent 門檻（不含姓名／公司／職歷等個資欄位）。
+for (const id of ['sub-year', 'sub-round', 'sub-category', 'sub-question', 'sub-question-en', 'sub-consent']) {
+  assert.ok(detailHtml().includes(`id="${id}"`), `submission field present: ${id}`);
+}
+assert.ok(!detailHtml().includes('姓名'), 'no personal-info field: name');
+const subPosts = () => postCalls.filter((c) => c.url.includes('/api/prep/interview/submissions'));
+documentStub.getElementById('sub-year').value = '2025';
+documentStub.getElementById('sub-round').value = '第1回';
+documentStub.getElementById('sub-category').value = 'school';
+documentStub.getElementById('sub-question').value = '投稿題目測試';
+documentStub.getElementById('sub-question-en').value = 'Submission question test';
+clickOn('prep-detail', { '[data-sub-action]': fakeEl({ 'data-sub-action': 'submit' }) });
+assert.equal(subPosts().length, 0, 'no POST without CC BY-NC consent');
+assert.ok(els['sub-msg'].textContent.includes('送出前請先勾選同意'), 'consent-required message shown');
+documentStub.getElementById('sub-consent').checked = true;
+clickOn('prep-detail', { '[data-sub-action]': fakeEl({ 'data-sub-action': 'submit' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(subPosts().length, 1, 'one submission POST issued');
+assert.deepEqual(subPosts()[0].body, { schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'school', question: '投稿題目測試', questionEn: 'Submission question test', consent: true }, 'submission POST body');
+assert.ok(detailHtml().includes('投稿待審核中'), 'submission pending message shown');
+assert.ok(detailHtml().includes('投稿題目測試'), 'new submission appears in my submissions');
+// 模擬口試：開始 → 回答 → 回饋 → 第 2 輪
+documentStub.getElementById('mock-topic').value = '供應鏈風險管理';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'start' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('模擬提問：請自我介紹。'), 'mock first question shown');
+assert.ok(detailHtml().includes('第 1／6 輪'), 'round indicator 1/6 shown');
+assert.ok(detailHtml().includes('id="mock-answer"'), 'mock answer box present');
+// 語音按鈕：無瀏覽器環境不支援 Web Speech API，應隱藏而不報錯。
+assert.ok(detailHtml().includes('data-mock-action="voice"'), 'voice button rendered');
+assert.ok(/data-mock-action="voice"[^>]*hidden/.test(detailHtml()), 'voice button hidden when SpeechRecognition unsupported');
+assert.ok(/data-mock-action="speak"[^>]*hidden/.test(detailHtml()), 'speak button hidden when speechSynthesis unsupported');
+assert.ok(detailHtml().includes('今日剩餘 0 場'), 'quota updated after start');
+const mockPosts = () => postCalls.filter((c) => c.url.includes('/api/prep/interview/mock'));
+assert.equal(mockPosts().length, 1, 'one mock start POST issued');
+assert.deepEqual(mockPosts()[0].body, { action: 'start', schoolId: 'kyushu-qbs', researchTopic: '供應鏈風險管理' }, 'mock start POST body');
+// 空回答不送出
+documentStub.getElementById('mock-answer').value = '   ';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
+assert.equal(mockPosts().length, 1, 'no POST for empty answer');
+assert.ok(els['mock-msg'].textContent.includes('請先輸入你的回答'), 'empty answer message shown');
+documentStub.getElementById('mock-answer').value = '我的回答測試';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(mockPosts().length, 2, 'mock answer POST issued');
+assert.deepEqual(mockPosts()[1].body, { action: 'answer', sessionId: 'mock-1', answer: '我的回答測試' }, 'mock answer POST body');
+assert.ok(detailHtml().includes('回饋：回答具體。'), 'round feedback shown');
+assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'round 2 question shown');
+assert.ok(detailHtml().includes('第 2／6 輪'), 'round indicator 2/6 shown');
+// 第 6 輪結束顯示總結建議
+documentStub.getElementById('mock-answer').value = '結束回答';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('模擬口試已完成。'), 'mock done shown');
+assert.ok(detailHtml().includes('總結建議測試：多舉具體例子。'), 'mock summary shown');
+assert.ok(detailHtml().includes('開始新的一場'), 'mock new-session button shown');
+// 429：額度用完顯示剩餘歸零與恢復說明
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'new' }) });
+documentStub.getElementById('mock-topic').value = 'TRIGGER_429';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'start' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('模擬口試額度已用完'), 'mock 429 limit message shown');
+assert.ok(detailHtml().includes('今日剩餘 0 場'), 'quota zero after 429');
 
 // ---- Issue #40：待辦清單三態切換＋PUT 持久化 ----
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'materials' }) });
@@ -289,4 +408,4 @@ assert.ok(enPrepJs, 'PREP_JS found in prep/index.html');
 const enM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(enPrepJs);
 assert.ok(enM, 'STR.disclaimer present in EN built page');
 assert.equal(JSON.parse(`"${enM[1]}"`), disclaimerDoc.en, 'EN page disclaimer matches single source');
-console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, results=${results.length} bytes`);
+console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);

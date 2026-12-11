@@ -1,8 +1,9 @@
 # TESTS — Issue #19 訂閱通知服務測試說明
 
 本文件說明 Issue #19（Cloudflare Workers + D1 + Resend + Google OAuth）、
-Issue #23 Phase 1（prep 進度 API 與抽取腳本）及 Issue #24 Phase 2
-（教授配對端點與 /prep/ 教授區）的測試如何跑、覆蓋了什麼、
+Issue #23 Phase 1（prep 進度 API 與抽取腳本）、Issue #24 Phase 2
+（教授配對端點與 /prep/ 教授區）及 Issue #25 Phase 3
+（AI 模擬口試端點、面試投稿審核與 /prep/ 面試分頁）的測試如何跑、覆蓋了什麼、
 最近一次結果，以及哪些事尚未驗證。
 規格來源：Issue #19 comment #7577850705 v2.1；Issue #24 review
 comment #7579888073（PoC 報告見 `~/workspace/jp-mba-prep-poc/COVERAGE_REPORT.md`，
@@ -14,8 +15,8 @@ Go 門檻 40%，合併覆蓋率 55.6%）。
 
 ```bash
 cd worker
-node --check src/index.js src/core.js src/api.test.js src/auth.test.js src/core.test.js src/scheduled.test.js src/prep.test.js src/professors.test.js
-node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js src/professors.test.js
+node --check src/index.js src/core.js src/api.test.js src/auth.test.js src/core.test.js src/scheduled.test.js src/prep.test.js src/professors.test.js src/mock.test.js src/submissions.test.js
+node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js src/professors.test.js src/mock.test.js src/submissions.test.js
 ```
 
 ### 爬蟲端注入（私有 jp-mba-crawler，`scripts/analyze_with_llm.py`）
@@ -46,6 +47,8 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | `worker/src/api.test.js` | 訂閱 API（真實 fetch handler+fake D1+簽發 JWT）：首次儲存、暫停、取消、恢復、非法 `status` 回 400、已 active 不重寄歡迎信 |
 | `worker/src/prep.test.js` | Issue #23 Phase 1：GET／PUT `/api/prep/progress`（格式驗證、500 筆上限、撤銷後 401、todayJst 回傳、put/get 往返、缺 Origin 403） |
 | `worker/src/professors.test.js` | Issue #24 Phase 2：POST `/api/prep/professors/match`（請求校驗 400、未登入／撤銷後 401、缺 Origin 403、每日 5 次超限 429 且不呼叫 Gemini、Gemini 失敗／未設 Key 回 502 且不計用量、grounded 驗證過濾捏造教授／捏造論文／實務家、schoolIds 範圍限定、Cache API 快取與記憶體備援快取、雙語免責聲明） |
+| `worker/src/mock.test.js` | Issue #25 Phase 3A：POST `/api/prep/interview/mock`（start／answer）與 GET `/api/prep/interview/usage`（請求校驗 400、未登入／撤銷後 401、缺 Origin 403、每日 1 場與每月 3 場超限 429、站內每日 token 上限 429、完整 6 輪流程與第 7 次回答 400、Gemini 失敗回 502 且不扣輪次／不計用量、第一題取自題庫、金鑰走 x-goog-api-key header、payload 含 thinkingBudget: 0、核准投稿獎勵計入每月額度、control center 上報 agent 為 mock-interview） |
+| `worker/src/submissions.test.js` | Issue #25 Phase 3B：面試投稿＋審核（未登入 401、欄位驗證 400、consent 缺失 400、個資欄位傳入即整筆拒絕、公開讀只見 approved 且不含投稿者識別、mine 只見自己的、審核非管理員 403、未設 `ADMIN_GOOGLE_SUBS` 時拒絕、已審核再審 409 防重複發獎、核准寫入獎勵列） |
 
 ### 爬蟲端測試（私有 jp-mba-crawler）
 
@@ -59,7 +62,13 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | 測試 | 覆蓋內容 |
 |---|---|
 | `scripts/build_site.py`+`scripts/verify_seo.py` | SSG 重建與 SEO 檢查：68 頁、29 校、noindex 頁（管理頁+prep 頁）、全站 HTML 無 `localStorage`／`Date.now()` |
-| `scripts/test_prep_frontend.mjs` | Issue #24 Phase 2 前端 smoke 測試（stub DOM，無瀏覽器）：/prep/ 教授區（研究型作品＋CiNii 標示、實務家不列論文、免責聲明與資料基準日）與研究主題配對按鈕流程（POST、結果、剩餘次數）；另含 javascript:/data: 連結不渲染、DOI 連結、researchmap 連結，以及建置頁免責聲明與 Worker 常數皆與單一來源 `shared/professor_disclaimer.json` 逐字一致的漂移防護（Issue #34 第 1 項） |
+| `scripts/test_prep_frontend.mjs` | Issue #24 Phase 2 前端 smoke 測試（stub DOM，無瀏覽器）：/prep/ 教授區（研究型作品＋CiNii 標示、實務家不列論文、免責聲明與資料基準日）與研究主題配對按鈕流程（POST、結果、剩餘次數）；另含 javascript:/data: 連結不渲染、DOI 連結、researchmap 連結，以及建置頁免責聲明與 Worker 常數皆與單一來源 `shared/professor_disclaimer.json` 逐字一致的漂移防護（Issue #34 第 1 項）。Issue #25 Phase 3 延伸：面試分頁模擬口試入口與額度顯示、對話流程（開始／回答／回饋／第 6 輪總結／429 額度歸零）、Web Speech 按鈕在不支援環境隱藏、投稿表單欄位與 consent 門檻（未勾不發 POST）、核准投稿＋社群徽章、我的投稿狀態 |
+
+## 最近一次結果（2026-12-11，Issue #25 Phase 3）
+
+- Worker：`node --test` **98 項全過、0 失敗**（基線 62＋模擬口試 21＋投稿審核 14＋整合 bonus 測試 1）。Migration 0004 以本機 sqlite3 驗證：語法 OK、同一 DB 重複套用 OK、upsert 實測正確。
+- 前端：`build_site.py`+`verify_seo.py` 全過（**68 頁、29 校、4 個 noindex 頁**）；smoke `node scripts/test_prep_frontend.mjs` 全過（table_rows=29、pending_rows=10、put_calls=2、post_calls=6）。
+- 成本估算（gemini-3.8-flash，Google 定價頁交叉確認）：現行優惠價 input $0.75／1M、output $3.75／1M（至 2026-12-31；2027-01-01 起翻倍為 $1.50／$7.50）；每場約 2,460 input＋770 output token，典型場約 NT$0.15（達 <NT$0.2 目標），長回答場約 NT$0.19～0.22（邊緣），2027 年費率翻倍後典型場約 NT$0.30（超標，詳見 PR 內文）。
 
 ## 最近一次結果（2026-12-11，Issue #24 Phase 2 PR #33 審查修復輪重跑）
 
@@ -87,6 +96,9 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 
 ## 未驗證清單
 
+- **[Worker] D1 0004／0005 套用待確認**：`mock_interview_usage`／`mock_interview_sessions`／`mock_interview_token_usage`／`interview_submissions`／`mock_interview_grants` 五表需 `wrangler d1 migrations apply mba-db --remote` 套用後才生效，外部無法驗證是否已套用；套用前模擬口試與投稿端點查用量／寫入會失敗。另需設定 secret `ADMIN_GOOGLE_SUBS`（Roy 的 google_sub）審核端點才可用。
+- **[Worker] 真實 Gemini 模擬口試端到端**：`POST /api/prep/interview/mock` 尚未以真實 Gemini 3.8 Flash 在正式環境走通（單元測試以 mock Gemini 覆蓋邏輯；token 數為 prompt 實測字元數 × 換算率，上線後應以 `usageMetadata` 實測校正成本）。
+- **[前端] /prep/ 模擬口試與投稿表單未經真實瀏覽器驗證**：對話流程、sessionStorage 續答、Web Speech 錄音／朗讀、投稿送出與 375px 排版僅以 stub DOM smoke 測試覆蓋，尚未在瀏覽器以真實登入帳號走通（桌面＋手機）。
 - **[Worker] 真實 Gemini 端到端**：`POST /api/prep/professors/match` 尚未以真實
   Gemini 2.5 Flash 在正式環境走通（單元測試以 mock Gemini 覆蓋邏輯；
   需先設 Cloudflare Secret `GEMINI_API_KEY`，未設時端點回 502）。
