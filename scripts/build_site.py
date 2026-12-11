@@ -28,7 +28,6 @@ from content_pages import (
     build_no_exam_guide,
     build_program_page,
     is_program_complete,
-    render_top_nav,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -191,6 +190,11 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepCatOther": "Other",
         "prepPausedBadge": "Paused",
         "prepSchoolsTitle": "Target schools",
+        "prepOverviewTitle": "Overview",
+        "prepOverallLabel": "Overall progress",
+        "prepNextDeadlineLabel": "Next deadline",
+        "prepMaterialsLabel": "Materials done",
+        "prepTopicsLink": lambda n: f"{n} essay topics · View",
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
@@ -379,6 +383,11 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepCatOther": "其他",
         "prepPausedBadge": "已暫停",
         "prepSchoolsTitle": "目標學校",
+        "prepOverviewTitle": "總覽",
+        "prepOverallLabel": "整體完成率",
+        "prepNextDeadlineLabel": "下一截止日",
+        "prepMaterialsLabel": "已完成材料",
+        "prepTopicsLink": lambda n: f"書類題目 {n} 題 · 查看",
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
@@ -573,433 +582,16 @@ def render_options(opts: list[tuple[str, str]]) -> str:
 #   且不取用目前時間（截止天數由後端 JST 計算，前端不算）。
 # ---------------------------------------------------------------------------
 
-SUBSCRIPTION_JS = r"""
-(function () {
-  "use strict";
-  var API_BASE = "__API_BASE__";
-  var PAGE_LANG = "__LANG__";
-  var STR = __STRINGS__;
-  var PENDING_KEY = "__PENDING_KEY__";
-
-  function $(id) { return document.getElementById(id); }
-
-  function authStartUrl(returnTo) {
-    return API_BASE + "/api/auth/google/start?returnTo=" + encodeURIComponent(returnTo);
-  }
-
-  function defaultFilters() {
-    return {
-      mode: "filters", schoolIds: [],
-      lang: "all", applicantTrack: "all", exam: "all", coe: "all", designated: "all",
-      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true }
-    };
-  }
-
-  // 首頁當下篩選列的條件（select id 與 assets/js/main.js 一致）。
-  function homeFilters() {
-    function v(id) { var el = $(id); return el ? el.value : "all"; }
-    var f = defaultFilters();
-    f.lang = v("lang");
-    f.applicantTrack = v("track");
-    f.exam = v("exam");
-    f.coe = v("coe");
-    f.designated = v("designated");
-    return f;
-  }
-
-  function collectFormFilters() {
-    var mode = "filters";
-    var radios = document.querySelectorAll('input[name="sub-mode"]');
-    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { mode = radios[i].value; } }
-    var schoolIds = [];
-    var boxes = document.querySelectorAll('input[name="sub-school"]:checked');
-    for (var j = 0; j < boxes.length; j++) { schoolIds.push(boxes[j].value); }
-    function fv(id, dflt) { var el = $(id); return el ? el.value : dflt; }
-    function cv(id) { var el = $(id); return el ? el.checked : true; }
-    return {
-      mode: mode, schoolIds: schoolIds,
-      lang: fv("sub-lang", "all"), applicantTrack: fv("sub-track", "all"),
-      exam: fv("sub-exam", "all"), coe: fv("sub-coe", "all"), designated: fv("sub-designated", "all"),
-      notifyEvents: {
-        deadlineT30: cv("sub-ev-t30"), deadlineT7: cv("sub-ev-t7"), deadlineT1: cv("sub-ev-t1"),
-        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed")
-      }
-    };
-  }
-
-  function toggleSchoolList() {
-    var wrap = $("sub-school-wrap");
-    if (!wrap) return;
-    var r = $("sub-mode-schools");
-    wrap.style.display = (r && r.checked) ? "" : "none";
-  }
-
-  function applyFiltersToForm(f) {
-    if (!f) return;
-    function sv(id, val) { var el = $(id); if (el && val !== undefined && val !== null) { el.value = val; } }
-    sv("sub-lang", f.lang);
-    sv("sub-track", f.applicantTrack);
-    sv("sub-exam", f.exam);
-    sv("sub-coe", f.coe);
-    sv("sub-designated", f.designated);
-    var mode = (f.mode === "schools") ? "schools" : "filters";
-    var r = $("sub-mode-" + mode);
-    if (r) { r.checked = true; }
-    toggleSchoolList();
-    var ids = {};
-    (f.schoolIds || []).forEach(function (id) { ids[id] = true; });
-    var boxes = document.querySelectorAll('input[name="sub-school"]');
-    for (var i = 0; i < boxes.length; i++) { boxes[i].checked = !!ids[boxes[i].value]; }
-    var ev = f.notifyEvents || {};
-    function sc(id, val) { var el = $(id); if (el) { el.checked = val !== false; } }
-    sc("sub-ev-t30", ev.deadlineT30);
-    sc("sub-ev-t7", ev.deadlineT7);
-    sc("sub-ev-t1", ev.deadlineT1);
-    sc("sub-ev-new", ev.newSchool);
-    sc("sub-ev-changed", ev.deadlineChanged);
-  }
-
-  function setMsg(text, isError) {
-    ["sub-msg", "sub-btn-msg"].forEach(function (id) {
-      var m = $(id);
-      if (!m) return;
-      m.textContent = text || "";
-      m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
-    });
-  }
-
-  function statusLabel(status) {
-    if (status === "paused") return STR.statusPaused;
-    if (status === "unsubscribed") return STR.statusUnsub;
-    return STR.statusActive;
-  }
-
-  // Worker 可能回傳 filters（已解析物件）或 filters_json（字串），兩者都接受。
-  function subFilters(sub) {
-    if (!sub) return null;
-    var f = sub.filters || sub.filters_json || null;
-    if (typeof f === "string") {
-      try { f = JSON.parse(f); } catch (e) { return null; }
-    }
-    return f;
-  }
-
-  function apiMe() {
-    return fetch(API_BASE + "/api/subscriptions/me", { credentials: "include" })
-      .then(function (res) {
-        if (res.status === 401) { return { loggedIn: false }; }
-        if (!res.ok) { throw new Error("me:" + res.status); }
-        return res.json().then(function (data) { return { loggedIn: true, data: data }; });
-      });
-  }
-
-  function apiSave(filters, status) {
-    return fetch(API_BASE + "/api/subscriptions/me", {
-      method: "PUT",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ locale: PAGE_LANG, status: status, filters: filters })
-    }).then(function (res) {
-      if (!res.ok) { throw new Error("save:" + res.status); }
-      return res.json();
-    });
-  }
-
-  // 首頁載入時查一次登入狀態（決定按鈕文案／頁首入口／管理連結顯示），
-  // 結果在同頁內快取共用：登入回來自動彈 Modal 的分支與 /manage/ 載入分支
-  // 都用同一份，避免重複呼叫。API 失敗時呼叫端一律視為未登入。
-  var initialMePromise = null;
-  function initialMe() {
-    if (!initialMePromise) { initialMePromise = apiMe(); }
-    return initialMePromise;
-  }
-  // Issue #23 Phase 1：/prep/ 與本頁共用同一份登入狀態（快取的 Promise），
-  // 不多發一次 /api/subscriptions/me。prep 頁的獨立 IIFE 透過此掛載點取用。
-  window.mbaInitialMe = initialMe;
-
-  // 依登入狀態更新頁首入口與首頁訂閱按鈕文案。
-  // 未登入：頁首顯示「登入」按鈕，訂閱按鈕顯示「登入以訂閱」文案，
-  // 首頁「管理我的訂閱」連結隱藏。已登入：頁首顯示帳號＋「我的訂閱」連結。
-  // 使用者名稱／email 一律以 textContent 輸出，不拼 HTML。
-  function updateHeaderAuth(me) {
-    var loggedIn = !!(me && me.loggedIn);
-    var user = (loggedIn && me.data) ? (me.data.user || null) : null;
-    var loginBtn = $("header-login-btn");
-    if (loginBtn) { loginBtn.hidden = loggedIn; }
-    var account = $("header-account");
-    if (account) {
-      if (user && (user.displayName || user.email)) {
-        account.textContent = user.displayName || user.email;
-        account.hidden = false;
-      } else { account.hidden = true; }
-    }
-    var manageLink = $("header-manage-link");
-    if (manageLink) { manageLink.hidden = !loggedIn; }
-    var subBtn = $("subscribe-btn");
-    if (subBtn) { subBtn.textContent = loggedIn ? STR.subscribeBtn : STR.subscribeBtnLogin; }
-    var homeManage = $("home-manage-link");
-    if (homeManage) { homeManage.hidden = !loggedIn; }
-    var heroSignin = $("hero-signin-btn");
-    if (heroSignin) { heroSignin.hidden = loggedIn; }
-    var heroManage = $("hero-manage-cta");
-    if (heroManage) { heroManage.hidden = !loggedIn; }
-    var homeRegister = $("home-register");
-    if (homeRegister) { homeRegister.hidden = loggedIn; }
-  }
-
-  var currentSub = null;
-  var currentUser = null;
-
-  function refreshStateUI() {
-    var account = $("sub-account");
-    if (account) {
-      if (currentUser && currentUser.email) {
-        account.textContent = STR.signedInAs + currentUser.email;
-        account.hidden = false;
-      } else { account.hidden = true; }
-    }
-    var statusLine = $("sub-status-line");
-    if (statusLine) {
-      if (currentSub) {
-        statusLine.textContent = STR.statusPrefix + statusLabel(currentSub.status);
-        statusLine.hidden = false;
-      } else { statusLine.hidden = true; }
-    }
-    var pauseBtn = $("sub-pause-btn");
-    var resumeBtn = $("sub-resume-btn");
-    var unsubBtn = $("sub-unsub-btn");
-    if (pauseBtn) { pauseBtn.hidden = !(currentSub && currentSub.status === "active"); }
-    if (resumeBtn) { resumeBtn.hidden = !(currentSub && currentSub.status === "paused"); }
-    if (unsubBtn) { unsubBtn.hidden = !(currentSub && currentSub.status !== "unsubscribed"); }
-    var desc = $("sub-desc");
-    if (desc) { desc.textContent = currentSub ? STR.modalDescExisting : STR.modalDesc; }
-    var noSub = $("sub-no-sub");
-    if (noSub) { noSub.hidden = !!currentSub; }
-  }
-
-  function openModal(prefill) {
-    var modal = $("sub-modal");
-    if (!modal) return;
-    if (prefill) { applyFiltersToForm(prefill); }
-    else {
-      var f = subFilters(currentSub);
-      if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(homeFilters()); }
-    }
-    refreshStateUI();
-    setMsg("");
-    modal.hidden = false;
-  }
-
-  function closeModal() {
-    var modal = $("sub-modal");
-    if (modal) { modal.hidden = true; }
-  }
-
-  function afterSave(result) {
-    if (result && result.subscription) {
-      currentSub = result.subscription;
-      return Promise.resolve();
-    }
-    return apiMe().then(function (me) {
-      if (me.loggedIn && me.data) {
-        currentUser = me.data.user || null;
-        currentSub = me.data.subscription || null;
-      }
-    });
-  }
-
-  function saveCurrent(status) {
-    var filters = collectFormFilters();
-    if (filters.mode === "schools" && filters.schoolIds.length === 0) {
-      setMsg(STR.pickSchool, true);
-      return;
-    }
-    // 未指定狀態時：目前為 paused 保留 paused，其餘（包含首次登入、callback
-    // 先建的 unsubscribed 列）一律傳 active，避免新用戶第一次儲存反而送出
-    // "unsubscribed" 而永遠無法啟用。
-    var nextStatus = status || (currentSub && currentSub.status === "paused" ? "paused" : "active");
-    setMsg(STR.saving);
-    apiSave(filters, nextStatus)
-      .then(afterSave)
-      .then(function () { refreshStateUI(); setMsg(STR.saved); })
-      .catch(function () { setMsg(STR.error, true); });
-  }
-
-  // 取出登入前暫存的篩選條件（用後即刪；解析失敗視為無暫存）。
-  function takePending() {
-    var raw = null;
-    try { raw = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
-    if (!raw) return null;
-    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
-    try {
-      var p = JSON.parse(raw);
-      return (p && p.filters) ? p.filters : null;
-    } catch (e) { return null; }
-  }
-
-  // --- 首頁：訂閱按鈕 ---
-  var subBtn = $("subscribe-btn");
-  if (subBtn) {
-    subBtn.addEventListener("click", function () {
-      setMsg("");
-      apiMe().then(function (me) {
-        if (!me.loggedIn) {
-          try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ filters: homeFilters(), locale: PAGE_LANG })); } catch (e) {}
-          window.location.href = authStartUrl(window.location.pathname || "/");
-          return;
-        }
-        currentUser = me.data.user || null;
-        currentSub = me.data.subscription || null;
-        openModal(homeFilters());
-      }).catch(function () { setMsg(STR.error, true); });
-    });
-  }
-
-  // --- 首頁：Google 登入回來後，自動彈出確認 Modal ---
-  var modalEl = $("sub-modal");
-  if (modalEl) {
-    var pending = takePending();
-    if (pending) {
-      initialMe().then(function (me) {
-        if (!me.loggedIn) { setMsg(STR.loginFailed, true); return; }
-        currentUser = me.data.user || null;
-        currentSub = me.data.subscription || null;
-        openModal(pending);
-      }).catch(function () { setMsg(STR.error, true); });
-    }
-  }
-
-  // --- /manage/：載入登入狀態與訂閱 ---
-  var manageWrap = $("sub-manage-wrap");
-  if (manageWrap) {
-    // 信件一鍵退訂：Worker GET /api/subscriptions/unsubscribe 會導向
-    // /manage/?unsubscribe=confirm&token=...；GET 本身不退訂（防郵件掃描器預載），
-    // 由本頁確認後以 POST 完成退訂。
-    (function () {
-      var q = new URLSearchParams(window.location.search);
-      if (q.get("unsubscribe") !== "confirm") { return; }
-      var token = q.get("token") || "";
-      if (!token) { setMsg(STR.error, true); return; }
-      if (!window.confirm(STR.unsubConfirm)) { return; }
-      fetch(API_BASE + "/api/subscriptions/unsubscribe?token=" + encodeURIComponent(token), { method: "POST" })
-        .then(function (res) { if (!res.ok) { throw new Error("unsubscribe:" + res.status); } setMsg(STR.saved); })
-        .catch(function () { setMsg(STR.error, true); });
-    })();
-    var loadingEl = $("sub-loading");
-    var loginBox = $("sub-login-box");
-    initialMe().then(function (me) {
-      if (loadingEl) { loadingEl.hidden = true; }
-      updateHeaderAuth(me);
-      if (!me.loggedIn) {
-        if (loginBox) { loginBox.hidden = false; }
-        return;
-      }
-      currentUser = me.data.user || null;
-      currentSub = me.data.subscription || null;
-      var pendingFilters = takePending();
-      if (pendingFilters) { applyFiltersToForm(pendingFilters); }
-      else {
-        var f = subFilters(currentSub);
-        if (f) { applyFiltersToForm(f); } else { applyFiltersToForm(defaultFilters()); }
-      }
-      refreshStateUI();
-      manageWrap.hidden = false;
-    }).catch(function () {
-      if (loadingEl) { loadingEl.hidden = true; }
-      updateHeaderAuth({ loggedIn: false });
-      setMsg(STR.error, true);
-    });
-  }
-
-  // --- 載入時查登入狀態（只查一次，失敗視為未登入）---
-  // 決定頁首入口、訂閱按鈕文案與「管理我的訂閱」連結顯示。
-  // 失敗時不顯示錯誤、不影響篩選、搜尋與表格渲染。
-  // 點擊訂閱按鈕時仍會即時再查一次（狀態可能已變），此處只做初始顯示。
-  if ($("subscribe-btn") || $("header-login-btn")) {
-    initialMe().then(function (me) {
-      currentUser = (me && me.loggedIn && me.data) ? (me.data.user || null) : null;
-      currentSub = (me && me.loggedIn && me.data) ? (me.data.subscription || null) : null;
-      updateHeaderAuth(me);
-    }).catch(function () {
-      updateHeaderAuth({ loggedIn: false });
-    });
-  }
-
-  // --- 共用按鈕綁定（元素不存在的頁面自動跳過） ---
-  var saveBtn = $("sub-save-btn");
-  if (saveBtn) { saveBtn.addEventListener("click", function () { saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active"); }); }
-  var pauseBtn = $("sub-pause-btn");
-  if (pauseBtn) { pauseBtn.addEventListener("click", function () { saveCurrent("paused"); }); }
-  var resumeBtn = $("sub-resume-btn");
-  if (resumeBtn) { resumeBtn.addEventListener("click", function () { saveCurrent("active"); }); }
-  var unsubBtn = $("sub-unsub-btn");
-  if (unsubBtn) {
-    unsubBtn.addEventListener("click", function () {
-      if (!window.confirm(STR.unsubConfirm)) return;
-      saveCurrent("unsubscribed");
-    });
-  }
-  var closeBtn = $("sub-close-btn");
-  if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
-  if (modalEl) {
-    modalEl.addEventListener("click", function (e) { if (e.target === modalEl) { closeModal(); } });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); } });
-  }
-  var form = $("sub-form");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      saveCurrent(currentSub && currentSub.status === "paused" ? "paused" : "active");
-    });
-  }
-  var modeRadios = document.querySelectorAll('input[name="sub-mode"]');
-  for (var k = 0; k < modeRadios.length; k++) {
-    modeRadios[k].addEventListener("change", toggleSchoolList);
-  }
-  var loginBtn = $("sub-login-btn");
-  if (loginBtn) {
-    loginBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
-    });
-  }
-  var headerLoginBtn = $("header-login-btn");
-  if (headerLoginBtn) {
-    headerLoginBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
-    });
-  }
-  // Hero 副 CTA「免費開啟截止提醒」：與訂閱按鈕同一流程（未登入先暫存篩選再登入，
-  // 已登入直接開 Modal），不直接跳 Google 登入。
-  var heroSigninBtn = $("hero-signin-btn");
-  if (heroSigninBtn) {
-    heroSigninBtn.addEventListener("click", function () {
-      var sb = $("subscribe-btn");
-      if (sb) { sb.click(); }
-    });
-  }
-  var registerSigninBtn = $("register-signin-btn");
-  if (registerSigninBtn) {
-    registerSigninBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
-    });
-  }
-  var logoutBtn = $("sub-logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", function () {
-      fetch(API_BASE + "/api/auth/logout", { method: "POST", credentials: "include" })
-        .then(function () { window.location.reload(); })
-        .catch(function () { setMsg(STR.error, true); });
-    });
-  }
-})();
-"""
+# Issue #31：訂閱／登入狀態腳本已抽成共用靜態檔 assets/js/subscription.js
+# （原內聯 SUBSCRIPTION_JS；逐頁參數改由 render_subscription_script 輸出的
+# window.MBA_SUB_CONFIG 傳入）。assets_hash 已納入該檔，改動即換版號。
 
 
 # ---------------------------------------------------------------------------
 # Issue #23 Phase 1：申請準備工作台 /prep/ 前端
 #
 # 設計要點（對照 Roy review #23 comment 7579887520）：
-# - 登入狀態沿用同一份 initialMe()（SUBSCRIPTION_JS 以 window.mbaInitialMe 掛出，
+# - 登入狀態沿用同一份 initialMe()（assets/js/subscription.js 以 window.mbaInitialMe 掛出，
 #   快取的 Promise），不增加 /api/subscriptions/me 請求；未登入只顯示登入提示，
 #   不直接跳轉。登入後再讀 GET /api/prep/progress（取 todayJst + 進度）、
 #   /data/schools.json 與 /data/prep.json（靜態 JSON 前端直讀）。
@@ -1141,6 +733,10 @@ PREP_JS = r"""
       var deadlineHtml = nd
         ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
         : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
+      var topicCount = allTopics.filter(function (t) { return t.schoolId === school.id; }).length;
+      var topicsLink = topicCount > 0
+        ? '<p class="prep-topics-link"><a href="#prep-topics-section" data-topic-school="' + esc(school.id) + '">' + esc(fmt(STR.topicsLinkTemplate, { n: topicCount })) + "</a></p>"
+        : "";
       var body = "";
       if (!mats || mats.length === 0) {
         // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校。
@@ -1171,8 +767,42 @@ PREP_JS = r"""
         + '<h2 class="prep-card-title">' + esc(schoolName(school)) + paused + "</h2>"
         + (meta ? '<p class="prep-card-meta">' + esc(meta) + "</p>" : "")
         + "<p>" + deadlineHtml + "</p>"
-        + body + "</section>";
+        + body + topicsLink + "</section>";
     }).join("");
+    renderOverview();
+  }
+
+  // Dashboard 總覽：整體完成率、下一截止日、已完成材料、目標學校數。
+  // prep.json 為空（total === 0）時不報錯：完成率與材料數顯示「—」，並附資料整理中提示。
+  function renderOverview() {
+    var host = $("prep-overview");
+    if (!host) return;
+    var total = 0, done = 0;
+    targetSchools.forEach(function (school) {
+      var entry = prepBySchool[school.id];
+      (entry ? (entry.materials || []) : []).forEach(function (m) {
+        total += 1;
+        if (statusOf(school.id, m.itemId) === "done") done += 1;
+      });
+    });
+    var pct = total > 0 ? Math.round((done / total) * 100) : null;
+    var nearest = null;
+    targetSchools.forEach(function (school) {
+      var nd = nextDeadline(school);
+      if (nd && (!nearest || nd.days < nearest.days)) nearest = nd;
+    });
+    function stat(label, value) {
+      return '<div class="prep-stat"><div class="prep-stat-value">' + value + '</div><div class="prep-stat-label">' + esc(label) + "</div></div>";
+    }
+    host.innerHTML = stat(STR.overallLabel, pct === null ? "—" : pct + "%")
+      + stat(STR.nextDeadlineLabel, nearest ? esc(nearest.date) + " · " + esc(daysLabel(nearest.days)) : esc(STR.noDeadlines))
+      + stat(STR.materialsLabel, total > 0 ? esc(fmt(STR.progressTemplate, { d: done, t: total })) : "—")
+      + stat(STR.targetSchoolsLabel, String(targetSchools.length));
+    var note = $("prep-overview-note");
+    if (note) {
+      if (total === 0) { note.textContent = STR.pendingData; note.hidden = false; }
+      else { note.hidden = true; }
+    }
   }
 
   function renderTimeline() {
@@ -1252,6 +882,17 @@ PREP_JS = r"""
 
   // 材料狀態切換：樂觀更新＋重繪，PUT 失敗時回滾並提示。
   function onCardClick(e) {
+    var topicLink = e.target && e.target.closest ? e.target.closest("[data-topic-school]") : null;
+    if (topicLink) {
+      // 學校卡片的題目庫入口：將題目庫篩選切到該校並捲動過去。
+      e.preventDefault();
+      var sid = topicLink.getAttribute("data-topic-school");
+      var sel = $("prep-filter-school");
+      if (sel) { sel.value = sid; renderTopics(); }
+      var sec = $("prep-topics-section");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView();
+      return;
+    }
     var btn = e.target && e.target.closest ? e.target.closest(".prep-status") : null;
     if (!btn) return;
     var schoolId = btn.getAttribute("data-school");
@@ -1391,6 +1032,11 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "daysLeftToday": ui["prepDaysLeft"](0),
         "daysLeftTemplate": ui["prepDaysLeft"](12345).replace("12345", "{d}"),
         "progressTemplate": ui["prepProgress"](12345, 67890).replace("12345", "{d}").replace("67890", "{t}"),
+        "overallLabel": ui["prepOverallLabel"],
+        "nextDeadlineLabel": ui["prepNextDeadlineLabel"],
+        "materialsLabel": ui["prepMaterialsLabel"],
+        "targetSchoolsLabel": ui["prepSchoolsTitle"],
+        "topicsLinkTemplate": ui["prepTopicsLink"](12345).replace("12345", "{n}"),
         "copiesTemplate": ui["prepCopies"](12345).replace("12345", "{n}"),
         "wordLimitTemplate": ui["prepWordLimit"](12345).replace("12345", "{n}"),
     }
@@ -1433,8 +1079,72 @@ PREP_PAGE_CSS = """
 .prep-topic-prompt { margin-top: 4px; }
 .prep-topic-word { font-weight: 400; color: #64748b; font-size: 0.85rem; }
 .prep-section-title { margin-top: 28px; }
+.prep-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0; }
+.prep-stat { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; background: #fff; }
+.prep-stat-value { font-size: 1.35rem; font-weight: 700; color: #0f172a; }
+.prep-stat-label { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+.prep-overview-note { margin: 8px 0 0; }
+.prep-topics-link { margin-top: 10px; font-size: 0.9rem; }
+.prep-topics-link a { color: #1a56db; font-weight: 600; text-decoration: none; }
+.prep-topics-link a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .prep-overview { grid-template-columns: repeat(2, 1fr); } }
 </style>
 """
+
+
+def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
+    """Issue #31：全站共用 56px topbar（#28 設計）。首頁、文章頁、管理頁、/prep/
+    共用同一結構、同一順序：選校比較／COE 指南／免筆試／HSP 試算／關於／準備工作台。
+    右側為語系切換＋唯一登入狀態區（initialMe() 共用，不增加 API 請求）。"""
+    ui = I18N_UI[lang]
+    en_active = " active" if lang == "en" else ""
+    zh_active = " active" if lang == "zh-Hant" else ""
+    home_href = "/" if lang == "en" else "/zh-tw/"
+    manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
+    coe_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
+    exam_href = "/guides/japan-mba-no-written-exam/" if lang == "en" else "/zh-tw/guides/japan-mba-no-written-exam/"
+    hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
+    about_href = "/about/" if lang == "en" else "/zh-tw/about/"
+    prep_href = "/prep/" if lang == "en" else "/zh-tw/prep/"
+    if lang == "en":
+        links = [
+            ("home", home_href, "Compare schools"),
+            ("coe", coe_href, "COE Guide"),
+            ("exam", exam_href, "No Exam"),
+            ("hsp", hsp_href, "HSP Calculator"),
+            ("about", about_href, "About"),
+            ("prep", prep_href, "Prep"),
+        ]
+    else:
+        links = [
+            ("home", home_href, "選校比較"),
+            ("coe", coe_href, "COE 指南"),
+            ("exam", exam_href, "免筆試"),
+            ("hsp", hsp_href, "HSP 試算"),
+            ("about", about_href, "關於"),
+            ("prep", prep_href, "準備工作台"),
+        ]
+    links_html = "\n".join(
+        f'      <a href="{href}"{" class=\"active\"" if key == active else ""}>{html.escape(label)}</a>'
+        for key, href, label in links
+    )
+    return f"""<nav class="topbar" aria-label="Primary Navigation">
+  <a class="topbar-brand" href="{home_href}">Japan MBA DB</a>
+  <div class="topbar-links">
+{links_html}
+  </div>
+  <div class="topbar-right">
+    <nav class="lang-switch" aria-label="Language Switcher">
+      <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
+      <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
+    </nav>
+    <div class="header-auth">
+      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
+      <span id="header-account" class="header-account" hidden></span>
+      <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+    </div>
+  </div>
+</nav>"""
 
 
 def render_prep_page(
@@ -1448,8 +1158,6 @@ def render_prep_page(
     prep_path = "/prep/" if lang == "en" else "/zh-tw/prep/"
     en_path = "/prep/"
     zh_path = "/zh-tw/prep/"
-    en_active = " active" if lang == "en" else ""
-    zh_active = " active" if lang == "zh-Hant" else ""
     home_href = "/" if lang == "en" else "/zh-tw/"
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
     return f"""<!DOCTYPE html>
@@ -1479,27 +1187,14 @@ def render_prep_page(
 {PREP_PAGE_CSS}
 </head>
 <body>
+{render_topbar(lang, "prep", en_path, zh_path)}
 <div class="container">
   <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>{html.escape(ui['prepTitle'])}</h1>
-        <p>{html.escape(ui['prepDesc'])}</p>
-        <div class="header-meta">
-          <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
-        </div>
-{render_top_nav(lang, "prep")}
-      </div>
-      <div class="header-side">
-        <nav class="lang-switch" aria-label="Language Switcher">
-          <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
-          <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
-        </nav>
-        <div class="header-auth">
-          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
-          <span id="header-account" class="header-account" hidden></span>
-          <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
-        </div>
+    <div class="page-header">
+      <h1>{html.escape(ui['prepTitle'])}</h1>
+      <p>{html.escape(ui['prepDesc'])}</p>
+      <div class="header-meta">
+        <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
       </div>
     </div>
   </header>
@@ -1522,6 +1217,11 @@ def render_prep_page(
       </div>
       <div id="prep-dashboard" hidden>
         <section>
+          <h2 class="prep-section-title">{html.escape(ui['prepOverviewTitle'])}</h2>
+          <div id="prep-overview" class="prep-overview"></div>
+          <p id="prep-overview-note" class="prep-overview-note sub-desc" hidden></p>
+        </section>
+        <section>
           <h2 class="prep-section-title">{html.escape(ui['prepTimelineTitle'])}</h2>
           <ul id="prep-timeline" class="prep-timeline"></ul>
         </section>
@@ -1529,7 +1229,7 @@ def render_prep_page(
           <h2 class="prep-section-title">{html.escape(ui['prepSchoolsTitle'])}</h2>
           <div id="prep-cards"></div>
         </section>
-        <section>
+        <section id="prep-topics-section">
           <h2 class="prep-section-title">{html.escape(ui['prepTopicsTitle'])}</h2>
           <div class="prep-filters">
             <label>{html.escape(ui['prepFilterSchool'])} <select id="prep-filter-school"></select></label>
@@ -1546,7 +1246,7 @@ def render_prep_page(
     {ui['footerHtml'](updated)}
   </footer>
 </div>
-{render_subscription_script(lang, ui)}
+{render_subscription_script(lang, ui, assets_hash)}
 {render_prep_script(lang, ui)}
 </body>
 </html>
@@ -1616,7 +1316,9 @@ def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list
     </div>"""
 
 
-def render_subscription_script(lang: str, ui: dict[str, Any]) -> str:
+def render_subscription_script(lang: str, ui: dict[str, Any], assets_hash: str) -> str:
+    # Issue #31：訂閱腳本本體為共用靜態檔 assets/js/subscription.js；逐頁參數
+    # （語系、文案）以內聯 window.MBA_SUB_CONFIG 傳入，須先於本檔載入。
     strings = {
         "saving": ui["subSaving"],
         "saved": ui["subSaved"],
@@ -1634,13 +1336,18 @@ def render_subscription_script(lang: str, ui: dict[str, Any]) -> str:
         "modalDescExisting": ui["subModalDescExisting"],
         "pickSchool": ui["subPickSchool"],
     }
-    js = (
-        SUBSCRIPTION_JS.replace("__API_BASE__", API_BASE)
-        .replace("__LANG__", lang)
-        .replace("__PENDING_KEY__", PENDING_SUB_KEY)
-        .replace("__STRINGS__", json.dumps(strings, ensure_ascii=False))
+    config = {
+        "apiBase": API_BASE,
+        "lang": lang,
+        "strings": strings,
+        "pendingKey": PENDING_SUB_KEY,
+    }
+    return (
+        "<script>\nwindow.MBA_SUB_CONFIG = "
+        + json.dumps(config, ensure_ascii=False)
+        + ";\n</script>\n"
+        f'<script src="/assets/js/subscription.js?v={assets_hash}"></script>'
     )
-    return "<script>\n" + js + "\n</script>"
 
 
 def render_subscription_modal(lang: str, ui: dict[str, Any], schools: list[dict[str, Any]]) -> str:
@@ -1679,8 +1386,6 @@ def render_manage_page(
     manage_path = "/manage/" if lang == "en" else "/zh-tw/manage/"
     en_path = "/manage/"
     zh_path = "/zh-tw/manage/"
-    en_active = " active" if lang == "en" else ""
-    zh_active = " active" if lang == "zh-Hant" else ""
     fields = render_subscription_form_fields(lang, ui, schools)
     return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}">
@@ -1708,27 +1413,14 @@ def render_manage_page(
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
 </head>
 <body>
+{render_topbar(lang, "manage", en_path, zh_path)}
 <div class="container">
   <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>{html.escape(ui['subManageTitle'])}</h1>
-        <p>{html.escape(ui['subManageDesc'])}</p>
-        <div class="header-meta">
-          <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
-        </div>
-{render_top_nav(lang, "manage")}
-      </div>
-      <div class="header-side">
-        <nav class="lang-switch" aria-label="Language Switcher">
-          <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
-          <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
-        </nav>
-        <div class="header-auth">
-          <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
-          <span id="header-account" class="header-account" hidden></span>
-          <a id="header-manage-link" class="header-manage-link" href="{manage_path}" hidden>{html.escape(ui['headerMySub'])}</a>
-        </div>
+    <div class="page-header">
+      <h1>{html.escape(ui['subManageTitle'])}</h1>
+      <p>{html.escape(ui['subManageDesc'])}</p>
+      <div class="header-meta">
+        <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
       </div>
     </div>
   </header>
@@ -1765,7 +1457,7 @@ def render_manage_page(
     {ui['footerHtml'](updated)}
   </footer>
 </div>
-{render_subscription_script(lang, ui)}
+{render_subscription_script(lang, ui, assets_hash)}
 </body>
 </html>
 """
@@ -1821,39 +1513,9 @@ def render_page(
 </script>
 """
 
-    en_active = " active" if lang == "en" else ""
-    zh_active = " active" if lang == "zh-Hant" else ""
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
-    home_href = "/" if lang == "en" else "/zh-tw/"
-    about_href = "/about/" if lang == "en" else "/zh-tw/about/"
-    hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
-    coe_guide_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
-    exam_guide_href = "/guides/japan-mba-no-written-exam/" if lang == "en" else "/zh-tw/guides/japan-mba-no-written-exam/"
-    prep_href = "/prep/" if lang == "en" else "/zh-tw/prep/"
     # Hero Pill Badge 只取追蹤年度（去掉「（動態更新）」等括號附註）。
     period_short = period.split("（")[0].split("(")[0].strip()
-    if lang == "en":
-        topbar_links = [
-            (home_href, "Compare schools", True),
-            (prep_href, "Prep", False),
-            (coe_guide_href, "COE Guide", False),
-            (exam_guide_href, "No Exam", False),
-            (hsp_href, "HSP Calculator", False),
-            (about_href, "About", False),
-        ]
-    else:
-        topbar_links = [
-            (home_href, "選校比較", True),
-            (prep_href, "準備工作台", False),
-            (coe_guide_href, "COE 指南", False),
-            (exam_guide_href, "免筆試", False),
-            (hsp_href, "HSP 試算", False),
-            (about_href, "關於", False),
-        ]
-    topbar_links_html = "\n".join(
-        f'      <a href="{href}"{" class=\"active\"" if active else ""}>{html.escape(label)}</a>'
-        for href, label, active in topbar_links
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}" data-schools-hash="{schools_hash}">
@@ -1883,23 +1545,7 @@ def render_page(
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
 </head>
 <body>
-<nav class="topbar" aria-label="Primary Navigation">
-  <a class="topbar-brand" href="{home_href}">Japan MBA DB</a>
-  <div class="topbar-links">
-{topbar_links_html}
-  </div>
-  <div class="topbar-right">
-    <nav class="lang-switch" aria-label="Language Switcher">
-      <a class="lang-btn{en_active}" href="/" hreflang="en">EN</a>
-      <a class="lang-btn{zh_active}" href="/zh-tw/" hreflang="zh-TW">繁中</a>
-    </nav>
-    <div class="header-auth">
-      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">{html.escape(ui['headerSignIn'])}</button>
-      <span id="header-account" class="header-account" hidden></span>
-      <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
-    </div>
-  </div>
-</nav>
+{render_topbar(lang, "home", "/", "/zh-tw/")}
 <div class="container">
   <header class="hero">
     <div class="hero-badge">{html.escape(period_short)} · {html.escape(ui['heroBadgeUpdated'])} {html.escape(updated)}</div>
@@ -2019,7 +1665,7 @@ def render_page(
 </div>
 <script src="/assets/js/main.js?v={assets_hash}" defer></script>
 {render_subscription_modal(lang, ui, schools)}
-{render_subscription_script(lang, ui)}
+{render_subscription_script(lang, ui, assets_hash)}
 </body>
 </html>
 """
@@ -2059,7 +1705,8 @@ def main() -> None:
 
     css_bytes = (ROOT / "assets" / "css" / "main.css").read_bytes()
     js_bytes = (ROOT / "assets" / "js" / "main.js").read_bytes()
-    assets_hash = hashlib.sha256(css_bytes + js_bytes).hexdigest()[:8]
+    sub_js_bytes = (ROOT / "assets" / "js" / "subscription.js").read_bytes()
+    assets_hash = hashlib.sha256(css_bytes + js_bytes + sub_js_bytes).hexdigest()[:8]
     hsp_js_hash = hashlib.sha256((ROOT / "assets" / "js" / "hsp-calculator.js").read_bytes()).hexdigest()[:8]
 
     excluded_doc = None
@@ -2089,15 +1736,40 @@ def main() -> None:
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
     zh_disc = I18N_UI["zh-Hant"]["footerHtml"](updated_str)
+    # Issue #31：文章頁與首頁共用同一套 topbar＋登入狀態腳本（initialMe() 共用）。
     pages_to_write = [
-        (ROOT / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide("en", schools_doc, excluded_doc, assets_hash, en_disc)),
-        (ROOT / "zh-tw" / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide("zh-Hant", schools_doc, excluded_doc, assets_hash, zh_disc)),
-        (ROOT / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide("en", schools_doc, assets_hash, en_disc)),
-        (ROOT / "zh-tw" / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide("zh-Hant", schools_doc, assets_hash, zh_disc)),
-        (ROOT / "about" / "index.html", build_about_page("en", schools_doc, assets_hash, en_disc)),
-        (ROOT / "zh-tw" / "about" / "index.html", build_about_page("zh-Hant", schools_doc, assets_hash, zh_disc)),
-        (ROOT / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page("en", schools_doc, assets_hash, en_disc, hsp_js_hash)),
-        (ROOT / "zh-tw" / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page("zh-Hant", schools_doc, assets_hash, zh_disc, hsp_js_hash)),
+        (ROOT / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide(
+            "en", schools_doc, excluded_doc, assets_hash, en_disc,
+            topbar_html=render_topbar("en", "coe", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide(
+            "zh-Hant", schools_doc, excluded_doc, assets_hash, zh_disc,
+            topbar_html=render_topbar("zh-Hant", "coe", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide(
+            "en", schools_doc, assets_hash, en_disc,
+            topbar_html=render_topbar("en", "exam", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-no-written-exam" / "index.html", build_no_exam_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc,
+            topbar_html=render_topbar("zh-Hant", "exam", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "about" / "index.html", build_about_page(
+            "en", schools_doc, assets_hash, en_disc,
+            topbar_html=render_topbar("en", "about", "/about/", "/zh-tw/about/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "about" / "index.html", build_about_page(
+            "zh-Hant", schools_doc, assets_hash, zh_disc,
+            topbar_html=render_topbar("zh-Hant", "about", "/about/", "/zh-tw/about/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page(
+            "en", schools_doc, assets_hash, en_disc, hsp_js_hash,
+            topbar_html=render_topbar("en", "hsp", "/tools/hsp-calculator/", "/zh-tw/tools/hsp-calculator/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, hsp_js_hash,
+            topbar_html=render_topbar("zh-Hant", "hsp", "/tools/hsp-calculator/", "/zh-tw/tools/hsp-calculator/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2133,7 +1805,9 @@ def main() -> None:
                 ("zh-Hant", ROOT / "zh-tw" / "programs" / sid / "index.html", zh_disc),
             ]:
                 out_dir.parent.mkdir(parents=True, exist_ok=True)
-                out_dir.write_text(build_program_page(s, schools_list, p_lang, assets_hash, disc), encoding="utf-8")
+                out_dir.write_text(build_program_page(s, schools_list, p_lang, assets_hash, disc,
+                    topbar_html=render_topbar(p_lang, "home", f"/programs/{sid}/", f"/zh-tw/programs/{sid}/"),
+                    auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash)), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
