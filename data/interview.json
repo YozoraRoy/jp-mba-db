@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T05:36:15Z",
+  "generatedAt": "2026-12-11T06:56:17Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -167,5 +167,342 @@
       ]
     }
   ],
-  "schools": []
+  "schools": [
+    {
+      "schoolId": "kyushu-qbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "both",
+        "language": "日本語",
+        "notes": "日本語での口頭試問により、課題論文質疑及び資質、将来性、意欲、語学力（外国籍の者）が精査される。日本国外に居住し英語能力審査免除基準以上の英語スコアを提出できる者はオンライン面接を選択可能（事前に接続テスト実施）。面接の時間割やオンライン面接のURL等の詳細は出願受付後に電子メールで通知される。",
+        "notesEn": "The oral examination in Japanese evaluates questions on the essay assignment, aptitude, future potential, motivation, and language skills (for international applicants). Applicants residing outside Japan who provide English scores meeting or exceeding the exemption criteria may opt for an online interview (with a prior connection test). Detailed interview schedules and online URLs will be notified via email after application registration."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "aoyama-abs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 15,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接審査は青山キャンパスにて対面式で実施（所要時間は10〜15分）。面接当日に来場できない場合でも日程調整やオンライン面接等の救済措置は行われません。デイタイムコースの面接審査は設定された日程（各期2日間）のうちいずれか1日となり、集合時刻・実施場所等の詳細は受験票に記載されます。",
+        "notesEn": "The interview is conducted in-person at the Aoyama Campus (duration: 10–15 minutes). No alternative arrangements or online interviews will be provided if the applicant is unable to come on the test date. For the Daytime Course, interviews are held across two designated days per intake, but each applicant takes it on only one assigned day. Detailed meeting time and location will be specified on the examination voucher."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "meiji-mbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 15,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "面試試問時間為10～15分鐘。集合時間與試驗開始時間將於受驗票同封通知。受驗票上記載的試驗開始時間不可變更，請預留整天時間。試驗場地為明治大學駿河台校區。面試中以本研究科宗旨為基準，重視內容表現力與邏輯明確性等視點。",
+        "notesEn": "The interview lasts 10 to 15 minutes. The reporting time and examination start time will be notified together with the examination voucher. The start time specified on the examination voucher cannot be changed, so applicants should keep their schedule open for the entire day. The examination venue is Meiji University Surugadai Campus. In the interview, emphasis is placed on expressiveness of content and clarity of logic based on the goals and philosophy of the Graduate School."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "doshisha-dbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "第２次選考として口述試験を実施。試験会場：今出川校地室町キャンパス。時間・場所等の詳細は第１次選考合格者に通知。",
+        "notesEn": "Oral examination (interview) is conducted as the second-stage screening. Venue: Imadegawa Campus Muromachi Campus. Details regarding time and location will be notified to applicants who pass the first-stage screening."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "chuo-cbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 20,
+        "participants": "複数人の教員",
+        "participantsEn": "Multiple faculty interviewers",
+        "mode": "both",
+        "language": null,
+        "notes": "面試会場は中央大学駿河台キャンパス。試験当日に試験会場へ来ることが困難であると事前に認められる場合に限りWeb受験も可能（現住所から駿河台キャンパスまでの移動距離が200kmを超える場合等）。出願時に提出された「志願者経歴書」「志願理由書」（企業等推薦入試の場合は「企業等からの推薦書」も含む）をもとに、本研究科で学ぼうとする意志、職業上の経験、論理性、コミュニケーション能力などを確認する。面接当日に受付にて卒業証明書・成績証明書の原本提出が必須（Web受験者は面接試験までに郵送必着）。受験票の提示準備が必要。携帯電話等の通信機器は電源を切り使用不可。公共交通機関を利用のこと。",
+        "notesEn": "The interview is held at Chuo University Surugadai Campus. Online (Web) interview via web conference system (Zoom) is available only if pre-approved for reasons such as living more than 200 km away from the campus or infection control. The interview evaluates the applicant's motivation to study, professional experience, logical thinking, and communication skills based on the submitted application documents (CV and Statement of Purpose; plus Letter of Recommendation for company-recommended applicants). Original graduation certificates and transcripts must be submitted at the reception desk on the day of the interview (or mailed before the interview for online examinees). Examination vouchers must be presented. Mobile phones must be powered off. Public transportation must be used."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kitakyushu-k2bs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 30,
+        "participants": "個別面接（面接官の人数は明記なし）",
+        "participantsEn": "Individual interview (number of interviewers is not specified)",
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接試験は個別に行われ、所要時間は約30分（社会人区分の集合から試験終了までの所要時間は約1時間）。集合時間経過後の遅刻は認められません。試験当日は1次選考結果通知書（企業派遣・推薦は2次選考実施通知）と受験票を必ず持参すること。試験会場は北方キャンパスで、車での来場は不可。",
+        "notesEn": "The interview is conducted individually and lasts approximately 30 minutes (the total duration from reporting time to exam completion for working adults is about 1 hour). Late arrival after the reporting time is not permitted. Applicants must bring their first-stage screening result notification (or second-stage exam notification for corporate dispatch/recommendation applicants) and examination voucher. The exam venue is the Kitagata Campus, and arrival by car is strictly prohibited."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "yamaguchi-mot",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 30,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": "日本語（4月入学）／英語（10月入学）",
+        "notes": "オンライン会議ツール（Webex、Zoom等）を用いて実施。志望理由書の内容に基づきPowerPointによるプレゼンテーションを10分程度行い、終了後に質疑応答を実施。PC・タブレット、カメラ、ヘッドセット等の機材、安定した通信環境、同室に他者がいない個室が必要。試験前に接続テストが実施される。",
+        "notesEn": "Conducted online via web conference tools (Webex, Zoom, etc.). Applicants give an approximately 10-minute presentation using PowerPoint based on their submitted Statement of Purpose, followed by a Q&A session. A PC/tablet, camera, microphone/headset, stable internet connection, and a private room with no one else present are required. A preliminary connection test will be conducted prior to the exam."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "hosei-im",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 15,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "口述試験（15分間）は出願時に提出した「志望理由書」「職務経歴書」等の審査を行います（外国人入試では日本語能力についての口頭試問も実施）。試験当日は各集合時間（開始20分前）までに控室に集合し、遅刻は5分まで認められます。控室から面接会場へ向かう際は手荷物をすべて持参し、筆記用具や資料等の使用は面接官の指示に従う必要があります。",
+        "notesEn": "The oral examination (15 minutes) conducts an assessment based on the submitted application documents such as the Statement of Purpose and Curriculum Vitae (for International Student Admissions, Japanese language proficiency is also tested). Applicants must gather in the waiting room by the gathering time (20 minutes before start); tardiness is permitted up to 5 minutes. All personal belongings must be carried into the interview room, and the use of writing instruments or reference materials is subject to the interviewers' instructions."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "otaru-obs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "試験区分により形式・時間が異なります。試験場は小樽商科大学本校。\n・一般入試：面接試験（20分程度）。\n・社会人入試：個別口述試験（計25分程度：プレゼンテーション10分程度、質疑応答15分程度）。プレゼン内容は①職務内容②志望理由③MBA取得後の行動計画④準備状況・就学環境。当日A4版2頁以内の配付資料（口述試験担当者用）を必ず2部持参（未持参は減点）。プロジェクター使用希望は出願時申請。\n・組織推薦（指定日入試）：個別口述試験（計30分程度：プレゼン15分程度、質疑応答15分程度）。資料2部持参。\n・組織推薦（随時入試）：出願前ヒアリング後、40分程度の面接を2回実施（1回目：組織代表＋本人、2回目：本人のみ）。",
+        "notesEn": "The interview format and duration vary depending on the admission category. The exam venue is the Otaru University of Commerce main campus.\n- General Admission: Interview (approx. 20 minutes).\n- Working Professional Admission: Individual oral exam (approx. 25 minutes total: presentation approx. 10 minutes, Q&A approx. 15 minutes). Presentation topics include: 1) work history since last graduation, 2) reasons for applying, 3) action plan after obtaining MBA, 4) study preparations and learning environment. Applicants must bring 2 copies of presentation handouts (within 2 pages of A4) for the examiners on exam day (failure to bring will result in negative evaluation). Projector use must be requested at application.\n- Organization Recommendation (Designated Date): Individual oral exam (approx. 30 minutes total: presentation approx. 15 minutes, Q&A approx. 15 minutes), requiring 2 copies of handouts.\n- Organization Recommendation (Anytime Admission): Prior hearing before application, followed by two 40-minute interviews after application (1st: organization representative + applicant, 2nd: applicant only)."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "ritsumeikan-mot",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接の順番および時間は試験当日発表されます。試験会場は立命館大学大阪いばらきキャンパス（OIC）で実施されます。",
+        "notesEn": "The order and specific time of the interview will be announced on the day of the examination. The examination will be held onsite at Ritsumeikan University Osaka Ibaraki Campus (OIC)."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "format": {
+        "status": "pending",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "unknown",
+        "language": null,
+        "notes": "本選抜（一般選抜）では面接（口述試験・口頭試問）は課されず、筆答試験（専門科目）、小論文、および英語力検定試験スコアの総合点により選抜が行われます。",
+        "notesEn": "No interview (oral examination) is conducted for this General Selection. Selection is evaluated comprehensively based on the written examination (specialized subjects), essay, and English proficiency test scores."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kobe-mba",
+      "format": {
+        "status": "pending",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "unknown",
+        "language": null,
+        "notes": null,
+        "notesEn": null
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tsukuba-mba",
+      "format": {
+        "status": "pending",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "unknown",
+        "language": null,
+        "notes": null,
+        "notesEn": null
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "iuj-gsim",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 20,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": "English",
+        "notes": "The interview is conducted online in English. For GSIM international applicants, those who do not submit a GMAT/GRE score may take a Case-based Interview instead (applicants submitting GMAT/GRE will not be interviewed). For domestic applicants (residents of Japan), taking an online interview conducted by IUJ faculty members is mandatory. The interview includes general questions (motivation for applying, research topic) and questions assessing English communication skills, business and leadership potential, and mathematical reasoning. Applicants must prepare a PC with a camera and microphone in a quiet, private location.",
+        "notesEn": "The interview is conducted online in English. For GSIM international applicants, those who do not submit a GMAT/GRE score may take a Case-based Interview instead (applicants submitting GMAT/GRE will not be interviewed). For domestic applicants (residents of Japan), taking an online interview conducted by IUJ faculty members is mandatory. The interview includes general questions (motivation for applying, research topic) and questions assessing English communication skills, business and leadership potential, and mathematical reasoning. Applicants must prepare a PC with a camera and microphone in a quiet, private location."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "globis-english",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 30,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": "English",
+        "notes": "Applicants who passed the initial screening phase must attend a 30-minute online interview. To ensure that the examination is conducted fairly and impartially, the interview will be recorded using Zoom's video recording function. The recorded video and audio will be used solely to conduct the examination and determine whether the applicant has passed or failed the examination. Recording of the interview by the applicant is strictly prohibited.",
+        "notesEn": "Applicants who passed the initial screening phase must attend a 30-minute online interview. To ensure that the examination is conducted fairly and impartially, the interview will be recorded using Zoom's video recording function. The recorded video and audio will be used solely to conduct the examination and determine whether the applicant has passed or failed the examination. Recording of the interview by the applicant is strictly prohibited."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "keio-kbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": "個別面接（面接官の人数は明記なし）",
+        "participantsEn": "Individual interview (the number of interviewers is not specified)",
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "個別面接によって、「入学志願者調書」やその他提出された資料の記述内容を含めて、「入学試験の目的」に述べる基礎能力を総合的に評価する。日本語を第一言語（母語）としない受験生に対しては、日本語能力を確認する。会場は日吉キャンパス協生館4階。指定された日時に面接控室に集合し、係員の指示・誘導に従うこと。",
+        "notesEn": "An individual interview will comprehensively evaluate basic abilities as outlined in the admissions purpose, including the content described in the Application Form and other submitted materials. Japanese language proficiency will be confirmed for applicants whose native language is not Japanese. The interview takes place onsite at Hiyoshi Campus Kyoseikan 4th Floor. Applicants must gather at the waiting room at the designated time and follow the instructions of the staff."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kwansei-iba-imc",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "英語",
+        "notes": "西宮上ケ原キャンパスにて実施。面接時間（順番）は筆記試験終了時にお知らせします（志願者は面接の時間・順番を指定できません）。なお、海外型（B方式）については書類選考および録画選考面接となりますが、本要項記載の国内型（A方式）は対面実施です。",
+        "notesEn": "Conducted at the Nishinomiya Uegahara Campus. The interview schedule/order will be announced after the written exam (applicants cannot specify their interview time or order). Note that while Type B (overseas) utilizes recorded video interviews, Type A (domestic) described here is conducted onsite."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tus-mot",
+      "format": {
+        "status": "pending",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "unknown",
+        "language": null,
+        "notes": "出願者数により、面接が2日間に分かれて選考される場合があります（第1期、第3期、第4期）。",
+        "notesEn": "Depending on the number of applicants, interviews may be scheduled across two consecutive days (applicable to Admissions Rounds 1, 3, and 4)."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tsukuba-mba-ib",
+      "format": {
+        "status": "pending",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "unknown",
+        "language": null,
+        "notes": null,
+        "notesEn": null
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kyoto-imba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": "English",
+        "notes": "The selection process is conducted based on submitted application documents and an online video essay. The admission selection committee members may request, under special circumstances, an online interview in addition to the submitted application and video essay.",
+        "notesEn": "The selection process is conducted based on submitted application documents and an online video essay. The admission selection committee members may request, under special circumstances, an online interview in addition to the submitted application and video essay."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tuat-mot",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "技術専門分野における口述試験（プレゼンテーションを含む）が実施されます。筆答試験免除の口述試験の集合場所・時間・内容については別途通知されます。また、出願前に志望する教員と必ずコンタクトを取って了承を得る必要があります。",
+        "notesEn": "An oral examination in the applicant's specialized technical field (including a presentation) will be conducted. Details regarding the meeting location, time, and content for the oral examination for applicants exempt from the written exam will be notified separately. In addition, applicants must contact their prospective supervising professor and obtain prior approval before submitting their application."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    }
+  ]
 }
