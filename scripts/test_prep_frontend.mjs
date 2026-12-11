@@ -13,8 +13,10 @@
  * - 待辦清單：材料三態切換發 PUT /api/prep/progress，進度即時更新。
  * - 教授區：研究型教員列出代表作品＋「CiNii 收錄作品」標示；實務家只顯示
  *   經歷／專長，其 CiNii 作品不被列為論文；固定免責聲明與資料基準日皆出現。
- * - 面試分頁：接 interview.json——schools 仍空時顯示 12 題通用題目與追問；
- *   無資料時顯示整理中（本測試以真實 interview.json 覆蓋通用題分支）。
+ * - 面試分頁：接 interview.json——校屬題（schoolQuestions）優先顯示，否則
+ *   顯示面試形式摘要＋通用題目；status pending 且無實質欄位時顯示整理中。
+ *   （fetch 以合成 interview.json 覆蓋：真實通用題＋3 間合成校屬資料；
+ *   真實 data/interview.json 仍為 schools 空殼，見下方 fixture 斷言。）
  * - 研究主題配對：點按鈕發 POST /api/prep/professors/match，結果顯示
  *   教授姓名、相關度、切入角度、論文依據與剩餘次數。
  *
@@ -38,6 +40,35 @@ const schoolsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schools.json
 const prepDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/prep.json'), 'utf-8'));
 const facultyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faculty_papers.json'), 'utf-8'));
 const interviewDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/interview.json'), 'utf-8'));
+
+// Issue #40 fix：面試分頁合成測試資料——真實通用題＋3 間合成校屬條目。
+// kyushu-qbs：verified、有校屬題、形式有 mode＋language、duration／participants／keyPoints 為 null。
+// chuo-cbs：verified、無校屬題、形式有 mode＋duration＋participants、language 為 null、keyPoints 有值。
+// kyoto-gsm：pending、形式無實質欄位（mode unknown、其餘皆 null）。
+const interviewTestDoc = {
+  version: 1,
+  genericQuestions: interviewDoc.genericQuestions,
+  schools: [
+    {
+      schoolId: 'kyushu-qbs',
+      format: { status: 'verified', mode: 'both', durationMinutes: null, language: '日本語', participants: null, participantsEn: null, notes: '', notesEn: '' },
+      schoolQuestions: [{ id: 'qbs_school_q1', category: 'school', question: '校屬題測試：請說明你的研究計畫。', questionEn: 'School question test: describe your research plan.', followUps: ['校屬追問測試'], followUpsEn: ['School follow-up test'] }],
+      keyPoints: null, keyPointsEn: null,
+    },
+    {
+      schoolId: 'chuo-cbs',
+      format: { status: 'verified', mode: 'both', durationMinutes: 20, language: null, participants: '複数人の教員', participantsEn: 'Multiple faculty interviewers', notes: '', notesEn: '' },
+      schoolQuestions: [],
+      keyPoints: '考點摘要測試文字', keyPointsEn: 'Key points test text',
+    },
+    {
+      schoolId: 'kyoto-gsm',
+      format: { status: 'pending', mode: 'unknown', durationMinutes: null, language: null, participants: null, participantsEn: null, notes: '', notesEn: '' },
+      schoolQuestions: [],
+      keyPoints: null, keyPointsEn: null,
+    },
+  ],
+};
 
 const listeners = {};
 function makeEl(id) {
@@ -78,7 +109,7 @@ async function fetchStub(url, opts = {}) {
   if (String(url).includes('/data/schools.json')) return ok(schoolsDoc);
   if (String(url).includes('/data/prep.json')) return ok(prepDoc);
   if (String(url).includes('/data/faculty_papers.json')) return ok(facultyDoc);
-  if (String(url).includes('/data/interview.json')) return ok(interviewDoc);
+  if (String(url).includes('/data/interview.json')) return ok(interviewTestDoc);
   if (String(url).includes('/api/prep/progress')) return ok({ todayJst: '2026-12-11', items: [] });
   throw new Error(`unexpected fetch ${url}`);
 }
@@ -165,10 +196,39 @@ clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'topics' }) });
 assert.ok(detailHtml().includes(qbsEntry.essayTopics[0].prompt.slice(0, 20)), 'qbs topic prompt shown in topics tab');
 assert.ok(!detailHtml().includes('東京理科大學'), 'topics tab shows only the selected school');
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
-assert.ok(interviewDoc.schools.length === 0, 'fixture: interview.json schools still empty');
-assert.ok(detailHtml().includes('通用面試題目'), 'interview tab shows generic questions heading');
+assert.ok(interviewDoc.schools.length === 0, 'fixture: real interview.json schools still empty');
+// kyushu-qbs：有校屬題 → 顯示校屬題（不顯示通用題標題）；形式摘要顯示線上或到校＋日本語，隱藏 null 欄位
+assert.ok(detailHtml().includes('校屬題測試：請說明你的研究計畫。'), 'interview tab shows school question');
+assert.ok(detailHtml().includes('校屬追問測試'), 'school question follow-up shown');
+assert.ok(!detailHtml().includes('通用面試題目'), 'school question replaces generic heading');
+assert.ok(detailHtml().includes('面試形式'), 'interview format heading shown');
+assert.ok(detailHtml().includes('線上或到校'), 'format mode both shown');
+assert.ok(detailHtml().includes('日本語'), 'format language shown');
+assert.ok(!detailHtml().includes('面試時間'), 'null duration hidden');
+assert.ok(!detailHtml().includes('面試官'), 'null participants hidden');
+assert.ok(!detailHtml().includes('考點摘要'), 'null keyPoints hidden');
+// chuo-cbs：無校屬題 → 形式摘要＋通用題；考點摘要有值顯示，語言 null 隱藏
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'chuo-cbs' }) });
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
+assert.ok(detailHtml().includes('20 分鐘'), 'format duration shown');
+assert.ok(detailHtml().includes('複数人の教員'), 'format participants shown');
+assert.ok(!detailHtml().includes('語言'), 'null language hidden');
+assert.ok(detailHtml().includes('考點摘要測試文字'), 'keyPoints shown when present');
+assert.ok(detailHtml().includes('通用面試題目'), 'generic questions shown below format summary');
 assert.ok(detailHtml().includes(interviewDoc.genericQuestions[0].question), 'first generic interview question shown');
+// kyoto-gsm：pending 且無實質欄位 → 顯示整理中，不顯示通用題
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyoto-gsm' }) });
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
+assert.ok(detailHtml().includes('面試題目整理中，待下次更新後再回來看。'), 'pending school shows pending');
+assert.ok(!detailHtml().includes('通用面試題目'), 'pending school does not show generic questions');
+assert.ok(!detailHtml().includes('面試形式'), 'pending school has no format summary');
+// tus-mot：interview.json 無該校條目 → 通用題
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'tus-mot' }) });
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
+assert.ok(detailHtml().includes('通用面試題目'), 'no-entry school shows generic questions heading');
 assert.ok(detailHtml().includes(interviewDoc.genericQuestions[0].followUps[0]), 'generic interview follow-up shown');
+// 後續待辦清單段落以 kyushu-qbs 為對象：切回 kyushu-qbs
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
 
 // ---- Issue #40：待辦清單三態切換＋PUT 持久化 ----
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'materials' }) });

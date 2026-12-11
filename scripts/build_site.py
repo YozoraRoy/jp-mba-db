@@ -203,6 +203,17 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepInterviewGenericTitle": "General interview questions",
         "prepInterviewPending": "Interview questions being compiled — check back after the next update.",
         "prepInterviewFollowUps": "Follow-ups",
+        # Issue #40 fix：面試分頁讀 schoolQuestions（契約欄位）並顯示面試形式摘要
+        "prepInterviewFormat": "Interview format",
+        "prepInterviewMode": "Format",
+        "prepInterviewModeOnsite": "On-site",
+        "prepInterviewModeOnline": "Online",
+        "prepInterviewModeBoth": "Online or on-site",
+        "prepInterviewDuration": "Duration",
+        "prepInterviewDurationTemplate": "{d} min",
+        "prepInterviewLanguage": "Language",
+        "prepInterviewParticipants": "Interviewers",
+        "prepInterviewKeyPoints": "Key points",
         # Issue #24 Phase 2：教授論文相關度分析（/prep/ 教授區＋研究主題配對）
         "profTitle": "Professors",
         "profResearch": "Research faculty",
@@ -432,6 +443,17 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepInterviewGenericTitle": "通用面試題目",
         "prepInterviewPending": "面試題目整理中，待下次更新後再回來看。",
         "prepInterviewFollowUps": "追問",
+        # Issue #40 fix：面試分頁讀 schoolQuestions（契約欄位）並顯示面試形式摘要
+        "prepInterviewFormat": "面試形式",
+        "prepInterviewMode": "形式",
+        "prepInterviewModeOnsite": "到校",
+        "prepInterviewModeOnline": "線上",
+        "prepInterviewModeBoth": "線上或到校",
+        "prepInterviewDuration": "面試時間",
+        "prepInterviewDurationTemplate": "{d} 分鐘",
+        "prepInterviewLanguage": "語言",
+        "prepInterviewParticipants": "面試官",
+        "prepInterviewKeyPoints": "考點摘要",
         # Issue #24 Phase 2：教授論文相關度分析（/prep/ 教授區＋研究主題配對）
         "profTitle": "教授一覽",
         "profResearch": "研究型教員",
@@ -948,14 +970,59 @@ PREP_JS = r"""
   }
 
   // 單校面試分頁：先接 Phase 3 interview.json。該校有專屬題目時顯示專屬題目
-  // （entry.questions，與通用題同形）；schools 仍空時顯示通用題目；
-  // 皆無時顯示整理中，不編造。
+  // （entry.schoolQuestions，與通用題同形）；schools 仍空時顯示通用題目；
+  // 皆無時顯示整理中，不編造。面試形式摘要（mode／時間／語言／面試官）與
+  // 考點摘要（keyPoints）有值才顯示，null 欄位隱藏；status 為 pending 且
+  // 無實質欄位時顯示整理中。
   function renderInterview(school) {
-    var entry = interviewBySchool[school.id];
-    var questions = entry && entry.questions ? entry.questions : null;
-    if (questions && questions.length > 0) return renderInterviewList(questions, null);
-    if (interviewGeneric.length > 0) return renderInterviewList(interviewGeneric, STR.interviewGenericTitle);
-    return '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
+    var entry = interviewBySchool[school.id] || null;
+    var format = entry && entry.format ? entry.format : null;
+    var summaryHtml = renderInterviewFormat(entry);
+    var keyPointsHtml = renderInterviewKeyPoints(entry);
+    var questions = entry && entry.schoolQuestions ? entry.schoolQuestions : null;
+    if (questions && questions.length > 0) {
+      return summaryHtml + keyPointsHtml + renderInterviewList(questions, null);
+    }
+    if (entry && format && format.status === "pending" && !summaryHtml && !keyPointsHtml) {
+      return '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
+    }
+    var body = "";
+    if (interviewGeneric.length > 0) {
+      body = renderInterviewList(interviewGeneric, STR.interviewGenericTitle);
+    } else {
+      body = '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
+    }
+    return summaryHtml + keyPointsHtml + body;
+  }
+  // 面試形式摘要：只顯示有值的欄位；mode 為 unknown 視為缺值不顯示。
+  function renderInterviewFormat(entry) {
+    if (!entry || !entry.format) return "";
+    var f = entry.format;
+    var rows = [];
+    var modeLabel = null;
+    if (f.mode === "onsite") modeLabel = STR.interviewModeOnsite;
+    else if (f.mode === "online") modeLabel = STR.interviewModeOnline;
+    else if (f.mode === "both") modeLabel = STR.interviewModeBoth;
+    if (modeLabel) rows.push({ label: STR.interviewMode, value: modeLabel });
+    if (typeof f.durationMinutes === "number") {
+      rows.push({ label: STR.interviewDuration, value: fmt(STR.interviewDurationTemplate, { d: f.durationMinutes }) });
+    }
+    if (f.language) rows.push({ label: STR.interviewLanguage, value: f.language });
+    var part = pickLang(f.participants, f.participantsEn);
+    if (part) rows.push({ label: STR.interviewParticipants, value: part });
+    if (rows.length === 0) return "";
+    return '<h3 class="prep-prof-title">' + esc(STR.interviewFormat) + "</h3>"
+      + '<dl class="prep-interview-format">' + rows.map(function (r) {
+        return "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd>";
+      }).join("") + "</dl>";
+  }
+  // 考點摘要（keyPoints／keyPointsEn，契約為字串或 null）：有值才渲染。
+  function renderInterviewKeyPoints(entry) {
+    if (!entry) return "";
+    var kp = pickLang(entry.keyPoints, entry.keyPointsEn);
+    if (typeof kp !== "string" || !kp) return "";
+    return '<h3 class="prep-prof-title">' + esc(STR.interviewKeyPoints) + "</h3>"
+      + '<p class="sub-desc">' + esc(kp) + "</p>";
   }
   function renderInterviewList(questions, heading) {
     var items = questions.map(function (q) {
@@ -1432,6 +1499,17 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "interviewGenericTitle": ui["prepInterviewGenericTitle"],
         "interviewPending": ui["prepInterviewPending"],
         "interviewFollowUps": ui["prepInterviewFollowUps"],
+        # Issue #40 fix：面試形式摘要＋考點摘要
+        "interviewFormat": ui["prepInterviewFormat"],
+        "interviewMode": ui["prepInterviewMode"],
+        "interviewModeOnsite": ui["prepInterviewModeOnsite"],
+        "interviewModeOnline": ui["prepInterviewModeOnline"],
+        "interviewModeBoth": ui["prepInterviewModeBoth"],
+        "interviewDuration": ui["prepInterviewDuration"],
+        "interviewDurationTemplate": ui["prepInterviewDurationTemplate"],
+        "interviewLanguage": ui["prepInterviewLanguage"],
+        "interviewParticipants": ui["prepInterviewParticipants"],
+        "interviewKeyPoints": ui["prepInterviewKeyPoints"],
         # Issue #24 Phase 2：教授區＋研究主題配對
         "profTitle": ui["profTitle"],
         "researchLabel": ui["profResearch"],
@@ -1487,6 +1565,9 @@ PREP_PAGE_CSS = """
 .prep-tab-panel { padding-top: 8px; min-width: 0; }
 .prep-interview-q { padding: 10px 0; border-top: 1px solid #f1f5f9; }
 .prep-interview-followups { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; color: #475569; }
+.prep-interview-format { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 0.95rem; }
+.prep-interview-format dt { color: #64748b; }
+.prep-interview-format dd { margin: 0; }
 .prep-card-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
 .prep-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
