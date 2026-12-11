@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-09",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -1122,38 +1122,38 @@
       "lang": "日語",
       "status": "open_spring",
       "statusLabel": "2027年4月第3回可申請（僅社會人）",
-      "deadline": "2027/4 第3回（社會人特別入試）：2027年2月15日～2月18日（第1・2回已截止）",
+      "deadline": "2027年4月第3回（社會人特別入試）：2027年2月15日～2月18日（第1回、第2回已截止）",
+      "deadlineDates": [
+        "2027-02-18"
+      ],
       "exam": "yes",
-      "examText": "【一般・社會人皆可】一般：技術經營小論文（約1,000字）＋口述（含簡報）＋英語成績（TOEIC/TOEFL，社會人軌免交）；社會人特別入試：僅口述，須實務經驗3年以上＋所屬長推薦狀與就學許可（出願資格要件）",
-      "coe": "check",
-      "coeText": "要項未明載 COE 代辦，海外申請者須事前向入試課確認；本課程為研究室制，以留學簽證入學者前提為平日白天於研究室受指導，非夜間在職班模式",
-      "tuitionNum": 156.8,
-      "tuitionText": "2年總額約 156.8 萬日圓（入學金 282,000 日圓，每年學費 642,960 日圓）",
-      "designated": "yes",
-      "hspMax": 45,
-      "hspDetail": "45 分（專門職 25+日 10+指定 10）",
-      "ratio": "約 1.5 倍（2026年度官方實績：志願59人／定員40）",
-      "focus": "技術經營（MOT）：以生命、化學、機械、資訊四大工學領域為基礎之研發・產品開發管理與產業技術創新（偏理工背景）",
-      "sourceUrl": "https://mot.tuat.ac.jp/",
-      "lastVerified": "2026-12-07",
-      "en": {
-        "name": "Tokyo University of Agriculture and Technology MOT",
-        "meta": "National · Tokyo (Koganei) | Japanese-taught",
-        "statusLabel": "Open for Apr 2027 (Round 3, Working Professionals Only)",
-        "deadline": "Apr 2027 Round 3 (Working Professionals): Feb 15-18, 2027 (Rounds 1-2 closed)",
-        "examText": "[General & Working] General: MOT essay (~1,000 characters) + oral exam incl. presentation + English score (TOEIC/TOEFL; waived on the working track); Working Professionals track: oral exam only, requires 3+ years of work experience plus an employer recommendation letter and study permission as eligibility requirements",
-        "coeText": "COE proxy application is not stated in the guidelines; overseas applicants should confirm with the admissions office in advance. This is a lab-based program: student-visa holders are expected to receive supervision in a lab on weekday daytime, not an evening program",
-        "tuitionText": "2-yr approx. JPY 1.568M (Admission JPY 282k + JPY 642.96k/yr x 2)",
-        "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
-        "ratio": "Approx. 1.5x (2026 official figures: 59 applicants / 40 places)",
-        "focus": "Management of Technology (MOT): R&D and product-development management built on life, chemical, mechanical and information engineering (STEM-oriented)"
-      },
       "applicantTrack": "both",
       "examWorking": "no",
       "examGeneral": "yes",
-      "deadlineDates": [
-        "2027-02-18"
-      ]
+      "examText": "【一般・社會人皆可】一般入試：筆試（技術經營小論文約1000字）＋口述試驗（含簡報）＋外部英語成績（TOEIC/TOEFL）；社會人特別入試（須具備3年以上實務經驗＋所屬長推薦狀與就學許可）：免筆試及英語，僅口述試驗（含簡報）。",
+      "coe": "check",
+      "coeText": "簡章未明載留學簽證COE代理申請流程，海外申請者須事前發信確認。此外簡章註明在留資格為「留學」者，必須以平日白天在研究室接受指導為前提條件（非夜間在職班型態）。",
+      "tuitionNum": 156.8,
+      "tuitionText": "2年總額約 156.8 萬日圓（入學料 282,000 日圓，年學費 642,960 日圓）",
+      "designated": "no",
+      "hspMax": 35,
+      "hspDetail": "35 分（專門職 25+日 10+無指定 0）",
+      "ratio": "約 1.5 倍（2026年度官方實績：志願59人／定員40）",
+      "focus": "技術經營（MOT）：以生命、化學、機械、情報工學四大尖端科學技術為基礎，培養能推動研發・產品開發管理與產業技術創新的技術者、研究者與經營人才（偏理工背景，研究室制）。",
+      "sourceUrl": "https://mot.tuat.ac.jp/",
+      "lastVerified": "2026-12-09",
+      "en": {
+        "name": "Tokyo University of Agriculture and Technology MOT",
+        "meta": "National · Tokyo (Koganei) | Japanese-taught",
+        "statusLabel": "Open for Apr 2027 Round 3 (Working Professionals Only)",
+        "deadline": "April 2027 Entry Round 3 (Working Professionals Special Selection): Feb 15, 2027 – Feb 18, 2027 (Rounds 1 & 2 closed)",
+        "examText": "[General & Working Tracks Available] General track: Written essay on MOT (~1,000 chars) + oral examination (including presentation) + external English test score (TOEIC/TOEFL); Working Professionals track (requires 3+ years work experience, employer recommendation & study permission): Written exam and English score waived; oral examination only (including presentation).",
+        "coeText": "COE proxy application is not explicitly detailed in the guidelines; overseas applicants must contact the admissions office to confirm COE support beforehand. Note that international students holding a 'Student' status of residence must be able to receive weekday daytime research guidance in a laboratory (not a weekend/evening-only program).",
+        "tuitionText": "Total approx. 1,568,000 JPY for 2 years (Admission fee: 282,000 JPY; Annual tuition: 642,960 JPY).",
+        "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
+        "ratio": "Approx. 1.5x (2026 official figures: 59 applicants / 40 places)",
+        "focus": "Management of Technology (MOT): Integrating cutting-edge science and engineering fields (Life Science, Chemistry, Mechanics, and Information Science) with management strategy to develop innovative leaders, researchers, and project managers (STEM-oriented, lab-based system)."
+      }
     }
   ],
   "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",
