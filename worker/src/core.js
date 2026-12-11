@@ -10,6 +10,11 @@
 * - 刻意不用 Buffer：Workers 沒有 Buffer；base64url 皆以 atob/btoa 實作。
 */
 
+// Issue #34 第 1 項：教授免責聲明單一來源 shared/professor_disclaimer.json。
+// Node 22+ 原生支援 import attribute（with { type: 'json' }）；Wrangler esbuild
+// 亦原生支援 JSON import，無需額外 bundler 設定（部署相容性未在本機驗證，需部署方確認）。
+import professorDisclaimer from '../../shared/professor_disclaimer.json' with { type: 'json' };
+
 export const SITE_ORIGIN_DEFAULT = 'https://mba.vestential.com';
 export const API_ORIGIN_DEFAULT = 'https://mba-api.vestential.com';
 export const MAIL_FROM_DEFAULT = 'Japan MBA DB <notify@mba.vestential.com>';
@@ -90,9 +95,11 @@ export const PROFESSOR_MATCH_MAX_RESULTS = 10;
 /**
  * 固定免責聲明（Roy review #24 建議 4：頁面必備，雙語逐字一致）。
  * 繁中為 review 原文；英文為忠實翻譯。
+ * 單一來源：shared/professor_disclaimer.json（Issue #34 第 1 項）；
+ * 建置端 scripts/build_site.py 以 json.load 讀同一檔，改字串只改該檔。
  */
-export const PROFESSOR_DISCLAIMER_ZH = '教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。';
-export const PROFESSOR_DISCLAIMER_EN = 'Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).';
+export const PROFESSOR_DISCLAIMER_ZH = professorDisclaimer.zh;
+export const PROFESSOR_DISCLAIMER_EN = professorDisclaimer.en;
 
 /**
  * 校驗 POST /api/prep/professors/match 的 body；回傳 { ok, value, error }。
