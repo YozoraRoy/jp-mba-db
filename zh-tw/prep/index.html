@@ -62,6 +62,25 @@
 .prep-topics-link { margin-top: 10px; font-size: 0.9rem; }
 .prep-topics-link a { color: var(--primary); font-weight: 600; text-decoration: none; }
 .prep-topics-link a:hover { text-decoration: underline; }
+/* Issue #24 Phase 2：教授區與研究主題配對（手機版優先，單欄）。 */
+.prep-professors { margin-top: 14px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+.prep-prof-title { font-size: 1rem; margin: 0 0 4px; }
+.prep-prof-group { font-size: 0.95rem; margin: 12px 0 4px; }
+.prep-prof { padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-prof-name { font-weight: 700; }
+.prep-prof-title-text { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.prep-prof-field { font-size: 0.9rem; margin-top: 2px; }
+.prep-prof-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.prep-prof-tags li { border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; }
+.prep-prof-papers-title { font-size: 0.9rem; font-weight: 600; margin-top: 8px; }
+.prep-prof-papers { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.prep-prof-papers li { margin: 4px 0; overflow-wrap: anywhere; }
+.prep-source-badge { font-size: 0.75rem; color: #475569; border: 1px solid #cbd5e1; border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+.prep-prof-notes { font-size: 0.9rem; color: #475569; margin-top: 4px; }
+.prep-disclaimer { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+.prep-match-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
+.prep-match-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.prep-match-result { border-top: 1px solid #f1f5f9; padding: 12px 0; }
 @media (max-width: 640px) { .prep-overview { grid-template-columns: repeat(2, 1fr); } }
 </style>
 
@@ -128,6 +147,25 @@
           <h2 class="prep-section-title">目標學校</h2>
           <div id="prep-cards"></div>
         </section>
+        <section id="prep-match-section">
+          <h2 class="prep-section-title">研究主題配對</h2>
+          <p class="sub-desc">輸入你的研究主題，系統會依教授論文與研究領域排序推薦，並附真實論文依據。</p>
+          <div class="prep-match-box">
+            <textarea id="prof-match-topic" rows="3" maxlength="500" placeholder="例如：半導體產業的供應鏈風險管理" aria-label="研究主題配對"></textarea>
+            <div class="prep-match-controls">
+              <select id="prof-match-scope" aria-label="研究主題配對">
+                <option value="all">全部 4 校</option>
+                <option value="targets">僅我的目標學校</option>
+              </select>
+              <button type="button" class="btn-primary" id="prof-match-btn">開始配對</button>
+            </div>
+            <p id="prof-match-msg" class="sub-msg" role="status" aria-live="polite"></p>
+            <p id="prof-match-login" class="sub-desc" hidden>登入後即可使用研究主題配對。</p>
+            <p id="prof-match-remaining" class="sub-desc" hidden></p>
+            <div id="prof-match-results"></div>
+            <p class="prep-disclaimer">教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。</p>
+          </div>
+        </section>
         <section id="prep-topics-section">
           <h2 class="prep-section-title">書類題目庫</h2>
           <div class="prep-filters">
@@ -155,9 +193,10 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "zh-Hant";
-  var STR = {"error": "發生錯誤，請再試一次。", "saveFailed": "儲存失敗，已恢復原狀態，請再試一次。", "status_todo": "未開始", "status_doing": "進行中", "status_done": "已完成", "nextTodo": "下一件待辦", "required": "必要", "optional": "選備", "original": "需正本", "translation": "需翻譯", "pendingData": "資料整理中，待下次爬蟲更新後再回來看。", "noTopics": "此篩選條件下尚無題目。", "noDeadlines": "目標學校目前沒有即將到來的截止日。", "closed": "本期已截止", "all": "全部", "pausedBadge": "已暫停", "catStatement": "志望理由書", "catResearch": "研究計畫書", "catEssay": "小論文", "catOther": "其他", "daysLeftToday": "今天截止", "daysLeftTemplate": "剩 {d} 天", "progressTemplate": "已完成 {d}/{t}", "overallLabel": "整體完成率", "nextDeadlineLabel": "下一截止日", "materialsLabel": "已完成材料", "targetSchoolsLabel": "目標學校", "topicsLinkTemplate": "書類題目 {n} 題 · 查看", "copiesTemplate": "{n} 份", "wordLimitTemplate": "字數上限 {n}"};
+  var STR = {"error": "發生錯誤，請再試一次。", "saveFailed": "儲存失敗，已恢復原狀態，請再試一次。", "status_todo": "未開始", "status_doing": "進行中", "status_done": "已完成", "nextTodo": "下一件待辦", "required": "必要", "optional": "選備", "original": "需正本", "translation": "需翻譯", "pendingData": "資料整理中，待下次爬蟲更新後再回來看。", "noTopics": "此篩選條件下尚無題目。", "noDeadlines": "目標學校目前沒有即將到來的截止日。", "closed": "本期已截止", "all": "全部", "pausedBadge": "已暫停", "catStatement": "志望理由書", "catResearch": "研究計畫書", "catEssay": "小論文", "catOther": "其他", "daysLeftToday": "今天截止", "daysLeftTemplate": "剩 {d} 天", "progressTemplate": "已完成 {d}/{t}", "overallLabel": "整體完成率", "nextDeadlineLabel": "下一截止日", "materialsLabel": "已完成材料", "targetSchoolsLabel": "目標學校", "topicsLinkTemplate": "書類題目 {n} 題 · 查看", "copiesTemplate": "{n} 份", "wordLimitTemplate": "字數上限 {n}", "profTitle": "教授一覽", "researchLabel": "研究型教員", "practitionerLabel": "實務家教員", "papersLabel": "近 5 年代表作品", "ciniiLabel": "CiNii 收錄作品", "noPapers": "近 5 年尚無收錄作品。", "profPendingData": "教員資料整理中，待下次爬蟲更新後再回來看。", "subjectsLabel": "擔任科目", "dataAsOfTemplate": "教員資料基準日 {d}", "disclaimer": "教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。", "matchBtn": "開始配對", "matchRunning": "配對中…", "matchLogin": "登入後即可使用研究主題配對。", "matchNoResult": "此主題沒有找到相符的教授，請試試更寬泛的關鍵字。", "matchServiceError": "配對服務暫時無法使用，請稍後再試。", "matchLimit": "今日 5 次配對已用完，請明天再試。", "matchAngle": "研究計畫切入角度", "relevanceHigh": "高度相關", "relevanceMedium": "中度相關", "relevanceLow": "低度相關", "remainingTemplate": "今日剩餘 {n} 次（每日 5 次）"};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
+  var FACULTY_URL = "/data/faculty_papers.json";
   var STATUS_ORDER = ["todo", "doing", "done"];
 
   function $(id) { return document.getElementById(id); }
@@ -219,6 +258,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
   var schoolsById = {};
   var targetSchools = [];
   var prepBySchool = {};
+  var facultyBySchool = {};
+  var facultyDataAsOf = null;
   var allTopics = [];
   var subscription = null;
 
@@ -318,7 +359,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         + '<h2 class="prep-card-title">' + esc(schoolName(school)) + paused + "</h2>"
         + (meta ? '<p class="prep-card-meta">' + esc(meta) + "</p>" : "")
         + "<p>" + deadlineHtml + "</p>"
-        + body + topicsLink + "</section>";
+        + body + renderProfessors(school) + topicsLink + "</section>";
     }).join("");
     renderOverview(summary);
   }
@@ -464,6 +505,167 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
     });
   }
 
+  // Issue #24 Phase 2：每校卡片的教授區（前端直讀 /data/faculty_papers.json，
+  // 與 prep.json 同模式；靜態檔抓取失敗時不擋整頁，只省略教授區）。
+  // 雙軌：研究型列 fieldTags 與近 5 年代表作品（最多 3 篇，標題＋年份＋連結；
+  // source=cinii 者標「CiNii 收錄作品」，非嚴格學術論文）；實務家顯示
+  // 經歷／專長（notes、field、subjects），不顯示論文區。未列入 4 校 PoC
+  // 的學校（faculty_papers.json 無此校）不顯示教授區。
+  function paperLink(p) {
+    var label = esc(p.title) + " (" + esc(String(p.year)) + ")";
+    var badge = p.source === "cinii"
+      ? ' <span class="prep-source-badge">' + esc(STR.ciniiLabel) + "</span>" : "";
+    if (p.url) return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + label + "</a>" + badge;
+    return label + badge;
+  }
+  function renderProfessor(f, isResearch) {
+    var name = esc(f.nameJa || "") + (f.nameEn ? " (" + esc(f.nameEn) + ")" : "");
+    var head = '<div class="prep-prof-name">' + name + "</div>"
+      + (f.title ? '<div class="prep-prof-title-text">' + esc(f.title) + "</div>" : "")
+      + (f.field ? '<div class="prep-prof-field">' + esc(f.field) + "</div>" : "");
+    if (!isResearch) {
+      var subs = (f.subjects || []).join("、");
+      var bits = "";
+      if (subs) bits += '<div class="prep-prof-notes">' + esc(STR.subjectsLabel) + "： " + esc(subs) + "</div>";
+      if (f.notes) bits += '<div class="prep-prof-notes">' + esc(f.notes) + "</div>";
+      return '<div class="prep-prof">' + head + bits + "</div>";
+    }
+    var tags = (f.fieldTags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var papers = (f.papers || []).slice(0, 3);
+    var papersHtml = papers.length > 0
+      ? '<div class="prep-prof-papers-title">' + esc(STR.papersLabel) + "</div>"
+        + '<ul class="prep-prof-papers">' + papers.map(function (p) {
+          return "<li>" + paperLink(p) + "</li>";
+        }).join("") + "</ul>"
+      : '<div class="prep-prof-notes">' + esc(STR.noPapers) + "</div>";
+    return '<div class="prep-prof">' + head
+      + (tags ? '<ul class="prep-prof-tags">' + tags + "</ul>" : "")
+      + papersHtml + "</div>";
+  }
+  function renderProfessors(school) {
+    var entry = facultyBySchool[school.id];
+    if (!entry) return "";
+    var faculty = entry.faculty || [];
+    if (faculty.length === 0) {
+      return '<div class="prep-professors"><h3 class="prep-prof-title">' + esc(STR.profTitle) + "</h3>"
+        + '<p class="sub-desc">' + esc(STR.profPendingData) + "</p></div>";
+    }
+    var research = faculty.filter(function (f) { return !f.practitioner; });
+    var practitioners = faculty.filter(function (f) { return f.practitioner; });
+    var html = '<div class="prep-professors"><h3 class="prep-prof-title">' + esc(STR.profTitle) + "</h3>";
+    if (facultyDataAsOf) {
+      html += '<p class="prep-card-meta">' + esc(fmt(STR.dataAsOfTemplate, { d: facultyDataAsOf })) + "</p>";
+    }
+    if (research.length > 0) {
+      html += '<h4 class="prep-prof-group">' + esc(STR.researchLabel) + "</h4>"
+        + research.map(function (f) { return renderProfessor(f, true); }).join("");
+    }
+    if (practitioners.length > 0) {
+      html += '<h4 class="prep-prof-group">' + esc(STR.practitionerLabel) + "</h4>"
+        + practitioners.map(function (f) { return renderProfessor(f, false); }).join("");
+    }
+    html += '<p class="prep-disclaimer">' + esc(STR.disclaimer) + "</p></div>";
+    return html;
+  }
+
+  // Issue #24 Phase 2：研究主題配對工具（POST /api/prep/professors/match）。
+  // 未登入時此區隨 dashboard 一起隱藏，改由既有的 prep-login-box 顯示登入提示
+  // （登入按鈕走既有 Google 登入流程，returnTo 回 /prep/）；此處的 401 只處理
+  // 使用中 session 過期的防禦分支。429 顯示額度用完，502 顯示服務暫時不可用。
+  function setMatchMsg(text, isError) {
+    var m = $("prof-match-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function setMatchRemaining(n) {
+    var el = $("prof-match-remaining");
+    if (!el) return;
+    if (n === null || n === undefined) { el.hidden = true; return; }
+    el.textContent = fmt(STR.remainingTemplate, { n: n });
+    el.hidden = false;
+  }
+  function relevanceLabel(r) {
+    if (r === "high") return STR.relevanceHigh;
+    if (r === "medium") return STR.relevanceMedium;
+    return STR.relevanceLow;
+  }
+  function renderMatchResults(json) {
+    var host = $("prof-match-results");
+    if (!host) return;
+    var matches = json.matches || [];
+    if (matches.length === 0) {
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.matchNoResult) + "</p>";
+      return;
+    }
+    host.innerHTML = matches.map(function (m) {
+      var school = schoolsById[m.schoolId] || { name: m.schoolId };
+      var papers = (m.papers || []).map(function (p) {
+        return "<li>" + paperLink(p) + "</li>";
+      }).join("");
+      return '<div class="prep-match-result">'
+        + '<div class="prep-prof-name">' + esc(m.nameJa || "") + (m.nameEn ? " (" + esc(m.nameEn) + ")" : "") + "</div>"
+        + '<div class="prep-prof-title-text">' + esc(schoolName(school))
+        + (m.title ? " · " + esc(m.title) : "") + "</div>"
+        + '<p><span class="badge b-blue">' + esc(relevanceLabel(m.relevance)) + "</span></p>"
+        + (m.angle ? '<p><strong>' + esc(STR.matchAngle) + "：</strong>" + esc(m.angle) + "</p>" : "")
+        + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+        + "</div>";
+    }).join("");
+  }
+  function runProfessorMatch() {
+    var topicEl = $("prof-match-topic");
+    var btn = $("prof-match-btn");
+    if (!topicEl || !btn) return;
+    var topic = topicEl.value.trim();
+    if (!topic) { setMatchMsg(STR.matchNoResult, true); return; }
+    var scopeEl = $("prof-match-scope");
+    var scope = scopeEl ? scopeEl.value : "all";
+    var body = { topic: topic };
+    if (scope === "targets") {
+      var facultySchoolIds = Object.keys(facultyBySchool);
+      var ids = targetSchools.map(function (s) { return s.id; })
+        .filter(function (id) { return facultySchoolIds.indexOf(id) !== -1; });
+      if (ids.length === 0) {
+        setMatchMsg(STR.matchNoResult, true);
+        return;
+      }
+      body.schoolIds = ids;
+    }
+    btn.disabled = true;
+    btn.textContent = STR.matchRunning;
+    setMatchMsg("", false);
+    var loginNote = $("prof-match-login");
+    if (loginNote) loginNote.hidden = true;
+    fetch(API_BASE + "/api/prep/professors/match", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (res.status === 401) {
+        if (loginNote) loginNote.hidden = false;
+        throw new Error("match:401");
+      }
+      if (res.status === 429) {
+        setMatchMsg(STR.matchLimit, true);
+        setMatchRemaining(0);
+        throw new Error("match:429");
+      }
+      if (!res.ok) throw new Error("match:" + res.status);
+      return res.json();
+    }).then(function (json) {
+      renderMatchResults(json);
+      setMatchRemaining(json.remainingToday);
+      setMatchMsg("", false);
+    }).catch(function (e) {
+      if (String(e.message).indexOf("match:401") === 0 || String(e.message).indexOf("match:429") === 0) return;
+      setMatchMsg(STR.matchServiceError, true);
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = STR.matchBtn;
+    });
+  }
+
   function fetchJson(url) {
     return fetch(url, { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("fetch:" + res.status);
@@ -489,11 +691,17 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         fetchJson(PREP_URL).catch(function () { return { schools: [] }; }),
         fetch(API_BASE + "/api/prep/progress", { credentials: "include" })
           .then(function (res) { if (!res.ok) throw new Error("progress:" + res.status); return res.json(); })
-          .catch(function () { setMsg(STR.error, true); return null; })
+          .catch(function () { setMsg(STR.error, true); return null; }),
+        // Issue #24 Phase 2：教員資料靜態直讀（與 prep.json 同模式）；失敗時
+        // 教授區省略、不擋整頁（配對工具仍可經 Worker 端資料運作）。
+        fetchJson(FACULTY_URL).catch(function () { return { schools: [] }; })
       ]).then(function (results) {
         var schoolsDoc = results[0] || { schools: [] };
         var prepDoc = results[1] || { schools: [] };
         var prog = results[2];
+        var facultyDoc = results[3] || { schools: [] };
+        (facultyDoc.schools || []).forEach(function (entry) { facultyBySchool[entry.schoolId] = entry; });
+        facultyDataAsOf = facultyDoc.dataAsOf || null;
         var schools = schoolsDoc.schools || [];
         schools.forEach(function (s) { schoolsById[s.id] = s; });
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
@@ -548,6 +756,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
 
   var cardsHost = $("prep-cards");
   if (cardsHost) cardsHost.addEventListener("click", onCardClick);
+  var matchBtn = $("prof-match-btn");
+  if (matchBtn) matchBtn.addEventListener("click", runProfessorMatch);
   ["prep-filter-school", "prep-filter-year", "prep-filter-round"].forEach(function (id) {
     var el = $(id);
     if (el) el.addEventListener("change", renderTopics);
