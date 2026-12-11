@@ -12,36 +12,9 @@ from typing import Any
 BASE_URL = "https://mba.vestential.com"
 
 
-def render_top_nav(lang: str, active: str) -> str:
-    if lang == "en":
-        links = [
-            ("home", "/", "Program Database"),
-            ("prep", "/prep/", "Prep"),
-            ("coe", "/guides/japan-mba-student-visa-coe/", "COE Visa Guide"),
-            ("exam", "/guides/japan-mba-no-written-exam/", "No Written Exam Guide"),
-            ("hsp", "/tools/hsp-calculator/", "HSP Points Calculator"),
-            ("about", "/about/", "About & Methodology"),
-        ]
-    else:
-        links = [
-            ("home", "/zh-tw/", "選校資料庫"),
-            ("prep", "/zh-tw/prep/", "準備工作台"),
-            ("coe", "/zh-tw/guides/japan-mba-student-visa-coe/", "COE 留學簽證指南"),
-            ("exam", "/zh-tw/guides/japan-mba-no-written-exam/", "免現場筆試比較"),
-            ("hsp", "/zh-tw/tools/hsp-calculator/", "HSP 積分試算"),
-            ("about", "/zh-tw/about/", "關於與方法論"),
-        ]
-    items = "\n".join(
-        f'        <a href="{href}"{" class=\"active\"" if key == active else ""}>{html.escape(label)}</a>'
-        for key, href, label in links
-    )
-    return f'      <nav class="top-nav" aria-label="Primary Navigation">\n{items}\n      </nav>'
-
-
 def render_article_shell(
     *,
     lang: str,
-    active_nav: str,
     en_path: str,
     zh_path: str,
     title: str,
@@ -53,12 +26,12 @@ def render_article_shell(
     disclaimer_html: str,
     assets_hash: str,
     extra_script: str = "",
+    topbar_html: str = "",
+    auth_script: str = "",
 ) -> str:
     canonical = f"{BASE_URL}{en_path if lang == 'en' else zh_path}"
     en_url = f"{BASE_URL}{en_path}"
     zh_url = f"{BASE_URL}{zh_path}"
-    en_active = " active" if lang == "en" else ""
-    zh_active = " active" if lang == "zh-Hant" else ""
     updated_label = f"Last Updated: {updated}" if lang == "en" else f"最後更新日期：{updated}"
 
     return f"""<!DOCTYPE html>
@@ -89,22 +62,16 @@ def render_article_shell(
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
 </head>
 <body>
+{topbar_html}
 <div class="container">
   <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>{html.escape(h1)}</h1>
-        <p>{html.escape(subtitle)}</p>
-        <div class="header-meta">
-          <span>{html.escape(updated_label)}</span>
-          <span>{"2027 Academic Year Reference" if lang == "en" else "適用年度：2027 年度入學參考"}</span>
-        </div>
-{render_top_nav(lang, active_nav)}
+    <div class="page-header">
+      <h1>{html.escape(h1)}</h1>
+      <p>{html.escape(subtitle)}</p>
+      <div class="header-meta">
+        <span>{html.escape(updated_label)}</span>
+        <span>{"2027 Academic Year Reference" if lang == "en" else "適用年度：2027 年度入學參考"}</span>
       </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn{en_active}" href="{en_path}" hreflang="en">EN</a>
-        <a class="lang-btn{zh_active}" href="{zh_path}" hreflang="zh-TW">繁中</a>
-      </nav>
     </div>
   </header>
 
@@ -117,6 +84,7 @@ def render_article_shell(
   </footer>
 </div>
 {extra_script}
+{auth_script}
 </body>
 </html>
 """
@@ -138,6 +106,8 @@ def build_coe_guide(
     excluded_doc: dict[str, Any] | None,
     assets_hash: str,
     disclaimer_html: str,
+    topbar_html: str = "",
+    auth_script: str = ""
 ) -> str:
     schools = schools_doc.get("schools", [])
     updated = schools_doc.get("lastUpdated") or "2026-11-29"
@@ -198,7 +168,6 @@ def build_coe_guide(
 """
         return render_article_shell(
             lang="en",
-            active_nav="coe",
             en_path="/guides/japan-mba-student-visa-coe/",
             zh_path="/zh-tw/guides/japan-mba-student-visa-coe/",
             title="Japan MBA Student Visa (COE) Eligibility Guide (2027)",
@@ -209,6 +178,8 @@ def build_coe_guide(
             body_html=body,
             disclaimer_html=disclaimer_html,
             assets_hash=assets_hash,
+            topbar_html=topbar_html,
+            auth_script=auth_script,
         )
 
     body = f"""
@@ -253,7 +224,6 @@ def build_coe_guide(
 """
     return render_article_shell(
         lang="zh-Hant",
-        active_nav="coe",
         en_path="/guides/japan-mba-student-visa-coe/",
         zh_path="/zh-tw/guides/japan-mba-student-visa-coe/",
         title="日本 MBA 留學簽證（COE）申請條件與學校清單（2027）",
@@ -264,6 +234,8 @@ def build_coe_guide(
         body_html=body,
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
     )
 
 
@@ -272,6 +244,8 @@ def build_no_exam_guide(
     schools_doc: dict[str, Any],
     assets_hash: str,
     disclaimer_html: str,
+    topbar_html: str = "",
+    auth_script: str = ""
 ) -> str:
     schools = schools_doc.get("schools", [])
     updated = schools_doc.get("lastUpdated") or "2026-11-29"
@@ -321,7 +295,6 @@ def build_no_exam_guide(
 """
         return render_article_shell(
             lang="en",
-            active_nav="exam",
             en_path="/guides/japan-mba-no-written-exam/",
             zh_path="/zh-tw/guides/japan-mba-no-written-exam/",
             title="Japan MBA Without Written Exam | Screening & Interview Guide (2027)",
@@ -332,6 +305,8 @@ def build_no_exam_guide(
             body_html=body,
             disclaimer_html=disclaimer_html,
             assets_hash=assets_hash,
+            topbar_html=topbar_html,
+            auth_script=auth_script,
         )
 
     body = f"""
@@ -366,7 +341,6 @@ def build_no_exam_guide(
 """
     return render_article_shell(
         lang="zh-Hant",
-        active_nav="exam",
         en_path="/guides/japan-mba-no-written-exam/",
         zh_path="/zh-tw/guides/japan-mba-no-written-exam/",
         title="日本 MBA 免現場筆試學校比較｜事前論文、線上面試與選考方式（2027）",
@@ -377,6 +351,8 @@ def build_no_exam_guide(
         body_html=body,
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
     )
 
 
@@ -385,6 +361,8 @@ def build_about_page(
     schools_doc: dict[str, Any],
     assets_hash: str,
     disclaimer_html: str,
+    topbar_html: str = "",
+    auth_script: str = ""
 ) -> str:
     updated = schools_doc.get("lastUpdated") or "2026-11-29"
     total = len(schools_doc.get("schools", []))
@@ -415,7 +393,6 @@ def build_about_page(
 """
         return render_article_shell(
             lang="en",
-            active_nav="about",
             en_path="/about/",
             zh_path="/zh-tw/about/",
             title="About & Methodology | Vestential Japan MBA Database",
@@ -426,6 +403,8 @@ def build_about_page(
             body_html=body,
             disclaimer_html=disclaimer_html,
             assets_hash=assets_hash,
+            topbar_html=topbar_html,
+            auth_script=auth_script,
         )
 
     body = f"""
@@ -452,7 +431,6 @@ def build_about_page(
 """
     return render_article_shell(
         lang="zh-Hant",
-        active_nav="about",
         en_path="/about/",
         zh_path="/zh-tw/about/",
         title="關於本專案與資料方法論｜日本 MBA／MOT 選校資料庫",
@@ -463,6 +441,8 @@ def build_about_page(
         body_html=body,
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
     )
 
 
@@ -526,6 +506,8 @@ def build_hsp_calculator_page(
     assets_hash: str,
     disclaimer_html: str,
     script_hash: str,
+    topbar_html: str = "",
+    auth_script: str = ""
 ) -> str:
     updated = schools_doc.get("lastUpdated") or "2026-11-29"
     schools = schools_doc.get("schools", [])
@@ -687,7 +669,6 @@ def build_hsp_calculator_page(
 """
     return render_article_shell(
         lang=lang,
-        active_nav="hsp",
         en_path="/tools/hsp-calculator/",
         zh_path="/zh-tw/tools/hsp-calculator/",
         title=title,
@@ -698,6 +679,8 @@ def build_hsp_calculator_page(
         body_html=body,
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
         extra_script=f'<script src="/assets/js/hsp-calculator.js?v={script_hash}" defer></script>',
     )
 
@@ -708,6 +691,8 @@ def build_program_page(
     lang: str,
     assets_hash: str,
     disclaimer_html: str,
+    topbar_html: str = "",
+    auth_script: str = ""
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -780,7 +765,6 @@ def build_program_page(
 """
         return render_article_shell(
             lang="en",
-            active_nav="home",
             en_path=f"/programs/{sid}/",
             zh_path=f"/zh-tw/programs/{sid}/",
             title=f"{name} | COE, Tuition, Deadlines & HSP Points",
@@ -791,6 +775,8 @@ def build_program_page(
             body_html=body,
             disclaimer_html=disclaimer_html,
             assets_hash=assets_hash,
+            topbar_html=topbar_html,
+            auth_script=auth_script,
         )
 
     track_desc_zh = (
@@ -839,7 +825,6 @@ def build_program_page(
 """
     return render_article_shell(
         lang="zh-Hant",
-        active_nav="home",
         en_path=f"/programs/{sid}/",
         zh_path=f"/zh-tw/programs/{sid}/",
         title=f"{name}｜COE 留學簽證、學費、出願期限與 HSP 積分",
@@ -850,5 +835,7 @@ def build_program_page(
         body_html=body,
         disclaimer_html=disclaimer_html,
         assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
     )
 
