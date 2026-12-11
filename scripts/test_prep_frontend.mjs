@@ -28,6 +28,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { PROFESSOR_DISCLAIMER_EN, PROFESSOR_DISCLAIMER_ZH } from '../worker/src/core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -39,6 +40,8 @@ assert.ok(prepJs, 'PREP_JS found in zh-tw/prep/index.html');
 const schoolsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schools.json'), 'utf-8'));
 const prepDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/prep.json'), 'utf-8'));
 const facultyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faculty_papers.json'), 'utf-8'));
+// 免責聲明單一來源（Issue #34 第 1 項）：測試內的 stub 回應與斷言皆讀此檔，不再硬編碼。
+const disclaimerDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/professor_disclaimer.json'), 'utf-8'));
 const interviewDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/interview.json'), 'utf-8'));
 
 // Issue #40 fix：面試分頁合成測試資料——真實通用題＋3 間合成校屬條目。
@@ -103,7 +106,7 @@ async function fetchStub(url, opts = {}) {
         ],
       }],
       remainingToday: 4,
-      disclaimer: '教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。',
+      disclaimer: disclaimerDoc.zh,
     });
   }
   if (String(url).includes('/data/schools.json')) return ok(schoolsDoc);
@@ -184,7 +187,7 @@ const practitioner = tusFaculty.find((f) => f.practitioner && (f.papers || []).l
 assert.ok(practitioner, 'fixture: practitioner with unique first paper');
 assert.ok(detail.includes(practitioner.nameJa), 'practitioner name shown');
 assert.ok(!detail.includes(practitioner.papers[0].title), `practitioner paper title NOT shown as paper: ${practitioner.papers[0].title}`);
-assert.ok(detail.includes('教員名單與研究方向依資料基準日整理'), 'disclaimer in professors tab');
+assert.ok(detail.includes(disclaimerDoc.zh), 'disclaimer in professors tab');
 assert.ok(detail.includes('教授一覽'), 'professor section title');
 assert.ok(detail.includes(`教員資料基準日 ${facultyDoc.dataAsOf}`), 'dataAsOf shown');
 
@@ -272,18 +275,18 @@ assert.equal(els['prof-match-remaining'].textContent, '今日剩餘 4 次（每�
 assert.equal(els['prof-match-remaining'].hidden, false);
 assert.ok(fetchCalls.some((u) => u.includes('/api/prep/professors/match')), 'match POST issued');
 
-// 免責聲明漂移防護：建置頁 STR.disclaimer 須與 Worker core.js 雙語常數逐字一致
-// （兩處硬編碼的結構性共用因靜態建置期／Worker 執行期分離而延期，見 PR #33 修復說明）。
-const coreJs = fs.readFileSync(path.join(ROOT, 'worker/src/core.js'), 'utf-8');
-const zhDisc = /PROFESSOR_DISCLAIMER_ZH = '([^']+)'/.exec(coreJs)[1];
-const enDisc = /PROFESSOR_DISCLAIMER_EN = '([^']+)'/.exec(coreJs)[1];
+// 免責聲明漂移防護（Issue #34 第 1 項）：單一來源 shared/professor_disclaimer.json。
+// 建置頁 STR.disclaimer 與 Worker 匯出常數皆須與單一來源逐字一致（中／英頁皆驗），
+// 兩兩比對同一來源即保證建置頁與 Worker 彼此一致。
+assert.equal(PROFESSOR_DISCLAIMER_ZH, disclaimerDoc.zh, 'Worker PROFESSOR_DISCLAIMER_ZH matches single source');
+assert.equal(PROFESSOR_DISCLAIMER_EN, disclaimerDoc.en, 'Worker PROFESSOR_DISCLAIMER_EN matches single source');
 const zhM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(prepJs);
 assert.ok(zhM, 'STR.disclaimer present in zh-tw built page');
-assert.equal(JSON.parse(`"${zhM[1]}"`), zhDisc, 'zh page disclaimer matches Worker PROFESSOR_DISCLAIMER_ZH');
+assert.equal(JSON.parse(`"${zhM[1]}"`), disclaimerDoc.zh, 'zh page disclaimer matches single source');
 const enHtml = fs.readFileSync(path.join(ROOT, 'prep/index.html'), 'utf-8');
 const enPrepJs = [...enHtml.matchAll(/<script>\r?\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('FACULTY_URL'));
 assert.ok(enPrepJs, 'PREP_JS found in prep/index.html');
 const enM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(enPrepJs);
 assert.ok(enM, 'STR.disclaimer present in EN built page');
-assert.equal(JSON.parse(`"${enM[1]}"`), enDisc, 'EN page disclaimer matches Worker PROFESSOR_DISCLAIMER_EN');
+assert.equal(JSON.parse(`"${enM[1]}"`), disclaimerDoc.en, 'EN page disclaimer matches single source');
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, results=${results.length} bytes`);

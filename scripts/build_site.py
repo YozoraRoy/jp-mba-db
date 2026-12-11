@@ -34,6 +34,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 SCHOOLS_PATH = DATA_DIR / "schools.json"
 EXCLUDED_PATH = DATA_DIR / "excluded_schools.json"
+
+# Issue #34 第 1 項：教授免責聲明單一來源（與 worker/src/core.js 共用）。
+# 改字串只改 shared/professor_disclaimer.json；Worker 端以 JSON import 讀同一檔。
+PROFESSOR_DISCLAIMER_PATH = ROOT / "shared" / "professor_disclaimer.json"
+with PROFESSOR_DISCLAIMER_PATH.open(encoding="utf-8") as _disclaimer_file:
+    PROFESSOR_DISCLAIMER = json.load(_disclaimer_file)
 BASE_URL = "https://mba.vestential.com"
 
 # Issue #19 Phase 4：訂閱 API（Cloudflare Worker）Base URL。
@@ -224,7 +230,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profPendingData": "Faculty data being compiled — check back after the next crawl.",
         "profSubjects": "Courses",
         "profDataAsOf": lambda d: f"Faculty data as of {d}",
-        "profDisclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).",
+        "profDisclaimer": PROFESSOR_DISCLAIMER["en"],
         "profResearchmap": "researchmap profile",
         "profMatchTitle": "Research topic matching",
         "profMatchDesc": "Enter your research topic and we will rank matching professors with their real papers as evidence.",
@@ -464,7 +470,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profPendingData": "教員資料整理中，待下次爬蟲更新後再回來看。",
         "profSubjects": "擔任科目",
         "profDataAsOf": lambda d: f"教員資料基準日 {d}",
-        "profDisclaimer": "教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。",
+        "profDisclaimer": PROFESSOR_DISCLAIMER["zh"],
         "profResearchmap": "researchmap 個人頁",
         "profMatchTitle": "研究主題配對",
         "profMatchDesc": "輸入你的研究主題，系統會依教授論文與研究領域排序推薦，並附真實論文依據。",
