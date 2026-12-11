@@ -249,6 +249,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.",
         "mockSessionExpired": "Your session has expired. Please sign in again.",
         "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.",
+        "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.",
         "subTitle": "Share an interview question",
         "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.",
         "subLogin": "Sign in to share an interview question.",
@@ -257,11 +258,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subRoundLabel": "Round",
         "subRoundPlaceholder": "e.g. 1st round",
         "subCategoryLabel": "Category",
+        "subCatGeneral": "General",
         "subCatSchool": "School-specific",
-        "subCatMotivation": "Motivation",
-        "subCatResearch": "Research plan",
-        "subCatCareer": "Career",
-        "subCatOther": "Other",
+        "subCatFollowup": "Follow-up",
         "subQuestionLabel": "Question",
         "subQuestionEnLabel": "Question (English, optional)",
         "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.",
@@ -270,6 +269,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subSubmitting": "Submitting…",
         "subPending": "Thank you! Your submission is pending review and will appear after approval.",
         "mockSubError": "Submission failed. Please try again.",
+        "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.",
         "subMissing": "Please fill in the year, round, category and question.",
         "subCommunityTitle": "Community-submitted questions",
         "subCommunityBadge": "Community submission",
@@ -546,6 +546,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockServiceError": "模擬口試暫時無法使用，請稍後再試。",
         "mockSessionExpired": "登入已過期，請重新登入。",
         "mockSessionInvalid": "這場模擬口試已失效，請重新開始。",
+        "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。",
         "subTitle": "分享面試題目",
         "subDesc": "分享你實際被問到的面試題目，審核通過後才會公開；不收集任何個人資料。",
         "subLogin": "登入後即可分享面試題目。",
@@ -554,11 +555,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subRoundLabel": "輪次",
         "subRoundPlaceholder": "例如：第 1 回",
         "subCategoryLabel": "分類",
+        "subCatGeneral": "一般",
         "subCatSchool": "學校相關",
-        "subCatMotivation": "志望動機",
-        "subCatResearch": "研究計畫",
-        "subCatCareer": "職涯經歷",
-        "subCatOther": "其他",
+        "subCatFollowup": "追問",
         "subQuestionLabel": "題目",
         "subQuestionEnLabel": "題目英文（可選）",
         "subConsent": "我同意以 CC BY-NC 授權分享此題目，並確認內容不含個人資料。",
@@ -567,6 +566,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subSubmitting": "送出中…",
         "subPending": "謝謝分享！投稿待審核中，通過後才會公開顯示。",
         "mockSubError": "投稿失敗，請再試一次。",
+        "subQuestionTooLong": "題目超過 500 字，請縮短後再送出。",
         "subMissing": "請填寫年度、輪次、分類與題目。",
         "subCommunityTitle": "社群投稿題目",
         "subCommunityBadge": "社群投稿",
@@ -1259,7 +1259,7 @@ PREP_JS = r"""
         + '<button type="button" class="btn-secondary" data-mock-action="speak"' + (ttsSupported() ? "" : " hidden") + ">" + esc(STR.mockSpeak) + "</button>"
         + '<button type="button" class="btn-secondary" data-mock-action="voice"' + (speechSupported() ? "" : " hidden") + ">" + esc(STR.mockVoice) + "</button></div>"
         + '<label>' + esc(STR.mockAnswerLabel)
-        + ' <textarea id="mock-answer" rows="4" maxlength="2000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea></label>'
+        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea></label>'
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="send">' + esc(STR.mockSend) + "</button></div>";
     }
     return html + "</div></div>";
@@ -1325,7 +1325,7 @@ PREP_JS = r"""
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       }).then(function (res) {
-        if (res.status === 401) { setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
+        if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
         if (res.status === 429) {
           return res.json().catch(function () { return {}; }).then(function (json) {
             if (mockUsage) {
@@ -1372,8 +1372,28 @@ PREP_JS = r"""
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer })
       }).then(function (res) {
-        if (res.status === 401) { setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
-        if (res.status === 400) { mockSession = null; saveMockSession(); setMockMsg(STR.mockSessionInvalid, true); renderDetail(); throw new Error("mock:400"); }
+        if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
+        if (res.status === 400 || res.status === 404) {
+          // 後端錯誤碼（worker/src/mock.js）：只有會話失效才清空——
+          // session_finished／invalid_session_id（400）、session_not_found（404）；
+          // answer_too_long 與其他 400 會話仍有效，只提示、不重繪，保留進度與已輸入文字。
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            var err = (json && json.error) || "";
+            if (err === "answer_too_long") {
+              if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; }
+              setMockMsg(STR.mockAnswerTooLong, true);
+              throw new Error("mock:400:kept");
+            }
+            if (err === "session_finished" || err === "invalid_session_id" || err === "session_not_found") {
+              mockSession = null; saveMockSession();
+              setMockMsg(STR.mockSessionInvalid, true); renderDetail();
+              throw new Error("mock:400");
+            }
+            if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; }
+            setMockMsg(STR.mockServiceError, true);
+            throw new Error("mock:400:kept");
+          });
+        }
         if (!res.ok) throw new Error("mock:" + res.status);
         return res.json();
       }).then(function (json) {
@@ -1399,11 +1419,12 @@ PREP_JS = r"""
     }
   }
   function subCategoryLabel(c) {
+    // 後端 SUBMISSION_CATEGORIES 三值（worker/src/submissions.js:61），與
+    // data/interview.json 通用題 category 一致；未知值視為一般題。
+    if (c === "general") return STR.subCatGeneral;
     if (c === "school") return STR.subCatSchool;
-    if (c === "motivation") return STR.subCatMotivation;
-    if (c === "research") return STR.subCatResearch;
-    if (c === "career") return STR.subCatCareer;
-    return STR.subCatOther;
+    if (c === "followup") return STR.subCatFollowup;
+    return STR.subCatGeneral;
   }
   // Issue #25 Phase 3：已核准社群投稿（GET submissions，只含已核准，公開讀）。
   function renderCommunitySection(school) {
@@ -1445,14 +1466,12 @@ PREP_JS = r"""
       + "<label>" + esc(STR.subYearLabel) + ' <input id="sub-year" type="text" inputmode="numeric" maxlength="4" placeholder="2025" aria-label="' + esc(STR.subYearLabel) + '"></label>'
       + "<label>" + esc(STR.subRoundLabel) + ' <input id="sub-round" type="text" maxlength="20" placeholder="' + esc(STR.subRoundPlaceholder) + '" aria-label="' + esc(STR.subRoundLabel) + '"></label>'
       + "<label>" + esc(STR.subCategoryLabel) + ' <select id="sub-category" aria-label="' + esc(STR.subCategoryLabel) + '">'
+      + '<option value="general">' + esc(STR.subCatGeneral) + "</option>"
       + '<option value="school">' + esc(STR.subCatSchool) + "</option>"
-      + '<option value="motivation">' + esc(STR.subCatMotivation) + "</option>"
-      + '<option value="research">' + esc(STR.subCatResearch) + "</option>"
-      + '<option value="career">' + esc(STR.subCatCareer) + "</option>"
-      + '<option value="other">' + esc(STR.subCatOther) + "</option>"
+      + '<option value="followup">' + esc(STR.subCatFollowup) + "</option>"
       + "</select></label>"
-      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="1000" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea></label>'
-      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="1000" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea></label>'
+      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea></label>'
+      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea></label>'
       + '<label class="prep-sub-consent"><input id="sub-consent" type="checkbox"> ' + esc(STR.subConsent) + "</label>"
       + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-sub-action="submit">' + esc(STR.subSubmit) + "</button></div>"
       + "</div></div>";
@@ -1469,7 +1488,7 @@ PREP_JS = r"""
       qEl = $("sub-question"), qEnEl = $("sub-question-en");
     var year = yearEl ? yearEl.value.trim() : "";
     var round = roundEl ? roundEl.value.trim() : "";
-    var category = catEl ? catEl.value : "other";
+    var category = catEl ? catEl.value : "general";
     var question = qEl ? qEl.value.trim() : "";
     var questionEn = qEnEl ? qEnEl.value.trim() : "";
     if (!/^\d{4}$/.test(year) || !round || !question) { setSubMsg(STR.subMissing, true); return; }
@@ -1482,7 +1501,18 @@ PREP_JS = r"""
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     }).then(function (res) {
-      if (res.status === 401) { setSubMsg(STR.subLogin, true); throw new Error("sub:401"); }
+      if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; } setSubMsg(STR.subLogin, true); throw new Error("sub:401"); }
+      if (res.status === 400) {
+        // 後端錯誤碼（worker/src/submissions.js）：400 不重繪，保留已填表單；
+        // 超字（question_too_long／question_en_too_long）顯示專屬提示。
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          var err = (json && json.error) || "";
+          if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; }
+          if (err === "question_too_long" || err === "question_en_too_long") setSubMsg(STR.subQuestionTooLong, true);
+          else setSubMsg(STR.mockSubError, true);
+          throw new Error("sub:400");
+        });
+      }
       if (!res.ok) throw new Error("sub:" + res.status);
       return res.json();
     }).then(function (json) {
@@ -1492,7 +1522,7 @@ PREP_JS = r"""
       setSubMsg(STR.subPending, false);
       renderDetail();
     }).catch(function (e) {
-      if (String(e.message).indexOf("sub:401") === 0) return;
+      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0) return;
       setSubMsg(STR.mockSubError, true);
       renderDetail();
     });
@@ -2050,6 +2080,7 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "mockServiceError": ui["mockServiceError"],
         "mockSessionExpired": ui["mockSessionExpired"],
         "mockSessionInvalid": ui["mockSessionInvalid"],
+        "mockAnswerTooLong": ui["mockAnswerTooLong"],
         "subTitle": ui["subTitle"],
         "subDesc": ui["subDesc"],
         "subLogin": ui["subLogin"],
@@ -2058,11 +2089,9 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "subRoundLabel": ui["subRoundLabel"],
         "subRoundPlaceholder": ui["subRoundPlaceholder"],
         "subCategoryLabel": ui["subCategoryLabel"],
+        "subCatGeneral": ui["subCatGeneral"],
         "subCatSchool": ui["subCatSchool"],
-        "subCatMotivation": ui["subCatMotivation"],
-        "subCatResearch": ui["subCatResearch"],
-        "subCatCareer": ui["subCatCareer"],
-        "subCatOther": ui["subCatOther"],
+        "subCatFollowup": ui["subCatFollowup"],
         "subQuestionLabel": ui["subQuestionLabel"],
         "subQuestionEnLabel": ui["subQuestionEnLabel"],
         "subConsent": ui["subConsent"],
@@ -2071,6 +2100,7 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "subSubmitting": ui["subSubmitting"],
         "subPending": ui["subPending"],
         "mockSubError": ui["mockSubError"],
+        "subQuestionTooLong": ui["subQuestionTooLong"],
         "subMissing": ui["subMissing"],
         "subCommunityTitle": ui["subCommunityTitle"],
         "subCommunityBadge": ui["subCommunityBadge"],

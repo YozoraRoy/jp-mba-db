@@ -30,10 +30,24 @@
  *   response = await handleListApprovedSubmissions(env, request);
  * } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/submissions/mine') {
  *   response = await handleListMySubmissions(env, request);
- * } else if (request.method === 'POST' && url.pathname.startsWith('/api/prep/interview/submissions/')
- *   && url.pathname.endsWith('/review')) {
- *   const submissionId = decodeURIComponent(url.pathname.split('/')[5]);
- *   response = await handleReviewInterviewSubmission(env, request, submissionId);
+ * } else if (request.method === 'POST' && url.pathname.startsWith('/api/prep/interview/submissions/')) {
+ *   // 嚴格比對：必須恰為 /api/prep/interview/submissions/:id/review（7 段、:id 非空），
+ *   // startsWith＋endsWith 會誤配 /submissions//review、/submissions/a/b/review；
+ *   // decodeURIComponent 包 try/catch，畸形編碼回 400。
+ *   const parts = url.pathname.split('/');
+ *   if (parts.length === 7 && parts[6] === 'review' && parts[5].length > 0) {
+ *     let submissionId;
+ *     try {
+ *       submissionId = decodeURIComponent(parts[5]);
+ *     } catch {
+ *       response = jsonResponse({ error: 'invalid_submission_id' }, 400);
+ *     }
+ *     if (response === undefined) {
+ *       response = await handleReviewInterviewSubmission(env, request, submissionId);
+ *     }
+ *   } else {
+ *     response = jsonResponse({ error: 'not_found' }, 404);
+ *   }
  * }
  * ---------------------------------------------------------------------------
  * D1 migration：worker/migrations/0005_interview_submissions.sql
@@ -104,7 +118,11 @@ function parseCookies(request) {
   const header = request.headers.get('Cookie') || '';
   for (const part of header.split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0) {
+      try {
+        out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+      } catch { /* 畸形 cookie 值跳過該項，不拋錯 */ }
+    }
   }
   return out;
 }
@@ -220,6 +238,40 @@ export function validateInterviewSubmission(input) {
       questionEn,
     },
   };
+}
+
+/**
+ * 校驗 POST /:id/review 的 body：status 必填（approved／rejected）；
+ * question／questionEn 選填，僅核准時寫入，沿用投稿同一 500 字上限
+ *（SUBMISSION_QUESTION_MAX_LEN）；拒絕時不寫入。
+ * 回傳 { ok, value: { status, question, questionEn }, error }，
+ * error 為 invalid_status / invalid_question / question_too_long /
+ * invalid_question_en / question_en_too_long。
+ */
+export function validateReviewBody(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { ok: false, error: 'invalid_status' };
+  }
+  if (body.status !== 'approved' && body.status !== 'rejected') {
+    return { ok: false, error: 'invalid_status' };
+  }
+  let question = null;
+  if (body.question !== undefined && body.question !== null && body.question !== '') {
+    if (typeof body.question !== 'string') return { ok: false, error: 'invalid_question' };
+    question = body.question.trim() || null;
+    if (question !== null && question.length > SUBMISSION_QUESTION_MAX_LEN) {
+      return { ok: false, error: 'question_too_long' };
+    }
+  }
+  let questionEn = null;
+  if (body.questionEn !== undefined && body.questionEn !== null && body.questionEn !== '') {
+    if (typeof body.questionEn !== 'string') return { ok: false, error: 'invalid_question_en' };
+    questionEn = body.questionEn.trim() || null;
+    if (questionEn !== null && questionEn.length > SUBMISSION_QUESTION_MAX_LEN) {
+      return { ok: false, error: 'question_en_too_long' };
+    }
+  }
+  return { ok: true, value: { status: body.status, question, questionEn } };
 }
 
 // ---------------------------------------------------------------------------
@@ -375,10 +427,10 @@ export async function handleReviewInterviewSubmission(env, request, submissionId
 
   let body = {};
   try { body = await request.json(); } catch { return jsonResponse({ error: 'invalid_json' }, 400); }
-  if (body?.status !== 'approved' && body?.status !== 'rejected') {
-    return jsonResponse({ error: 'invalid_status' }, 400);
-  }
-  const nextStatus = body.status;
+  const validated = validateReviewBody(body);
+  if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
+  const nextStatus = validated.value.status;
+  const { question, questionEn } = validated.value;
 
   const row = await env.DB.prepare(
     'SELECT * FROM interview_submissions WHERE id = ?',
@@ -390,9 +442,26 @@ export async function handleReviewInterviewSubmission(env, request, submissionId
   }
 
   const reviewedAt = new Date().toISOString();
-  await env.DB.prepare(
-    'UPDATE interview_submissions SET status = ?, reviewed_at = ? WHERE id = ?',
-  ).bind(nextStatus, reviewedAt, submissionId).run();
+  // UPDATE 加 WHERE status='pending' 並驗 meta.changes：SELECT→UPDATE 有競態，
+  // 併發雙核准會雙雙通過上方的 pending 檢查，第二個 UPDATE 命中 0 列即回 409，
+  // 不走到 grant INSERT（防 UNIQUE 撞 500）。核准＋有帶 question 欄位時同步寫入；
+  // 拒絕時不寫入 question 欄位。
+  let updateResult;
+  if (nextStatus === 'approved' && (question !== null || questionEn !== null)) {
+    updateResult = await env.DB.prepare(
+      "UPDATE interview_submissions SET status = ?, reviewed_at = ?, question = ?, question_en = ? WHERE id = ? AND status = 'pending'",
+    ).bind(nextStatus, reviewedAt, question, questionEn, submissionId).run();
+  } else {
+    updateResult = await env.DB.prepare(
+      "UPDATE interview_submissions SET status = ?, reviewed_at = ? WHERE id = ? AND status = 'pending'",
+    ).bind(nextStatus, reviewedAt, submissionId).run();
+  }
+  if (updateResult?.meta?.changes === 0) {
+    const current = await env.DB.prepare(
+      'SELECT status FROM interview_submissions WHERE id = ?',
+    ).bind(submissionId).first();
+    return jsonResponse({ error: 'already_reviewed', status: current?.status || nextStatus }, 409);
+  }
 
   let bonusGranted = 0;
   let monthJst = null;

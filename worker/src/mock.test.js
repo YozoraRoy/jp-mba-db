@@ -121,6 +121,25 @@ function makeFakeDb(row, seed = {}) {
   for (const [date, n] of Object.entries(seed.tokens || {})) state.tokens.set(date, n);
   const db = {
     state,
+    // D1 batch：原子操作——任一陳述失敗則全部 rollback（快照還原後重拋），
+    // 與真實 D1 batch 語義一致，供 start 計次＋建會話的原子性測試。
+    async batch(statements) {
+      const snapshot = {
+        usage: new Map(state.usage),
+        sessions: new Map(state.sessions),
+        tokens: new Map(state.tokens),
+      };
+      try {
+        const results = [];
+        for (const s of statements) results.push(await s.run());
+        return results;
+      } catch (e) {
+        state.usage = snapshot.usage;
+        state.sessions = snapshot.sessions;
+        state.tokens = snapshot.tokens;
+        throw e;
+      }
+    },
     prepare(sql) {
       const stmt = {
         _args: [],
@@ -175,6 +194,7 @@ function makeFakeDb(row, seed = {}) {
             return {};
           }
           if (sql.includes('INSERT INTO mock_interview_sessions')) {
+            if (state.failSessionInsert) throw new Error('fakeDb.run: simulated session insert failure');
             const [id, googleSub, schoolId, topic, historyJson, createdAt] = stmt._args;
             state.sessions.set(id, {
               id, google_sub: googleSub, school_id: schoolId, topic,
@@ -288,7 +308,7 @@ async function sessionToken(sv = 1, sub = 'google-1') {
   });
 }
 
-async function mockRequest(env, token, body, { origin = SITE_ORIGIN, reportUsage, fetchImpl } = {}) {
+async function mockRequest(env, token, body, { origin = SITE_ORIGIN, reportUsage, fetchImpl, now, sendAlert } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Cookie = `mba_session=${token}`;
   if (origin) headers.Origin = origin;
@@ -297,7 +317,7 @@ async function mockRequest(env, token, body, { origin = SITE_ORIGIN, reportUsage
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const res = await handleMockInterview(env, req, { reportUsage, fetchImpl });
+  const res = await handleMockInterview(env, req, { reportUsage, fetchImpl, now, sendAlert });
   return { status: res.status, json: await res.json() };
 }
 
@@ -788,4 +808,83 @@ test('GET usage：核准投稿獎勵計入每月額度（bonusMonth 5、remainin
   assert.equal(r.json.bonusMonth, 5);
   assert.equal(r.json.remainingMonth, 8);
   assert.equal(r.json.remainingToday, 1);
+});
+
+test('POST answer (c)1：當輪題目＋回答出現在傳給 Gemini 的 prompt 裡', async () => {
+  const mockFetch = makeMockFetch();
+  const db = makeFakeDb(makeRow());
+  const env = makeEnv(db, { interviewUrl: INTERVIEW_URL + '?t=prompt-current-round' });
+  const token = await sessionToken();
+  const started = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, { reportUsage: makeReportUsage(), fetchImpl: mockFetch });
+  assert.equal(started.status, 200);
+  const firstQuestion = started.json.question;
+  const answer = '我的研究主題是供應鏈韌性，具體做法是導入雙源採購。';
+  const r = await mockRequest(env, token, { action: 'answer', sessionId: started.json.sessionId, answer }, { reportUsage: makeReportUsage(), fetchImpl: mockFetch });
+  assert.equal(r.status, 200);
+  const prompt = mockFetch.seen.body.contents[0].parts[0].text;
+  assert.ok(prompt.includes(firstQuestion), 'prompt must include the current round question');
+  assert.ok(prompt.includes(answer), 'prompt must include the current round answer');
+  assert.ok(prompt.includes(`第1輪\nQ：${firstQuestion}\nA：${answer}`), 'current round appears as round 1 history');
+});
+
+test('POST start (c)5：INSERT 會話失敗時額度不被扣（batch 原子）', async () => {
+  const mockFetch = makeMockFetch();
+  const db = makeFakeDb(makeRow());
+  const env = makeEnv(db, { interviewUrl: INTERVIEW_URL + '?t=start-atomic' });
+  const token = await sessionToken();
+  db.state.failSessionInsert = true;
+  const r = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, { reportUsage: makeReportUsage(), fetchImpl: mockFetch });
+  assert.equal(r.status, 500);
+  assert.equal(r.json.error, 'internal_error');
+  assert.equal(db.state.usage.size, 0, 'failed start must not consume quota');
+  assert.equal(db.state.sessions.size, 0);
+  // 關掉故障後同一帳號可正常開場（額度未被誤扣）。
+  db.state.failSessionInsert = false;
+  const r2 = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, { reportUsage: makeReportUsage(), fetchImpl: mockFetch });
+  assert.equal(r2.status, 200);
+  assert.equal(db.state.usage.get(`google-1|${todayJst()}`).count, 1);
+});
+
+test('POST start (a)2：token 上限觸發寄告警，同日第二次不重寄，隔日再寄', async () => {
+  const mockFetch = makeMockFetch();
+  const day1 = new Date('2026-12-20T00:00:00Z'); // JST 2026-12-20
+  const day2 = new Date('2026-12-21T00:00:00Z'); // JST 2026-12-21
+  const today1 = todayJst(day1);
+  const today2 = todayJst(day2);
+  const db = makeFakeDb(makeRow(), { tokens: { [today1]: 1000, [today2]: 1000 } });
+  const env = makeEnv(db, { interviewUrl: INTERVIEW_URL + '?t=token-alert', tokenCap: 1000 });
+  const token = await sessionToken();
+  const alertCalls = [];
+  const sendAlert = async (e, f, title, body) => { alertCalls.push({ title, body }); };
+  const reqOpts = (now) => ({ reportUsage: makeReportUsage(), fetchImpl: mockFetch, now, sendAlert });
+
+  let r = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, reqOpts(day1));
+  assert.equal(r.status, 429);
+  assert.equal(r.json.error, 'site_daily_token_limit');
+  assert.equal(alertCalls.length, 1);
+  assert.ok(alertCalls[0].title.includes('token'), 'alert title names the token cap');
+  assert.ok(alertCalls[0].body.includes('MOCK_DAILY_TOKEN_CAP=1000'));
+
+  // 同日第二次觸發：不重寄。
+  r = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, reqOpts(day1));
+  assert.equal(r.status, 429);
+  assert.equal(alertCalls.length, 1);
+
+  // 隔日再觸發：再寄一次。
+  r = await mockRequest(env, token, { action: 'start', schoolId: 'kyushu-qbs' }, reqOpts(day2));
+  assert.equal(r.status, 429);
+  assert.equal(alertCalls.length, 2);
+});
+
+test('parseCookies：畸形 cookie 值跳過該項、不拋錯（未登入回 401 而非 500）', async () => {
+  const db = makeFakeDb(makeRow());
+  const env = makeEnv(db);
+  const req = new Request(`${API_ORIGIN}/api/prep/interview/mock`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: 'mba_session=%ZZ; other=ok', Origin: SITE_ORIGIN },
+    body: JSON.stringify({ action: 'start', schoolId: 'kyushu-qbs' }),
+  });
+  const res = await handleMockInterview(env, req, { fetchImpl: makeMockFetch() });
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).error, 'unauthorized');
 });

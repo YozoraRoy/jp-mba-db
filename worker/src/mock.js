@@ -84,7 +84,11 @@ function parseCookies(request) {
   const header = request.headers.get('Cookie') || '';
   for (const part of header.split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0) {
+      try {
+        out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+      } catch { /* 畸形 cookie 值跳過該項，不拋錯 */ }
+    }
   }
   return out;
 }
@@ -383,12 +387,16 @@ async function getMonthlyUsage(db, googleSub, month) {
   return row ? Number(row.n) : 0;
 }
 
-async function incrementUsage(db, googleSub, today, month) {
-  await db.prepare(
+/**
+ * 用量＋1 的預備陳述（不執行，供 start 以 db.batch 與會話 INSERT 包成原子操作；
+ * D1 batch 全成功或全失敗，INSERT 失敗時額度不被誤扣）。
+ */
+function usageIncrementStatement(db, googleSub, today, month) {
+  return db.prepare(
     `INSERT INTO mock_interview_usage (google_sub, date_jst, month_jst, count)
      VALUES (?, ?, ?, 1)
      ON CONFLICT(google_sub, date_jst) DO UPDATE SET count = count + 1`,
-  ).bind(googleSub, today, month).run();
+  ).bind(googleSub, today, month);
 }
 
 async function getTodayTokens(db, today) {
@@ -410,6 +418,31 @@ async function addTodayTokens(db, today, tokens) {
 function dailyTokenCap(env) {
   const raw = Number(envOr(env, 'MOCK_DAILY_TOKEN_CAP', MOCK_DAILY_TOKEN_CAP_DEFAULT));
   return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : MOCK_DAILY_TOKEN_CAP_DEFAULT;
+}
+
+// 站內每日 token 上限告警去重：同一 JST 日期只寄一次（模組級記憶體快取，
+// 與既有 jwksCache／interviewMemoryCache 同一做法；Worker 實例重啟後
+// 最多重寄一次，換取不新增 D1 表）。
+let tokenCapAlertSentDates = new Set();
+
+/**
+ * 站內 token 上限觸發時寄告警：沿用 #19 機制（buildAlertEmail＋index.js sendAlert，
+ * 經 opts.sendAlert 注入，與 reportUsage 同一注入模式，避免 mock.js↔index.js
+ * 循環 import；寄到 ALERT_TO／預設 mba@vestential.com）。
+ * 同一日第二次觸發不重寄；未注入 sendAlert 時不做事（回 false）。
+ */
+export async function maybeSendTokenCapAlert(env, fetchImpl, today, opts = {}) {
+  if (tokenCapAlertSentDates.has(today)) return false;
+  const sendAlert = opts.sendAlert;
+  if (typeof sendAlert !== 'function') return false;
+  tokenCapAlertSentDates.add(today);
+  try {
+    await sendAlert(env, fetchImpl, '模擬口試站內每日 token 上限',
+      `模擬口試站內每日 token 用量已達上限（MOCK_DAILY_TOKEN_CAP=${dailyTokenCap(env)}），${today} 起的新開場與回答將回 429 site_daily_token_limit，直到明日 JST 0 時重置。`);
+  } catch (e) {
+    console.error(`[mock] token cap alert failed: ${e.message}`);
+  }
+  return true;
 }
 
 // 每月獎勵場次來自 3B 投稿審核（核准投稿每篇＋5 場，見 submissions.js）。
@@ -476,6 +509,8 @@ export async function handleMockInterview(env, request, opts = {}) {
     }
     const todayTokens = await getTodayTokens(env.DB, counts.today);
     if (todayTokens >= dailyTokenCap(env)) {
+      // 站內 token 上限告警（同一 JST 日期只寄一次，見 maybeSendTokenCapAlert）。
+      await maybeSendTokenCapAlert(env, fetchImpl, counts.today, { sendAlert: opts.sendAlert });
       return jsonResponse({
         error: 'site_daily_token_limit',
         remainingToday: counts.remainingToday,
@@ -495,11 +530,14 @@ export async function handleMockInterview(env, request, opts = {}) {
     const sessionId = newUuid();
     const history = [{ q: firstQuestion, a: null, f: null }];
     try {
-      await incrementUsage(env.DB, googleSub, counts.today, counts.month);
-      await env.DB.prepare(
-        `INSERT INTO mock_interview_sessions (id, google_sub, school_id, topic, rounds, status, history_json, created_at)
-         VALUES (?, ?, ?, ?, 1, 'active', ?, ?)`,
-      ).bind(sessionId, googleSub, schoolId, researchTopic, JSON.stringify(history), now.toISOString()).run();
+      // 計次＋建會話以 db.batch 包成原子操作：INSERT 失敗時額度不被誤扣。
+      await env.DB.batch([
+        usageIncrementStatement(env.DB, googleSub, counts.today, counts.month),
+        env.DB.prepare(
+          `INSERT INTO mock_interview_sessions (id, google_sub, school_id, topic, rounds, status, history_json, created_at)
+           VALUES (?, ?, ?, ?, 1, 'active', ?, ?)`,
+        ).bind(sessionId, googleSub, schoolId, researchTopic, JSON.stringify(history), now.toISOString()),
+      ]);
     } catch (e) {
       console.error(`[mock] start session insert failed: ${e.message}`);
       return jsonResponse({ error: 'internal_error' }, 500);
@@ -540,9 +578,20 @@ export async function handleMockInterview(env, request, opts = {}) {
   const currentRound = Number(row.rounds);
   const isFinal = currentRound >= MOCK_MAX_ROUNDS;
 
+  // 作用中會話的最後一筆歷程必為待回答的當輪題目；否則為 D1 狀態不一致。
+  // 先寫入當輪回答再組 prompt：prompt 須含當輪題目＋回答（舊程式先組 prompt、
+  // Gemini 回傳後才寫 pending.a，導致 prompt 只有舊輪次）。
+  // 此處只改記憶體內的 history；Gemini 失敗／token 上限時不寫 D1，故不誤計用量。
+  const pending = history[history.length - 1];
+  if (!pending || (pending.a !== null && pending.a !== undefined)) {
+    return jsonResponse({ error: 'internal_error' }, 500);
+  }
+  pending.a = answer;
+
   const counts = await getUsageCounts(env, googleSub, now);
   const todayTokens = await getTodayTokens(env.DB, counts.today);
   if (todayTokens >= dailyTokenCap(env)) {
+    await maybeSendTokenCapAlert(env, fetchImpl, counts.today, { sendAlert: opts.sendAlert });
     return jsonResponse({
       error: 'site_daily_token_limit',
       remainingToday: counts.remainingToday,
@@ -605,12 +654,6 @@ export async function handleMockInterview(env, request, opts = {}) {
     await addTodayTokens(env.DB, counts.today, capturedUsage.totalTokens);
   }
 
-  const pending = history[history.length - 1];
-  if (!pending || (pending.a !== null && pending.a !== undefined)) {
-    // 作用中會話的最後一筆歷程必為待回答的當輪題目；否則為 D1 狀態不一致。
-    return jsonResponse({ error: 'internal_error' }, 500);
-  }
-  pending.a = answer;
   pending.f = result.feedback;
   let nextQuestion = null;
   let nextRounds = currentRound;

@@ -106,10 +106,19 @@ async function fetchStub(url, opts = {}) {
       if (body.researchTopic === 'TRIGGER_429') {
         return { ok: false, status: 429, json: async () => ({ remainingToday: 0, remainingMonth: 0 }) };
       }
+      if (body.researchTopic === 'TRIGGER_401') {
+        return { ok: false, status: 401, json: async () => ({ error: 'unauthorized' }) };
+      }
       return ok({ sessionId: 'mock-1', question: '模擬提問：請自我介紹。', round: 1, maxRounds: 6, remainingToday: 0, remainingMonth: 2 });
     }
     if (body.action === 'answer') {
-      if (body.sessionId !== 'mock-1') return { ok: false, status: 400, json: async () => ({}) };
+      if (String(body.answer).includes('TRIGGER_TOOLONG')) {
+        return { ok: false, status: 400, json: async () => ({ error: 'answer_too_long' }) };
+      }
+      if (String(body.answer).includes('TRIGGER_401')) {
+        return { ok: false, status: 401, json: async () => ({ error: 'unauthorized' }) };
+      }
+      if (body.sessionId !== 'mock-1') return { ok: false, status: 404, json: async () => ({ error: 'session_not_found' }) };
       if (String(body.answer).includes('結束')) {
         return ok({ question: null, feedback: '回饋：結尾回答完整。', round: 6, maxRounds: 6, done: true, summary: '總結建議測試：多舉具體例子。' });
       }
@@ -118,7 +127,7 @@ async function fetchStub(url, opts = {}) {
     throw new Error(`unexpected mock action ${body.action}`);
   }
   if (String(url).includes('/api/prep/interview/submissions/mine')) {
-    return ok({ submissions: [{ id: 'm1', schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'research', question: '我的投稿題測試', questionEn: '', status: 'pending' }] });
+    return ok({ submissions: [{ id: 'm1', schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'general', question: '我的投稿題測試', questionEn: '', status: 'pending' }] });
   }
   if (String(url).includes('/api/prep/interview/submissions?schoolId=kyushu-qbs')) {
     return ok({ submissions: [{ id: 's1', schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'school', question: '社群投稿題測試', questionEn: 'Community question test' }] });
@@ -127,6 +136,13 @@ async function fetchStub(url, opts = {}) {
     return ok({ submissions: [] });
   }
   if (String(url).includes('/api/prep/interview/submissions') && opts.method === 'POST') {
+    const body = JSON.parse(opts.body);
+    if (body.question === 'TRIGGER_401') {
+      return { ok: false, status: 401, json: async () => ({ error: 'unauthorized' }) };
+    }
+    if (String(body.question).length > 500 || String(body.questionEn || '').length > 500) {
+      return { ok: false, status: 400, json: async () => ({ error: 'question_too_long' }) };
+    }
     return ok({ id: 's-new', status: 'pending' });
   }
   if (String(url).includes('/api/prep/professors/match')) {
@@ -293,6 +309,23 @@ for (const id of ['sub-year', 'sub-round', 'sub-category', 'sub-question', 'sub-
   assert.ok(detailHtml().includes(`id="${id}"`), `submission field present: ${id}`);
 }
 assert.ok(!detailHtml().includes('姓名'), 'no personal-info field: name');
+// Issue #42 (c)2：投稿分類以後端三值為準（general／school／followup），舊值不得出現；
+// 字數上限對齊後端（題目 500 字）；後端回來的分類須正確顯示（非「其他」）。
+const subCatSelect = detailHtml().match(/<select id="sub-category"[^>]*>([\s\S]*?)<\/select>/);
+assert.ok(subCatSelect, 'sub-category select present');
+for (const v of ['general', 'school', 'followup']) {
+  assert.ok(subCatSelect[1].includes(`value="${v}"`), `category option present: ${v}`);
+}
+for (const v of ['motivation', 'research', 'career', 'other']) {
+  assert.ok(!subCatSelect[1].includes(`value="${v}"`), `stale category option absent: ${v}`);
+}
+assert.ok(subCatSelect[1].includes('一般'), 'general label shown');
+assert.ok(subCatSelect[1].includes('學校相關'), 'school label shown');
+assert.ok(subCatSelect[1].includes('追問'), 'followup label shown');
+assert.ok(/id="sub-question"[^>]*maxlength="500"/.test(detailHtml()), 'sub-question 500 char limit');
+assert.ok(/id="sub-question-en"[^>]*maxlength="500"/.test(detailHtml()), 'sub-question-en 500 char limit');
+assert.ok(detailHtml().includes('2025 · 第1回 · 學校相關'), 'community submission category school shown');
+assert.ok(detailHtml().includes('2025 · 第1回 · 一般 · 待審核'), 'my submission category general shown (not 其他)');
 const subPosts = () => postCalls.filter((c) => c.url.includes('/api/prep/interview/submissions'));
 documentStub.getElementById('sub-year').value = '2025';
 documentStub.getElementById('sub-round').value = '第1回';
@@ -309,6 +342,42 @@ assert.equal(subPosts().length, 1, 'one submission POST issued');
 assert.deepEqual(subPosts()[0].body, { schoolId: 'kyushu-qbs', year: 2025, round: '第1回', category: 'school', question: '投稿題目測試', questionEn: 'Submission question test', consent: true }, 'submission POST body');
 assert.ok(detailHtml().includes('投稿待審核中'), 'submission pending message shown');
 assert.ok(detailHtml().includes('投稿題目測試'), 'new submission appears in my submissions');
+// Issue #42 (c)2：followup 是後端合法值（舊前端無此選項、一送必 400），須正常送出。
+documentStub.getElementById('sub-year').value = '2025';
+documentStub.getElementById('sub-round').value = '第1回';
+documentStub.getElementById('sub-category').value = 'followup';
+documentStub.getElementById('sub-question').value = '追問投稿題測試';
+documentStub.getElementById('sub-question-en').value = '';
+documentStub.getElementById('sub-consent').checked = true;
+clickOn('prep-detail', { '[data-sub-action]': fakeEl({ 'data-sub-action': 'submit' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(subPosts().length, 2, 'second submission POST issued');
+assert.equal(subPosts()[1].body.category, 'followup', 'followup category posts without 400');
+assert.ok(detailHtml().includes('追問投稿題測試'), 'followup submission appears in my submissions');
+// Issue #42 (c)3：投稿超字 400——顯示提示、保留已填表單、按鈕恢復可用（不重繪清空）。
+const subBtn = { disabled: false, textContent: '送出審核', getAttribute: (n) => (n === 'data-sub-action' ? 'submit' : null) };
+documentStub.getElementById('sub-year').value = '2025';
+documentStub.getElementById('sub-round').value = '第1回';
+documentStub.getElementById('sub-category').value = 'general';
+documentStub.getElementById('sub-question').value = '超'.repeat(501);
+documentStub.getElementById('sub-question-en').value = '';
+documentStub.getElementById('sub-consent').checked = true;
+clickOn('prep-detail', { '[data-sub-action]': subBtn });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(subPosts().length, 3, 'overlong submission POST issued');
+assert.ok(els['sub-msg'].textContent.includes('超過 500 字'), 'question-too-long message shown');
+assert.equal(documentStub.getElementById('sub-question').value.length, 501, 'overlong question text kept after 400');
+assert.equal(subBtn.disabled, false, 'submit button re-enabled after 400');
+assert.equal(subBtn.textContent, '送出審核', 'submit button label restored after 400');
+// Issue #42 (c)6：投稿 401——按鈕恢復可用。
+const subBtn401 = { disabled: false, textContent: '送出審核', getAttribute: (n) => (n === 'data-sub-action' ? 'submit' : null) };
+documentStub.getElementById('sub-question').value = 'TRIGGER_401';
+clickOn('prep-detail', { '[data-sub-action]': subBtn401 });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(subPosts().length, 4, '401 submission POST issued');
+assert.ok(els['sub-msg'].textContent.includes('登入後即可分享'), 'submission 401 login message shown');
+assert.equal(subBtn401.disabled, false, 'submit button re-enabled after 401');
+assert.equal(subBtn401.textContent, '送出審核', 'submit button label restored after 401');
 // 模擬口試：開始 → 回答 → 回饋 → 第 2 輪
 documentStub.getElementById('mock-topic').value = '供應鏈風險管理';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'start' }) });
@@ -316,6 +385,8 @@ await new Promise((r) => setTimeout(r, 50));
 assert.ok(detailHtml().includes('模擬提問：請自我介紹。'), 'mock first question shown');
 assert.ok(detailHtml().includes('第 1／6 輪'), 'round indicator 1/6 shown');
 assert.ok(detailHtml().includes('id="mock-answer"'), 'mock answer box present');
+// Issue #42 (c)3：回答字數上限對齊後端（1000 字）。
+assert.ok(/id="mock-answer"[^>]*maxlength="1000"/.test(detailHtml()), 'mock answer 1000 char limit');
 // 語音按鈕：無瀏覽器環境不支援 Web Speech API，應隱藏而不報錯。
 assert.ok(detailHtml().includes('data-mock-action="voice"'), 'voice button rendered');
 assert.ok(/data-mock-action="voice"[^>]*hidden/.test(detailHtml()), 'voice button hidden when SpeechRecognition unsupported');
@@ -337,6 +408,27 @@ assert.deepEqual(mockPosts()[1].body, { action: 'answer', sessionId: 'mock-1', a
 assert.ok(detailHtml().includes('回饋：回答具體。'), 'round feedback shown');
 assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'round 2 question shown');
 assert.ok(detailHtml().includes('第 2／6 輪'), 'round indicator 2/6 shown');
+// Issue #42 (c)3：回答超字 400——顯示提示、會話與已輸入文字保留、按鈕恢復可用。
+const sendBtn = { disabled: false, textContent: '送出回答', getAttribute: (n) => (n === 'data-mock-action' ? 'send' : null) };
+documentStub.getElementById('mock-answer').value = `TRIGGER_TOOLONG${'超'.repeat(1000)}`;
+clickOn('prep-detail', { '[data-mock-action]': sendBtn });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(mockPosts().length, 3, 'overlong mock answer POST issued');
+assert.ok(els['mock-msg'].textContent.includes('超過 1000 字'), 'answer-too-long message shown');
+assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'session kept after answer_too_long');
+assert.ok(documentStub.getElementById('mock-answer').value.includes('TRIGGER_TOOLONG'), 'typed answer kept after answer_too_long');
+assert.equal(sendBtn.disabled, false, 'send button re-enabled after answer_too_long');
+assert.equal(sendBtn.textContent, '送出回答', 'send button label restored after answer_too_long');
+// Issue #42 (c)6：回答 401——按鈕恢復可用、會話保留。
+const sendBtn401 = { disabled: false, textContent: '送出回答', getAttribute: (n) => (n === 'data-mock-action' ? 'send' : null) };
+documentStub.getElementById('mock-answer').value = 'TRIGGER_401';
+clickOn('prep-detail', { '[data-mock-action]': sendBtn401 });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(mockPosts().length, 4, '401 mock answer POST issued');
+assert.ok(els['mock-msg'].textContent.includes('登入已過期'), 'mock answer 401 session-expired message shown');
+assert.equal(sendBtn401.disabled, false, 'send button re-enabled after 401');
+assert.equal(sendBtn401.textContent, '送出回答', 'send button label restored after 401');
+assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'session kept after mock 401');
 // 第 6 輪結束顯示總結建議
 documentStub.getElementById('mock-answer').value = '結束回答';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
@@ -351,6 +443,14 @@ clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'sta
 await new Promise((r) => setTimeout(r, 50));
 assert.ok(detailHtml().includes('模擬口試額度已用完'), 'mock 429 limit message shown');
 assert.ok(detailHtml().includes('今日剩餘 0 場'), 'quota zero after 429');
+// Issue #42 (c)6：開始 401——按鈕恢復可用。
+const startBtn401 = { disabled: false, textContent: '開始模擬口試', getAttribute: (n) => (n === 'data-mock-action' ? 'start' : null) };
+documentStub.getElementById('mock-topic').value = 'TRIGGER_401';
+clickOn('prep-detail', { '[data-mock-action]': startBtn401 });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['mock-msg'].textContent.includes('登入已過期'), 'mock start 401 session-expired message shown');
+assert.equal(startBtn401.disabled, false, 'start button re-enabled after 401');
+assert.equal(startBtn401.textContent, '開始模擬口試', 'start button label restored after 401');
 
 // ---- Issue #40：待辦清單三態切換＋PUT 持久化 ----
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'materials' }) });

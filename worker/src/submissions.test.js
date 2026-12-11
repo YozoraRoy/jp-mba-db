@@ -19,6 +19,7 @@ import {
   isAdmin,
   SUBMISSION_BONUS_SESSIONS,
   validateInterviewSubmission,
+  validateReviewBody,
 } from './submissions.js';
 import { signSessionJwt, todayJst } from './core.js';
 
@@ -67,7 +68,12 @@ function makeFakeDb(subRows) {
             return state.subs.get(stmt._args[0]) || null;
           }
           if (sql.includes('FROM interview_submissions WHERE id')) {
-            return state.submissions.find((r) => r.id === stmt._args[0]) || null;
+            // 讓出一個 macrotask 再讀：兩個併發審核的 SELECT 都必須在任一 UPDATE
+            // 之前完成（否則單執行緒 fake 會把兩請求序列化，競態測不到）。
+            // 回傳快照（淺拷貝），與真實 D1 語義一致。
+            await new Promise((r) => setTimeout(r, 0));
+            const found = state.submissions.find((r) => r.id === stmt._args[0]);
+            return found ? { ...found } : null;
           }
           if (sql.includes('FROM mock_interview_grants')) {
             const [sub, month] = stmt._args;
@@ -104,10 +110,24 @@ function makeFakeDb(subRows) {
             return {};
           }
           if (sql.includes('UPDATE interview_submissions SET status')) {
-            const [status, reviewed_at, id] = stmt._args;
+            // WHERE status='pending' 語義：已審核者命中 0 列，回 meta.changes 供
+            // handler 判斷競態；核准＋帶 question 欄位時為 5 個 bind 參數。
+            // 寫入前同樣讓出一個 macrotask，與 SELECT 的讓出配合，併發雙核准的
+            // UPDATE 才會交錯（否則第二個 UPDATE 排在第一個完成之後，測不到競態）。
+            await new Promise((r) => setTimeout(r, 0));
+            const hasQuestion = stmt._args.length === 5;
+            const [status, reviewed_at, ...rest] = stmt._args;
+            const id = rest[rest.length - 1];
             const row = state.submissions.find((r) => r.id === id);
-            if (row) { row.status = status; row.reviewed_at = reviewed_at; }
-            return {};
+            if (!row || row.status !== 'pending') return { meta: { changes: 0 } };
+            row.status = status;
+            row.reviewed_at = reviewed_at;
+            if (hasQuestion) {
+              const [question, question_en] = rest;
+              row.question = question;
+              row.question_en = question_en;
+            }
+            return { meta: { changes: 1 } };
           }
           if (sql.includes('INSERT INTO mock_interview_grants')) {
             const [google_sub, month_jst, bonus_sessions, submission_id, granted_at] = stmt._args;
@@ -515,4 +535,74 @@ test('getMonthlyBonus：參數非法時拋 TypeError', async () => {
   await assert.rejects(() => getMonthlyBonus(env, '', '2026-12'), TypeError);
   await assert.rejects(() => getMonthlyBonus(env, USER_SUB, null), TypeError);
   assert.equal(SUBMISSION_BONUS_SESSIONS, 5);
+});
+
+test('validateReviewBody：status 必填；question／questionEn 選填且共用 500 字上限', () => {
+  assert.deepEqual(validateReviewBody({ status: 'approved' }).value, { status: 'approved', question: null, questionEn: null });
+  assert.equal(validateReviewBody({ status: 'approved', question: '  新題目  ' }).value.question, '新題目');
+  assert.equal(validateReviewBody({ status: 'approved', questionEn: 'Why?' }).value.questionEn, 'Why?');
+  assert.equal(validateReviewBody({ status: 'approved', question: '' }).value.question, null);
+  assert.equal(validateReviewBody({ status: 'approved', question: 'a'.repeat(501) }).error, 'question_too_long');
+  assert.equal(validateReviewBody({ status: 'approved', questionEn: 'b'.repeat(501) }).error, 'question_en_too_long');
+  assert.equal(validateReviewBody({ status: 'approved', question: 123 }).error, 'invalid_question');
+  assert.equal(validateReviewBody({ status: 'approved', questionEn: 123 }).error, 'invalid_question_en');
+  assert.equal(validateReviewBody({ status: 'maybe' }).error, 'invalid_status');
+  assert.equal(validateReviewBody({}).error, 'invalid_status');
+  assert.equal(validateReviewBody(null).error, 'invalid_status');
+});
+
+test('POST review (a)1：核准時寫入選填 question／questionEn；超 500 字拒絕；拒絕時不寫入', async () => {
+  const db = makeFakeDb([makeRow({ id: 'sub-2', google_sub: ADMIN_SUB, email: 'admin@example.com' })]);
+  const env = makeEnv(db);
+  const adminToken = await sessionToken(ADMIN_SUB);
+  const s1 = seedSubmission(db, { id: 's-1' });
+  const r = await reviewReq(env, adminToken, s1.id, { status: 'approved', question: '修正後的題目？', questionEn: 'Revised question?' });
+  assert.equal(r.status, 200);
+  assert.equal(db.state.submissions[0].question, '修正後的題目？');
+  assert.equal(db.state.submissions[0].question_en, 'Revised question?');
+
+  // 超 500 字拒絕，且不寫入。
+  const s2 = seedSubmission(db, { id: 's-2' });
+  const r2 = await reviewReq(env, adminToken, s2.id, { status: 'approved', question: 'a'.repeat(501) });
+  assert.equal(r2.status, 400);
+  assert.equal(r2.json.error, 'question_too_long');
+  assert.equal(db.state.submissions.find((s) => s.id === 's-2').question, '為什麼想讀 MBA？');
+  const r3 = await reviewReq(env, adminToken, s2.id, { status: 'approved', questionEn: 'b'.repeat(501) });
+  assert.equal(r3.status, 400);
+  assert.equal(r3.json.error, 'question_en_too_long');
+  assert.equal(db.state.submissions.find((s) => s.id === 's-2').question_en, null);
+
+  // 拒絕時不寫入 question 欄位。
+  const r4 = await reviewReq(env, adminToken, s2.id, { status: 'rejected', question: '不應寫入的題目' });
+  assert.equal(r4.status, 200);
+  assert.equal(db.state.submissions.find((s) => s.id === 's-2').question, '為什麼想讀 MBA？');
+  assert.equal(db.state.submissions.find((s) => s.id === 's-2').status, 'rejected');
+});
+
+test('POST review (c)5：併發雙核准只有一個成功，另一個回 409 不報 500、只發一次獎', async () => {
+  const db = makeFakeDb([makeRow({ id: 'sub-2', google_sub: ADMIN_SUB, email: 'admin@example.com' })]);
+  const env = makeEnv(db);
+  const adminToken = await sessionToken(ADMIN_SUB);
+  const seed = seedSubmission(db, { id: 's-1' });
+  const settled = await Promise.allSettled([
+    reviewReq(env, adminToken, seed.id, { status: 'approved' }),
+    reviewReq(env, adminToken, seed.id, { status: 'approved' }),
+  ]);
+  const results = settled.map((s) => (s.status === 'fulfilled'
+    ? s.value
+    : { status: 500, json: { error: String(s.reason?.message || s.reason) } }));
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 409]);
+  assert.equal(db.state.grants.length, 1, 'only one grant despite concurrent approvals');
+  assert.equal(db.state.submissions[0].status, 'approved');
+});
+
+test('parseCookies：畸形 cookie 值跳過該項、不拋錯（未登入回 401 而非 500）', async () => {
+  const db = makeFakeDb([makeRow()]);
+  const env = makeEnv(db);
+  const res = await handleListMySubmissions(env, new Request(`${API_ORIGIN}/api/prep/interview/submissions/mine`, {
+    method: 'GET',
+    headers: { Cookie: 'mba_session=%ZZ' },
+  }));
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).error, 'unauthorized');
 });

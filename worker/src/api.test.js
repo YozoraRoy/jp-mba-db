@@ -39,7 +39,7 @@ function makeRow(overrides = {}) {
 }
 
 function makeFakeDb(row) {
-  const state = { row };
+  const state = { row, submissions: [], grants: [] };
   const db = {
     state,
     prepare(sql) {
@@ -51,6 +51,10 @@ function makeFakeDb(row) {
             const [sub] = stmt._args;
             return state.row && state.row.google_sub === sub ? state.row : null;
           }
+          if (sql.includes('FROM interview_submissions WHERE id')) {
+            const found = state.submissions.find((r) => r.id === stmt._args[0]);
+            return found ? { ...found } : null;
+          }
           throw new Error(`fakeDb.first: unsupported SQL: ${sql}`);
         },
         async run() {
@@ -59,6 +63,22 @@ function makeFakeDb(row) {
             if (state.row && state.row.google_sub === google_sub) {
               Object.assign(state.row, { locale, status, filters_json, unsubscribed_at, updated_at });
             }
+            return {};
+          }
+          if (sql.includes('UPDATE interview_submissions SET status')) {
+            const [status, reviewed_at, id] = stmt._args;
+            const row = state.submissions.find((r) => r.id === id);
+            if (!row || row.status !== 'pending') return { meta: { changes: 0 } };
+            row.status = status;
+            row.reviewed_at = reviewed_at;
+            return { meta: { changes: 1 } };
+          }
+          if (sql.includes('INSERT INTO mock_interview_grants')) {
+            const [google_sub, month_jst, bonus_sessions, submission_id, granted_at] = stmt._args;
+            if (state.grants.some((g) => g.submission_id === submission_id)) {
+              throw new Error('UNIQUE constraint failed: mock_interview_grants.submission_id');
+            }
+            state.grants.push({ google_sub, month_jst, bonus_sessions, submission_id, granted_at });
             return {};
           }
           throw new Error(`fakeDb.run: unsupported SQL: ${sql}`);
@@ -96,11 +116,36 @@ async function putMe(env, token, body) {
   return { status: res.status, json: await res.json() };
 }
 
-async function sessionToken(sv = 1) {
+async function sessionToken(sv = 1, sub = 'google-1') {
   return signSessionJwt({
-    googleSub: 'google-1', sessionVersion: sv,
+    googleSub: sub, sessionVersion: sv,
     email: 'a@example.com', displayName: 'A', secret: SECRET, nowMs: NOW_MS,
   });
+}
+
+async function reviewPost(env, token, path, body) {
+  const res = await worker.fetch(new Request(`https://mba-api.vestential.com${path}`, {
+    method: 'POST',
+    headers: {
+      Origin: 'https://mba.vestential.com',
+      Cookie: `mba_session=${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  }), env);
+  return { status: res.status, json: await res.json() };
+}
+
+function makeReviewEnv() {
+  const db = makeFakeDb(makeRow({ google_sub: 'google-admin', email: 'admin@example.com' }));
+  db.state.submissions.push({
+    id: 's-1', google_sub: 'google-1', school_id: 'kyushu-qbs', year: 2026, round: '前期',
+    category: 'general', question: '為什麼想讀 MBA？', question_en: null,
+    status: 'pending', created_at: '2026-12-11T10:00:00Z', reviewed_at: null,
+  });
+  const env = makeEnv(db);
+  env.ADMIN_GOOGLE_SUBS = 'google-admin';
+  return { db, env };
 }
 
 test('Blocking 1：首次儲存（未傳 status）轉為 active 並寄 1 封歡迎信', async () => {
@@ -167,4 +212,41 @@ test('Blocking 1：未傳 status 且已是 active 時不重寄歡迎信', async 
   assert.equal(r.status, 200);
   assert.equal(r.json.subscription.status, 'active');
   assert.equal(resendCalls.length, 0);
+});
+
+test('POST /:id/review (c)4：嚴格路由比對——畸形編碼回 400；雙斜線／多段路徑不進 review handler', async () => {
+  const { db, env } = makeReviewEnv();
+  const token = await sessionToken(1, 'google-admin');
+  // 正常路徑進 handler：核准成功。
+  let r = await reviewPost(env, token, '/api/prep/interview/submissions/s-1/review', { status: 'approved' });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.status, 'approved');
+  assert.equal(db.state.submissions[0].status, 'approved');
+  assert.equal(db.state.grants.length, 1);
+
+  // 畸形編碼 %ZZ：decodeURIComponent 拋錯 → 400 而非 500。
+  r = await reviewPost(env, token, '/api/prep/interview/submissions/%ZZ/review', { status: 'approved' });
+  assert.equal(r.status, 400);
+  assert.equal(r.json.error, 'invalid_submission_id');
+
+  // /submissions//review：空 :id，不進 review handler → 404 not_found。
+  r = await reviewPost(env, token, '/api/prep/interview/submissions//review', { status: 'approved' });
+  assert.equal(r.status, 404);
+  assert.equal(r.json.error, 'not_found');
+
+  // /submissions/a/b/review：多一段，不進 review handler → 404 not_found。
+  r = await reviewPost(env, token, '/api/prep/interview/submissions/a/b/review', { status: 'approved' });
+  assert.equal(r.status, 404);
+  assert.equal(r.json.error, 'not_found');
+});
+
+test('parseCookies：畸形 cookie 值跳過該項、不拋錯（回 401 而非 500）', async () => {
+  const db = makeFakeDb(makeRow({ status: 'active' }));
+  const env = makeEnv(db);
+  const res = await worker.fetch(new Request('https://mba-api.vestential.com/api/subscriptions/me', {
+    method: 'GET',
+    headers: { Cookie: 'mba_session=%ZZ; other=ok' },
+  }), env);
+  assert.equal(res.status, 401);
+  assert.equal((await res.json()).error, 'unauthorized');
 });
