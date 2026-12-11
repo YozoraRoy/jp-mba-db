@@ -726,10 +726,13 @@ PREP_JS = r"""
   function renderCards() {
     var host = $("prep-cards");
     if (!host) return;
+    // 單次遍歷同時彙總總覽所需數字，傳給 renderOverview()，避免重算。
+    var summary = { total: 0, done: 0, nearest: null };
     host.innerHTML = targetSchools.map(function (school) {
       var entry = prepBySchool[school.id];
       var mats = entry ? (entry.materials || []) : null;
       var nd = nextDeadline(school);
+      if (nd && (!summary.nearest || nd.days < summary.nearest.days)) summary.nearest = nd;
       var deadlineHtml = nd
         ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
         : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
@@ -743,6 +746,8 @@ PREP_JS = r"""
         body = '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
       } else {
         var done = mats.filter(function (m) { return statusOf(school.id, m.itemId) === "done"; }).length;
+        summary.total += mats.length;
+        summary.done += done;
         var pct = Math.round((done / mats.length) * 100);
         var next = mats.filter(function (m) { return statusOf(school.id, m.itemId) !== "done"; })[0];
         var items = mats.map(function (m) {
@@ -769,34 +774,27 @@ PREP_JS = r"""
         + "<p>" + deadlineHtml + "</p>"
         + body + topicsLink + "</section>";
     }).join("");
-    renderOverview();
+    renderOverview(summary);
   }
 
   // Dashboard 總覽：整體完成率、下一截止日、已完成材料、目標學校數。
   // prep.json 為空（total === 0）時不報錯：完成率與材料數顯示「—」，並附資料整理中提示。
-  function renderOverview() {
+  // 匯總由 renderCards() 在同一遍遍歷中算出並傳入，避免重算 nextDeadline 與材料進度。
+  function renderOverview(summary) {
     var host = $("prep-overview");
     if (!host) return;
-    var total = 0, done = 0;
-    targetSchools.forEach(function (school) {
-      var entry = prepBySchool[school.id];
-      (entry ? (entry.materials || []) : []).forEach(function (m) {
-        total += 1;
-        if (statusOf(school.id, m.itemId) === "done") done += 1;
-      });
-    });
+    var total = summary.total, done = summary.done, nearest = summary.nearest;
     var pct = total > 0 ? Math.round((done / total) * 100) : null;
-    var nearest = null;
-    targetSchools.forEach(function (school) {
-      var nd = nextDeadline(school);
-      if (nd && (!nearest || nd.days < nearest.days)) nearest = nd;
-    });
-    function stat(label, value) {
-      return '<div class="prep-stat"><div class="prep-stat-value">' + value + '</div><div class="prep-stat-label">' + esc(label) + "</div></div>";
+    function stat(label, value, sub) {
+      return '<div class="prep-stat"><div class="prep-stat-value">' + value + "</div>"
+        + (sub ? '<div class="prep-stat-sub">' + esc(sub) + "</div>" : "")
+        + '<div class="prep-stat-label">' + esc(label) + "</div></div>";
     }
     host.innerHTML = stat(STR.overallLabel, pct === null ? "—" : pct + "%")
-      + stat(STR.nextDeadlineLabel, nearest ? esc(nearest.date) + " · " + esc(daysLabel(nearest.days)) : esc(STR.noDeadlines))
-      + stat(STR.materialsLabel, total > 0 ? esc(fmt(STR.progressTemplate, { d: done, t: total })) : "—")
+      + stat(STR.nextDeadlineLabel,
+          nearest ? esc(nearest.date) + " · " + esc(daysLabel(nearest.days)) : "—",
+          nearest ? "" : STR.noDeadlines)
+      + stat(STR.materialsLabel, total > 0 ? done + "/" + total : "—")
       + stat(STR.targetSchoolsLabel, String(targetSchools.length));
     var note = $("prep-overview-note");
     if (note) {
@@ -885,9 +883,15 @@ PREP_JS = r"""
     var topicLink = e.target && e.target.closest ? e.target.closest("[data-topic-school]") : null;
     if (topicLink) {
       // 學校卡片的題目庫入口：將題目庫篩選切到該校並捲動過去。
+      // 年度／梯次一併重設為全部，否則先前篩過特定年度／梯次時，
+      // 點他校入口可能誤顯「此篩選條件下尚無題目」。
       e.preventDefault();
       var sid = topicLink.getAttribute("data-topic-school");
       var sel = $("prep-filter-school");
+      var yearSel = $("prep-filter-year");
+      var roundSel = $("prep-filter-round");
+      if (yearSel) yearSel.value = "all";
+      if (roundSel) roundSel.value = "all";
       if (sel) { sel.value = sid; renderTopics(); }
       var sec = $("prep-topics-section");
       if (sec && sec.scrollIntoView) sec.scrollIntoView();
@@ -1053,12 +1057,12 @@ PREP_PAGE_CSS = """
 .prep-box { max-width: 860px; }
 .prep-guide { border: 1px solid #dbeafe; background: #eff6ff; border-radius: 10px; padding: 16px; }
 .prep-guide .prep-guide-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.prep-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
+.prep-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
 .prep-card-title { margin: 0 0 4px; font-size: 1.15rem; }
-.prep-card-meta { color: #64748b; font-size: 0.9rem; margin: 0 0 8px; }
+.prep-card-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
-.prep-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
-.prep-bar-fill { height: 100%; background: #1a56db; }
+.prep-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.prep-bar-fill { height: 100%; background: var(--primary); }
 .prep-progress-text { font-size: 0.9rem; color: #334155; white-space: nowrap; }
 .prep-next { font-size: 0.95rem; margin: 8px 0; }
 .prep-materials { list-style: none; padding: 0; margin: 8px 0 0; }
@@ -1068,7 +1072,7 @@ PREP_PAGE_CSS = """
 .prep-st-doing { color: #92400e; border-color: #f59e0b; background: #fffbeb; }
 .prep-st-done { color: #166534; border-color: #22c55e; background: #f0fdf4; }
 .prep-item-name { font-weight: 600; }
-.prep-item-meta { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+.prep-item-meta { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 .prep-item-notes { font-size: 0.85rem; color: #475569; margin-top: 2px; }
 .prep-timeline { list-style: none; padding: 0; }
 .prep-timeline li { padding: 6px 0; border-top: 1px solid #f1f5f9; }
@@ -1077,15 +1081,16 @@ PREP_PAGE_CSS = """
 .prep-topics { list-style: none; padding: 0; }
 .prep-topic { padding: 10px 0; border-top: 1px solid #f1f5f9; }
 .prep-topic-prompt { margin-top: 4px; }
-.prep-topic-word { font-weight: 400; color: #64748b; font-size: 0.85rem; }
+.prep-topic-word { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 .prep-section-title { margin-top: 28px; }
 .prep-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0; }
-.prep-stat { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; background: #fff; }
+.prep-stat { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
 .prep-stat-value { font-size: 1.35rem; font-weight: 700; color: #0f172a; }
-.prep-stat-label { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+.prep-stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+.prep-stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 .prep-overview-note { margin: 8px 0 0; }
 .prep-topics-link { margin-top: 10px; font-size: 0.9rem; }
-.prep-topics-link a { color: #1a56db; font-weight: 600; text-decoration: none; }
+.prep-topics-link a { color: var(--primary); font-weight: 600; text-decoration: none; }
 .prep-topics-link a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .prep-overview { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -1099,13 +1104,15 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     ui = I18N_UI[lang]
     en_active = " active" if lang == "en" else ""
     zh_active = " active" if lang == "zh-Hant" else ""
-    home_href = "/" if lang == "en" else "/zh-tw/"
-    manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
-    coe_href = "/guides/japan-mba-student-visa-coe/" if lang == "en" else "/zh-tw/guides/japan-mba-student-visa-coe/"
-    exam_href = "/guides/japan-mba-no-written-exam/" if lang == "en" else "/zh-tw/guides/japan-mba-no-written-exam/"
-    hsp_href = "/tools/hsp-calculator/" if lang == "en" else "/zh-tw/tools/hsp-calculator/"
-    about_href = "/about/" if lang == "en" else "/zh-tw/about/"
-    prep_href = "/prep/" if lang == "en" else "/zh-tw/prep/"
+    # 雙語路徑規律：中文版一律為 "/zh-tw" + 英文路徑，共用 prefix 即可。
+    prefix = "" if lang == "en" else "/zh-tw"
+    home_href = prefix + "/"
+    manage_href = prefix + "/manage/"
+    coe_href = prefix + "/guides/japan-mba-student-visa-coe/"
+    exam_href = prefix + "/guides/japan-mba-no-written-exam/"
+    hsp_href = prefix + "/tools/hsp-calculator/"
+    about_href = prefix + "/about/"
+    prep_href = prefix + "/prep/"
     if lang == "en":
         links = [
             ("home", home_href, "Compare schools"),
@@ -1190,12 +1197,10 @@ def render_prep_page(
 {render_topbar(lang, "prep", en_path, zh_path)}
 <div class="container">
   <header>
-    <div class="page-header">
-      <h1>{html.escape(ui['prepTitle'])}</h1>
-      <p>{html.escape(ui['prepDesc'])}</p>
-      <div class="header-meta">
-        <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
-      </div>
+    <h1>{html.escape(ui['prepTitle'])}</h1>
+    <p>{html.escape(ui['prepDesc'])}</p>
+    <div class="header-meta">
+      <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
     </div>
   </header>
 
@@ -1416,12 +1421,10 @@ def render_manage_page(
 {render_topbar(lang, "manage", en_path, zh_path)}
 <div class="container">
   <header>
-    <div class="page-header">
-      <h1>{html.escape(ui['subManageTitle'])}</h1>
-      <p>{html.escape(ui['subManageDesc'])}</p>
-      <div class="header-meta">
-        <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
-      </div>
+    <h1>{html.escape(ui['subManageTitle'])}</h1>
+    <p>{html.escape(ui['subManageDesc'])}</p>
+    <div class="header-meta">
+      <span>{html.escape(ui['lastUpdatedPrefix'] + updated)}</span>
     </div>
   </header>
 

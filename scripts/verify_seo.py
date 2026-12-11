@@ -8,6 +8,8 @@
 4. JSON 唯一性、中英文欄位對應、Unknown ≠ No 規則
 5. Sitemap XML 格式、無重複 URL、結尾斜線一致、與 Canonical 吻合
 6. Issue #19 Phase 4：/manage/ 訂閱管理頁為 noindex、不在 sitemap、不含 localStorage / Date.now()
+7. Issue #31 後續：靜態 JS（assets/js）亦不得含 localStorage / Date.now()
+   （外抽的 subscription.js 不在 HTML 內，需另外掃描）
 """
 
 from __future__ import annotations
@@ -125,6 +127,17 @@ def main() -> int:
     # 6. noindex 訂閱管理頁與準備工作台檢查（Issue #19 Phase 4、Issue #23 Phase 1）
     for noindex_rel in NOINDEX_PAGES:
         check_noindex_page(noindex_rel, locs)
+
+    # 7. 靜態 JS 檢查（Issue #31 後續）：#31 將訂閱腳本外抽為 assets/js/subscription.js，
+    #    其內容不在 HTML 內，HTML 全文檢查覆蓋不到，需另外掃描 assets/js 下所有 .js。
+    js_dir = ROOT / "assets" / "js"
+    assert js_dir.is_dir(), "缺少 assets/js 目錄"
+    js_files = sorted(js_dir.glob("*.js"))
+    assert js_files, "assets/js 下無 JS 檔案"
+    for js_file in js_files:
+        js_text = js_file.read_text(encoding="utf-8")
+        assert "localStorage" not in js_text, f"{js_file.name} 不應依賴 localStorage"
+        assert "Date.now()" not in js_text, f"{js_file.name} 不應使用 Date.now()"
 
     print(f"ALL_SEO_CHECKS_PASSED: pages={len(locs)}, schools={len(schools)}, noindex_pages={len(NOINDEX_PAGES)}, cname=mba.vestential.com")
     return 0

@@ -65,13 +65,11 @@ def render_article_shell(
 {topbar_html}
 <div class="container">
   <header>
-    <div class="page-header">
-      <h1>{html.escape(h1)}</h1>
-      <p>{html.escape(subtitle)}</p>
-      <div class="header-meta">
-        <span>{html.escape(updated_label)}</span>
-        <span>{"2027 Academic Year Reference" if lang == "en" else "適用年度：2027 年度入學參考"}</span>
-      </div>
+    <h1>{html.escape(h1)}</h1>
+    <p>{html.escape(subtitle)}</p>
+    <div class="header-meta">
+      <span>{html.escape(updated_label)}</span>
+      <span>{"2027 Academic Year Reference" if lang == "en" else "適用年度：2027 年度入學參考"}</span>
     </div>
   </header>
 
