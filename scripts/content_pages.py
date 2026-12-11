@@ -690,7 +690,8 @@ def build_program_page(
     assets_hash: str,
     disclaimer_html: str,
     topbar_html: str = "",
-    auth_script: str = ""
+    auth_script: str = "",
+    ui: dict[str, Any] | None = None,
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -706,6 +707,22 @@ def build_program_page(
     src = school.get("sourceUrl") or ""
     last_verified = school.get("lastVerified") or "2026-11-29"
     teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
+
+    # Issue #15：專頁 §7 補 COE 徽章，與首頁表格同一套文案與 class。
+    # ui 由 build_site.py 傳入 I18N_UI[lang]；直接呼叫時退回同文案的內建值。
+    if ui is None:
+        ui = {
+            "badgeCoeOk": "Official COE Confirmed" if lang == "en" else "官方確認可辦 COE",
+            "badgeCoeCheck": "Confirm COE in Advance" if lang == "en" else "需事前確認 COE",
+            "badgeCoeUnknown": "Not confirmed" if lang == "en" else "未確認",
+        }
+    coe_val = school.get("coe")
+    if coe_val == "confirmed":
+        coe_badge = f'<span class="badge b-green">{ui["badgeCoeOk"]}</span>'
+    elif coe_val == "check":
+        coe_badge = f'<span class="badge b-amber">{ui["badgeCoeCheck"]}</span>'
+    else:
+        coe_badge = f'<span class="badge b-gray">{ui["badgeCoeUnknown"]}</span>'
 
     page_others = [o for o in all_schools if o["id"] in PROGRAM_PAGE_IDS and o["id"] != sid]
     # Related 最多 5 間：同授課語言優先，其次高度人才指定校；同順位維持資料原始順序。
@@ -742,6 +759,7 @@ def build_program_page(
 <p><strong>{html.escape(tuition)}</strong> (verify latest enrollment &amp; facility fees in the official guidelines).</p>
 
 <h2>7. Student Visa (COE) Eligibility</h2>
+<p>{coe_badge}</p>
 <p>{html.escape(coe_text)}</p>
 
 <h2>8. Highly Skilled Professional (HSP) Points &amp; PR Reference</h2>
@@ -802,6 +820,7 @@ def build_program_page(
 <p><strong>{html.escape(tuition)}</strong>（實際學雜費與入學金請以當年度官方募集要項為準）。</p>
 
 <h2>7. 留學簽證（COE）申請資格</h2>
+<p>{coe_badge}</p>
 <p>{html.escape(coe_text)}</p>
 
 <h2>8. 高度人才（HSP）學歷積分與永住規則參考</h2>
