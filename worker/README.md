@@ -153,6 +153,7 @@ CORS 只允許 `https://mba.vestential.com`（`Allow-Credentials: true`）；
 | `SESSION_SECRET` | 本機產生 64 bytes 隨機 hex（例如 `openssl rand -hex 64`），`wrangler secret put SESSION_SECRET` | 簽發／驗證 Session JWT |
 | `SESSION_SECRET_PREV` | 輪換時才需要：把舊 `SESSION_SECRET` 移過來，僅供驗證舊票 | 無停機輪換（30 天後移除） |
 | `GEMINI_API_KEY` | Google AI Studio（aistudio.google.com）建立 API Key，`wrangler secret put GEMINI_API_KEY` | 教授配對端點呼叫 Gemini 3.8 Flash（關鍵字轉換＋排序）；未設定時配對端點回 502 |
+| `AI_CONTROL_INTERNAL_API_KEY` | 選填；取自 Azure Key Vault `kv-aicontrol-roy`（`AI-CONTROL-INTERNAL-API-KEY`），`wrangler secret put AI_CONTROL_INTERNAL_API_KEY` | 背景上報教授配對 Gemini Token 用量至 `AI_CONTROL_USAGE_URL`（`project: "jpmba"`、`agent: "professor-match"`）；未設定時自動略過，不影響配對 |
 
 Google OAuth Client 設定：Authorized redirect URI 填
 `https://mba-api.vestential.com/api/auth/google/callback`。
