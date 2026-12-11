@@ -2975,7 +2975,8 @@ def main() -> None:
                 out_dir.parent.mkdir(parents=True, exist_ok=True)
                 out_dir.write_text(build_program_page(s, schools_list, p_lang, assets_hash, disc,
                     topbar_html=render_topbar(p_lang, "home", f"/programs/{sid}/", f"/zh-tw/programs/{sid}/"),
-                    auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash)), encoding="utf-8")
+                    auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash),
+                    ui=I18N_UI[p_lang]), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
