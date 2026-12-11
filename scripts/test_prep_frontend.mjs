@@ -15,8 +15,8 @@
  *   經歷／專長，其 CiNii 作品不被列為論文；固定免責聲明與資料基準日皆出現。
  * - 面試分頁：接 interview.json——校屬題（schoolQuestions）優先顯示，否則
  *   顯示面試形式摘要＋通用題目；status pending 且無實質欄位時顯示整理中。
- *   （fetch 以合成 interview.json 覆蓋：真實通用題＋3 間合成校屬資料；
- *   真實 data/interview.json 仍為 schools 空殼，見下方 fixture 斷言。）
+ *   （fetch 以合成 interview.json 覆蓋：真實通用題＋3 間合成校屬資料，
+ *   不綁死 data/interview.json.schools 是否為空。）
  * - 研究主題配對：點按鈕發 POST /api/prep/professors/match，結果顯示
  *   教授姓名、相關度、切入角度、論文依據與剩餘次數。
  *
@@ -32,7 +32,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const html = fs.readFileSync(path.join(ROOT, 'zh-tw/prep/index.html'), 'utf-8');
-const scripts = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script>\r?\n([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const prepJs = scripts.find((s) => s.includes('FACULTY_URL'));
 assert.ok(prepJs, 'PREP_JS found in zh-tw/prep/index.html');
 
@@ -196,7 +196,7 @@ clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'topics' }) });
 assert.ok(detailHtml().includes(qbsEntry.essayTopics[0].prompt.slice(0, 20)), 'qbs topic prompt shown in topics tab');
 assert.ok(!detailHtml().includes('東京理科大學'), 'topics tab shows only the selected school');
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
-assert.ok(interviewDoc.schools.length === 0, 'fixture: real interview.json schools still empty');
+assert.ok(Array.isArray(interviewDoc.schools), 'fixture: real interview.json has schools array');
 // kyushu-qbs：有校屬題 → 顯示校屬題（不顯示通用題標題）；形式摘要顯示線上或到校＋日本語，隱藏 null 欄位
 assert.ok(detailHtml().includes('校屬題測試：請說明你的研究計畫。'), 'interview tab shows school question');
 assert.ok(detailHtml().includes('校屬追問測試'), 'school question follow-up shown');
@@ -281,7 +281,7 @@ const zhM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(prepJs);
 assert.ok(zhM, 'STR.disclaimer present in zh-tw built page');
 assert.equal(JSON.parse(`"${zhM[1]}"`), zhDisc, 'zh page disclaimer matches Worker PROFESSOR_DISCLAIMER_ZH');
 const enHtml = fs.readFileSync(path.join(ROOT, 'prep/index.html'), 'utf-8');
-const enPrepJs = [...enHtml.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('FACULTY_URL'));
+const enPrepJs = [...enHtml.matchAll(/<script>\r?\n([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('FACULTY_URL'));
 assert.ok(enPrepJs, 'PREP_JS found in prep/index.html');
 const enM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(enPrepJs);
 assert.ok(enM, 'STR.disclaimer present in EN built page');
