@@ -206,6 +206,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profSubjects": "Courses",
         "profDataAsOf": lambda d: f"Faculty data as of {d}",
         "profDisclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).",
+        "profResearchmap": "researchmap profile",
         "profMatchTitle": "Research topic matching",
         "profMatchDesc": "Enter your research topic and we will rank matching professors with their real papers as evidence.",
         "profMatchPlaceholder": "e.g. supply chain risk management in the semiconductor industry",
@@ -426,6 +427,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profSubjects": "擔任科目",
         "profDataAsOf": lambda d: f"教員資料基準日 {d}",
         "profDisclaimer": "教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。",
+        "profResearchmap": "researchmap 個人頁",
         "profMatchTitle": "研究主題配對",
         "profMatchDesc": "輸入你的研究主題，系統會依教授論文與研究領域排序推薦，並附真實論文依據。",
         "profMatchPlaceholder": "例如：半導體產業的供應鏈風險管理",
@@ -676,6 +678,25 @@ PREP_JS = r"""
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // URL 協議白名單（與 Worker core.js isSafeHttpUrl 同規則）：只有 http(s) 才可
+  // 放進 <a href>；javascript: / data: 等一律不輸出連結（esc() 擋不住協議型 XSS）。
+  function isSafeHttpUrl(u) {
+    return typeof u === "string" && /^https?:\/\//i.test(u.trim());
+  }
+  // DOI 連結：完整 https doi.org URL 直接用；裸 DOI（10.xxxx/...）組
+  // https://doi.org/ 連結；其他格式不輸出連結。
+  function doiHref(doi) {
+    if (typeof doi !== "string") return null;
+    var d = doi.trim();
+    if (!d) return null;
+    if (isSafeHttpUrl(d)) return d;
+    if (/^10\.\d{4,9}\/\S+$/.test(d)) return "https://doi.org/" + encodeURI(d);
+    return null;
+  }
+  // 教授姓名顯示：nameJa (nameEn)，renderProfessor 與 renderMatchResults 共用。
+  function professorName(f) {
+    return esc(f.nameJa || "") + (f.nameEn ? " (" + esc(f.nameEn) + ")" : "");
   }
   function fmt(tpl, map) {
     var out = tpl;
@@ -989,14 +1010,21 @@ PREP_JS = r"""
     var label = esc(p.title) + " (" + esc(String(p.year)) + ")";
     var badge = p.source === "cinii"
       ? ' <span class="prep-source-badge">' + esc(STR.ciniiLabel) + "</span>" : "";
-    if (p.url) return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + label + "</a>" + badge;
-    return label + badge;
+    var out = isSafeHttpUrl(p.url)
+      ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + label + "</a>"
+      : label;
+    // DOI 有值才顯示 DOI 連結（目前資料 doi 全為空，此分支待爬蟲端補上 DOI 後才會出現）。
+    var dh = doiHref(p.doi);
+    if (dh) out += ' <a href="' + esc(dh) + '" target="_blank" rel="noopener">DOI</a>';
+    return out + badge;
   }
   function renderProfessor(f, isResearch) {
-    var name = esc(f.nameJa || "") + (f.nameEn ? " (" + esc(f.nameEn) + ")" : "");
+    var name = professorName(f);
     var head = '<div class="prep-prof-name">' + name + "</div>"
       + (f.title ? '<div class="prep-prof-title-text">' + esc(f.title) + "</div>" : "")
-      + (f.field ? '<div class="prep-prof-field">' + esc(f.field) + "</div>" : "");
+      + (f.field ? '<div class="prep-prof-field">' + esc(f.field) + "</div>" : "")
+      // researchmapUrl 有值才顯示外連（目前資料全為 null，待爬蟲端補上後才會出現）。
+      + (isSafeHttpUrl(f.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(f.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "");
     if (!isResearch) {
       var subs = (f.subjects || []).join("、");
       var bits = "";
@@ -1078,9 +1106,10 @@ PREP_JS = r"""
         return "<li>" + paperLink(p) + "</li>";
       }).join("");
       return '<div class="prep-match-result">'
-        + '<div class="prep-prof-name">' + esc(m.nameJa || "") + (m.nameEn ? " (" + esc(m.nameEn) + ")" : "") + "</div>"
+        + '<div class="prep-prof-name">' + professorName(m) + "</div>"
         + '<div class="prep-prof-title-text">' + esc(schoolName(school))
         + (m.title ? " · " + esc(m.title) : "") + "</div>"
+        + (isSafeHttpUrl(m.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(m.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "")
         + '<p><span class="badge b-blue">' + esc(relevanceLabel(m.relevance)) + "</span></p>"
         + (m.angle ? '<p><strong>' + esc(STR.matchAngle) + "：</strong>" + esc(m.angle) + "</p>" : "")
         + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
@@ -1284,6 +1313,7 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "subjectsLabel": ui["profSubjects"],
         "dataAsOfTemplate": ui["profDataAsOf"]("{d}"),
         "disclaimer": ui["profDisclaimer"],
+        "researchmapLabel": ui["profResearchmap"],
         "matchBtn": ui["profMatchBtn"],
         "matchRunning": ui["profMatchRunning"],
         "matchLogin": ui["profMatchLogin"],

@@ -745,8 +745,9 @@ async function handlePutPrepProgress(env, request) {
 
 // faculty_papers.json 記憶體快取（Cache API 不可用時的備援，例如單元測試環境；
 // Worker 正式環境優先走 caches.default。兩者 TTL 皆為 10 分鐘，
-// 禁止每次配對請求都重新抓取外部靜態檔）。
-let facultyPapersMemoryCache = { at: 0, data: null };
+// 禁止每次配對請求都重新抓取外部靜態檔）。以 url 為 key（目前雖只有單一固定
+// URL，keyed 寫法可避免未來多來源時誤用舊快取）。
+let facultyPapersMemoryCache = new Map(); // url → { at, data }
 
 /**
  * 取 faculty_papers.json（Cache API 10 分鐘快取，沿用 #23 靜態 JSON 前端直讀
@@ -761,16 +762,21 @@ export async function fetchFacultyPapersJson(fetchImpl, url, opts = {}) {
   const cache = opts.cache === undefined
     ? (typeof caches !== 'undefined' ? caches.default : null)
     : opts.cache;
+  // 抓取＋校驗共用路徑：Cache API 未命中與記憶體備援皆走此處，避免兩份重複邏輯。
+  const fetchFresh = async () => {
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!res.ok) throw new Error(`faculty_papers_http_${res.status}`);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.schools)) throw new Error('faculty_papers_bad_shape');
+    return data;
+  };
   if (cache) {
     const cached = await cache.match(url).catch(() => null);
     if (cached) {
       const data = await cached.json().catch(() => null);
       if (data && Array.isArray(data.schools)) return data;
     }
-    const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-    if (!res.ok) throw new Error(`faculty_papers_http_${res.status}`);
-    const data = await res.json();
-    if (!data || !Array.isArray(data.schools)) throw new Error('faculty_papers_bad_shape');
+    const data = await fetchFresh();
     // 存入快取供下次請求用；寫入失敗（例如快取空間）不影響本次回傳。
     try {
       const headers = new Headers({ 'Cache-Control': `public, max-age=${FACULTY_PAPERS_CACHE_TTL_MS / 1000}` });
@@ -778,32 +784,30 @@ export async function fetchFacultyPapersJson(fetchImpl, url, opts = {}) {
     } catch { /* 快取寫入失敗不視為錯誤 */ }
     return data;
   }
-  // 無 Cache API 時的備援：模組級記憶體快取（同樣 10 分鐘 TTL）。
+  // 無 Cache API 時的備援：模組級記憶體快取（同樣 10 分鐘 TTL，以 url 為 key）。
   const now = Date.now();
-  if (facultyPapersMemoryCache.data && now - facultyPapersMemoryCache.at < FACULTY_PAPERS_CACHE_TTL_MS) {
-    return facultyPapersMemoryCache.data;
-  }
-  const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-  if (!res.ok) throw new Error(`faculty_papers_http_${res.status}`);
-  const data = await res.json();
-  if (!data || !Array.isArray(data.schools)) throw new Error('faculty_papers_bad_shape');
-  facultyPapersMemoryCache = { at: now, data };
+  const hit = facultyPapersMemoryCache.get(url);
+  if (hit && now - hit.at < FACULTY_PAPERS_CACHE_TTL_MS) return hit.data;
+  const data = await fetchFresh();
+  facultyPapersMemoryCache.set(url, { at: now, data });
   return data;
 }
 
 /**
  * 呼叫 Gemini 2.5 Flash 做關鍵字轉換＋候選教授排序＋研究計畫切入角度。
- * 金鑰取自 Cloudflare Secret GEMINI_API_KEY（本檔與 repo 內絕無真實金鑰值）。
+ * 金鑰取自 Cloudflare Secret GEMINI_API_KEY（本檔與 repo 內絕無真實金鑰值），
+ * 以 x-goog-api-key header 傳送，不放 URL query string（避免金鑰進 log／URL）；
+ * 錯誤訊息僅含 HTTP 狀態碼，不外洩金鑰。
  * 逾時 20 秒；金鑰未設或呼叫失敗時 throw（呼叫端回 502 且不計用量）。
  * @returns Gemini 回傳的原始 matches 陣列（尚未 grounded 驗證）。
  */
 export async function callGeminiProfessorMatch(env, fetchImpl, prompt) {
   if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
   const res = await fetchImpl(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },

@@ -230,6 +230,10 @@ export function parseGeminiMatchResponse(text) {
  * - 實務家（practitioner=true）一律丟棄；無論文的教員 papers 為空仍可保留。
  * - 每篇論文以標題精確比對該教員 papers；標題不在資料內者丟棄該篇（非整位教授）。
  * - relevance 非 high/medium/low 時降級為 low；angle 僅保留文字（不驗證內容）。
+ * - 去重：LLM 重複回傳同一位教授或同一篇論文時只保留第一次出現。
+ * - URL 協議白名單：論文 url 與教授 researchmapUrl 僅 http(s) 才回傳，其餘
+ *   （javascript: / data: 等）一律 null——前端只以此值組 <a href>，esc() 本身
+ *   擋不住協議型 XSS。researchmapUrl 目前資料全為 null，有值才回傳，不編造。
  * 回傳值只含資料庫內的真實欄位：每篇論文附 title / year / doi / url / source，
  * 排序維持 LLM 順序，上限 PROFESSOR_MATCH_MAX_RESULTS 人。
  */
@@ -244,6 +248,7 @@ export function groundProfessorMatches(llmMatches, facultyData) {
     }
   }
   const out = [];
+  const seenProfessors = new Set();
   for (const m of Array.isArray(llmMatches) ? llmMatches : []) {
     if (out.length >= PROFESSOR_MATCH_MAX_RESULTS) break;
     let hit = null;
@@ -253,18 +258,31 @@ export function groundProfessorMatches(llmMatches, facultyData) {
       if (cands.length === 1) hit = cands[0];
     }
     if (!hit || hit.faculty.practitioner) continue;
+    const dedupKey = `${hit.schoolId}|${hit.faculty.nameJa}`;
+    if (seenProfessors.has(dedupKey)) continue;
+    seenProfessors.add(dedupKey);
     const f = hit.faculty;
     const papersByTitle = new Map((Array.isArray(f.papers) ? f.papers : []).map((p) => [p.title, p]));
+    const seenPaperTitles = new Set();
     const papers = (Array.isArray(m.papers) ? m.papers : [])
       .map((p) => papersByTitle.get(p.title))
       .filter(Boolean)
-      .map((p) => ({ title: p.title, year: p.year, doi: p.doi || null, url: p.url || null, source: p.source }));
+      .filter((p) => {
+        if (seenPaperTitles.has(p.title)) return false;
+        seenPaperTitles.add(p.title);
+        return true;
+      })
+      .map((p) => ({
+        title: p.title, year: p.year, doi: p.doi || null,
+        url: isSafeHttpUrl(p.url) ? p.url : null, source: p.source,
+      }));
     out.push({
       schoolId: hit.schoolId,
       nameJa: f.nameJa,
       nameEn: f.nameEn || null,
       title: f.title || null,
       field: f.field || null,
+      researchmapUrl: isSafeHttpUrl(f.researchmapUrl) ? f.researchmapUrl : null,
       relevance: PROFESSOR_RELEVANCES.includes(m.relevance) ? m.relevance : 'low',
       angle: typeof m.angle === 'string' ? m.angle : '',
       papers,

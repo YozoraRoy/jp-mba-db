@@ -5,12 +5,14 @@
  * 未登入 401、body 校驗 400、每日 5 次上限 429（且超限不呼叫 Gemini）、
  * grounded 驗證（mock Gemini 回傳含捏造教授／捏造論文／實務家時一律被過濾，
  * 推薦只引用資料內論文）、Gemini 失敗回 502 且不計用量、session_version 撤銷後 401、
- * Cache API 快取行為（第二次請求不重抓 faculty_papers.json）、記憶體備援快取。
+ * Cache API 快取行為（第二次請求不重抓 faculty_papers.json）、記憶體備援快取
+ * （以 url 為 key）、grounded 去重與不安全協議連結過濾、researchmapUrl 回傳、
+ * Gemini 金鑰走 x-goog-api-key header。
  * 執行：node --test src/professors.test.js
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { fetchFacultyPapersJson } from './index.js';
+import worker, { callGeminiProfessorMatch, fetchFacultyPapersJson } from './index.js';
 import {
   groundProfessorMatches,
   parseGeminiMatchResponse,
@@ -41,7 +43,7 @@ const FACULTY = {
           nameJa: '目代武史', nameEn: 'Takefumi Mokudai', title: '教授', field: '企業戰略、生產管理',
           fieldTags: ['企業戰略', '生產管理'], subjects: ['企業戰略'], practitioner: false,
           notes: '', sourceUrl: 'https://example.com/mokudai', openalexAuthorId: 'A5029024651',
-          ciniiResearcherId: '1', researchmapUrl: null,
+          ciniiResearcherId: '1', researchmapUrl: 'https://researchmap.jp/mokudai',
           papers: [
             { title: 'オープン&クローズ戦略の有効性検証', titleEn: null, year: 2022, venue: 'AAOS', doi: null, url: 'https://cir.nii.ac.jp/crid/1390011959360205824', source: 'cinii', sourceId: '1390011959360205824', abstract: null, keywords: [] },
           ],
@@ -300,6 +302,74 @@ test('groundProfessorMatches：捏造教授／捏造論文／實務家一律丟�
   assert.ok(!out.some((m) => m.nameJa === '不存在教授' || m.nameJa === '佐藤實務'));
 });
 
+test('groundProfessorMatches：不安全協議連結被擋、researchmapUrl 回傳、重複教授／論文去重', () => {
+  const data = {
+    version: 1,
+    schools: [{
+      schoolId: 'kyushu-qbs',
+      faculty: [
+        {
+          nameJa: '安全教授', nameEn: 'Anzen', title: '教授', field: '經營', fieldTags: [],
+          practitioner: false, researchmapUrl: 'https://researchmap.jp/anzen',
+          papers: [
+            { title: '好論文', year: 2024, doi: '10.1234/abc', url: 'https://cir.nii.ac.jp/crid/1', source: 'cinii' },
+            { title: '壞連結論文', year: 2024, doi: null, url: 'javascript:alert(1)', source: 'cinii' },
+            { title: 'data 連結論文', year: 2023, doi: null, url: 'data:text/html,hi', source: 'cinii' },
+          ],
+        },
+        {
+          nameJa: '壞連結教授', nameEn: null, title: '教授', field: '經營', fieldTags: [],
+          practitioner: false, researchmapUrl: 'javascript:alert(1)', papers: [],
+        },
+      ],
+    }],
+  };
+  const out = groundProfessorMatches([
+    {
+      schoolId: 'kyushu-qbs', nameJa: '安全教授', relevance: 'high', angle: '',
+      papers: [{ title: '好論文' }, { title: '好論文' }, { title: '壞連結論文' }, { title: 'data 連結論文' }],
+    },
+    // 同一位教授重複回傳：只保留第一次。
+    { schoolId: 'kyushu-qbs', nameJa: '安全教授', relevance: 'high', angle: '重複', papers: [{ title: '好論文' }] },
+    { schoolId: 'kyushu-qbs', nameJa: '壞連結教授', relevance: 'high', angle: '', papers: [] },
+  ], data);
+  assert.equal(out.length, 2);
+  // 同一篇論文重複回傳只留一次；javascript: / data: 連結一律回 null，不進 href。
+  assert.equal(out[0].papers.length, 3);
+  assert.equal(out[0].papers[0].title, '好論文');
+  assert.equal(out[0].papers[0].doi, '10.1234/abc');
+  assert.equal(out[0].papers[0].url, 'https://cir.nii.ac.jp/crid/1');
+  assert.equal(out[0].papers[1].url, null);
+  assert.equal(out[0].papers[2].url, null);
+  assert.equal(out[0].researchmapUrl, 'https://researchmap.jp/anzen');
+  assert.equal(out[1].researchmapUrl, null);
+});
+
+test('callGeminiProfessorMatch：金鑰走 x-goog-api-key header，不在 URL query；錯誤不外洩金鑰', async () => {
+  let seenUrl;
+  let seenHeaders;
+  const fetchImpl = async (url, init) => {
+    seenUrl = String(url);
+    seenHeaders = init.headers;
+    return new Response(JSON.stringify({
+      candidates: [{ content: { parts: [{ text: JSON.stringify({ matches: [] }) }] } }],
+    }), { status: 200 });
+  };
+  const matches = await callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123' }, fetchImpl, 'topic');
+  assert.deepEqual(matches, []);
+  assert.ok(!seenUrl.includes('secret-key-123'), 'key must not appear in URL');
+  assert.ok(!seenUrl.includes('key='), 'no key query param');
+  assert.equal(seenHeaders['x-goog-api-key'], 'secret-key-123');
+  const failingFetch = async () => new Response('{}', { status: 500 });
+  await assert.rejects(
+    () => callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123' }, failingFetch, 'topic'),
+    (e) => {
+      assert.ok(!e.message.includes('secret-key-123'), 'error must not leak the key');
+      return true;
+    },
+  );
+});
+
 test('groundProfessorMatches：schoolId 缺失時以 nameJa 全域唯一比對；同名多人不採認', () => {
   const dup = JSON.parse(JSON.stringify(FACULTY));
   dup.schools[1].faculty.push({
@@ -391,6 +461,7 @@ test('POST：成功回傳 grounded 推薦＋remainingToday＋繁中免責聲明�
     assert.equal(r.json.matches.length, 2);
     assert.equal(r.json.matches[0].nameJa, '目代武史');
     assert.equal(r.json.matches[0].papers.length, 1);
+    assert.equal(r.json.matches[0].researchmapUrl, 'https://researchmap.jp/mokudai');
     assert.equal(db.state.usage.get(`google-1|${todayJst()}`), 1);
   } finally {
     globalThis.fetch = prevFetch;
@@ -525,4 +596,21 @@ test('fetchFacultyPapersJson：無 Cache API 時走記憶體快取（10 分鐘�
   const second = await fetchFacultyPapersJson(countingFetch, url, { cache: null });
   assert.equal(second.schools.length, 2);
   assert.equal(calls, 1);
+});
+
+test('fetchFacultyPapersJson：記憶體快取以 url 為 key，不同 URL 各抓一次', async () => {
+  let calls = 0;
+  const countingFetch = async () => {
+    calls++;
+    return new Response(JSON.stringify(FACULTY), {
+      status: 200, headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  const a = 'https://mba.vestential.com/data/faculty_papers.json?memory-key-a=1';
+  const b = 'https://mba.vestential.com/data/faculty_papers.json?memory-key-b=1';
+  await fetchFacultyPapersJson(countingFetch, a, { cache: null });
+  await fetchFacultyPapersJson(countingFetch, b, { cache: null });
+  assert.equal(calls, 2);
+  await fetchFacultyPapersJson(countingFetch, a, { cache: null });
+  assert.equal(calls, 2);
 });

@@ -193,7 +193,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "topicsLinkTemplate": "{n} essay topics · View", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)"};
+  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "topicsLinkTemplate": "{n} essay topics · View", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)"};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -202,6 +202,25 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // URL 協議白名單（與 Worker core.js isSafeHttpUrl 同規則）：只有 http(s) 才可
+  // 放進 <a href>；javascript: / data: 等一律不輸出連結（esc() 擋不住協議型 XSS）。
+  function isSafeHttpUrl(u) {
+    return typeof u === "string" && /^https?:\/\//i.test(u.trim());
+  }
+  // DOI 連結：完整 https doi.org URL 直接用；裸 DOI（10.xxxx/...）組
+  // https://doi.org/ 連結；其他格式不輸出連結。
+  function doiHref(doi) {
+    if (typeof doi !== "string") return null;
+    var d = doi.trim();
+    if (!d) return null;
+    if (isSafeHttpUrl(d)) return d;
+    if (/^10\.\d{4,9}\/\S+$/.test(d)) return "https://doi.org/" + encodeURI(d);
+    return null;
+  }
+  // 教授姓名顯示：nameJa (nameEn)，renderProfessor 與 renderMatchResults 共用。
+  function professorName(f) {
+    return esc(f.nameJa || "") + (f.nameEn ? " (" + esc(f.nameEn) + ")" : "");
   }
   function fmt(tpl, map) {
     var out = tpl;
@@ -515,14 +534,21 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     var label = esc(p.title) + " (" + esc(String(p.year)) + ")";
     var badge = p.source === "cinii"
       ? ' <span class="prep-source-badge">' + esc(STR.ciniiLabel) + "</span>" : "";
-    if (p.url) return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + label + "</a>" + badge;
-    return label + badge;
+    var out = isSafeHttpUrl(p.url)
+      ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + label + "</a>"
+      : label;
+    // DOI 有值才顯示 DOI 連結（目前資料 doi 全為空，此分支待爬蟲端補上 DOI 後才會出現）。
+    var dh = doiHref(p.doi);
+    if (dh) out += ' <a href="' + esc(dh) + '" target="_blank" rel="noopener">DOI</a>';
+    return out + badge;
   }
   function renderProfessor(f, isResearch) {
-    var name = esc(f.nameJa || "") + (f.nameEn ? " (" + esc(f.nameEn) + ")" : "");
+    var name = professorName(f);
     var head = '<div class="prep-prof-name">' + name + "</div>"
       + (f.title ? '<div class="prep-prof-title-text">' + esc(f.title) + "</div>" : "")
-      + (f.field ? '<div class="prep-prof-field">' + esc(f.field) + "</div>" : "");
+      + (f.field ? '<div class="prep-prof-field">' + esc(f.field) + "</div>" : "")
+      // researchmapUrl 有值才顯示外連（目前資料全為 null，待爬蟲端補上後才會出現）。
+      + (isSafeHttpUrl(f.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(f.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "");
     if (!isResearch) {
       var subs = (f.subjects || []).join("、");
       var bits = "";
@@ -604,9 +630,10 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         return "<li>" + paperLink(p) + "</li>";
       }).join("");
       return '<div class="prep-match-result">'
-        + '<div class="prep-prof-name">' + esc(m.nameJa || "") + (m.nameEn ? " (" + esc(m.nameEn) + ")" : "") + "</div>"
+        + '<div class="prep-prof-name">' + professorName(m) + "</div>"
         + '<div class="prep-prof-title-text">' + esc(schoolName(school))
         + (m.title ? " · " + esc(m.title) : "") + "</div>"
+        + (isSafeHttpUrl(m.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(m.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "")
         + '<p><span class="badge b-blue">' + esc(relevanceLabel(m.relevance)) + "</span></p>"
         + (m.angle ? '<p><strong>' + esc(STR.matchAngle) + "：</strong>" + esc(m.angle) + "</p>" : "")
         + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")

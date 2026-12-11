@@ -59,12 +59,14 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | 測試 | 覆蓋內容 |
 |---|---|
 | `scripts/build_site.py`+`scripts/verify_seo.py` | SSG 重建與 SEO 檢查：68 頁、29 校、noindex 頁（管理頁+prep 頁）、全站 HTML 無 `localStorage`／`Date.now()` |
-| `scripts/test_prep_frontend.mjs` | Issue #24 Phase 2 前端 smoke 測試（stub DOM，無瀏覽器）：/prep/ 教授區（研究型作品＋CiNii 標示、實務家不列論文、免責聲明與資料基準日）與研究主題配對按鈕流程（POST、結果、剩餘次數） |
+| `scripts/test_prep_frontend.mjs` | Issue #24 Phase 2 前端 smoke 測試（stub DOM，無瀏覽器）：/prep/ 教授區（研究型作品＋CiNii 標示、實務家不列論文、免責聲明與資料基準日）與研究主題配對按鈕流程（POST、結果、剩餘次數）；另含 javascript:/data: 連結不渲染、DOI 連結、researchmap 連結，以及建置頁免責聲明與 Worker 常數逐字一致的漂移防護 |
 
-## 最近一次結果（2026-12-11，Issue #24 Phase 2 PR 前重跑）
+## 最近一次結果（2026-12-11，Issue #24 Phase 2 PR #33 審查修復輪重跑）
 
-- Worker：`node --check` 8 檔全過；`node --test` **57 項全過、0 失敗**
-  （原 43 項+Issue #24 Phase 2 新增 professors 14 項）。
+- Worker：`node --check` 8 檔全過；`node --test` **60 項全過、0 失敗**
+  （原 43 項+Issue #24 Phase 2 新增 professors 14 項+審查修復輪新增 3 項：
+  grounded 不安全協議連結過濾／researchmapUrl／去重、Gemini 金鑰走
+  x-goog-api-key header、記憶體快取以 url 為 key）。
 - 爬蟲：`py_compile` 全過；注入測試 **20 項全過**（2026-12-10 紀錄，測試腳本未隨
   PR 交付至 repo，本次未重跑）；prep 抽取測試 `tests/test_extract_prep_with_llm.py`
   **26 項全過**；真實 manifest+schools.json：22 校注入、6 校 errors 未注入、每校 ≤2 筆。
