@@ -606,3 +606,22 @@ test('parseCookies：畸形 cookie 值跳過該項、不拋錯（未登入回 40
   assert.equal(res.status, 401);
   assert.equal((await res.json()).error, 'unauthorized');
 });
+
+test('POST review：僅修訂 questionEn 或僅修訂 question 時保留另一欄既有值（不覆寫 null）', async () => {
+  const db = makeFakeDb([makeRow({ id: 'sub-2', google_sub: ADMIN_SUB, email: 'admin@example.com' })]);
+  const env = makeEnv(db);
+  const adminToken = await sessionToken(ADMIN_SUB);
+  const s1 = seedSubmission(db, { id: 's-only-en', question: '原始日文題', question_en: null });
+  const r1 = await reviewReq(env, adminToken, s1.id, { status: 'approved', questionEn: 'Translated EN' });
+  assert.equal(r1.status, 200);
+  const saved1 = db.state.submissions.find((s) => s.id === 's-only-en');
+  assert.equal(saved1.question, '原始日文題');
+  assert.equal(saved1.question_en, 'Translated EN');
+
+  const s2 = seedSubmission(db, { id: 's-only-ja', question: '含公司名原題', question_en: 'Original EN' });
+  const r2 = await reviewReq(env, adminToken, s2.id, { status: 'approved', question: '去識別化後題目' });
+  assert.equal(r2.status, 200);
+  const saved2 = db.state.submissions.find((s) => s.id === 's-only-ja');
+  assert.equal(saved2.question, '去識別化後題目');
+  assert.equal(saved2.question_en, 'Original EN');
+});

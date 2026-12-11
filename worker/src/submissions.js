@@ -448,9 +448,11 @@ export async function handleReviewInterviewSubmission(env, request, submissionId
   // 拒絕時不寫入 question 欄位。
   let updateResult;
   if (nextStatus === 'approved' && (question !== null || questionEn !== null)) {
+    const nextQuestion = question !== null ? question : row.question;
+    const nextQuestionEn = questionEn !== null ? questionEn : row.question_en;
     updateResult = await env.DB.prepare(
       "UPDATE interview_submissions SET status = ?, reviewed_at = ?, question = ?, question_en = ? WHERE id = ? AND status = 'pending'",
-    ).bind(nextStatus, reviewedAt, question, questionEn, submissionId).run();
+    ).bind(nextStatus, reviewedAt, nextQuestion, nextQuestionEn, submissionId).run();
   } else {
     updateResult = await env.DB.prepare(
       "UPDATE interview_submissions SET status = ?, reviewed_at = ? WHERE id = ? AND status = 'pending'",
