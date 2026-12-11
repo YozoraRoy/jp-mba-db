@@ -59,6 +59,13 @@ import {
   verifyGoogleIdToken,
   verifySessionJwt,
 } from './core.js';
+import { handleMockInterview, handleMockInterviewUsage } from './mock.js';
+import {
+  handleCreateInterviewSubmission,
+  handleListApprovedSubmissions,
+  handleListMySubmissions,
+  handleReviewInterviewSubmission,
+} from './submissions.js';
 
 const SESSION_COOKIE = 'mba_session';
 const OAUTH_COOKIE = 'mba_oauth';
@@ -109,7 +116,11 @@ function parseCookies(request) {
   const header = request.headers.get('Cookie') || '';
   for (const part of header.split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0) {
+      try {
+        out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+      } catch { /* 畸形 cookie 值跳過該項，不拋錯 */ }
+    }
   }
   return out;
 }
@@ -824,7 +835,7 @@ export async function reportUsageToControlCenter(env, fetchImpl, usage) {
       },
       body: JSON.stringify({
         project: 'jpmba',
-        agent: 'professor-match',
+        agent: usage.agent || 'professor-match',
         model: usage.model,
         usedFallback: usage.usedFallback ? 1 : 0,
         promptTokens: Number(usage.promptTokens) || 0,
@@ -1042,6 +1053,43 @@ export default {
         response = await handlePutPrepProgress(env, request);
       } else if (request.method === 'POST' && url.pathname === '/api/prep/professors/match') {
         response = await handleProfessorMatch(env, request, { ctx });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/mock') {
+        // Issue #25 Phase 3A：AI 模擬口試（見 worker/src/mock.js）。
+        // sendAlert 注入 mock.js 供站內 token 上限告警用（與 reportUsage 同一注入模式，
+        // 避免 mock.js↔index.js 循環 import）。
+        response = await handleMockInterview(env, request, {
+          ctx,
+          reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
+          sendAlert,
+        });
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/usage') {
+        response = await handleMockInterviewUsage(env, request, { ctx });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/submissions') {
+        // Issue #25 Phase 3B：面試投稿（見 worker/src/submissions.js）。
+        response = await handleCreateInterviewSubmission(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/submissions') {
+        response = await handleListApprovedSubmissions(env, request);
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/submissions/mine') {
+        // 注意順序：/mine 必須在 /:id/review 之前比對，否則 "mine" 會被當成 :id。
+        response = await handleListMySubmissions(env, request);
+      } else if (request.method === 'POST' && url.pathname.startsWith('/api/prep/interview/submissions/')) {
+        // 嚴格比對：必須恰為 /api/prep/interview/submissions/:id/review（7 段、:id 非空），
+        // startsWith＋endsWith 會誤配 /submissions//review、/submissions/a/b/review；
+        // decodeURIComponent 包 try/catch，畸形編碼回 400。
+        const parts = url.pathname.split('/');
+        if (parts.length === 7 && parts[6] === 'review' && parts[5].length > 0) {
+          let submissionId;
+          try {
+            submissionId = decodeURIComponent(parts[5]);
+          } catch {
+            response = jsonResponse({ error: 'invalid_submission_id' }, 400);
+          }
+          if (response === undefined) {
+            response = await handleReviewInterviewSubmission(env, request, submissionId);
+          }
+        } else {
+          response = jsonResponse({ error: 'not_found' }, 404);
+        }
       } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
         response = await handleGetMe(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {

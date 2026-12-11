@@ -220,6 +220,63 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepInterviewLanguage": "Language",
         "prepInterviewParticipants": "Interviewers",
         "prepInterviewKeyPoints": "Key points",
+        # Issue #25 Phase 3：AI 模擬口試＋面試題目投稿（/prep/ 面試分頁）
+        "mockTitle": "AI mock interview",
+        "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.",
+        "mockNoData": "No interview data for this school yet, so the mock interview is not available.",
+        "mockLogin": "Sign in to use the AI mock interview.",
+        "mockQuotaTemplate": lambda t, m: f"{t} left today · {m} left this month",
+        "mockBonusTemplate": lambda n: f"Including +{n} bonus sessions from approved submissions.",
+        "mockTopicLabel": "Research topic (optional)",
+        "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)",
+        "mockStart": "Start mock interview",
+        "mockStarting": "Starting…",
+        "mockRoundTemplate": lambda n, m: f"Round {n} of {m}",
+        "mockQuestionLabel": "Question",
+        "mockAnswerLabel": "Your answer",
+        "mockAnswerPlaceholder": "Type your answer…",
+        "mockSend": "Send answer",
+        "mockSending": "Sending…",
+        "mockFeedbackLabel": "Feedback",
+        "mockSummaryTitle": "Summary & advice",
+        "mockDone": "Mock interview complete.",
+        "mockNew": "Start a new session",
+        "mockSpeak": "Read question aloud",
+        "mockVoice": "Answer by voice",
+        "mockVoiceListening": "Listening…",
+        "mockEmptyAnswer": "Please type your answer first.",
+        "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.",
+        "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.",
+        "mockSessionExpired": "Your session has expired. Please sign in again.",
+        "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.",
+        "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.",
+        "subTitle": "Share an interview question",
+        "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.",
+        "subLogin": "Sign in to share an interview question.",
+        "subSchoolLabel": "School",
+        "subYearLabel": "Year",
+        "subRoundLabel": "Round",
+        "subRoundPlaceholder": "e.g. 1st round",
+        "subCategoryLabel": "Category",
+        "subCatGeneral": "General",
+        "subCatSchool": "School-specific",
+        "subCatFollowup": "Follow-up",
+        "subQuestionLabel": "Question",
+        "subQuestionEnLabel": "Question (English, optional)",
+        "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.",
+        "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.",
+        "subSubmit": "Submit for review",
+        "subSubmitting": "Submitting…",
+        "subPending": "Thank you! Your submission is pending review and will appear after approval.",
+        "mockSubError": "Submission failed. Please try again.",
+        "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.",
+        "subMissing": "Please fill in the year, round, category and question.",
+        "subCommunityTitle": "Community-submitted questions",
+        "subCommunityBadge": "Community submission",
+        "subMineTitle": "My submissions",
+        "subStatusPending": "Pending review",
+        "subStatusApproved": "Approved",
+        "subStatusRejected": "Not approved",
         # Issue #24 Phase 2：教授論文相關度分析（/prep/ 教授區＋研究主題配對）
         "profTitle": "Professors",
         "profResearch": "Research faculty",
@@ -460,6 +517,63 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepInterviewLanguage": "語言",
         "prepInterviewParticipants": "面試官",
         "prepInterviewKeyPoints": "考點摘要",
+        # Issue #25 Phase 3：AI 模擬口試＋面試題目投稿（/prep/ 面試分頁）
+        "mockTitle": "AI 模擬口試",
+        "mockDesc": "與 AI 進行模擬口試練習：每場 6 輪，每日 1 場、每月最多 3 場。每篇核准投稿加贈每月 5 場。",
+        "mockNoData": "該校尚無面試資料，模擬口試暫不支援。",
+        "mockLogin": "登入後即可使用 AI 模擬口試。",
+        "mockQuotaTemplate": lambda t, m: f"今日剩餘 {t} 場 · 本月剩餘 {m} 場",
+        "mockBonusTemplate": lambda n: f"含核准投稿加贈的 {n} 場。",
+        "mockTopicLabel": "研究主題（可選）",
+        "mockTopicPlaceholder": "例如：半導體產業的供應鏈風險管理（500 字以內）",
+        "mockStart": "開始模擬口試",
+        "mockStarting": "開始中…",
+        "mockRoundTemplate": lambda n, m: f"第 {n}／{m} 輪",
+        "mockQuestionLabel": "提問",
+        "mockAnswerLabel": "你的回答",
+        "mockAnswerPlaceholder": "請輸入你的回答…",
+        "mockSend": "送出回答",
+        "mockSending": "送出中…",
+        "mockFeedbackLabel": "回饋",
+        "mockSummaryTitle": "總結建議",
+        "mockDone": "模擬口試已完成。",
+        "mockNew": "開始新的一場",
+        "mockSpeak": "朗讀提問",
+        "mockVoice": "語音回答",
+        "mockVoiceListening": "聆聽中…",
+        "mockEmptyAnswer": "請先輸入你的回答。",
+        "mockLimit": "模擬口試額度已用完。每日額度明日恢復，每月額度下月恢復。",
+        "mockServiceError": "模擬口試暫時無法使用，請稍後再試。",
+        "mockSessionExpired": "登入已過期，請重新登入。",
+        "mockSessionInvalid": "這場模擬口試已失效，請重新開始。",
+        "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。",
+        "subTitle": "分享面試題目",
+        "subDesc": "分享你實際被問到的面試題目，審核通過後才會公開；不收集任何個人資料。",
+        "subLogin": "登入後即可分享面試題目。",
+        "subSchoolLabel": "學校",
+        "subYearLabel": "年度",
+        "subRoundLabel": "輪次",
+        "subRoundPlaceholder": "例如：第 1 回",
+        "subCategoryLabel": "分類",
+        "subCatGeneral": "一般",
+        "subCatSchool": "學校相關",
+        "subCatFollowup": "追問",
+        "subQuestionLabel": "題目",
+        "subQuestionEnLabel": "題目英文（可選）",
+        "subConsent": "我同意以 CC BY-NC 授權分享此題目，並確認內容不含個人資料。",
+        "subConsentRequired": "送出前請先勾選同意以 CC BY-NC 授權分享。",
+        "subSubmit": "送出審核",
+        "subSubmitting": "送出中…",
+        "subPending": "謝謝分享！投稿待審核中，通過後才會公開顯示。",
+        "mockSubError": "投稿失敗，請再試一次。",
+        "subQuestionTooLong": "題目超過 500 字，請縮短後再送出。",
+        "subMissing": "請填寫年度、輪次、分類與題目。",
+        "subCommunityTitle": "社群投稿題目",
+        "subCommunityBadge": "社群投稿",
+        "subMineTitle": "我的投稿",
+        "subStatusPending": "待審核",
+        "subStatusApproved": "已核准",
+        "subStatusRejected": "未通過",
         # Issue #24 Phase 2：教授論文相關度分析（/prep/ 教授區＋研究主題配對）
         "profTitle": "教授一覽",
         "profResearch": "研究型教員",
@@ -810,6 +924,20 @@ PREP_JS = r"""
   // 抓取失敗時面試分頁顯示整理中、不擋整頁）。schools 仍空時以通用題目呈現。
   var interviewGeneric = [];
   var interviewBySchool = {};
+  // Issue #25 Phase 3：AI 模擬口試＋題目投稿（面試分頁內）。
+  // 模擬會話與用量存於記憶體；進行中的會話另以 sessionStorage 暫存
+  // （#19 前例：只用分頁暫存），重整頁面後可續答；結束或失效即清除。
+  var loggedIn = false;
+  var mockUsage = null;
+  var mockUsageLoaded = false;
+  var mockUsageLoading = false;
+  var mockSession = null; // {sessionId, schoolId, round, maxRounds, currentQuestion, history:[{question, answer, feedback}], done, summary}
+  var communityBySchool = {};
+  var communityLoaded = {};
+  var communityLoading = {};
+  var mySubmissions = null;
+  var myLoaded = false;
+  var myLoading = false;
   var allTopics = [];
   var subscription = null;
 
@@ -980,25 +1108,424 @@ PREP_JS = r"""
   // 皆無時顯示整理中，不編造。面試形式摘要（mode／時間／語言／面試官）與
   // 考點摘要（keyPoints）有值才顯示，null 欄位隱藏；status 為 pending 且
   // 無實質欄位時顯示整理中。
+  // Issue #25 Phase 3：題目區下方接 AI 模擬口試、已核准社群投稿、我的投稿＋
+  // 投稿表單；模擬口試不依賴 interview.json 內容，pending 校也可使用，
+  // 但 interview.json 完全無該校條目時不顯示開始按鈕（見 renderMockSection）。
   function renderInterview(school) {
     var entry = interviewBySchool[school.id] || null;
     var format = entry && entry.format ? entry.format : null;
     var summaryHtml = renderInterviewFormat(entry);
     var keyPointsHtml = renderInterviewKeyPoints(entry);
     var questions = entry && entry.schoolQuestions ? entry.schoolQuestions : null;
-    if (questions && questions.length > 0) {
-      return summaryHtml + keyPointsHtml + renderInterviewList(questions, null);
-    }
-    if (entry && format && format.status === "pending" && !summaryHtml && !keyPointsHtml) {
-      return '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
-    }
     var body = "";
-    if (interviewGeneric.length > 0) {
-      body = renderInterviewList(interviewGeneric, STR.interviewGenericTitle);
-    } else {
+    if (questions && questions.length > 0) {
+      body = summaryHtml + keyPointsHtml + renderInterviewList(questions, null);
+    } else if (entry && format && format.status === "pending" && !summaryHtml && !keyPointsHtml) {
       body = '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
+    } else if (interviewGeneric.length > 0) {
+      body = summaryHtml + keyPointsHtml + renderInterviewList(interviewGeneric, STR.interviewGenericTitle);
+    } else {
+      body = summaryHtml + keyPointsHtml + '<p class="sub-desc">' + esc(STR.interviewPending) + "</p>";
     }
-    return summaryHtml + keyPointsHtml + body;
+    loadInterviewExtras(school);
+    return body + renderMockSection(school) + renderCommunitySection(school) + renderSubmissionSection(school);
+  }
+  // Issue #25 Phase 3：面試分頁附加資料（用量、已核准投稿、我的投稿）。
+  // 進分頁時才抓；失敗不擋題目區，只是不顯示對應區塊；各以旗標防重複抓取。
+  // 抓回後若仍停在同一校面試分頁才重繪，避免切走後亂刷畫面。
+  function refreshInterviewIfCurrent(schoolId) {
+    if (selectedSchoolId === schoolId && activeTab === "interview") renderDetail();
+  }
+  function loadInterviewExtras(school) {
+    if (!loggedIn) return;
+    if (!mockUsageLoaded && !mockUsageLoading) {
+      mockUsageLoading = true;
+      fetch(API_BASE + "/api/prep/interview/usage", { credentials: "include" })
+        .then(function (res) { if (!res.ok) throw new Error("usage:" + res.status); return res.json(); })
+        .then(function (json) { mockUsage = json; mockUsageLoaded = true; refreshInterviewIfCurrent(school.id); })
+        .catch(function () { mockUsageLoaded = true; })
+        .then(function () { mockUsageLoading = false; });
+    }
+    if (!communityLoaded[school.id] && !communityLoading[school.id]) {
+      communityLoading[school.id] = true;
+      fetch(API_BASE + "/api/prep/interview/submissions?schoolId=" + encodeURIComponent(school.id), { credentials: "include" })
+        .then(function (res) { if (!res.ok) throw new Error("subs:" + res.status); return res.json(); })
+        .then(function (json) { communityBySchool[school.id] = json.submissions || []; communityLoaded[school.id] = true; refreshInterviewIfCurrent(school.id); })
+        .catch(function () { communityLoaded[school.id] = true; communityBySchool[school.id] = []; })
+        .then(function () { communityLoading[school.id] = false; });
+    }
+    if (!myLoaded && !myLoading) {
+      myLoading = true;
+      fetch(API_BASE + "/api/prep/interview/submissions/mine", { credentials: "include" })
+        .then(function (res) { if (!res.ok) throw new Error("mine:" + res.status); return res.json(); })
+        .then(function (json) { mySubmissions = json.submissions || []; myLoaded = true; refreshInterviewIfCurrent(school.id); })
+        .catch(function () { myLoaded = true; mySubmissions = []; })
+        .then(function () { myLoading = false; });
+    }
+  }
+  // 模擬口試／投稿訊息以狀態變數保存，跨重繪不消失（重繪會重建訊息元素）。
+  var mockMsgState = null;
+  var subMsgState = null;
+  function setMockMsg(text, isError) {
+    mockMsgState = text ? { text: text, isError: !!isError } : null;
+    var m = $("mock-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function setSubMsg(text, isError) {
+    subMsgState = text ? { text: text, isError: !!isError } : null;
+    var m = $("sub-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  // 進行中的模擬會話暫存（#19 前例：只用 sessionStorage）：重整頁面後可續答；
+  // 完成、重開或失效即清除。存取失敗不擋口試。
+  function saveMockSession() {
+    try {
+      if (typeof window === "undefined" || !window.sessionStorage) return;
+      if (mockSession && !mockSession.done) window.sessionStorage.setItem("mockInterviewSession", JSON.stringify(mockSession));
+      else window.sessionStorage.removeItem("mockInterviewSession");
+    } catch (e) { /* 暫存失敗不擋口試 */ }
+  }
+  function restoreMockSession() {
+    try {
+      if (typeof window === "undefined" || !window.sessionStorage) return;
+      var raw = window.sessionStorage.getItem("mockInterviewSession");
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && s.sessionId && s.schoolId && schoolsById[s.schoolId]) mockSession = s;
+    } catch (e) { mockSession = null; }
+  }
+  // 語音用免費 Web Speech API：功能偵測，不支援時按鈕隱藏、不報錯；MVP 不接付費 STT。
+  function speechSupported() {
+    try {
+      return typeof window !== "undefined" && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    } catch (e) { return false; }
+  }
+  function ttsSupported() {
+    try {
+      return typeof window !== "undefined" && !!window.speechSynthesis && typeof SpeechSynthesisUtterance === "function";
+    } catch (e) { return false; }
+  }
+  function mockQuotaHtml() {
+    if (!mockUsage) return "";
+    var text = fmt(STR.mockQuotaTemplate, { t: mockUsage.remainingToday, m: mockUsage.remainingMonth });
+    if (mockUsage.bonusMonth) text += " " + fmt(STR.mockBonusTemplate, { n: mockUsage.bonusMonth });
+    return '<p id="mock-quota" class="sub-desc">' + esc(text) + "</p>";
+  }
+  // Issue #25 Phase 3：AI 模擬口試區（面試分頁內，每校一個入口）。
+  // 未開始：研究主題（可選，500 字上限）＋開始按鈕；進行中：歷程（提問＋
+  // 回答＋每輪回饋）、輪次指示、目前提問、回答框、語音輸入／朗讀按鈕；
+  // 第 6 輪結束：顯示總結建議。未登入只顯示登入提示。
+  function renderMockSection(school) {
+    var html = '<div class="prep-mock"><h3 class="prep-prof-title">' + esc(STR.mockTitle) + "</h3>"
+      + '<p class="sub-desc">' + esc(STR.mockDesc) + "</p>";
+    if (!loggedIn) {
+      return html + '<p class="sub-desc">' + esc(STR.mockLogin) + "</p></div>";
+    }
+    // 該校在 interview.json 無條目時 Worker 端 start 回 400 unknown_school_id：
+    // 按鈕不顯示，改為說明，避免使用者點了開始卻收到「暫時無法使用」。
+    if (!interviewBySchool[school.id]) {
+      return html + '<p class="sub-desc">' + esc(STR.mockNoData) + '</p></div>';
+    }
+    html += mockQuotaHtml();
+    html += '<p id="mock-msg" class="sub-msg' + (mockMsgState && mockMsgState.isError ? " sub-msg-error" : "") + '" role="status" aria-live="polite">' + (mockMsgState ? esc(mockMsgState.text) : "") + "</p>";
+    var session = mockSession && mockSession.schoolId === school.id ? mockSession : null;
+    if (!session) {
+      html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
+        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '"></textarea></label>'
+        + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
+      return html + "</div>";
+    }
+    var historyHtml = session.history.map(function (h) {
+      return '<div class="prep-mock-turn"><div class="prep-mock-q"><strong>' + esc(STR.mockQuestionLabel) + "：</strong>" + esc(h.question) + "</div>"
+        + (h.answer ? '<div class="prep-mock-a"><strong>' + esc(STR.mockAnswerLabel) + "：</strong>" + esc(h.answer) + "</div>" : "")
+        + (h.feedback ? '<div class="prep-mock-feedback"><strong>' + esc(STR.mockFeedbackLabel) + "：</strong>" + esc(h.feedback) + "</div>" : "")
+        + "</div>";
+    }).join("");
+    html += '<div class="prep-mock-chat">' + historyHtml;
+    if (session.done) {
+      html += "<p><strong>" + esc(STR.mockDone) + "</strong></p>";
+      if (session.summary) {
+        html += '<h4 class="prep-prof-group">' + esc(STR.mockSummaryTitle) + '</h4><p class="sub-desc">' + esc(session.summary) + "</p>";
+      }
+      html += '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="new">' + esc(STR.mockNew) + "</button></div>";
+    } else {
+      html += '<p><span class="badge b-blue">' + esc(fmt(STR.mockRoundTemplate, { n: session.round, m: session.maxRounds })) + "</span></p>"
+        + '<div class="prep-mock-q"><strong>' + esc(STR.mockQuestionLabel) + "：</strong>" + esc(session.currentQuestion || "") + "</div>"
+        + '<div class="prep-match-controls">'
+        + '<button type="button" class="btn-secondary" data-mock-action="speak"' + (ttsSupported() ? "" : " hidden") + ">" + esc(STR.mockSpeak) + "</button>"
+        + '<button type="button" class="btn-secondary" data-mock-action="voice"' + (speechSupported() ? "" : " hidden") + ">" + esc(STR.mockVoice) + "</button></div>"
+        + '<label>' + esc(STR.mockAnswerLabel)
+        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea></label>'
+        + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="send">' + esc(STR.mockSend) + "</button></div>";
+    }
+    return html + "</div></div>";
+  }
+  function speakQuestion() {
+    try {
+      if (!ttsSupported() || !mockSession) return;
+      var synth = window.speechSynthesis;
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(mockSession.currentQuestion || "");
+      u.lang = PAGE_LANG === "en" ? "en-US" : "ja-JP";
+      synth.speak(u);
+    } catch (e) { /* 朗讀失敗不報錯 */ }
+  }
+  function startVoiceInput(btn) {
+    try {
+      if (!speechSupported()) return;
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var rec = new SR();
+      rec.lang = PAGE_LANG === "en" ? "en-US" : "ja-JP";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      var origText = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = STR.mockVoiceListening; }
+      rec.onresult = function (ev) {
+        var transcript = "";
+        try {
+          var res = ev.results[0];
+          if (res && res[0]) transcript = res[0].transcript || "";
+        } catch (e) { transcript = ""; }
+        var ansEl = $("mock-answer");
+        if (ansEl && transcript) ansEl.value = (ansEl.value ? ansEl.value + " " : "") + transcript;
+      };
+      rec.onend = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
+      rec.onerror = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
+      rec.start();
+    } catch (e) { if (btn) { btn.disabled = false; btn.textContent = STR.mockVoice; } }
+  }
+  // Issue #25 Phase 3：模擬口試操作（委派自 onPrepClick）。
+  // 401 登入過期、429 額度用完（剩餘歸零，提示明日／下月恢復）、502 服務暫時不可用。
+  function handleMockAction(action, btn) {
+    if (!loggedIn) { setMockMsg(STR.mockLogin, true); return; }
+    if (action === "new") {
+      mockSession = null;
+      saveMockSession();
+      setMockMsg("", false);
+      renderDetail();
+      return;
+    }
+    if (action === "speak") { speakQuestion(); return; }
+    if (action === "voice") { startVoiceInput(btn); return; }
+    var schoolId = selectedSchoolId;
+    if (!schoolId) return;
+    if (action === "start") {
+      var topicEl = $("mock-topic");
+      var topic = topicEl ? topicEl.value.trim().slice(0, 500) : "";
+      if (btn) { btn.disabled = true; btn.textContent = STR.mockStarting; }
+      setMockMsg("", false);
+      var body = { action: "start", schoolId: schoolId };
+      if (topic) body.researchTopic = topic;
+      fetch(API_BASE + "/api/prep/interview/mock", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
+        if (res.status === 429) {
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            if (mockUsage) {
+              if (json && typeof json.remainingToday === "number") mockUsage.remainingToday = json.remainingToday;
+              if (json && typeof json.remainingMonth === "number") mockUsage.remainingMonth = json.remainingMonth;
+            }
+            if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
+            setMockMsg(STR.mockLimit, true);
+            renderDetail();
+            throw new Error("mock:429");
+          });
+        }
+        if (!res.ok) throw new Error("mock:" + res.status);
+        return res.json();
+      }).then(function (json) {
+        mockSession = {
+          sessionId: json.sessionId, schoolId: schoolId,
+          round: json.round || 1, maxRounds: json.maxRounds || 6,
+          currentQuestion: json.question || "", history: [], done: false, summary: null
+        };
+        if (mockUsage) {
+          if (typeof json.remainingToday === "number") mockUsage.remainingToday = json.remainingToday;
+          if (typeof json.remainingMonth === "number") mockUsage.remainingMonth = json.remainingMonth;
+        }
+        saveMockSession();
+        setMockMsg("", false);
+        renderDetail();
+      }).catch(function (e) {
+        if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:429") === 0) return;
+        setMockMsg(STR.mockServiceError, true);
+        renderDetail();
+      });
+      return;
+    }
+    if (action === "send") {
+      if (!mockSession || mockSession.schoolId !== schoolId) return;
+      var answerEl = $("mock-answer");
+      var answer = answerEl ? answerEl.value.trim() : "";
+      if (!answer) { setMockMsg(STR.mockEmptyAnswer, true); return; }
+      if (btn) { btn.disabled = true; btn.textContent = STR.mockSending; }
+      setMockMsg("", false);
+      fetch(API_BASE + "/api/prep/interview/mock", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer })
+      }).then(function (res) {
+        if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
+        if (res.status === 400 || res.status === 404) {
+          // 後端錯誤碼（worker/src/mock.js）：只有會話失效才清空——
+          // session_finished／invalid_session_id（400）、session_not_found（404）；
+          // answer_too_long 與其他 400 會話仍有效，只提示、不重繪，保留進度與已輸入文字。
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            var err = (json && json.error) || "";
+            if (err === "answer_too_long") {
+              if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; }
+              setMockMsg(STR.mockAnswerTooLong, true);
+              throw new Error("mock:400:kept");
+            }
+            if (err === "session_finished" || err === "invalid_session_id" || err === "session_not_found") {
+              mockSession = null; saveMockSession();
+              setMockMsg(STR.mockSessionInvalid, true); renderDetail();
+              throw new Error("mock:400");
+            }
+            if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; }
+            setMockMsg(STR.mockServiceError, true);
+            throw new Error("mock:400:kept");
+          });
+        }
+        if (!res.ok) throw new Error("mock:" + res.status);
+        return res.json();
+      }).then(function (json) {
+        mockSession.history.push({ question: mockSession.currentQuestion, answer: answer, feedback: json.feedback || "" });
+        if (json.done) {
+          mockSession.done = true;
+          mockSession.summary = json.summary || null;
+          mockSession.currentQuestion = "";
+        } else {
+          mockSession.currentQuestion = json.question || "";
+          mockSession.round = json.round || mockSession.round;
+          mockSession.maxRounds = json.maxRounds || mockSession.maxRounds;
+        }
+        saveMockSession();
+        setMockMsg("", false);
+        renderDetail();
+      }).catch(function (e) {
+        if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:400") === 0) return;
+        setMockMsg(STR.mockServiceError, true);
+        renderDetail();
+      });
+      return;
+    }
+  }
+  function subCategoryLabel(c) {
+    // 後端 SUBMISSION_CATEGORIES 三值（worker/src/submissions.js:61），與
+    // data/interview.json 通用題 category 一致；未知值視為一般題。
+    if (c === "general") return STR.subCatGeneral;
+    if (c === "school") return STR.subCatSchool;
+    if (c === "followup") return STR.subCatFollowup;
+    return STR.subCatGeneral;
+  }
+  // Issue #25 Phase 3：已核准社群投稿（GET submissions，只含已核准，公開讀）。
+  function renderCommunitySection(school) {
+    var list = communityBySchool[school.id] || [];
+    if (list.length === 0) return "";
+    var items = list.map(function (s) {
+      return '<li class="prep-interview-q"><div class="prep-topic-prompt">' + esc(pickLang(s.question, s.questionEn)) + "</div>"
+        + '<div class="prep-item-meta">' + esc(String(s.year)) + " · " + esc(s.round || "") + " · " + esc(subCategoryLabel(s.category))
+        + ' <span class="prep-source-badge">' + esc(STR.subCommunityBadge) + "</span></div></li>";
+    }).join("");
+    return '<h3 class="prep-prof-title">' + esc(STR.subCommunityTitle) + "</h3>"
+      + '<ul class="prep-topics">' + items + "</ul>";
+  }
+  function subStatusLabel(status) {
+    if (status === "approved") return STR.subStatusApproved;
+    if (status === "rejected") return STR.subStatusRejected;
+    return STR.subStatusPending;
+  }
+  // Issue #25 Phase 3：我的投稿（小字狀態）＋投稿表單（登入才顯示）。
+  // 欄位只有學校（預設當前校，不可改）、年度、輪次、分類、題目、題目英文
+  // （可選）、CC BY-NC 授權同意；不提供姓名、公司、職歷等個資欄位。
+  function renderSubmissionSection(school) {
+    var html = '<div class="prep-sub"><h3 class="prep-prof-title">' + esc(STR.subTitle) + "</h3>"
+      + '<p class="sub-desc">' + esc(STR.subDesc) + "</p>";
+    if (!loggedIn) {
+      return html + '<p class="sub-desc">' + esc(STR.subLogin) + "</p></div>";
+    }
+    var mine = (mySubmissions || []).filter(function (s) { return s.schoolId === school.id; });
+    if (mine.length > 0) {
+      html += '<h4 class="prep-prof-group">' + esc(STR.subMineTitle) + "</h4><ul class=\"prep-topics\">" + mine.map(function (s) {
+        return '<li class="prep-interview-q"><div class="prep-topic-prompt">' + esc(pickLang(s.question, s.questionEn)) + "</div>"
+          + '<div class="prep-item-meta">' + esc(String(s.year)) + " · " + esc(s.round || "") + " · " + esc(subCategoryLabel(s.category))
+          + " · " + esc(subStatusLabel(s.status)) + "</div></li>";
+      }).join("") + "</ul>";
+    }
+    html += '<p id="sub-msg" class="sub-msg' + (subMsgState && subMsgState.isError ? " sub-msg-error" : "") + '" role="status" aria-live="polite">' + (subMsgState ? esc(subMsgState.text) : "") + "</p>"
+      + '<div class="prep-sub-form">'
+      + "<p><strong>" + esc(STR.subSchoolLabel) + "：</strong>" + esc(schoolName(school)) + "</p>"
+      + "<label>" + esc(STR.subYearLabel) + ' <input id="sub-year" type="text" inputmode="numeric" maxlength="4" placeholder="2025" aria-label="' + esc(STR.subYearLabel) + '"></label>'
+      + "<label>" + esc(STR.subRoundLabel) + ' <input id="sub-round" type="text" maxlength="20" placeholder="' + esc(STR.subRoundPlaceholder) + '" aria-label="' + esc(STR.subRoundLabel) + '"></label>'
+      + "<label>" + esc(STR.subCategoryLabel) + ' <select id="sub-category" aria-label="' + esc(STR.subCategoryLabel) + '">'
+      + '<option value="general">' + esc(STR.subCatGeneral) + "</option>"
+      + '<option value="school">' + esc(STR.subCatSchool) + "</option>"
+      + '<option value="followup">' + esc(STR.subCatFollowup) + "</option>"
+      + "</select></label>"
+      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea></label>'
+      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea></label>'
+      + '<label class="prep-sub-consent"><input id="sub-consent" type="checkbox"> ' + esc(STR.subConsent) + "</label>"
+      + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-sub-action="submit">' + esc(STR.subSubmit) + "</button></div>"
+      + "</div></div>";
+    return html;
+  }
+  // Issue #25 Phase 3：投稿送出（委派自 onPrepClick）。未勾 CC BY-NC 同意不送出；
+  // 401 顯示登入提示；成功顯示 pending 待審核說明，並把該篇加入我的投稿。
+  function handleSubAction(action, btn) {
+    if (action !== "submit") return;
+    if (!loggedIn) { setSubMsg(STR.subLogin, true); return; }
+    var consentEl = $("sub-consent");
+    if (!consentEl || !consentEl.checked) { setSubMsg(STR.subConsentRequired, true); return; }
+    var yearEl = $("sub-year"), roundEl = $("sub-round"), catEl = $("sub-category"),
+      qEl = $("sub-question"), qEnEl = $("sub-question-en");
+    var year = yearEl ? yearEl.value.trim() : "";
+    var round = roundEl ? roundEl.value.trim() : "";
+    var category = catEl ? catEl.value : "general";
+    var question = qEl ? qEl.value.trim() : "";
+    var questionEn = qEnEl ? qEnEl.value.trim() : "";
+    if (!/^\d{4}$/.test(year) || !round || !question) { setSubMsg(STR.subMissing, true); return; }
+    if (btn) { btn.disabled = true; btn.textContent = STR.subSubmitting; }
+    setSubMsg("", false);
+    var body = { schoolId: selectedSchoolId, year: Number(year), round: round, category: category, question: question, consent: true };
+    if (questionEn) body.questionEn = questionEn;
+    fetch(API_BASE + "/api/prep/interview/submissions", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; } setSubMsg(STR.subLogin, true); throw new Error("sub:401"); }
+      if (res.status === 400) {
+        // 後端錯誤碼（worker/src/submissions.js）：400 不重繪，保留已填表單；
+        // 超字（question_too_long／question_en_too_long）顯示專屬提示。
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          var err = (json && json.error) || "";
+          if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; }
+          if (err === "question_too_long" || err === "question_en_too_long") setSubMsg(STR.subQuestionTooLong, true);
+          else setSubMsg(STR.mockSubError, true);
+          throw new Error("sub:400");
+        });
+      }
+      if (!res.ok) throw new Error("sub:" + res.status);
+      return res.json();
+    }).then(function (json) {
+      if (mySubmissions) {
+        mySubmissions.unshift({ id: json.id || "", schoolId: selectedSchoolId, year: Number(year), round: round, category: category, question: question, questionEn: questionEn, status: "pending" });
+      }
+      setSubMsg(STR.subPending, false);
+      renderDetail();
+    }).catch(function (e) {
+      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0) return;
+      setSubMsg(STR.mockSubError, true);
+      renderDetail();
+    });
   }
   // 面試形式摘要：只顯示有值的欄位；mode 為 unknown 視為缺值不顯示。
   function renderInterviewFormat(entry) {
@@ -1164,6 +1691,11 @@ PREP_JS = r"""
       renderDetail();
       return;
     }
+    // Issue #25 Phase 3：面試分頁內的模擬口試／投稿按鈕（同一委派處理）。
+    var mockBtn = t.closest("[data-mock-action]");
+    if (mockBtn) { handleMockAction(mockBtn.getAttribute("data-mock-action"), mockBtn); return; }
+    var subBtn = t.closest("[data-sub-action]");
+    if (subBtn) { handleSubAction(subBtn.getAttribute("data-sub-action"), subBtn); return; }
     var btn = t.closest(".prep-status");
     if (!btn) return;
     var schoolId = btn.getAttribute("data-school");
@@ -1373,6 +1905,7 @@ PREP_JS = r"""
         if (loginBox) loginBox.hidden = false;
         return;
       }
+      loggedIn = true;
       subscription = (me.data && me.data.subscription) || null;
       return Promise.all([
         fetchJson(SCHOOLS_URL).catch(function () { return { schools: [] }; }),
@@ -1435,6 +1968,8 @@ PREP_JS = r"""
         });
         // 預設選中最近截止的目標學校（總表第一列），單校詳細內容直接可見。
         selectedSchoolId = targetSchools[0].id;
+        // Issue #25 Phase 3：重整頁面後恢復進行中的模擬口試會話（可續答）。
+        restoreMockSession();
         renderSchoolTable();
         renderTimeline();
         fillTopicFilters();
@@ -1516,6 +2051,63 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "interviewLanguage": ui["prepInterviewLanguage"],
         "interviewParticipants": ui["prepInterviewParticipants"],
         "interviewKeyPoints": ui["prepInterviewKeyPoints"],
+        # Issue #25 Phase 3：AI 模擬口試＋面試題目投稿
+        "mockTitle": ui["mockTitle"],
+        "mockDesc": ui["mockDesc"],
+        "mockNoData": ui["mockNoData"],
+        "mockLogin": ui["mockLogin"],
+        "mockQuotaTemplate": ui["mockQuotaTemplate"](12345, 67890).replace("12345", "{t}").replace("67890", "{m}"),
+        "mockBonusTemplate": ui["mockBonusTemplate"](12345).replace("12345", "{n}"),
+        "mockTopicLabel": ui["mockTopicLabel"],
+        "mockTopicPlaceholder": ui["mockTopicPlaceholder"],
+        "mockStart": ui["mockStart"],
+        "mockStarting": ui["mockStarting"],
+        "mockRoundTemplate": ui["mockRoundTemplate"](12345, 67890).replace("12345", "{n}").replace("67890", "{m}"),
+        "mockQuestionLabel": ui["mockQuestionLabel"],
+        "mockAnswerLabel": ui["mockAnswerLabel"],
+        "mockAnswerPlaceholder": ui["mockAnswerPlaceholder"],
+        "mockSend": ui["mockSend"],
+        "mockSending": ui["mockSending"],
+        "mockFeedbackLabel": ui["mockFeedbackLabel"],
+        "mockSummaryTitle": ui["mockSummaryTitle"],
+        "mockDone": ui["mockDone"],
+        "mockNew": ui["mockNew"],
+        "mockSpeak": ui["mockSpeak"],
+        "mockVoice": ui["mockVoice"],
+        "mockVoiceListening": ui["mockVoiceListening"],
+        "mockEmptyAnswer": ui["mockEmptyAnswer"],
+        "mockLimit": ui["mockLimit"],
+        "mockServiceError": ui["mockServiceError"],
+        "mockSessionExpired": ui["mockSessionExpired"],
+        "mockSessionInvalid": ui["mockSessionInvalid"],
+        "mockAnswerTooLong": ui["mockAnswerTooLong"],
+        "subTitle": ui["subTitle"],
+        "subDesc": ui["subDesc"],
+        "subLogin": ui["subLogin"],
+        "subSchoolLabel": ui["subSchoolLabel"],
+        "subYearLabel": ui["subYearLabel"],
+        "subRoundLabel": ui["subRoundLabel"],
+        "subRoundPlaceholder": ui["subRoundPlaceholder"],
+        "subCategoryLabel": ui["subCategoryLabel"],
+        "subCatGeneral": ui["subCatGeneral"],
+        "subCatSchool": ui["subCatSchool"],
+        "subCatFollowup": ui["subCatFollowup"],
+        "subQuestionLabel": ui["subQuestionLabel"],
+        "subQuestionEnLabel": ui["subQuestionEnLabel"],
+        "subConsent": ui["subConsent"],
+        "subConsentRequired": ui["subConsentRequired"],
+        "subSubmit": ui["subSubmit"],
+        "subSubmitting": ui["subSubmitting"],
+        "subPending": ui["subPending"],
+        "mockSubError": ui["mockSubError"],
+        "subQuestionTooLong": ui["subQuestionTooLong"],
+        "subMissing": ui["subMissing"],
+        "subCommunityTitle": ui["subCommunityTitle"],
+        "subCommunityBadge": ui["subCommunityBadge"],
+        "subMineTitle": ui["subMineTitle"],
+        "subStatusPending": ui["subStatusPending"],
+        "subStatusApproved": ui["subStatusApproved"],
+        "subStatusRejected": ui["subStatusRejected"],
         # Issue #24 Phase 2：教授區＋研究主題配對
         "profTitle": ui["profTitle"],
         "researchLabel": ui["profResearch"],
@@ -1574,6 +2166,20 @@ PREP_PAGE_CSS = """
 .prep-interview-format { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 0.95rem; }
 .prep-interview-format dt { color: #64748b; }
 .prep-interview-format dd { margin: 0; }
+/* Issue #25 Phase 3：AI 模擬口試對話＋題目投稿表單（面試分頁內）。 */
+.prep-mock { margin-top: 20px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+.prep-mock-start label, .prep-mock-chat label { display: block; font-size: 0.9rem; color: #334155; margin: 8px 0; }
+.prep-mock textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; margin-top: 4px; }
+.prep-mock-turn { padding: 10px 0; border-top: 1px solid #f1f5f9; }
+.prep-mock-q { font-size: 0.95rem; }
+.prep-mock-a { font-size: 0.95rem; margin-top: 6px; }
+.prep-mock-feedback { font-size: 0.9rem; color: #475569; margin-top: 6px; }
+.prep-sub { margin-top: 20px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+.prep-sub-form label { display: block; font-size: 0.9rem; color: #334155; margin: 8px 0; }
+.prep-sub-form input[type="text"], .prep-sub-form select, .prep-sub-form textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; margin-top: 4px; }
+.prep-sub-form textarea { resize: vertical; }
+.prep-sub-consent { display: flex !important; gap: 8px; align-items: flex-start; }
+.prep-sub-consent input { margin-top: 3px; flex-shrink: 0; }
 .prep-card-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
 .prep-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }

@@ -78,6 +78,12 @@ flowchart LR
 | `migrations/0001_init.sql` | D1 遷移：`subscriptions` / `notification_logs` / `school_snapshots`（照規格 §三） |
 | `migrations/0002_prep_progress.sql` | Issue #23 Phase 1：`prep_progress`（主鍵 `google_sub + school_id + item_id`，`CREATE TABLE IF NOT EXISTS`） |
 | `migrations/0003_professor_match_usage.sql` | Issue #24 Phase 2：`professor_match_usage`（主鍵 `google_sub + date_jst`，每人每日配對 5 次，`CREATE TABLE IF NOT EXISTS`） |
+| `migrations/0004_mock_interview.sql` | Issue #25 Phase 3A：`mock_interview_usage`（會話制 quota：`google_sub + date_jst` 計次、另有 `month_jst`）、`mock_interview_sessions`（會話列：id、`google_sub`、school_id、topic、rounds、status、`history_json`）、`mock_interview_token_usage`（站內每日 token 計數器，`CREATE TABLE IF NOT EXISTS`） |
+| `migrations/0005_interview_submissions.sql` | Issue #25 Phase 3B：`interview_submissions`（投稿：`google_sub`、school_id、year、round、category、question、question_en、status `pending`／`approved`／`rejected`）、`mock_interview_grants`（核准投稿獎勵：`google_sub + month_jst + submission_id`，每篇＋5 場每月額度，`CREATE TABLE IF NOT EXISTS`） |
+| `src/mock.js` | Issue #25 Phase 3A：`POST /api/prep/interview/mock`（start／answer）、`GET /api/prep/interview/usage`（會話制 quota：每日 1 場 AND 每月 3 場、每場 6 輪、Gemini 3.8 Flash＋thinkingBudget: 0、站內每日 token 上限 `MOCK_DAILY_TOKEN_CAP`） |
+| `src/submissions.js` | Issue #25 Phase 3B：面試投稿＋審核（`POST /api/prep/interview/submissions`、`GET` 公開已核准／`mine`、`POST /:id/review`，管理員 allowlist `ADMIN_GOOGLE_SUBS`，核准寫入獎勵列；`getMonthlyBonus` 供 mock.js 讀取當月獎勵場次） |
+| `src/mock.test.js` | Issue #25 Phase 3A：模擬口試測試（401／400／429 日／月／站內 token／6 輪上限／502 不計用量／金鑰走 header／thinkingBudget 0／獎勵計入每月額度） |
+| `src/submissions.test.js` | Issue #25 Phase 3B：投稿＋審核測試（401／400 驗證／consent 門檻／個資欄位拒絕／公開讀只見 approved／mine 只見自己的／審核 403／409 防重複發獎） |
 | `src/index.js` | 進入點：HTTP 路由、Google OAuth、訂閱 API、排程 `scheduled`、D1 / Resend I/O |
 | `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝、prep 進度格式驗證、教授配對請求校驗／提示詞／grounded 驗證 |
 | `src/professors.test.js` | Issue #24 Phase 2：`POST /api/prep/professors/match` 測試（401／400／429／502、grounded 過濾捏造、撤銷拒絕、Cache API 快取） |
@@ -91,7 +97,7 @@ flowchart LR
 純 JavaScript，無 TypeScript、無外部 npm 套件，只用 Workers 標準 Web API
 （WebCrypto、fetch、`crypto.getRandomValues` / `randomUUID`）。
 
-## 資料庫 Schema（D1 / SQLite，`migrations/0001_init.sql`、`0002_prep_progress.sql`）
+## 資料庫 Schema（D1 / SQLite，`migrations/0001_init.sql`～`0005_interview_submissions.sql`）
 
 | 表 | 用途 |
 |---|---|
@@ -100,6 +106,11 @@ flowchart LR
 | `school_snapshots` | 學校資料快照：每校排序後的 `deadline_dates` JSON 與 `status`，用於偵測新學校與截止日異動 |
 | `prep_progress` | Issue #23 Phase 1：使用者材料進度，主鍵（`google_sub`、`school_id`、`item_id`）；`status` 為 `todo`／`doing`／`done`，每帳號最多 500 筆 |
 | `professor_match_usage` | Issue #24 Phase 2：教授配對用量，主鍵（`google_sub`、`date_jst`）；`count` 為當日已用次數，上限 5 次／人／天，只有 Gemini 成功呼叫才計次 |
+| `mock_interview_usage` | Issue #25 Phase 3A：模擬口試會話計次，主鍵（`google_sub`、`date_jst`）；`month_jst` 供月用量加總；上限每日 1 場 AND 每月 3 場（每月上限另加核准投稿獎勵場次），開場即計次 |
+| `mock_interview_sessions` | Issue #25 Phase 3A：模擬口試會話列：id、`google_sub`、school_id、topic、rounds（已出題數）、status（`active`／`done`）、`history_json`（最近對話歷程）、created_at；每場上限 6 輪 |
+| `mock_interview_token_usage` | Issue #25 Phase 3A：站內每日 token 計數器，主鍵 `date_jst`；超 `MOCK_DAILY_TOKEN_CAP`（預設 200,000 token／天）時模擬口試回 429 |
+| `interview_submissions` | Issue #25 Phase 3B：面試投稿，`google_sub`、school_id、year、round、category（`general`／`school`／`followup`）、question、question_en、status（`pending`／`approved`／`rejected`，預設 `pending`）、created_at、reviewed_at；只保存去識別化內容，不收姓名／公司等個資欄位 |
+| `mock_interview_grants` | Issue #25 Phase 3B：核准投稿獎勵，主鍵（`google_sub`、`month_jst`、`submission_id`）；`bonus_sessions` 預設 5，歸屬核准當下的 JST 年月 |
 
 ## API 一覽（Base URL `https://mba-api.vestential.com`）
 
@@ -114,6 +125,12 @@ flowchart LR
 | `GET /api/prep/progress` | Issue #23 Phase 1：讀取自己的材料進度，`{ todayJst, items: [{ schoolId, itemId, status, updatedAt }] }`（todayJst 為 JST 今日，供前端算倒數） |
 | `PUT /api/prep/progress` | Issue #23 Phase 1：單項 upsert `{ schoolId, itemId, status }`；只做格式驗證（id 須合 `/^[a-z0-9][a-z0-9_-]{0,63}$/`、`status ∈ {todo, doing, done}`，不合法回 400），每帳號最多 500 筆（新增超過回 409 `prep_progress_limit`，更新既有項目不受限） |
 | `POST /api/prep/professors/match` | Issue #24 Phase 2：教授論文相關度配對，body `{ topic, schoolIds? }`（`topic` 必填、非空、上限 500 字；`schoolIds` 省略代表全部 4 校）。流程：驗 Session（未登入 401）→ 校驗 body（400）→ 查 D1 用量，達每日 5 次回 429（body 含 `remainingToday: 0`）→ Cache API 取 `faculty_papers.json`（10 分鐘快取）→ 呼叫 Gemini 3.8 Flash 做關鍵字轉換＋排序＋研究計畫切入角度（失敗回 502 且不計用量）→ grounded 驗證（LLM 回傳的教授與論文必須能在 `faculty_papers.json` 找到，捏造者與實務家一律丟棄）→ 回傳 `{ matches: [{ schoolId, nameJa, nameEn, title, field, relevance, angle, papers: [{ title, year, doi, url, source }] }], remainingToday, disclaimer }`；`disclaimer` 依訂閱者語系取繁中或英文固定文字 |
+| `POST /api/prep/interview/mock` | Issue #25 Phase 3A：AI 模擬口試。`{ action:'start', schoolId, researchTopic? }` 開場（第一題取自 `interview.json` 題庫：該校 `schoolQuestions` 有題先用，否則通用題；開場即消耗 1 場額度）→ 回 `{ sessionId, question, round:1, maxRounds:6, remainingToday, remainingMonth }`；`{ action:'answer', sessionId, answer }` 續輪（伺服器端以會話列強制上限 6 輪，超了回 400；每輪 Gemini 依學校面試形式＋研究主題＋最近 3 輪歷程生成一道追問＋簡短回饋，第 6 輪給總結）→ 回 `{ question\|null, feedback, round, maxRounds, done, summary? }`。額度每日 1 場 AND 每月 3 場同時成立（每月上限另加核准投稿獎勵，每篇＋5 場），超了回 429；站內每日 token 超 `MOCK_DAILY_TOKEN_CAP`（預設 200,000）回 429；Gemini 失敗回 502 且不扣輪次、不計用量；模型 gemini-3.8-flash＋thinkingBudget: 0；用量經 `reportUsageToControlCenter` 上報（agent `mock-interview`） |
+| `GET /api/prep/interview/usage` | Issue #25 Phase 3A：讀取模擬口試剩餘額度 `{ remainingToday, remainingMonth, bonusMonth, dailyLimit:1, monthlyLimit:3 }`（未登入 401） |
+| `POST /api/prep/interview/submissions` | Issue #25 Phase 3B：匿名面試投稿（需 Google 登入；未登入 401）。body `{ schoolId, year, round, category, question, questionEn?, consent }`（category 為 `general`／`school`／`followup`；question 1–500 字；`consent` 必須為 `true`，代表同意 CC BY-NC 站內非商業展示）；姓名／公司等個資欄位傳入即整筆回 400，不寫入 D1；成功回 201，status 一律 `pending` |
+| `GET /api/prep/interview/submissions?schoolId=` | Issue #25 Phase 3B：公開讀已核准投稿（免登入），只回 `approved`，欄位 id／schoolId／year／round／category／question／questionEn／createdAt，不含投稿者識別；單次上限 100 筆 |
+| `GET /api/prep/interview/submissions/mine` | Issue #25 Phase 3B：讀取自己的投稿含 status（`pending`／`approved`／`rejected`）與 reviewedAt（未登入 401） |
+| `POST /api/prep/interview/submissions/:id/review` | Issue #25 Phase 3B：人工審核。Session 認證＋管理員 allowlist（env `ADMIN_GOOGLE_SUBS`，逗號分隔的 google_sub；未設定時一律 403）；body `{ status:'approved'\|'rejected' }`；核准時寫入獎勵列（當月＋5 場），回 `{ id, status, bonusGranted: 5, monthJst }`；已審核過再審回 409 |
 | `POST /api/subscriptions/unsubscribe?token=...` | RFC 8058 一鍵退訂（免登入、免 Origin） |
 | `GET /api/subscriptions/unsubscribe?token=...` | 302 導向靜態確認頁（防郵件掃描器預載誤觸） |
 
@@ -152,8 +169,9 @@ CORS 只允許 `https://mba.vestential.com`（`Allow-Credentials: true`）；
 | `GOOGLE_CLIENT_SECRET` | 同上（與 Client ID 同一組憑證） | 交換 authorization code |
 | `SESSION_SECRET` | 本機產生 64 bytes 隨機 hex（例如 `openssl rand -hex 64`），`wrangler secret put SESSION_SECRET` | 簽發／驗證 Session JWT |
 | `SESSION_SECRET_PREV` | 輪換時才需要：把舊 `SESSION_SECRET` 移過來，僅供驗證舊票 | 無停機輪換（30 天後移除） |
-| `GEMINI_API_KEY` | Google AI Studio（aistudio.google.com）建立 API Key，`wrangler secret put GEMINI_API_KEY` | 教授配對端點呼叫 Gemini 3.8 Flash（關鍵字轉換＋排序）；未設定時配對端點回 502 |
-| `AI_CONTROL_INTERNAL_API_KEY` | 選填；取自 Azure Key Vault `kv-aicontrol-roy`（`AI-CONTROL-INTERNAL-API-KEY`），`wrangler secret put AI_CONTROL_INTERNAL_API_KEY` | 背景上報教授配對 Gemini Token 用量至 `AI_CONTROL_USAGE_URL`（`project: "jpmba"`、`agent: "professor-match"`）；未設定時自動略過，不影響配對 |
+| `GEMINI_API_KEY` | Google AI Studio（aistudio.google.com）建立 API Key，`wrangler secret put GEMINI_API_KEY` | 教授配對與模擬口試端點呼叫 Gemini 3.8 Flash（關鍵字轉換＋排序／模擬追問＋回饋）；未設定時配對與模擬端點回 502 |
+| `ADMIN_GOOGLE_SUBS` | 部署方填入 Roy 的 google_sub（多人時逗號分隔），`wrangler secret put ADMIN_GOOGLE_SUBS` | Issue #25 Phase 3B：面試投稿人工審核 allowlist；未設定時審核端點一律 403（投稿與公開讀不受影響） |
+| `AI_CONTROL_INTERNAL_API_KEY` | 選填；取自 Azure Key Vault `kv-aicontrol-roy`（`AI-CONTROL-INTERNAL-API-KEY`），`wrangler secret put AI_CONTROL_INTERNAL_API_KEY` | 背景上報教授配對與模擬口試的 Gemini Token 用量至 `AI_CONTROL_USAGE_URL`（`project: "jpmba"`、`agent: "professor-match"`／`"mock-interview"`）；未設定時自動略過，不影響配對與模擬 |
 
 Google OAuth Client 設定：Authorized redirect URI 填
 `https://mba-api.vestential.com/api/auth/google/callback`。
@@ -171,9 +189,11 @@ wrangler secret put GEMINI_API_KEY   # Issue #24 Phase 2：教授配對端點用
 wrangler deploy
 ```
 
-`wrangler d1 migrations apply mba-db --remote` 會依序套用 `0001`–`0003`；
+`wrangler d1 migrations apply mba-db --remote` 會依序套用 `0001`–`0005`；
 `0003_professor_match_usage.sql` 為 Issue #24 Phase 2 新增，套用前配對端點
-查用量會失敗（D1 缺表）。
+查用量會失敗（D1 缺表）；`0004_mock_interview.sql` 與
+`0005_interview_submissions.sql` 為 Issue #25 Phase 3 新增，套用前模擬口試與
+投稿端點查用量／寫入會失敗（D1 缺表）。
 
 另需一次性外部前置（規格 §八）：Cloudflare 綁定 `mba-api.vestential.com`
 Worker Route；設定 `mba.vestential.com` 的 SPF / DKIM / DMARC；
