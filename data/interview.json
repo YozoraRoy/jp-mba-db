@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11T05:36:15Z",
+  "genericQuestions": [
+    {
+      "id": "general_motivation",
+      "category": "general",
+      "question": "請說明你為什麼想攻讀 MBA／MOT，以及這個學位在你的人生規劃中扮演什麼角色。",
+      "questionEn": "Why do you want to pursue an MBA / MOT, and what role does this degree play in your life plan?",
+      "followUps": [
+        "是什麼契機讓你決定現在申請，而不是一年前或一年後？",
+        "如果沒有錄取，你的備案是什麼？"
+      ],
+      "followUpsEn": [
+        "What prompted you to apply now, rather than a year ago or a year from now?",
+        "If you are not admitted, what is your backup plan?"
+      ]
+    },
+    {
+      "id": "general_career_goal",
+      "category": "general",
+      "question": "請描述你畢業後三到五年的職涯目標，以及這所學校如何幫你達成它。",
+      "questionEn": "Describe your career goals for three to five years after graduation, and how this school will help you achieve them.",
+      "followUps": [
+        "這個目標需要哪些你目前還沒有的能力？",
+        "你怎麼知道這個目標是務實的，而不是空想？"
+      ],
+      "followUpsEn": [
+        "Which capabilities does this goal require that you do not yet have?",
+        "How do you know this goal is realistic rather than wishful thinking?"
+      ]
+    },
+    {
+      "id": "general_work_experience",
+      "category": "general",
+      "question": "請分享一段最能代表你工作能力的經歷，並說明你在其中扮演的角色與帶來的成果。",
+      "questionEn": "Share an experience that best represents your professional abilities, and explain your role in it and the results you delivered.",
+      "followUps": [
+        "當時遇到的最大困難是什麼？你具體做了什麼來克服它？",
+        "如果重來一次，你會怎麼做得不一樣？"
+      ],
+      "followUpsEn": [
+        "What was the biggest difficulty you faced, and what exactly did you do to overcome it?",
+        "If you could do it again, what would you do differently?"
+      ]
+    },
+    {
+      "id": "general_strength_weakness",
+      "category": "general",
+      "question": "請談談你的優勢與弱點，並舉例說明你如何面對自己的弱點。",
+      "questionEn": "Tell us about your strengths and weaknesses, and give an example of how you deal with a weakness.",
+      "followUps": [
+        "這個弱點曾經在工作中造成什麼實際影響？",
+        "你最近為改善它採取了什麼具體行動？"
+      ],
+      "followUpsEn": [
+        "Has this weakness ever had a concrete impact on your work?",
+        "What specific action have you recently taken to improve it?"
+      ]
+    },
+    {
+      "id": "general_research_plan",
+      "category": "general",
+      "question": "請簡述你的研究計畫：你想研究什麼問題、為什麼重要、打算用什麼方法？",
+      "questionEn": "Briefly describe your research plan: what question do you want to study, why does it matter, and what methods will you use?",
+      "followUps": [
+        "這個題目和你過去的經驗有什麼關聯？",
+        "如果研究結果不如預期，你會怎麼調整？"
+      ],
+      "followUpsEn": [
+        "How does this topic connect to your past experience?",
+        "If the research does not turn out as expected, how would you adjust?"
+      ]
+    },
+    {
+      "id": "general_why_this_school",
+      "category": "school",
+      "question": "為什麼選擇我們學校，而不是其他 MBA／MOT 學程？",
+      "questionEn": "Why did you choose our school over other MBA / MOT programmes?",
+      "followUps": [
+        "你比較過哪些學校？最後的決定因素是什麼？",
+        "你希望在這裡向哪位老師學習？為什麼？"
+      ],
+      "followUpsEn": [
+        "Which schools did you compare, and what was the deciding factor?",
+        "Which professor here would you like to learn from, and why?"
+      ]
+    },
+    {
+      "id": "general_contribution",
+      "category": "school",
+      "question": "你認為自己能為這個班級、這所學校帶來什麼獨特的貢獻？",
+      "questionEn": "What unique contribution do you think you can bring to this cohort and this school?",
+      "followUps": [
+        "可以舉一個你過去為團隊帶來改變的例子嗎？",
+        "你希望同學從你身上學到什麼？"
+      ],
+      "followUpsEn": [
+        "Can you give an example of a change you brought to a team in the past?",
+        "What would you like your classmates to learn from you?"
+      ]
+    },
+    {
+      "id": "general_current_affairs",
+      "category": "general",
+      "question": "最近有什麼產業趨勢或時事議題讓你特別關注？它和你的志望有什麼關聯？",
+      "questionEn": "What recent industry trend or current-affairs topic has caught your attention, and how does it relate to your motivation for applying?",
+      "followUps": [
+        "你對這個議題的看法是什麼？",
+        "如果面試官不同意你的看法，你會怎麼回應？"
+      ],
+      "followUpsEn": [
+        "What is your view on this topic?",
+        "If the interviewer disagreed with your view, how would you respond?"
+      ]
+    },
+    {
+      "id": "general_teamwork_conflict",
+      "category": "general",
+      "question": "請分享一次你與同事或上司意見不一致的經驗，你是如何處理的？",
+      "questionEn": "Share a time when you disagreed with a colleague or supervisor, and how you handled it.",
+      "followUps": [
+        "最後的結果是什麼？你從中學到什麼？",
+        "如果對方是你的部屬，你的做法會有什麼不同？"
+      ],
+      "followUpsEn": [
+        "What was the outcome, and what did you learn from it?",
+        "If the other person had been your subordinate, what would you have done differently?"
+      ]
+    },
+    {
+      "id": "general_future_study",
+      "category": "school",
+      "question": "入學後，你最想修哪方面的課程或參與什麼樣的活動？為什麼？",
+      "questionEn": "After enrolment, which courses or activities are you most looking forward to, and why?",
+      "followUps": [
+        "這些課程和你的研究計畫有什麼關聯？",
+        "除了課業之外，你還想在學校嘗試什麼？"
+      ],
+      "followUpsEn": [
+        "How do these courses connect to your research plan?",
+        "Beyond coursework, what else would you like to try at the school?"
+      ]
+    },
+    {
+      "id": "followup_why_deeper",
+      "category": "followup",
+      "question": "（追問範例）你剛才提到這個理由——可以再深入說明，是什麼具體經驗讓你形成這樣的想法嗎？",
+      "questionEn": "(Follow-up example) You mentioned this reason — could you go deeper and share a specific experience that led you to think this way?",
+      "followUps": [
+        "還有沒有其他例子可以支持這個說法？"
+      ],
+      "followUpsEn": [
+        "Is there another example that supports this?"
+      ]
+    },
+    {
+      "id": "followup_evidence",
+      "category": "followup",
+      "question": "（追問範例）可以舉一個具體的數字或成果，來證明你剛才說的嗎？",
+      "questionEn": "(Follow-up example) Can you give a concrete number or result to back up what you just said?",
+      "followUps": [
+        "這個成果當中，你個人的貢獻佔多大的比重？"
+      ],
+      "followUpsEn": [
+        "How much of that result was attributable to you versus the team?"
+      ]
+    }
+  ],
+  "schools": []
+}
