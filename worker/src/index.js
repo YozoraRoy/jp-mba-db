@@ -30,20 +30,32 @@ import {
   buildAlertEmail,
   buildDigestEmail,
   buildEvents,
+  buildProfessorMatchPrompt,
   buildWelcomeEmail,
   dedupeEvents,
   defaultFilters,
+  FACULTY_PAPERS_CACHE_TTL_MS,
+  FACULTY_PAPERS_URL_DEFAULT,
+  GEMINI_MODEL,
+  GEMINI_TIMEOUT_MS,
+  groundProfessorMatches,
   isSafeReturnTo,
   isSessionRevoked,
   logKey,
   newUuid,
+  parseGeminiMatchResponse,
   pkceChallenge,
+  PROFESSOR_DISCLAIMER_EN,
+  PROFESSOR_DISCLAIMER_ZH,
+  PROFESSOR_MATCH_DAILY_LIMIT,
   randomToken,
+  selectProfessorCandidates,
   signSessionJwt,
   sortDigestEvents,
   todayJst,
   validateFilters,
   validatePrepProgress,
+  validateProfessorMatchRequest,
   verifyGoogleIdToken,
   verifySessionJwt,
 } from './core.js';
@@ -727,6 +739,175 @@ async function handlePutPrepProgress(env, request) {
   return jsonResponse({ schoolId, itemId, status, updatedAt: nowIso });
 }
 
+// ---------------------------------------------------------------------------
+// Issue #24 Phase 2：教授論文相關度分析（POST /api/prep/professors/match）
+// ---------------------------------------------------------------------------
+
+// faculty_papers.json 記憶體快取（Cache API 不可用時的備援，例如單元測試環境；
+// Worker 正式環境優先走 caches.default。兩者 TTL 皆為 10 分鐘，
+// 禁止每次配對請求都重新抓取外部靜態檔）。
+let facultyPapersMemoryCache = { at: 0, data: null };
+
+/**
+ * 取 faculty_papers.json（Cache API 10 分鐘快取，沿用 #23 靜態 JSON 前端直讀
+ * 的同一資料來源；Worker 端不直接信任每次外部抓取結果，須為合法 JSON 且含 schools 陣列）。
+ * @param {Function} fetchImpl fetch（測試注入用）
+ * @param {string} url 公開 faculty_papers.json URL
+ * @param {Object} opts { cache }：Cache API 物件（測試可傳 mock；正式環境為 caches.default）
+ */
+export async function fetchFacultyPapersJson(fetchImpl, url, opts = {}) {
+  // cache 未指定時走正式環境的 caches.default；測試可傳 mock cache，
+  // 或傳 null 強制走記憶體備援路徑。
+  const cache = opts.cache === undefined
+    ? (typeof caches !== 'undefined' ? caches.default : null)
+    : opts.cache;
+  if (cache) {
+    const cached = await cache.match(url).catch(() => null);
+    if (cached) {
+      const data = await cached.json().catch(() => null);
+      if (data && Array.isArray(data.schools)) return data;
+    }
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!res.ok) throw new Error(`faculty_papers_http_${res.status}`);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.schools)) throw new Error('faculty_papers_bad_shape');
+    // 存入快取供下次請求用；寫入失敗（例如快取空間）不影響本次回傳。
+    try {
+      const headers = new Headers({ 'Cache-Control': `public, max-age=${FACULTY_PAPERS_CACHE_TTL_MS / 1000}` });
+      await cache.put(url, new Response(JSON.stringify(data), { headers }));
+    } catch { /* 快取寫入失敗不視為錯誤 */ }
+    return data;
+  }
+  // 無 Cache API 時的備援：模組級記憶體快取（同樣 10 分鐘 TTL）。
+  const now = Date.now();
+  if (facultyPapersMemoryCache.data && now - facultyPapersMemoryCache.at < FACULTY_PAPERS_CACHE_TTL_MS) {
+    return facultyPapersMemoryCache.data;
+  }
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`faculty_papers_http_${res.status}`);
+  const data = await res.json();
+  if (!data || !Array.isArray(data.schools)) throw new Error('faculty_papers_bad_shape');
+  facultyPapersMemoryCache = { at: now, data };
+  return data;
+}
+
+/**
+ * 呼叫 Gemini 2.5 Flash 做關鍵字轉換＋候選教授排序＋研究計畫切入角度。
+ * 金鑰取自 Cloudflare Secret GEMINI_API_KEY（本檔與 repo 內絕無真實金鑰值）。
+ * 逾時 20 秒；金鑰未設或呼叫失敗時 throw（呼叫端回 502 且不計用量）。
+ * @returns Gemini 回傳的原始 matches 陣列（尚未 grounded 驗證）。
+ */
+export async function callGeminiProfessorMatch(env, fetchImpl, prompt) {
+  if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
+  const res = await fetchImpl(
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+      }),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    },
+  );
+  if (!res.ok) throw new Error(`gemini_http_${res.status}`);
+  const data = await res.json().catch(() => null);
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+  const parsed = parseGeminiMatchResponse(text);
+  if (!parsed.ok) throw new Error(parsed.error);
+  return parsed.matches;
+}
+
+async function getProfessorMatchUsage(db, googleSub, today) {
+  const row = await db.prepare(
+    'SELECT count FROM professor_match_usage WHERE google_sub = ? AND date_jst = ?',
+  ).bind(googleSub, today).first();
+  return row ? Number(row.count) : 0;
+}
+
+async function incrementProfessorMatchUsage(db, googleSub, today) {
+  await db.prepare(
+    `INSERT INTO professor_match_usage (google_sub, date_jst, count)
+     VALUES (?, ?, 1)
+     ON CONFLICT(google_sub, date_jst) DO UPDATE SET count = count + 1`,
+  ).bind(googleSub, today).run();
+}
+
+/**
+ * POST /api/prep/professors/match，body { topic, schoolIds? }。
+ * 流程：驗證登入（沿用 #19 Session 與 session_version 撤銷，未登入 401）
+ * → 校驗 body（400）→ 查 D1 用量，達每日 5 次回 429（body 含 remainingToday: 0）
+ * → Cache API 取 faculty_papers.json（10 分鐘快取）
+ * → 呼叫 Gemini 2.5 Flash（失敗回 502 且不計用量）
+ * → grounded 驗證（捏造教授／論文、實務家一律丟棄）
+ * → 成功呼叫才計次，回傳 { matches, remainingToday, disclaimer }。
+ * disclaimer 依登入者 locale（subscriptions.locale）取繁中或英文。
+ * opts（測試注入用）：{ fetchImpl, cache }。
+ */
+async function handleProfessorMatch(env, request, opts = {}) {
+  const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
+  if (!checkOrigin(request, siteOrigin)) {
+    return jsonResponse({ error: 'bad_origin' }, 403);
+  }
+  const { session, error } = await requireSession(env, request);
+  if (error) return error;
+
+  let body = {};
+  try { body = await request.json(); } catch { return jsonResponse({ error: 'invalid_json' }, 400); }
+  const validated = validateProfessorMatchRequest(body);
+  if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
+  const { topic, schoolIds } = validated.value;
+
+  const today = todayJst();
+  const used = await getProfessorMatchUsage(env.DB, session.payload.sub, today);
+  if (used >= PROFESSOR_MATCH_DAILY_LIMIT) {
+    return jsonResponse({ error: 'daily_limit', remainingToday: 0 }, 429);
+  }
+
+  const fetchImpl = opts.fetchImpl || fetch;
+  const facultyUrl = envOr(env, 'FACULTY_PAPERS_JSON_URL', FACULTY_PAPERS_URL_DEFAULT);
+  let facultyData;
+  try {
+    facultyData = await fetchFacultyPapersJson(fetchImpl, facultyUrl, { cache: opts.cache });
+  } catch (e) {
+    console.error(`[professors] faculty_papers fetch failed: ${e.message}`);
+    return jsonResponse({ error: 'faculty_data_unavailable' }, 502);
+  }
+  if (schoolIds) {
+    const known = new Set((facultyData.schools || []).map((s) => s.schoolId));
+    if (schoolIds.some((id) => !known.has(id))) {
+      return jsonResponse({ error: 'unknown_school_id' }, 400);
+    }
+  }
+
+  let rawMatches;
+  try {
+    const candidates = selectProfessorCandidates(facultyData, schoolIds);
+    rawMatches = await callGeminiProfessorMatch(env, fetchImpl, buildProfessorMatchPrompt(topic, candidates));
+  } catch (e) {
+    console.error(`[professors] gemini match failed: ${e.message}`);
+    return jsonResponse({ error: 'match_service_unavailable' }, 502);
+  }
+
+  const matches = groundProfessorMatches(
+    rawMatches,
+    // schoolIds 有值時，grounded 驗證只對限定範圍內的學校做：
+    // 候選清單外的教授即使在 faculty_papers.json 找得到，也不得回傳。
+    schoolIds
+      ? { ...facultyData, schools: (facultyData.schools || []).filter((s) => schoolIds.includes(s.schoolId)) }
+      : facultyData,
+  );
+  await incrementProfessorMatchUsage(env.DB, session.payload.sub, today);
+  const remainingToday = Math.max(0, PROFESSOR_MATCH_DAILY_LIMIT - used - 1);
+  const locale = session.row.locale === 'en' ? 'en' : 'zh-Hant';
+  return jsonResponse({
+    matches,
+    remainingToday,
+    disclaimer: locale === 'en' ? PROFESSOR_DISCLAIMER_EN : PROFESSOR_DISCLAIMER_ZH,
+  });
+}
+
 async function handleHealth(env) {
   const activeRow = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM subscriptions WHERE status = 'active'",
@@ -773,6 +954,8 @@ export default {
         response = await handleGetPrepProgress(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/prep/progress') {
         response = await handlePutPrepProgress(env, request);
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/professors/match') {
+        response = await handleProfessorMatch(env, request);
       } else if (request.method === 'GET' && url.pathname === '/api/subscriptions/me') {
         response = await handleGetMe(env, request);
       } else if (request.method === 'PUT' && url.pathname === '/api/subscriptions/me') {
