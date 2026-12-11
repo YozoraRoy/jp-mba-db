@@ -348,9 +348,11 @@ test('groundProfessorMatches：不安全協議連結被擋、researchmapUrl 回�
 test('callGeminiProfessorMatch：金鑰走 x-goog-api-key header，不在 URL query；錯誤不外洩金鑰', async () => {
   let seenUrl;
   let seenHeaders;
+  let seenBody;
   const fetchImpl = async (url, init) => {
     seenUrl = String(url);
     seenHeaders = init.headers;
+    seenBody = JSON.parse(init.body);
     return new Response(JSON.stringify({
       candidates: [{ content: { parts: [{ text: JSON.stringify({ matches: [] }) }] } }],
     }), { status: 200 });
@@ -358,6 +360,7 @@ test('callGeminiProfessorMatch：金鑰走 x-goog-api-key header，不在 URL qu
   const matches = await callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123' }, fetchImpl, 'topic');
   assert.deepEqual(matches, []);
   assert.ok(seenUrl.includes('/models/gemini-3.8-flash:generateContent'), 'defaults to gemini-3.8-flash');
+  assert.equal(seenBody.generationConfig.thinkingConfig.thinkingBudget, 0, 'disables thinking budget to prevent 20s timeout');
   assert.ok(!seenUrl.includes('secret-key-123'), 'key must not appear in URL');
   assert.ok(!seenUrl.includes('key='), 'no key query param');
   assert.equal(seenHeaders['x-goog-api-key'], 'secret-key-123');

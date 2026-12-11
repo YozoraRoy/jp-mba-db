@@ -858,7 +858,13 @@ export async function callGeminiProfessorMatch(env, fetchImpl, prompt, opts = {}
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.2,
+          // 關閉深度思考（實測 35 教授 26KB prompt 開 thinking 需 18.7s 易撞逾時，
+          // thinkingBudget=0 降至 ~9s 且省 ~1,500 thinking tokens）。
+          thinkingConfig: { thinkingBudget: 0 },
+        },
       }),
       signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
     },
@@ -964,7 +970,7 @@ async function handleProfessorMatch(env, request, opts = {}) {
       { onUsage: (u) => { capturedUsage = u; } },
     );
   } catch (e) {
-    console.error(`[professors] gemini match failed: ${e.message}`);
+    console.error(`[professors] gemini match failed: ${e?.name || 'Error'}: ${e?.message || e}`);
     dispatchUsage();
     return jsonResponse({ error: 'match_service_unavailable' }, 502);
   }
