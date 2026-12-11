@@ -1,15 +1,71 @@
-# Worker — Japan MBA DB 訂閱通知 API（Issue #19 v2.1，Phase 1–3）
+# Worker — Japan MBA DB 訂閱通知 API（Issue #19）
 
-Cloudflare Workers + D1 + Resend + Google OAuth 2.0。規格見
-Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
-本目錄即 repo 內 `worker/` 的樣子：交由協調者統一開分支 / PR，**不要**自行寫入 GitHub。
+Cloudflare Workers + D1 + Resend + Google OAuth 2.0 實作的訂閱通知服務：
+使用者以 Google 帳號登入後，可依學校／篩選條件訂閱截止期限提醒與異動通知，
+每日合併為一封 Daily Digest 寄出。
+
+本服務是 Issue #19（規格見 Issue #19 comment #7577850705 v2.1，Phase 1–4）
+的實作，已於 2026-12-10 合併至 main（PR #20）並部署上線；Issue #23
+Phase 1（PR #30）另新增 `/api/prep/progress`（申請準備進度讀寫）與
+`prep_progress` 表。
+`/api/health` 上線實測回 200；首次排程執行已於 2026-12-11 08:30 JST
+跑過，真實 Google 登入端到端流程與 SPF/DKIM 測試信等仍待驗證，見 `TESTS.md`。
+
+## 架構圖
+
+```mermaid
+flowchart LR
+    User["使用者瀏覽器"]
+    Site["mba.vestential.com<br/>GitHub Pages 靜態站"]
+    Manage["/manage/・/zh-tw/manage/<br/>訂閱管理頁（noindex）"]
+    Worker["Cloudflare Worker<br/>mba-api.vestential.com"]
+    Google["Google OAuth 2.0<br/>PKCE・id_token 驗證"]
+    D1["Cloudflare D1<br/>subscriptions / notification_logs / school_snapshots / prep_progress"]
+    Schools["data/schools.json<br/>公開最新資料"]
+    Cron["Cron Trigger<br/>08:30・12:30 JST"]
+    Resend["Resend<br/>免費 100 封/天・3,000 封/月"]
+    Inbox["使用者信箱"]
+
+    User -->|"1. Google 登入訂閱"| Site
+    Site --> Manage
+    Site -->|"首頁訂閱 API"| Worker
+    Manage -->|"2. 訂閱 API"| Worker
+    Worker <-->|"3. PKCE・id_token"| Google
+    Worker <-->|"4. 讀寫訂閱與寄信紀錄"| D1
+    Cron -->|"5. 每日兩班觸發"| Worker
+    Worker -->|"6. 讀取最新截止日"| Schools
+    Worker -->|"7. Daily Digest"| Resend
+    Resend -->|"8. 提醒信"| Inbox
+```
+
+資料流要點：Worker 每次排程直接讀取公開站上的最新 `data/schools.json`，
+不動爬蟲同步流程；訂閱者資料與寄信紀錄只存在 D1，不寫回靜態站；
+寄件者為 `Japan MBA DB <notify@mba.vestential.com>`（Reply-To: `mba@vestential.com`）。
+首頁／`zh-tw/` 篩選列的訂閱按鈕與 Modal 會直接呼叫 Worker API，不需經過 `/manage/`。
+
+## 專案變更摘要（相對 Issue #19 合併前）
+
+- **新增 `worker/` 目錄**：整個訂閱通知後端（見下方檔案結構），靜態站本身
+  仍是 GitHub Pages，不需常駐伺服器。
+- **新增 D1 資料庫 `mba-db`**：三張表（見下方），訂閱以 Google OIDC `sub`
+  為主識別，email 一律小寫且須經 Google 驗證（`email_verified = true`），
+  因此不需要 double opt-in 驗證信。
+- **新增前端訂閱入口**：首頁篩選列「訂閱此篩選的截止提醒」按鈕與雙語
+  `/manage/`、`/zh-tw/manage/` 訂閱管理頁（`noindex, nofollow`，不列入
+  `sitemap.xml`；未登入暫存篩選於 `sessionStorage`）。
+- **爬蟲端（私有 jp-mba-crawler）**：`analyze_with_llm.py` 產出 `schools.json`
+  時，從 `data/crawl_manifest.json` 注入 `guidelinePdfUrls`（每校最多 2 筆，
+  errors 學校不注入）；同步腳本的 `git add` 補上頂層 `manage/`。
+  注入效果需等下一次爬蟲執行才會出現在公開 `schools.json`。
+- **排程改為雙班制**：主班 08:30 JST、備援補寄班 12:30 JST（Cron 以 UTC
+  書寫：`30 23 * * *`、`30 3 * * *`），備援班只補寄 `failed`，正常時不重寄。
 
 ## 檔案結構
 
 | 檔案 | 說明 |
 |---|---|
-| `wrangler.toml` | Worker 設定：`name = "mba-api"`、D1 binding `DB`、Cron 兩班（UTC 書寫） |
-| `migrations/0001_init.sql` | D1 遷移：`subscriptions` / `notification_logs` / `school_snapshots`（照規格 §三原樣） |
+| `wrangler.toml` | Worker 設定：`name = "mba-api"`、自訂網域 `mba-api.vestential.com`、D1 binding `DB`、Cron 兩班（UTC 書寫） |
+| `migrations/0001_init.sql` | D1 遷移：`subscriptions` / `notification_logs` / `school_snapshots`（照規格 §三） |
 | `migrations/0002_prep_progress.sql` | Issue #23 Phase 1：`prep_progress`（主鍵 `google_sub + school_id + item_id`，`CREATE TABLE IF NOT EXISTS`） |
 | `src/index.js` | 進入點：HTTP 路由、Google OAuth、訂閱 API、排程 `scheduled`、D1 / Resend I/O |
 | `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝、prep 進度格式驗證 |
@@ -17,11 +73,20 @@ Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
 | `src/core.test.js` | 篩選 / JST / 事件 / 額度 / 信件測試 |
 | `src/auth.test.js` | JWT 雙密鑰輪換、撤銷、Google id_token 驗證測試 |
 | `src/scheduled.test.js` | 排程端到端測試（記憶體 fake D1 + mock fetch） |
-| `test-run.log` | 最近一次 `node --test` 完整輸出 |
-| `TESTS.md` | 改動摘要、測試結果、未驗證事項、部署前置 |
+| `src/api.test.js` | 訂閱 API 測試（真實 fetch handler + fake D1 + 簽發 JWT） |
+| `TESTS.md` | 測試如何跑、覆蓋範圍、最近一次結果、未驗證清單與已知限制 |
 
 純 JavaScript，無 TypeScript、無外部 npm 套件，只用 Workers 標準 Web API
 （WebCrypto、fetch、`crypto.getRandomValues` / `randomUUID`）。
+
+## 資料庫 Schema（D1 / SQLite，`migrations/0001_init.sql`、`0002_prep_progress.sql`）
+
+| 表 | 用途 |
+|---|---|
+| `subscriptions` | 訂閱主表：`google_sub`（UNIQUE）、`email`（UNIQUE）、`locale`（`zh-Hant`／`en`）、`status`（`active`／`paused`／`unsubscribed`）、`session_version`（JWT 撤銷用）、`filters_json`、`unsubscribe_token`（RFC 8058 一鍵退訂）、`unsubscribed_at` |
+| `notification_logs` | 寄信紀錄與冪等去重：`(subscription_id, school_id, event_type, target_date)` 唯一鍵；`event_type` 為 `T30`／`T7`／`T1`／`NEW_SCHOOL`／`DEADLINE_CHANGED`；`status` 為 `sent`／`failed` |
+| `school_snapshots` | 學校資料快照：每校排序後的 `deadline_dates` JSON 與 `status`，用於偵測新學校與截止日異動 |
+| `prep_progress` | Issue #23 Phase 1：使用者材料進度，主鍵（`google_sub`、`school_id`、`item_id`）；`status` 為 `todo`／`doing`／`done`，每帳號最多 500 筆 |
 
 ## API 一覽（Base URL `https://mba-api.vestential.com`）
 
@@ -32,7 +97,7 @@ Issue #19 comment #7577850705（§二、§三、§五、§六、§八）。
 | `GET /api/auth/google/callback` | 驗 state / PKCE / id_token（WebCrypto 驗 Google JWKS RS256 簽章），簽發 30 天 HS256 Session JWT（HttpOnly; Secure; SameSite=Lax; Domain=.vestential.com） |
 | `POST /api/auth/logout` | `session_version + 1` 作廢舊票，清除 Cookie |
 | `GET /api/subscriptions/me` | 讀取登入狀態與訂閱（每次驗票核對 `jwt.sv === db.session_version`） |
-| `PUT /api/subscriptions/me` | 建立或更新訂閱；首次轉為 `active` 寄 1 封啟用確認信 |
+| `PUT /api/subscriptions/me` | 建立或更新訂閱；`body.status` 為 `active`／`paused`／`unsubscribed`（未傳預設 `active`，非法值回 400）；首次轉為 `active` 寄 1 封啟用確認信 |
 | `GET /api/prep/progress` | Issue #23 Phase 1：讀取自己的材料進度，`{ todayJst, items: [{ schoolId, itemId, status, updatedAt }] }`（todayJst 為 JST 今日，供前端算倒數） |
 | `PUT /api/prep/progress` | Issue #23 Phase 1：單項 upsert `{ schoolId, itemId, status }`；只做格式驗證（id 須合 `/^[a-z0-9][a-z0-9_-]{0,63}$/`、`status ∈ {todo, doing, done}`，不合法回 400），每帳號最多 500 筆（新增超過回 409 `prep_progress_limit`，更新既有項目不受限） |
 | `POST /api/subscriptions/unsubscribe?token=...` | RFC 8058 一鍵退訂（免登入、免 Origin） |
@@ -57,10 +122,12 @@ CORS 只允許 `https://mba.vestential.com`（`Allow-Credentials: true`）；
   首次快照不群發；同訂閱者同日合併為 1 封 Daily Digest
   （排序 T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL）。
 - 冪等只排除 `status='sent'`，`failed` 可由備援班重試。
+- 今日已寄數以 `COUNT(DISTINCT provider_msg_id)` 計算（實際 Digest 封數，
+  非事件筆數）；剩餘額度為 `max(0, 95 - 今日已寄)`。
 - Resend 免費額度 100 封/天、3,000 封/月；`active ≥ 80` 人或當日 `≥ 80` 封即告警；
   單日待發超過 95 封時按 T1 優先寄前 95 封，其餘記 `failed` 並告警。
 
-## 部署前 Roy 要注入的 Secret（只列名稱與取得途徑，不寫值）
+## 部署 Secret 清單（只列名稱與取得途徑，不寫值）
 
 **絕對不要把以下任何值寫進 repo、issue 留言或對話紀錄。**
 
@@ -75,12 +142,11 @@ CORS 只允許 `https://mba.vestential.com`（`Allow-Credentials: true`）；
 Google OAuth Client 設定：Authorized redirect URI 填
 `https://mba-api.vestential.com/api/auth/google/callback`。
 
-## 部署步驟（Roy / 協調者執行，本 Worker 不代勞）
+## 部署步驟
 
 ```bash
 cd worker
-wrangler d1 create mba-db          # 取得 database_id，填入 wrangler.toml（取代佔位符）
-wrangler d1 migrations apply mba-db
+wrangler d1 migrations apply mba-db --remote   # 正式環境 D1（不加 --remote 只套用到本地模擬）；首次建庫才需先跑 wrangler d1 create mba-db，再把 database_id 填入 wrangler.toml
 wrangler secret put RESEND_API_KEY
 wrangler secret put GOOGLE_CLIENT_ID
 wrangler secret put GOOGLE_CLIENT_SECRET
@@ -90,14 +156,11 @@ wrangler deploy
 
 另需一次性外部前置（規格 §八）：Cloudflare 綁定 `mba-api.vestential.com`
 Worker Route；設定 `mba.vestential.com` 的 SPF / DKIM / DMARC；
-Resend 驗證網域。詳見 `TESTS.md`。
+Resend 驗證網域。測試細節與未驗證清單見 `TESTS.md`。
 
 ## 本地驗證
 
-```bash
-node --check src/index.js src/core.js
-node --test src/core.test.js src/auth.test.js src/scheduled.test.js
-```
+測試指令見 `TESTS.md`「如何跑測試」（Worker、爬蟲端注入、前端三組，單一來源）。
 
 不需 wrangler、D1、Resend 或 Google 帳號。測試細節與未驗證清單見 `TESTS.md`。
 
@@ -107,7 +170,7 @@ node --test src/core.test.js src/auth.test.js src/scheduled.test.js
    （規格寫「含」，非「僅含」），供 `PUT /me` 在訂閱列遺失時可重建；驗票邏輯不變。
 2. **退訂時同時 `session_version + 1`**，立即作廢該帳號的登入票。
 3. **GET 退訂導向**：`${SITE_ORIGIN}/manage/?unsubscribe=confirm&token=...`，
-   由 Phase 4 前端在 `/manage/` 提供確認頁並以 POST 完成退訂（跨組介面，見 TESTS.md）。
+   由 Phase 4 前端在 `/manage/` 提供確認頁並以 POST 完成退訂。
 4. **Welcome 信寄送失敗不影響訂閱建立**（PUT 仍回 200，只記 log），避免
    Resend 瞬斷擋住使用者訂閱。
 5. **抓取重試語意**：初次 + 3 次重試共 4 次嘗試，重試間隔 0s / 5s / 15s。

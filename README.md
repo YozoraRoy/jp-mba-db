@@ -11,7 +11,7 @@ A public, bilingual, responsive database of **Japanese MBA & MOT graduate progra
 
 ## System Architecture
 
-The site is hosted as a **100% static website** on GitHub Pages. All crawling, PDF archiving, and AI parsing happen inside an isolated private pipeline with human-in-the-loop review before anything goes live.
+The public website itself is a **static site** hosted on GitHub Pages. All crawling, PDF archiving, and AI parsing happen inside an isolated private pipeline with human-in-the-loop review before anything goes live. On top of the static site, Issue #19 added a small subscription-notification service (Cloudflare Worker + D1 + Resend + Google OAuth, step 5 below): visitors can sign in with Google and subscribe to deadline reminders, which are sent as a daily digest. The Worker reads the latest public `data/schools.json` on every run and never writes back to the static site.
 
 ```mermaid
 flowchart TD
@@ -36,6 +36,14 @@ flowchart TD
         USER["Global Visitors<br/>EN / 繁中 · Desktop & Mobile RWD"]
     end
 
+    subgraph Notify["5. Subscription Notifications (Issue #19)"]
+        W1["Cloudflare Worker<br/>mba-api.vestential.com"]
+        D1["Cloudflare D1<br/>Subscriptions & Send Logs"]
+        R1["Resend<br/>100/day · 3,000/month Free Tier"]
+        G1["Google OAuth 2.0<br/>Verified Login"]
+        CR["Cron 08:30 / 12:30 JST<br/>Daily Digest"]
+    end
+
     U1 -->|"Fetch Official PDFs"| C1
     C1 --> H1
     K1 -.->|"Runtime Secrets Only"| L1
@@ -44,6 +52,13 @@ flowchart TD
     L1 -->|"Structured Bilingual JSON"| PR
     PR -->|"Auto Sync on Merge"| GH
     GH --> USER
+    GH -.->|"Read Latest schools.json"| W1
+    USER -->|"Google Login & Subscribe"| W1
+    G1 -.->|"Verify id_token"| W1
+    W1 <-->|"Read / Write"| D1
+    CR -->|"Trigger"| W1
+    W1 -->|"Daily Digest"| R1
+    R1 -->|"Deadline Reminders"| USER
 ```
 
 ---
@@ -64,6 +79,7 @@ flowchart TD
 - **HSP Visa Points Reference**: Automatically calculates Japan's Highly Skilled Professional (HSP) academic points, including Ministry of Justice (MOJ) Designated University bonuses (+10 pts).
 - **Bilingual & Cross-Language Search**: Defaults to English with instant switching to Traditional Chinese (`EN | 繁中`). Search works across both languages simultaneously (e.g., searching `"Waseda"` or `"早稻田"`).
 - **Full-Width Desktop & Mobile Card Layout**: Clean full-width table on desktop; automatically transforms into stacked cards on mobile screens with zero horizontal scrolling.
+- **Subscription Notifications (Issue #19)**: Sign in with Google to subscribe to deadline reminders (T-30 / T-7 / T-1) and change alerts for selected schools or filters, delivered as one Daily Digest per day (08:30 / 12:30 JST). Manage or unsubscribe anytime from `/manage/` (bilingual, noindex).
 
 ---
 
@@ -73,10 +89,15 @@ flowchart TD
 jp-mba-db/
 ├── CNAME                           # GitHub Pages custom domain (mba.vestential.com)
 ├── index.html                      # English homepage (SSG pre-rendered)
+├── manage/                         # Subscription management page (EN, noindex, not in sitemap)
+├── prep/                           # Application prep dashboard (noindex, not in sitemap)
 ├── zh-tw/
 │   ├── index.html                  # Traditional Chinese homepage (SSG pre-rendered)
+│   ├── manage/                     # Subscription management page (zh-TW, noindex, not in sitemap)
+│   ├── prep/                       # Application prep dashboard (zh-TW, noindex, not in sitemap)
 │   ├── guides/                     # Localized guides (COE & No-Written-Exam)
 │   ├── programs/                   # Localized individual program profiles
+│   ├── tools/                      # HSP calculator (zh-TW)
 │   └── about/                      # Methodology & data policy (zh-TW)
 ├── guides/                         # English guides (COE & No-Written-Exam)
 ├── programs/                       # English individual program profiles
@@ -86,11 +107,20 @@ jp-mba-db/
 │   └── js/main.js                  # Shared filter, search & live countdown hydration
 ├── data/
 │   ├── schools.json                # Structured bilingual program database
+│   ├── prep.json                   # Application prep data (materials + essay topics, synced from crawler)
 │   └── excluded_schools.json       # Structured non-COE excluded program list
 ├── scripts/
 │   ├── build_site.py               # Static Site Generator (SSG)
 │   ├── content_pages.py            # Guide, About & Program page templates
 │   └── verify_seo.py               # Automated SEO & deployment safety checks
+├── tools/                          # HSP calculator
+├── worker/                         # Issue #19 subscription API (Cloudflare Worker + D1)
+│   ├── wrangler.toml               # Worker config (mba-api.vestential.com, D1, Cron)
+│   ├── migrations/0001_init.sql    # D1 schema: subscriptions / notification_logs / school_snapshots
+│   ├── migrations/0002_prep_progress.sql # D1 schema: prep_progress (Issue #23 Phase 1)
+│   ├── src/                        # Worker code + tests
+│   ├── README.md                   # Worker documentation & architecture
+│   └── TESTS.md                    # Test guide, latest results & unverified items
 ├── robots.txt                      # Search crawler directives
 ├── sitemap.xml                     # Auto-generated sitemap (with verified lastmod)
 ├── README.md                       # Documentation (English)

@@ -11,7 +11,7 @@
 
 ## 系統架構圖
 
-本公開網站採用 **100% 純靜態架構** 託管於 GitHub Pages（無伺服器、無資料庫、不存放任何金鑰）。所有爬蟲、PDF 歸檔與 AI 簡章解析皆隔離在私有自動化管線中執行，並經過「人工審核 PR」後才同步發布。
+本公開網站本身是託管於 GitHub Pages 的**靜態站**。所有爬蟲、PDF 歸檔與 AI 簡章解析皆隔離在私有自動化管線中執行，並經過「人工審核 PR」後才同步發布。在靜態站之上，Issue #19 另外新增了一個小型訂閱通知服務（Cloudflare Worker + D1 + Resend + Google OAuth，見下方第 5 段）：訪客可用 Google 帳號登入，訂閱截止期限提醒，系統每天合併為一封 Daily Digest 寄出。Worker 每次排程直接讀取公開站上最新的 `data/schools.json`，不會寫回靜態站。
 
 ```mermaid
 flowchart TD
@@ -36,6 +36,14 @@ flowchart TD
         USER["全球訪客<br/>EN / 繁中切換・電腦滿版與手機 RWD"]
     end
 
+    subgraph Notify["5. 訂閱通知服務（Issue #19）"]
+        W1["Cloudflare Worker<br/>mba-api.vestential.com"]
+        D1["Cloudflare D1<br/>訂閱資料與寄信紀錄"]
+        R1["Resend<br/>免費 100 封/天・3,000 封/月"]
+        G1["Google OAuth 2.0<br/>驗證登入"]
+        CR["排程 08:30 / 12:30 JST<br/>每日摘要 Daily Digest"]
+    end
+
     U1 -->|"定期抓取官方簡章"| C1
     C1 --> H1
     K1 -.->|"執行時動態授權"| L1
@@ -44,6 +52,13 @@ flowchart TD
     L1 -->|"產出中英雙語結構化資料"| PR
     PR -->|"合併後自動同步"| GH
     GH --> USER
+    GH -.->|"讀取最新 schools.json"| W1
+    USER -->|"Google 登入並訂閱"| W1
+    G1 -.->|"驗證 id_token"| W1
+    W1 <-->|"讀寫"| D1
+    CR -->|"觸發"| W1
+    W1 -->|"每日摘要"| R1
+    R1 -->|"截止提醒"| USER
 ```
 
 ---
@@ -64,6 +79,7 @@ flowchart TD
 - **高度人才（HSP）學歷積分檢核**：整合日本出入國在留管理廳「法務大臣指定校（+10 分）」清單，協助快速試算學歷加分上限（最高 45 分）。
 - **中英雙語與跨語系搜尋**：預設英文介面，右上角可一鍵切換 **`EN | 繁中`**；搜尋框同時支援中英文關鍵字（例如輸入 `Waseda` 或 `早稻田` 皆可命中）。
 - **真滿版桌面與手機卡片式 RWD**：大螢幕完整滿版呈現表格，手機與窄螢幕自動轉為直向卡片排版，免左右滑動。
+- **訂閱通知（Issue #19）**：使用 Google 帳號登入，可依學校或篩選條件訂閱截止提醒（T-30／T-7／T-1）與異動通知，每天合併為一封 Daily Digest 寄出（排程 08:30／12:30 JST），隨時可在 `/manage/` 管理或退訂（雙語頁面，noindex）。
 
 ---
 
@@ -73,10 +89,15 @@ flowchart TD
 jp-mba-db/
 ├── CNAME                           # GitHub Pages 自訂網域（mba.vestential.com）
 ├── index.html                      # 英文首頁（SSG 預先生成靜態內容）
+├── manage/                         # 訂閱管理頁（英文版，noindex，不列入 sitemap）
+├── prep/                           # 申請準備工作台（noindex，不列入 sitemap）
 ├── zh-tw/
 │   ├── index.html                  # 繁體中文首頁（SSG 預先生成靜態內容）
+│   ├── manage/                     # 訂閱管理頁（繁體中文版，noindex，不列入 sitemap）
+│   ├── prep/                       # 申請準備工作台（繁體中文版，noindex，不列入 sitemap）
 │   ├── guides/                     # 繁體中文指南（COE 留學簽證、免現場筆試比較）
 │   ├── programs/                   # 繁體中文一校一頁獨立專頁
+│   ├── tools/                      # 高度人才（HSP）積分試算工具（繁體中文版）
 │   └── about/                      # 繁體中文方法論與資料說明頁
 ├── guides/                         # 英文指南（COE 留學簽證、免現場筆試比較）
 ├── programs/                       # 英文一校一頁獨立專頁
@@ -86,11 +107,20 @@ jp-mba-db/
 │   └── js/main.js                  # 共用篩選、搜尋與即時倒數互動腳本
 ├── data/
 │   ├── schools.json                # 結構化中英雙語選校資料庫
+│   ├── prep.json                   # 申請準備資料（材料清單與書類題目，爬蟲同步）
 │   └── excluded_schools.json       # 結構化無 COE 排除課程清單
 ├── scripts/
 │   ├── build_site.py               # 靜態網站產生器（SSG）
 │   ├── content_pages.py            # 指南、About 與一校一頁模板模組
 │   └── verify_seo.py               # 自動化 SEO 與部署安全驗證腳本
+├── tools/                          # 高度人才（HSP）積分試算工具
+├── worker/                         # Issue #19 訂閱通知 API（Cloudflare Worker + D1）
+│   ├── wrangler.toml               # Worker 設定（mba-api.vestential.com、D1、排程）
+│   ├── migrations/0001_init.sql    # D1 資料表：subscriptions / notification_logs / school_snapshots
+│   ├── migrations/0002_prep_progress.sql # D1 資料表：prep_progress（Issue #23 Phase 1）
+│   ├── src/                        # Worker 程式碼與測試
+│   ├── README.md                   # Worker 說明文件與架構圖
+│   └── TESTS.md                    # 測試說明、最近一次結果與未驗證清單
 ├── robots.txt                      # 搜尋引擎爬蟲設定
 ├── sitemap.xml                     # 自動生成 Sitemap（含真實 lastmod）
 ├── README.md                       # 說明文件（英文版）
