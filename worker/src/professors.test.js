@@ -357,9 +357,12 @@ test('callGeminiProfessorMatch：金鑰走 x-goog-api-key header，不在 URL qu
   };
   const matches = await callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123' }, fetchImpl, 'topic');
   assert.deepEqual(matches, []);
+  assert.ok(seenUrl.includes('/models/gemini-3.8-flash:generateContent'), 'defaults to gemini-3.8-flash');
   assert.ok(!seenUrl.includes('secret-key-123'), 'key must not appear in URL');
   assert.ok(!seenUrl.includes('key='), 'no key query param');
   assert.equal(seenHeaders['x-goog-api-key'], 'secret-key-123');
+  await callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123', GEMINI_MODEL: 'gemini-3.5-flash-lite' }, fetchImpl, 'topic');
+  assert.ok(seenUrl.includes('/models/gemini-3.5-flash-lite:generateContent'), 'env.GEMINI_MODEL overrides default');
   const failingFetch = async () => new Response('{}', { status: 500 });
   await assert.rejects(
     () => callGeminiProfessorMatch({ GEMINI_API_KEY: 'secret-key-123' }, failingFetch, 'topic'),

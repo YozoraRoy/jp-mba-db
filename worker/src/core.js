@@ -78,8 +78,8 @@ export const PROFESSOR_MATCH_DAILY_LIMIT = 5;
 export const PROFESSOR_MATCH_MAX_TOPIC_LEN = 500;
 /** 相關度三檔（LLM 回傳值以外一律視為無效，由 grounded 驗證時降級為 low）。 */
 export const PROFESSOR_RELEVANCES = ['high', 'medium', 'low'];
-/** Gemini 模型與逾時（規格：Gemini 2.5 Flash，逾時 20 秒）。 */
-export const GEMINI_MODEL = 'gemini-2.5-flash';
+/** Gemini 預設模型與逾時（原 gemini-2.5-flash 已下線回 404，改對齊爬蟲端 gemini-3.8-flash，可由 env.GEMINI_MODEL 覆蓋；逾時 20 秒）。 */
+export const GEMINI_MODEL = 'gemini-3.8-flash';
 export const GEMINI_TIMEOUT_MS = 20000;
 /** faculty_papers.json 公開 URL 與 Worker Cache API 快取時間（10 分鐘）。 */
 export const FACULTY_PAPERS_URL_DEFAULT = 'https://mba.vestential.com/data/faculty_papers.json';

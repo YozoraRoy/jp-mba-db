@@ -803,8 +803,11 @@ export async function fetchFacultyPapersJson(fetchImpl, url, opts = {}) {
  */
 export async function callGeminiProfessorMatch(env, fetchImpl, prompt) {
   if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
+  const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
+    ? env.GEMINI_MODEL.trim()
+    : GEMINI_MODEL;
   const res = await fetchImpl(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
