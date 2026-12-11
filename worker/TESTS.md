@@ -1,9 +1,12 @@
 # TESTS — Issue #19 訂閱通知服務測試說明
 
-本文件說明 Issue #19（Cloudflare Workers + D1 + Resend + Google OAuth）及
-Issue #23 Phase 1（prep 進度 API 與抽取腳本）的測試如何跑、覆蓋了什麼、
+本文件說明 Issue #19（Cloudflare Workers + D1 + Resend + Google OAuth）、
+Issue #23 Phase 1（prep 進度 API 與抽取腳本）及 Issue #24 Phase 2
+（教授配對端點與 /prep/ 教授區）的測試如何跑、覆蓋了什麼、
 最近一次結果，以及哪些事尚未驗證。
-規格來源：Issue #19 comment #7577850705 v2.1。
+規格來源：Issue #19 comment #7577850705 v2.1；Issue #24 review
+comment #7579888073（PoC 報告見 `~/workspace/jp-mba-prep-poc/COVERAGE_REPORT.md`，
+Go 門檻 40%，合併覆蓋率 55.6%）。
 
 ## 如何跑測試
 
@@ -11,8 +14,8 @@ Issue #23 Phase 1（prep 進度 API 與抽取腳本）的測試如何跑、覆�
 
 ```bash
 cd worker
-node --check src/index.js src/core.js src/api.test.js src/auth.test.js src/core.test.js src/scheduled.test.js src/prep.test.js
-node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js
+node --check src/index.js src/core.js src/api.test.js src/auth.test.js src/core.test.js src/scheduled.test.js src/prep.test.js src/professors.test.js
+node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js src/professors.test.js
 ```
 
 ### 爬蟲端注入（私有 jp-mba-crawler，`scripts/analyze_with_llm.py`）
@@ -42,6 +45,7 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | `worker/src/scheduled.test.js` | 排程端到端（記憶體 fake D1+mock fetch）：首次快照不群發、失敗備援班補寄、同日重跑不重寄、多事件合併 Digest、今日已寄數以實際 Digest 封數計、主班已寄後備援班剩餘額度、跨 80 封門檻補告警 |
 | `worker/src/api.test.js` | 訂閱 API（真實 fetch handler+fake D1+簽發 JWT）：首次儲存、暫停、取消、恢復、非法 `status` 回 400、已 active 不重寄歡迎信 |
 | `worker/src/prep.test.js` | Issue #23 Phase 1：GET／PUT `/api/prep/progress`（格式驗證、500 筆上限、撤銷後 401、todayJst 回傳、put/get 往返、缺 Origin 403） |
+| `worker/src/professors.test.js` | Issue #24 Phase 2：POST `/api/prep/professors/match`（請求校驗 400、未登入／撤銷後 401、缺 Origin 403、每日 5 次超限 429 且不呼叫 Gemini、Gemini 失敗／未設 Key 回 502 且不計用量、grounded 驗證過濾捏造教授／捏造論文／實務家、schoolIds 範圍限定、Cache API 快取與記憶體備援快取、雙語免責聲明） |
 
 ### 爬蟲端測試（私有 jp-mba-crawler）
 
@@ -55,16 +59,25 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | 測試 | 覆蓋內容 |
 |---|---|
 | `scripts/build_site.py`+`scripts/verify_seo.py` | SSG 重建與 SEO 檢查：68 頁、29 校、noindex 頁（管理頁+prep 頁）、全站 HTML 無 `localStorage`／`Date.now()` |
+| `scripts/test_prep_frontend.mjs` | Issue #24 Phase 2 前端 smoke 測試（stub DOM，無瀏覽器）：/prep/ 教授區（研究型作品＋CiNii 標示、實務家不列論文、免責聲明與資料基準日）與研究主題配對按鈕流程（POST、結果、剩餘次數）；另含 javascript:/data: 連結不渲染、DOI 連結、researchmap 連結，以及建置頁免責聲明與 Worker 常數逐字一致的漂移防護 |
 
-## 最近一次結果（2026-12-11，PR #21 rebase 後重跑）
+## 最近一次結果（2026-12-11，Issue #24 Phase 2 PR #33 審查修復輪重跑）
 
-- Worker：`node --check` 7 檔全過；`node --test` **43 項全過、0 失敗**
-  （原 36 項+Issue #23 Phase 1 新增 prep 7 項）。
+- Worker：`node --check` 8 檔全過；`node --test` **60 項全過、0 失敗**
+  （原 43 項+Issue #24 Phase 2 新增 professors 14 項+審查修復輪新增 3 項：
+  grounded 不安全協議連結過濾／researchmapUrl／去重、Gemini 金鑰走
+  x-goog-api-key header、記憶體快取以 url 為 key）。
 - 爬蟲：`py_compile` 全過；注入測試 **20 項全過**（2026-12-10 紀錄，測試腳本未隨
   PR 交付至 repo，本次未重跑）；prep 抽取測試 `tests/test_extract_prep_with_llm.py`
   **26 項全過**；真實 manifest+schools.json：22 校注入、6 校 errors 未注入、每校 ≤2 筆。
 - 前端：`build_site.py`+`verify_seo.py` 全過（**68 頁、29 校、4 個 noindex 頁**）；
   四個 noindex 頁為兩管理頁與兩 prep 頁，均不在 sitemap；全站 HTML 無 `localStorage`／`Date.now()`。
+  前端 smoke 測試 `node scripts/test_prep_frontend.mjs` 全過
+  （教授區雙軌顯示、實務家不列論文、配對結果與剩餘次數）。
+- 種子資料：`data/faculty_papers.json` 與 PoC 種子檔 byte-identical
+  （sha256 `80983862f266af93793a10411a3fbe45e0ef61bd19ea7777b8b88e1798b7982e`）：
+  81 名教員、115 篇 CiNii 確認作品、42 人有作品、13 個 KEEP 的 OpenAlex 綁定、
+  0 個 REJECT 的 OpenAlex ID（`MATCH_AUDIT.md` 17 個 REJECT ID 皆未採用）。
 
 ## 上線後實測（2026-12-10 首次上線；2026-12-11 更新）
 
@@ -74,6 +87,12 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 
 ## 未驗證清單
 
+- **[Worker] 真實 Gemini 端到端**：`POST /api/prep/professors/match` 尚未以真實
+  Gemini 2.5 Flash 在正式環境走通（單元測試以 mock Gemini 覆蓋邏輯；
+  需先設 Cloudflare Secret `GEMINI_API_KEY`，未設時端點回 502）。
+- **[Worker] D1 0003 套用待確認**：`professor_match_usage` 表需
+  `wrangler d1 migrations apply mba-db --remote` 套用後才生效，外部無法驗證
+  是否已套用；套用前配對端點查用量會失敗。
 - **[Worker] 真實 Google OAuth 登入端到端**：PKCE、跨網域 Cookie 與登入後訂閱流程
   尚未在正式環境走通（單元測試只覆蓋驗證邏輯）。
 - **[Worker] prep 進度 API 真實登入端到端**：GET／PUT `/api/prep/progress` 尚未以真實
@@ -83,6 +102,9 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 - **[Worker] Resend 告警實寄**：80 封告警與 95 封降級保護尚未在正式環境觸發過。
 - **[爬蟲] schools.json 真正出現 `guidelinePdfUrls`**：注入程式碼與測試已通過，
   但公開 `schools.json` 需等下一次爬蟲執行（每週一 10:00）才會帶入。
+- **[前端] /prep/ 教授區與配對工具未經真實瀏覽器驗證**：教授區雙軌顯示、
+  CiNii 標示、配對按鈕流程與登入提示僅以 stub DOM smoke 測試覆蓋，
+  尚未在瀏覽器以真實登入帳號走通（桌面＋手機）。
 
 ## 已知限制
 
@@ -96,3 +118,11 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
   同一天重複告警；降級保護（>95 封）告警與額度告警為不同事件，可能同日各寄 1 封。
 - **[爬蟲] tuat-mot 無簡章來源**：29 校中唯一無 PDF 也無 errors 紀錄的學校，
   爬蟲端對該校簡章來源是空白，需另查 `crawl_pdfs.py`。
+- **[教授配對] 種子檔只有 CiNii 作品、無 OpenAlex 論文**：`data/faculty_papers.json`
+  目前為 PoC 種子（115 篇全為 CiNii 收錄作品，OpenAlex 論文 0 篇，因 PoC 無逐篇
+  標題）；13 名實務家在種子檔中有 CiNii 作品（多為專欄／訪談），但依雙軌設計，
+  前端教授區與配對推薦皆不把實務家的作品列為論文。正式週更管線（爬蟲端）
+  需補 OpenAlex 逐篇標題後才會出現 `source: "openalex"` 的論文。
+- **[教授配對] 並行請求可能各通過一次用量檢查**：用量檢查與計次之間無交易鎖，
+  同一帳號同一秒並行送出多個請求時可能多計 1 次；上限 5 次為防濫用而非嚴格
+  配額，誤差可接受。

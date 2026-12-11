@@ -67,6 +67,229 @@ export function validatePrepProgress(input) {
 }
 
 export const EVENT_TYPES = ['T30', 'T7', 'T1', 'NEW_SCHOOL', 'DEADLINE_CHANGED'];
+
+// ---------------------------------------------------------------------------
+// Issue #24 Phase 2：教授論文相關度分析（配對端點純邏輯層）
+// ---------------------------------------------------------------------------
+
+/** 每人每日教授配對上限（Roy review #24 comment 7579888073 建議 2：Google 登入限定＋5 次/天）。 */
+export const PROFESSOR_MATCH_DAILY_LIMIT = 5;
+/** 研究主題長度上限（字元數，trim 後計算）。 */
+export const PROFESSOR_MATCH_MAX_TOPIC_LEN = 500;
+/** 相關度三檔（LLM 回傳值以外一律視為無效，由 grounded 驗證時降級為 low）。 */
+export const PROFESSOR_RELEVANCES = ['high', 'medium', 'low'];
+/** Gemini 模型與逾時（規格：Gemini 2.5 Flash，逾時 20 秒）。 */
+export const GEMINI_MODEL = 'gemini-2.5-flash';
+export const GEMINI_TIMEOUT_MS = 20000;
+/** faculty_papers.json 公開 URL 與 Worker Cache API 快取時間（10 分鐘）。 */
+export const FACULTY_PAPERS_URL_DEFAULT = 'https://mba.vestential.com/data/faculty_papers.json';
+export const FACULTY_PAPERS_CACHE_TTL_MS = 10 * 60 * 1000;
+/** 單次配對最多回傳教授數（防 LLM 一次列出數十人洗版）。 */
+export const PROFESSOR_MATCH_MAX_RESULTS = 10;
+
+/**
+ * 固定免責聲明（Roy review #24 建議 4：頁面必備，雙語逐字一致）。
+ * 繁中為 review 原文；英文為忠實翻譯。
+ */
+export const PROFESSOR_DISCLAIMER_ZH = '教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。';
+export const PROFESSOR_DISCLAIMER_EN = 'Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).';
+
+/**
+ * 校驗 POST /api/prep/professors/match 的 body；回傳 { ok, value, error }。
+ * topic 必填、trim 後非空、長度上限 500 字；schoolIds 省略或空陣列代表全部學校，
+ * 有值時每項須合學校 id 格式（同 PREP_ID_RE），最多 30 項、去重。
+ * 不合法時 ok=false，error 為 invalid_body / invalid_topic / topic_too_long /
+ * invalid_school_ids。
+ */
+export function validateProfessorMatchRequest(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return { ok: false, error: 'invalid_body' };
+  }
+  if (typeof input.topic !== 'string' || input.topic.trim().length === 0) {
+    return { ok: false, error: 'invalid_topic' };
+  }
+  const topic = input.topic.trim();
+  if (topic.length > PROFESSOR_MATCH_MAX_TOPIC_LEN) {
+    return { ok: false, error: 'topic_too_long' };
+  }
+  let schoolIds = null;
+  if (input.schoolIds !== undefined && input.schoolIds !== null) {
+    if (!Array.isArray(input.schoolIds)
+      || input.schoolIds.length > 30
+      || input.schoolIds.some((x) => typeof x !== 'string' || !PREP_ID_RE.test(x))) {
+      return { ok: false, error: 'invalid_school_ids' };
+    }
+    schoolIds = [...new Set(input.schoolIds)];
+    if (schoolIds.length === 0) schoolIds = null;
+  }
+  return { ok: true, value: { topic, schoolIds } };
+}
+
+/**
+ * 從 faculty_papers.json 取出候選教授（排除實務家：practitioner=true 者
+ * 絕不進入 LLM 提示詞，也就絕不會出現在論文推薦中；雙軌設計）。
+ * schoolIds 有值時只取該等學校；無論文（papers 為空）的研究型教員仍列入
+ * 候選（LLM 可依 field / fieldTags 排序，但 grounded 驗證時其 papers 為空，
+ * 回傳時不附論文）。
+ */
+export function selectProfessorCandidates(facultyData, schoolIds = null) {
+  const schools = Array.isArray(facultyData?.schools) ? facultyData.schools : [];
+  const out = [];
+  for (const school of schools) {
+    if (schoolIds && !schoolIds.includes(school.schoolId)) continue;
+    for (const f of Array.isArray(school.faculty) ? school.faculty : []) {
+      if (f.practitioner) continue;
+      out.push({
+        schoolId: school.schoolId,
+        nameJa: f.nameJa,
+        nameEn: f.nameEn || null,
+        title: f.title || null,
+        field: f.field || null,
+        fieldTags: Array.isArray(f.fieldTags) ? f.fieldTags : [],
+        papers: (Array.isArray(f.papers) ? f.papers : []).map((p) => ({
+          title: p.title, year: p.year, doi: p.doi || null, url: p.url || null, source: p.source,
+        })),
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * 組 Gemini 2.5 Flash 提示詞：使用者研究主題（中／英／日皆可）＋候選教授清單
+ * （僅含 faculty_papers.json 內的姓名、領域、真實論文標題／年份／連結）。
+ * 明確要求：只回 JSON、只引用清單內的教授與論文、不得捏造未列出的論文或專長、
+ * relevance 僅能用 high / medium / low、每位教授附研究計畫切入角度（angle）。
+ */
+export function buildProfessorMatchPrompt(topic, candidates) {
+  const lines = candidates.map((c, i) => {
+    const papers = c.papers.length > 0
+      ? c.papers.map((p) => `    - ${p.title} (${p.year})`).join('\n')
+      : '    - (no papers in the last 5 years)';
+    return `${i + 1}. [${c.schoolId}] ${c.nameJa}${c.nameEn ? ` (${c.nameEn})` : ''} — ${c.field || ''}\n`
+      + `   tags: ${(c.fieldTags || []).join(', ') || '-'}\n${papers}`;
+  });
+  return [
+    'You match a prospective applicant\'s research topic to professors.',
+    'The applicant\'s research topic is:',
+    `"""${topic}"""`,
+    '',
+    'Candidate professors (ONLY these people exist; do NOT invent any other professor, paper, or specialty):',
+    ...lines,
+    '',
+    'Task: convert the topic into English and Japanese keywords, rank the most relevant candidates, and suggest one research-plan angle per professor.',
+    'Rules:',
+    '- Return ONLY a JSON object: {"matches": [{"schoolId": "...", "nameJa": "...", "relevance": "high"|"medium"|"low", "angle": "...", "papers": [{"title": "..."}]}]}.',
+    '- Every "nameJa" and every paper "title" MUST be copied exactly from the candidate list above. Never invent a paper title.',
+    '- A professor with no papers may still be ranked (by field/tags), with "papers": [].',
+    '- "angle" is a short research-plan entry point in the applicant\'s topic language (Traditional Chinese, English, or Japanese as the topic is written). Do not claim the professor has a paper or specialty not listed above.',
+    '- Rank at most 10 professors, most relevant first.',
+  ].join('\n');
+}
+
+/**
+ * 解析 Gemini 回傳文字：容許 ```json 圍欄或裸 JSON；回傳 matches 原始陣列
+ * （每項僅保留 schoolId / nameJa / relevance / angle / papers[{title}]，
+ * 其餘欄位忽略）。解析失敗或結構不符回 { ok: false, error }。
+ */
+export function parseGeminiMatchResponse(text) {
+  if (typeof text !== 'string' || text.trim().length === 0) {
+    return { ok: false, error: 'gemini_empty_response' };
+  }
+  let raw = text.trim();
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/m.exec(raw);
+  if (fenced) raw = fenced[1];
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: 'gemini_bad_json' };
+  }
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.matches)) {
+    return { ok: false, error: 'gemini_bad_shape' };
+  }
+  const matches = parsed.matches
+    .filter((m) => m && typeof m === 'object' && typeof m.nameJa === 'string')
+    .map((m) => ({
+      schoolId: typeof m.schoolId === 'string' ? m.schoolId : null,
+      nameJa: m.nameJa,
+      relevance: typeof m.relevance === 'string' ? m.relevance : null,
+      angle: typeof m.angle === 'string' ? m.angle : '',
+      papers: (Array.isArray(m.papers) ? m.papers : [])
+        .filter((p) => p && typeof p.title === 'string')
+        .map((p) => ({ title: p.title })),
+    }));
+  return { ok: true, matches };
+}
+
+/**
+ * Grounded 驗證（反幻覺核心，Roy review #24 建議 4）：
+ * LLM 回傳的每位教授與每篇論文，必須能在 faculty_papers.json 找到才保留：
+ * - 依 (schoolId, nameJa) 找教員；schoolId 缺失或不符時，改以 nameJa 全域唯一比對
+ *   （LLM 偶爾漏填 schoolId 時的寬容路徑；同名多人時不採認）。
+ * - 實務家（practitioner=true）一律丟棄；無論文的教員 papers 為空仍可保留。
+ * - 每篇論文以標題精確比對該教員 papers；標題不在資料內者丟棄該篇（非整位教授）。
+ * - relevance 非 high/medium/low 時降級為 low；angle 僅保留文字（不驗證內容）。
+ * - 去重：LLM 重複回傳同一位教授或同一篇論文時只保留第一次出現。
+ * - URL 協議白名單：論文 url 與教授 researchmapUrl 僅 http(s) 才回傳，其餘
+ *   （javascript: / data: 等）一律 null——前端只以此值組 <a href>，esc() 本身
+ *   擋不住協議型 XSS。researchmapUrl 目前資料全為 null，有值才回傳，不編造。
+ * 回傳值只含資料庫內的真實欄位：每篇論文附 title / year / doi / url / source，
+ * 排序維持 LLM 順序，上限 PROFESSOR_MATCH_MAX_RESULTS 人。
+ */
+export function groundProfessorMatches(llmMatches, facultyData) {
+  const bySchoolName = new Map();
+  const byName = new Map();
+  for (const school of Array.isArray(facultyData?.schools) ? facultyData.schools : []) {
+    for (const f of Array.isArray(school.faculty) ? school.faculty : []) {
+      bySchoolName.set(`${school.schoolId}|${f.nameJa}`, { schoolId: school.schoolId, faculty: f });
+      if (!byName.has(f.nameJa)) byName.set(f.nameJa, []);
+      byName.get(f.nameJa).push({ schoolId: school.schoolId, faculty: f });
+    }
+  }
+  const out = [];
+  const seenProfessors = new Set();
+  for (const m of Array.isArray(llmMatches) ? llmMatches : []) {
+    if (out.length >= PROFESSOR_MATCH_MAX_RESULTS) break;
+    let hit = null;
+    if (m.schoolId) hit = bySchoolName.get(`${m.schoolId}|${m.nameJa}`) || null;
+    if (!hit) {
+      const cands = byName.get(m.nameJa) || [];
+      if (cands.length === 1) hit = cands[0];
+    }
+    if (!hit || hit.faculty.practitioner) continue;
+    const dedupKey = `${hit.schoolId}|${hit.faculty.nameJa}`;
+    if (seenProfessors.has(dedupKey)) continue;
+    seenProfessors.add(dedupKey);
+    const f = hit.faculty;
+    const papersByTitle = new Map((Array.isArray(f.papers) ? f.papers : []).map((p) => [p.title, p]));
+    const seenPaperTitles = new Set();
+    const papers = (Array.isArray(m.papers) ? m.papers : [])
+      .map((p) => papersByTitle.get(p.title))
+      .filter(Boolean)
+      .filter((p) => {
+        if (seenPaperTitles.has(p.title)) return false;
+        seenPaperTitles.add(p.title);
+        return true;
+      })
+      .map((p) => ({
+        title: p.title, year: p.year, doi: p.doi || null,
+        url: isSafeHttpUrl(p.url) ? p.url : null, source: p.source,
+      }));
+    out.push({
+      schoolId: hit.schoolId,
+      nameJa: f.nameJa,
+      nameEn: f.nameEn || null,
+      title: f.title || null,
+      field: f.field || null,
+      researchmapUrl: isSafeHttpUrl(f.researchmapUrl) ? f.researchmapUrl : null,
+      relevance: PROFESSOR_RELEVANCES.includes(m.relevance) ? m.relevance : 'low',
+      angle: typeof m.angle === 'string' ? m.angle : '',
+      papers,
+    });
+  }
+  return out;
+}
 /** Daily Digest 內排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL（規格 §六）。 */
 export const EVENT_PRIORITY = { T1: 0, T7: 1, T30: 2, DEADLINE_CHANGED: 3, NEW_SCHOOL: 4};
 /** 超量降級時同樣以此緊急度排序（T1 最優先）。 */

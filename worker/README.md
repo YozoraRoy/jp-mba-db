@@ -7,7 +7,11 @@ Cloudflare Workers + D1 + Resend + Google OAuth 2.0 實作的訂閱通知服務�
 本服務是 Issue #19（規格見 Issue #19 comment #7577850705 v2.1，Phase 1–4）
 的實作，已於 2026-12-10 合併至 main（PR #20）並部署上線；Issue #23
 Phase 1（PR #30）另新增 `/api/prep/progress`（申請準備進度讀寫）與
-`prep_progress` 表。
+`prep_progress` 表；Issue #24 Phase 2 另新增
+`POST /api/prep/professors/match`（教授論文相關度配對，Gemini 2.5 Flash
+關鍵字轉換＋排序，grounded 驗證防幻覺）與 `professor_match_usage` 表，
+前端 `/prep/` 教授區直讀 `data/faculty_papers.json`（種子檔來自 2026-12-10
+PoC 驗證資料：81 名教員、115 篇 CiNii 確認作品、13 個 KEEP 的 OpenAlex 綁定）。
 `/api/health` 上線實測回 200；首次排程執行已於 2026-12-11 08:30 JST
 跑過，真實 Google 登入端到端流程與 SPF/DKIM 測試信等仍待驗證，見 `TESTS.md`。
 
@@ -20,8 +24,10 @@ flowchart LR
     Manage["/manage/・/zh-tw/manage/<br/>訂閱管理頁（noindex）"]
     Worker["Cloudflare Worker<br/>mba-api.vestential.com"]
     Google["Google OAuth 2.0<br/>PKCE・id_token 驗證"]
-    D1["Cloudflare D1<br/>subscriptions / notification_logs / school_snapshots / prep_progress"]
+    D1["Cloudflare D1<br/>subscriptions / notification_logs / school_snapshots / prep_progress / professor_match_usage"]
     Schools["data/schools.json<br/>公開最新資料"]
+    Faculty["data/faculty_papers.json<br/>教授＋近 5 年論文（離線週更）"]
+    Gemini["Gemini 2.5 Flash<br/>關鍵字轉換＋排序"]
     Cron["Cron Trigger<br/>08:30・12:30 JST"]
     Resend["Resend<br/>免費 100 封/天・3,000 封/月"]
     Inbox["使用者信箱"]
@@ -32,6 +38,8 @@ flowchart LR
     Manage -->|"2. 訂閱 API"| Worker
     Worker <-->|"3. PKCE・id_token"| Google
     Worker <-->|"4. 讀寫訂閱與寄信紀錄"| D1
+    Worker -->|"4b. 配對：讀 faculty_papers.json（Cache API 10 分鐘）＋呼叫 Gemini"| Faculty
+    Worker <-->|"4c. Gemini 排序"| Gemini
     Cron -->|"5. 每日兩班觸發"| Worker
     Worker -->|"6. 讀取最新截止日"| Schools
     Worker -->|"7. Daily Digest"| Resend
@@ -40,7 +48,9 @@ flowchart LR
 
 資料流要點：Worker 每次排程直接讀取公開站上的最新 `data/schools.json`，
 不動爬蟲同步流程；訂閱者資料與寄信紀錄只存在 D1，不寫回靜態站；
-寄件者為 `Japan MBA DB <notify@mba.vestential.com>`（Reply-To: `mba@vestential.com`）。
+教授配對端點讀公開站上的 `data/faculty_papers.json`（Cache API 快取 10 分鐘，
+由爬蟲端每週離線更新，種子檔為 PoC 驗證資料）；寄件者為
+`Japan MBA DB <notify@mba.vestential.com>`（Reply-To: `mba@vestential.com`）。
 首頁／`zh-tw/` 篩選列的訂閱按鈕與 Modal 會直接呼叫 Worker API，不需經過 `/manage/`。
 
 ## 專案變更摘要（相對 Issue #19 合併前）
@@ -67,8 +77,10 @@ flowchart LR
 | `wrangler.toml` | Worker 設定：`name = "mba-api"`、自訂網域 `mba-api.vestential.com`、D1 binding `DB`、Cron 兩班（UTC 書寫） |
 | `migrations/0001_init.sql` | D1 遷移：`subscriptions` / `notification_logs` / `school_snapshots`（照規格 §三） |
 | `migrations/0002_prep_progress.sql` | Issue #23 Phase 1：`prep_progress`（主鍵 `google_sub + school_id + item_id`，`CREATE TABLE IF NOT EXISTS`） |
+| `migrations/0003_professor_match_usage.sql` | Issue #24 Phase 2：`professor_match_usage`（主鍵 `google_sub + date_jst`，每人每日配對 5 次，`CREATE TABLE IF NOT EXISTS`） |
 | `src/index.js` | 進入點：HTTP 路由、Google OAuth、訂閱 API、排程 `scheduled`、D1 / Resend I/O |
-| `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝、prep 進度格式驗證 |
+| `src/core.js` | 純邏輯層（無 I/O）：JST、篩選、事件產生、JWT、JWKS 驗證、信件組裝、prep 進度格式驗證、教授配對請求校驗／提示詞／grounded 驗證 |
+| `src/professors.test.js` | Issue #24 Phase 2：`POST /api/prep/professors/match` 測試（401／400／429／502、grounded 過濾捏造、撤銷拒絕、Cache API 快取） |
 | `src/prep.test.js` | Issue #23 Phase 1：GET / PUT `/api/prep/progress` 測試（格式驗證、500 筆上限、撤銷拒絕） |
 | `src/core.test.js` | 篩選 / JST / 事件 / 額度 / 信件測試 |
 | `src/auth.test.js` | JWT 雙密鑰輪換、撤銷、Google id_token 驗證測試 |
@@ -87,6 +99,7 @@ flowchart LR
 | `notification_logs` | 寄信紀錄與冪等去重：`(subscription_id, school_id, event_type, target_date)` 唯一鍵；`event_type` 為 `T30`／`T7`／`T1`／`NEW_SCHOOL`／`DEADLINE_CHANGED`；`status` 為 `sent`／`failed` |
 | `school_snapshots` | 學校資料快照：每校排序後的 `deadline_dates` JSON 與 `status`，用於偵測新學校與截止日異動 |
 | `prep_progress` | Issue #23 Phase 1：使用者材料進度，主鍵（`google_sub`、`school_id`、`item_id`）；`status` 為 `todo`／`doing`／`done`，每帳號最多 500 筆 |
+| `professor_match_usage` | Issue #24 Phase 2：教授配對用量，主鍵（`google_sub`、`date_jst`）；`count` 為當日已用次數，上限 5 次／人／天，只有 Gemini 成功呼叫才計次 |
 
 ## API 一覽（Base URL `https://mba-api.vestential.com`）
 
@@ -100,6 +113,7 @@ flowchart LR
 | `PUT /api/subscriptions/me` | 建立或更新訂閱；`body.status` 為 `active`／`paused`／`unsubscribed`（未傳預設 `active`，非法值回 400）；首次轉為 `active` 寄 1 封啟用確認信 |
 | `GET /api/prep/progress` | Issue #23 Phase 1：讀取自己的材料進度，`{ todayJst, items: [{ schoolId, itemId, status, updatedAt }] }`（todayJst 為 JST 今日，供前端算倒數） |
 | `PUT /api/prep/progress` | Issue #23 Phase 1：單項 upsert `{ schoolId, itemId, status }`；只做格式驗證（id 須合 `/^[a-z0-9][a-z0-9_-]{0,63}$/`、`status ∈ {todo, doing, done}`，不合法回 400），每帳號最多 500 筆（新增超過回 409 `prep_progress_limit`，更新既有項目不受限） |
+| `POST /api/prep/professors/match` | Issue #24 Phase 2：教授論文相關度配對，body `{ topic, schoolIds? }`（`topic` 必填、非空、上限 500 字；`schoolIds` 省略代表全部 4 校）。流程：驗 Session（未登入 401）→ 校驗 body（400）→ 查 D1 用量，達每日 5 次回 429（body 含 `remainingToday: 0`）→ Cache API 取 `faculty_papers.json`（10 分鐘快取）→ 呼叫 Gemini 2.5 Flash 做關鍵字轉換＋排序＋研究計畫切入角度（失敗回 502 且不計用量）→ grounded 驗證（LLM 回傳的教授與論文必須能在 `faculty_papers.json` 找到，捏造者與實務家一律丟棄）→ 回傳 `{ matches: [{ schoolId, nameJa, nameEn, title, field, relevance, angle, papers: [{ title, year, doi, url, source }] }], remainingToday, disclaimer }`；`disclaimer` 依訂閱者語系取繁中或英文固定文字 |
 | `POST /api/subscriptions/unsubscribe?token=...` | RFC 8058 一鍵退訂（免登入、免 Origin） |
 | `GET /api/subscriptions/unsubscribe?token=...` | 302 導向靜態確認頁（防郵件掃描器預載誤觸） |
 
@@ -138,6 +152,7 @@ CORS 只允許 `https://mba.vestential.com`（`Allow-Credentials: true`）；
 | `GOOGLE_CLIENT_SECRET` | 同上（與 Client ID 同一組憑證） | 交換 authorization code |
 | `SESSION_SECRET` | 本機產生 64 bytes 隨機 hex（例如 `openssl rand -hex 64`），`wrangler secret put SESSION_SECRET` | 簽發／驗證 Session JWT |
 | `SESSION_SECRET_PREV` | 輪換時才需要：把舊 `SESSION_SECRET` 移過來，僅供驗證舊票 | 無停機輪換（30 天後移除） |
+| `GEMINI_API_KEY` | Google AI Studio（aistudio.google.com）建立 API Key，`wrangler secret put GEMINI_API_KEY` | 教授配對端點呼叫 Gemini 2.5 Flash（關鍵字轉換＋排序）；未設定時配對端點回 502 |
 
 Google OAuth Client 設定：Authorized redirect URI 填
 `https://mba-api.vestential.com/api/auth/google/callback`。
@@ -151,8 +166,13 @@ wrangler secret put RESEND_API_KEY
 wrangler secret put GOOGLE_CLIENT_ID
 wrangler secret put GOOGLE_CLIENT_SECRET
 wrangler secret put SESSION_SECRET
+wrangler secret put GEMINI_API_KEY   # Issue #24 Phase 2：教授配對端點用；未設定時 POST /api/prep/professors/match 回 502
 wrangler deploy
 ```
+
+`wrangler d1 migrations apply mba-db --remote` 會依序套用 `0001`–`0003`；
+`0003_professor_match_usage.sql` 為 Issue #24 Phase 2 新增，套用前配對端點
+查用量會失敗（D1 缺表）。
 
 另需一次性外部前置（規格 §八）：Cloudflare 綁定 `mba-api.vestential.com`
 Worker Route；設定 `mba.vestential.com` 的 SPF / DKIM / DMARC；
@@ -179,3 +199,16 @@ Resend 驗證網域。測試細節與未驗證清單見 `TESTS.md`。
    絕不經 API 回傳。
 7. **D1 外鍵**：D1 預設不強制執行外鍵，`ON DELETE CASCADE` 僅作語意宣告；
    刪除訂閱時應由程式面處理關聯紀錄（目前無刪除訂閱的 API，只有退訂改狀態）。
+8. **教授配對 grounded 驗證**（Issue #24 Phase 2，Roy review #24 建議 4）：
+   LLM 回傳的教授與論文一律以 `(schoolId, nameJa)` 與論文標題精確比對
+   `faculty_papers.json`，找不到就丟棄；實務家（`practitioner=true`）連
+   提示詞都不列入，絕不出現在論文推薦中；`relevance` 非
+   `high`／`medium`／`low` 時降級為 `low`；`schoolId` 缺失時只接受
+   `nameJa` 全域唯一的比對，同名多人不採認。回傳的論文欄位（標題、年份、
+   DOI、連結、來源）全部取自資料檔，LLM 只提供排序與 `angle` 文字。
+9. **教授配對用量只在 Gemini 成功時計次**：`faculty_papers.json` 抓取失敗
+   或 Gemini 失敗（回 502）都不寫 `professor_match_usage`；超限檢查在
+   Gemini 呼叫之前，避免超限請求燒掉 LLM 額度。
+10. **教授配對快取**：`faculty_papers.json` 優先走 Cache API（`caches.default`，
+    10 分鐘）；Cache API 不可用時走模組級記憶體快取（同樣 10 分鐘 TTL），
+    兩者皆保證不每次請求都抓外部檔。

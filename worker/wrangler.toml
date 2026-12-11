@@ -17,6 +17,7 @@ routes = [
 SITE_ORIGIN = "https://mba.vestential.com"
 API_ORIGIN = "https://mba-api.vestential.com"
 SCHOOLS_JSON_URL = "https://mba.vestential.com/data/schools.json"
+FACULTY_PAPERS_JSON_URL = "https://mba.vestential.com/data/faculty_papers.json"
 MAIL_FROM = "Japan MBA DB <notify@mba.vestential.com>"
 MAIL_REPLY_TO = "mba@vestential.com"
 ALERT_TO = "mba@vestential.com"
