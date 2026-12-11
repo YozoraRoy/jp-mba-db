@@ -1,11 +1,20 @@
 #!/usr/bin/env node
 /**
- * test_prep_frontend.mjs — Issue #24 Phase 2 /prep/ 前端 smoke 測試。
+ * test_prep_frontend.mjs — Issue #40 學校選擇器＋單校分頁（方案 A）前端 smoke 測試。
+ * （前身為 Issue #24 Phase 2 測試；#40 將 29 張學校卡改為總表＋單校四分頁。）
  *
  * 以 stub DOM（無瀏覽器）在 Node 執行 build 產出的 zh-tw/prep/index.html 內
  * 的 PREP_JS，驗證：
+ * - 學校總表：一行一間（校名、倒數、進度），無材料學校顯示「資料整理中」
+ *   （真實資料：9 校不在 prep.json＋tus-mot 無材料＝10 間）；預設選中最近
+ *   截止的學校，詳細內容直接可見。
+ * - 單校分頁：點總表列切換學校；四分頁（待辦清單／教授一覽／書類題目／面試）
+ *   只顯示該校內容；再點已選學校收起詳細內容。
+ * - 待辦清單：材料三態切換發 PUT /api/prep/progress，進度即時更新。
  * - 教授區：研究型教員列出代表作品＋「CiNii 收錄作品」標示；實務家只顯示
  *   經歷／專長，其 CiNii 作品不被列為論文；固定免責聲明與資料基準日皆出現。
+ * - 面試分頁：接 interview.json——schools 仍空時顯示 12 題通用題目與追問；
+ *   無資料時顯示整理中（本測試以真實 interview.json 覆蓋通用題分支）。
  * - 研究主題配對：點按鈕發 POST /api/prep/professors/match，結果顯示
  *   教授姓名、相關度、切入角度、論文依據與剩餘次數。
  *
@@ -26,7 +35,9 @@ const prepJs = scripts.find((s) => s.includes('FACULTY_URL'));
 assert.ok(prepJs, 'PREP_JS found in zh-tw/prep/index.html');
 
 const schoolsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schools.json'), 'utf-8'));
+const prepDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/prep.json'), 'utf-8'));
 const facultyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faculty_papers.json'), 'utf-8'));
+const interviewDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/interview.json'), 'utf-8'));
 
 const listeners = {};
 function makeEl(id) {
@@ -39,8 +50,10 @@ function makeEl(id) {
 const els = {};
 const documentStub = { getElementById(id) { return (els[id] ||= makeEl(id)); } };
 const fetchCalls = [];
-async function fetchStub(url) {
+const putCalls = [];
+async function fetchStub(url, opts = {}) {
   fetchCalls.push(String(url));
+  if (opts.method === 'PUT') putCalls.push({ url: String(url), body: JSON.parse(opts.body) });
   const ok = (data) => ({ ok: true, status: 200, json: async () => data });
   if (String(url).includes('/api/prep/professors/match')) {
     return ok({
@@ -63,8 +76,9 @@ async function fetchStub(url) {
     });
   }
   if (String(url).includes('/data/schools.json')) return ok(schoolsDoc);
-  if (String(url).includes('/data/prep.json')) return ok({ version: 1, schools: [] });
+  if (String(url).includes('/data/prep.json')) return ok(prepDoc);
   if (String(url).includes('/data/faculty_papers.json')) return ok(facultyDoc);
+  if (String(url).includes('/data/interview.json')) return ok(interviewDoc);
   if (String(url).includes('/api/prep/progress')) return ok({ todayJst: '2026-12-11', items: [] });
   throw new Error(`unexpected fetch ${url}`);
 }
@@ -76,17 +90,107 @@ vm.createContext(sandbox);
 vm.runInContext(prepJs, sandbox);
 await new Promise((r) => setTimeout(r, 50));
 
-const cards = els['prep-cards'].innerHTML;
-assert.ok(cards.includes('加藤晃'), 'research faculty shown');
-assert.ok(cards.includes('CiNii 收錄作品'), 'cinii badge shown');
-assert.ok(cards.includes('サステナブルファイナンス'), 'research paper title shown');
-const fujino = facultyDoc.schools.flatMap((s) => s.faculty).find((f) => f.nameJa === '藤野英人');
-assert.ok(fujino.practitioner, 'fixture: Fujino is practitioner');
-assert.ok(cards.includes('藤野英人'), 'practitioner name shown');
-assert.ok(!cards.includes(fujino.papers[0].title), `practitioner paper title NOT shown as paper: ${fujino.papers[0].title}`);
-assert.ok(cards.includes('教員名單與研究方向依資料基準日整理'), 'disclaimer in cards');
-assert.ok(cards.includes('教授一覽'), 'professor section title');
-assert.ok(cards.includes(`教員資料基準日 ${facultyDoc.dataAsOf}`), 'dataAsOf shown');
+// 委派點擊模擬：host 上的 click listener 收到假 event，target.closest 按 selector 回傳假元素。
+function fakeEl(attrs) {
+  return { getAttribute: (name) => (name in attrs ? attrs[name] : null) };
+}
+function clickOn(hostId, selectorMap) {
+  const fn = (listeners[`${hostId}:click`] || [])[0];
+  assert.ok(fn, `${hostId} click listener wired`);
+  fn({ target: { closest: (sel) => selectorMap[sel] || null }, preventDefault() {} });
+}
+const tableHtml = () => els['prep-cards'].innerHTML;
+const detailHtml = () => els['prep-detail'].innerHTML;
+
+// ---- Issue #40：學校總表 ----
+const TODAY = '2026-12-11';
+function nearestDays(school) {
+  const ds = (school.deadlineDates || [])
+    .map((d) => Math.round((new Date(d + 'T00:00:00Z') - new Date(TODAY + 'T00:00:00Z')) / 86400000))
+    .filter((n) => n >= 0);
+  return ds.length ? Math.min(...ds) : 99999;
+}
+const sortedSchools = [...schoolsDoc.schools].sort((a, b) => nearestDays(a) - nearestDays(b) || (a.id < b.id ? -1 : 1));
+const firstSchool = sortedSchools[0];
+assert.equal((tableHtml().match(/data-select-school="([^"]+)"/g) || []).length, schoolsDoc.schools.length, 'table has one row per target school');
+assert.equal(tableHtml().match(/data-select-school="([^"]+)"/)[1], firstSchool.id, 'first table row is the nearest-deadline school');
+assert.ok(tableHtml().includes(firstSchool.name), 'first school name in table');
+assert.ok(tableHtml().includes('剩 24 天') || tableHtml().includes('2027-01-04'), 'countdown shown in table');
+const pendingZh = '資料整理中，待下次爬蟲更新後再回來看。';
+const pendingCount = schoolsDoc.schools.filter((s) => {
+  const e = prepDoc.schools.find((x) => x.schoolId === s.id);
+  return !e || (e.materials || []).length === 0;
+}).length;
+assert.equal(tableHtml().split(pendingZh).length - 1, pendingCount, `pending rows in table: ${pendingCount}`);
+const totalMaterials = prepDoc.schools.reduce((n, s) => n + (s.materials || []).length, 0);
+assert.ok(els['prep-overview'].innerHTML.includes(`0/${totalMaterials}`), `overview materials 0/${totalMaterials}`);
+assert.ok(els['prep-overview'].innerHTML.includes('0%'), 'overview 0%');
+// 預設選中最近截止學校，詳細內容直接可見（待辦清單分頁）。
+assert.ok(detailHtml().includes(firstSchool.name), 'detail defaults to nearest-deadline school');
+for (const tab of ['待辦清單', '教授一覽', '書類題目', '面試']) {
+  assert.ok(detailHtml().includes(tab), `tab label present: ${tab}`);
+}
+
+// ---- Issue #40：點總表列切換學校（tus-mot：無材料、無題目）----
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'tus-mot' }) });
+assert.ok(detailHtml().includes('東京理科大學'), 'detail switched to tus-mot');
+assert.ok(detailHtml().includes(pendingZh), 'tus-mot materials tab shows pending');
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'topics' }) });
+assert.ok(detailHtml().includes('此篩選條件下尚無題目。'), 'tus-mot topics tab shows no-topics');
+
+// ---- Issue #24：教授分頁（tus-mot：研究型＋實務家雙軌）----
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'professors' }) });
+const detail = detailHtml();
+assert.ok(detail.includes('加藤晃'), 'research faculty shown');
+assert.ok(detail.includes('CiNii 收錄作品'), 'cinii badge shown');
+assert.ok(detail.includes('サステナブルファイナンス'), 'research paper title shown');
+// 實務家 fixture：動態選取第一位有作品、且首篇標題不與其他教員重複的實務家
+// （藤野英人在 PR #17 真實抓取後已無作品，硬編碼 fixture 會拋 TypeError；見 PR #39 說明）。
+const tusFaculty = facultyDoc.schools.find((s) => s.schoolId === 'tus-mot').faculty;
+const allTitles = new Map();
+tusFaculty.forEach((f) => (f.papers || []).forEach((p) => allTitles.set(p.title, (allTitles.get(p.title) || 0) + 1)));
+const practitioner = tusFaculty.find((f) => f.practitioner && (f.papers || []).length > 0 && allTitles.get(f.papers[0].title) === 1);
+assert.ok(practitioner, 'fixture: practitioner with unique first paper');
+assert.ok(detail.includes(practitioner.nameJa), 'practitioner name shown');
+assert.ok(!detail.includes(practitioner.papers[0].title), `practitioner paper title NOT shown as paper: ${practitioner.papers[0].title}`);
+assert.ok(detail.includes('教員名單與研究方向依資料基準日整理'), 'disclaimer in professors tab');
+assert.ok(detail.includes('教授一覽'), 'professor section title');
+assert.ok(detail.includes(`教員資料基準日 ${facultyDoc.dataAsOf}`), 'dataAsOf shown');
+
+// ---- Issue #40：書類題目分頁（只顯示該校題目）＋面試分頁（通用題）----
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+assert.ok(detailHtml().includes('九州大學'), 'detail switched to kyushu-qbs');
+const qbsEntry = prepDoc.schools.find((s) => s.schoolId === 'kyushu-qbs');
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'topics' }) });
+assert.ok(detailHtml().includes(qbsEntry.essayTopics[0].prompt.slice(0, 20)), 'qbs topic prompt shown in topics tab');
+assert.ok(!detailHtml().includes('東京理科大學'), 'topics tab shows only the selected school');
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'interview' }) });
+assert.ok(interviewDoc.schools.length === 0, 'fixture: interview.json schools still empty');
+assert.ok(detailHtml().includes('通用面試題目'), 'interview tab shows generic questions heading');
+assert.ok(detailHtml().includes(interviewDoc.genericQuestions[0].question), 'first generic interview question shown');
+assert.ok(detailHtml().includes(interviewDoc.genericQuestions[0].followUps[0]), 'generic interview follow-up shown');
+
+// ---- Issue #40：待辦清單三態切換＋PUT 持久化 ----
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'materials' }) });
+assert.ok(detailHtml().includes(qbsEntry.materials[0].name), 'qbs first material shown');
+assert.ok(detailHtml().includes('已完成 0/9'), 'qbs progress 0/9 before toggle');
+const firstItem = qbsEntry.materials[0].itemId;
+clickOn('prep-detail', { '.prep-status': fakeEl({ 'data-school': 'kyushu-qbs', 'data-item': firstItem, 'data-status': 'todo' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('進行中'), 'status cycled to doing');
+assert.equal(putCalls.length, 1, 'one PUT issued');
+assert.deepEqual(putCalls[0].body, { schoolId: 'kyushu-qbs', itemId: firstItem, status: 'doing' }, 'PUT body');
+clickOn('prep-detail', { '.prep-status': fakeEl({ 'data-school': 'kyushu-qbs', 'data-item': firstItem, 'data-status': 'doing' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(putCalls.length, 2, 'second PUT issued');
+assert.deepEqual(putCalls[1].body, { schoolId: 'kyushu-qbs', itemId: firstItem, status: 'done' }, 'PUT body 2');
+assert.ok(detailHtml().includes('已完成 1/9'), 'qbs progress 1/9 after done');
+assert.ok(els['prep-overview'].innerHTML.includes(`1/${totalMaterials}`), `overview materials 1/${totalMaterials}`);
+assert.ok(tableHtml().includes('已完成 1/9'), 'table row progress updated');
+
+// ---- Issue #40：再點已選學校收起詳細內容 ----
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+assert.equal(detailHtml(), '', 'detail collapses on second click of selected row');
 
 documentStub.getElementById('prof-match-topic').value = '供應鏈風險管理';
 const click = listeners['prof-match-btn:click'][0];
@@ -122,4 +226,4 @@ assert.ok(enPrepJs, 'PREP_JS found in prep/index.html');
 const enM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(enPrepJs);
 assert.ok(enM, 'STR.disclaimer present in EN built page');
 assert.equal(JSON.parse(`"${enM[1]}"`), enDisc, 'EN page disclaimer matches Worker PROFESSOR_DISCLAIMER_EN');
-console.log(`PREP_FRONTEND_SMOKE_OK: cards=${cards.length} bytes, results=${results.length} bytes`);
+console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, results=${results.length} bytes`);
