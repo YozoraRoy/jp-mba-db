@@ -23,32 +23,38 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=fcee693d" />
+<link rel="stylesheet" href="/assets/css/main.css?v=ec885b4f" />
 </head>
 <body>
+<nav class="topbar" aria-label="Primary Navigation">
+  <a class="topbar-brand" href="/zh-tw/">Japan MBA DB</a>
+  <div class="topbar-links">
+      <a href="/zh-tw/" class="active">選校比較</a>
+      <a href="/zh-tw/guides/japan-mba-student-visa-coe/">COE 指南</a>
+      <a href="/zh-tw/guides/japan-mba-no-written-exam/">免筆試</a>
+      <a href="/zh-tw/tools/hsp-calculator/">HSP 試算</a>
+      <a href="/zh-tw/about/">關於</a>
+      <a href="/zh-tw/prep/">準備工作台</a>
+  </div>
+  <div class="topbar-right">
+    <nav class="lang-switch" aria-label="Language Switcher">
+      <a class="lang-btn" href="/programs/aoyama-abs/" hreflang="en">EN</a>
+      <a class="lang-btn active" href="/zh-tw/programs/aoyama-abs/" hreflang="zh-TW">繁中</a>
+    </nav>
+    <div class="header-auth">
+      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">登入</button>
+      <span id="header-account" class="header-account" hidden></span>
+      <a id="header-manage-link" class="header-manage-link" href="/zh-tw/manage/" hidden>我的訂閱</a>
+    </div>
+  </div>
+</nav>
 <div class="container">
   <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>青山學院大學 ABS（日間全日制）</h1>
-        <p>私立・東京｜日語授課・2027 年度招生與 COE 簽證完整整理</p>
-        <div class="header-meta">
-          <span>最後更新日期：2026-11-29</span>
-          <span>適用年度：2027 年度入學參考</span>
-        </div>
-      <nav class="top-nav" aria-label="Primary Navigation">
-        <a href="/zh-tw/" class="active">選校資料庫</a>
-        <a href="/zh-tw/prep/">準備工作台</a>
-        <a href="/zh-tw/guides/japan-mba-student-visa-coe/">COE 留學簽證指南</a>
-        <a href="/zh-tw/guides/japan-mba-no-written-exam/">免現場筆試比較</a>
-        <a href="/zh-tw/tools/hsp-calculator/">HSP 積分試算</a>
-        <a href="/zh-tw/about/">關於與方法論</a>
-      </nav>
-      </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn" href="/programs/aoyama-abs/" hreflang="en">EN</a>
-        <a class="lang-btn active" href="/zh-tw/programs/aoyama-abs/" hreflang="zh-TW">繁中</a>
-      </nav>
+    <h1>青山學院大學 ABS（日間全日制）</h1>
+    <p>私立・東京｜日語授課・2027 年度招生與 COE 簽證完整整理</p>
+    <div class="header-meta">
+      <span>最後更新日期：2026-11-29</span>
+      <span>適用年度：2027 年度入學參考</span>
     </div>
   </header>
 
@@ -103,5 +109,9 @@
   </footer>
 </div>
 
+<script>
+window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "zh-Hant", "strings": {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"}, "pendingKey": "mba_pending_subscription_v1"};
+</script>
+<script src="/assets/js/subscription.js?v=ec885b4f"></script>
 </body>
 </html>

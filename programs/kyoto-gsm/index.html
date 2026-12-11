@@ -23,32 +23,38 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=fcee693d" />
+<link rel="stylesheet" href="/assets/css/main.css?v=ec885b4f" />
 </head>
 <body>
+<nav class="topbar" aria-label="Primary Navigation">
+  <a class="topbar-brand" href="/">Japan MBA DB</a>
+  <div class="topbar-links">
+      <a href="/" class="active">Compare schools</a>
+      <a href="/guides/japan-mba-student-visa-coe/">COE Guide</a>
+      <a href="/guides/japan-mba-no-written-exam/">No Exam</a>
+      <a href="/tools/hsp-calculator/">HSP Calculator</a>
+      <a href="/about/">About</a>
+      <a href="/prep/">Prep</a>
+  </div>
+  <div class="topbar-right">
+    <nav class="lang-switch" aria-label="Language Switcher">
+      <a class="lang-btn active" href="/programs/kyoto-gsm/" hreflang="en">EN</a>
+      <a class="lang-btn" href="/zh-tw/programs/kyoto-gsm/" hreflang="zh-TW">繁中</a>
+    </nav>
+    <div class="header-auth">
+      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">Sign in</button>
+      <span id="header-account" class="header-account" hidden></span>
+      <a id="header-manage-link" class="header-manage-link" href="/manage/" hidden>My subscription</a>
+    </div>
+  </div>
+</nav>
 <div class="container">
   <header>
-    <div class="header-top">
-      <div class="header-title-wrap">
-        <h1>Kyoto University GSM (MBA)</h1>
-        <p>National · Kyoto | Japanese-taught · Verified 2027 Admission &amp; Student Visa (COE) Profile</p>
-        <div class="header-meta">
-          <span>Last Updated: 2026-11-29</span>
-          <span>2027 Academic Year Reference</span>
-        </div>
-      <nav class="top-nav" aria-label="Primary Navigation">
-        <a href="/" class="active">Program Database</a>
-        <a href="/prep/">Prep</a>
-        <a href="/guides/japan-mba-student-visa-coe/">COE Visa Guide</a>
-        <a href="/guides/japan-mba-no-written-exam/">No Written Exam Guide</a>
-        <a href="/tools/hsp-calculator/">HSP Points Calculator</a>
-        <a href="/about/">About &amp; Methodology</a>
-      </nav>
-      </div>
-      <nav class="lang-switch" aria-label="Language Switcher">
-        <a class="lang-btn active" href="/programs/kyoto-gsm/" hreflang="en">EN</a>
-        <a class="lang-btn" href="/zh-tw/programs/kyoto-gsm/" hreflang="zh-TW">繁中</a>
-      </nav>
+    <h1>Kyoto University GSM (MBA)</h1>
+    <p>National · Kyoto | Japanese-taught · Verified 2027 Admission &amp; Student Visa (COE) Profile</p>
+    <div class="header-meta">
+      <span>Last Updated: 2026-11-29</span>
+      <span>2027 Academic Year Reference</span>
     </div>
   </header>
 
@@ -103,5 +109,9 @@
   </footer>
 </div>
 
+<script>
+window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
+</script>
+<script src="/assets/js/subscription.js?v=ec885b4f"></script>
 </body>
 </html>

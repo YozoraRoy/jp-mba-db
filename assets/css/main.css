@@ -43,17 +43,6 @@ header {
   border-radius: 14px;
   margin-bottom: 18px;
 }
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.header-title-wrap {
-  flex: 1;
-  min-width: 260px;
-}
 header h1 { font-size: 1.58rem; margin-bottom: 8px; line-height: 1.35; }
 header p { font-size: 0.93rem; color: #cbd5e1; max-width: 980px; }
 .header-meta {
@@ -63,28 +52,6 @@ header p { font-size: 0.93rem; color: #cbd5e1; max-width: 980px; }
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-}
-.top-nav {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.top-nav a {
-  display: inline-block;
-  text-decoration: none;
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  padding: 5px 11px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.top-nav a:hover,
-.top-nav a.active {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
 }
 .article-wrap {
   background: var(--card);
@@ -425,17 +392,12 @@ footer.disclaimer a:hover { text-decoration: underline; }
 .topbar .lang-btn { color: #64748b; }
 .topbar .lang-btn:hover { color: #0f172a; }
 .topbar .lang-btn.active { background: var(--primary); color: #fff; box-shadow: none; }
-.topbar .header-account { color: #1e293b; }
-.topbar .header-manage-link { color: var(--primary); }
-.topbar .header-manage-link:hover { color: #1648b5; }
-
-/* 頁首登入狀態區（topbar 淺底／manage 頁深藍 header 共用）。 */
-.header-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+/* 頁首登入狀態區（全站 topbar 共用，淺底）。 */
 .header-auth { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; min-height: 2em; }
 .header-login-btn { padding: 7px 14px; font-size: 0.88rem; }
-.header-account { font-size: 0.85rem; color: #e2e8f0; font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.header-manage-link { font-size: 0.85rem; color: #93c5fd; }
-.header-manage-link:hover { color: #fff; }
+.header-account { font-size: 0.85rem; color: #1e293b; font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header-manage-link { font-size: 0.85rem; color: var(--primary); }
+.header-manage-link:hover { color: #1648b5; }
 
 /* Hero：Pill Badge、CTA、Trust Strip（深藍漸層 header 內）。 */
 .hero-badge {
@@ -538,7 +500,6 @@ footer.disclaimer a:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   .sub-form-grid { grid-template-columns: 1fr; }
   .sub-school-list { grid-template-columns: 1fr; }
-  .header-side { align-items: flex-start; }
   .header-auth { justify-content: flex-start; }
   .action-bar-right { flex-basis: 100%; }
   .action-bar-right #subscribe-btn { flex: 1; text-align: center; }
