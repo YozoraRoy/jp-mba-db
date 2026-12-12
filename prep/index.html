@@ -21,7 +21,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=ec885b4f" />
+<link rel="stylesheet" href="/assets/css/main.css?v=49aecbc0" />
 
 <style>
 .prep-box { max-width: 860px; }
@@ -111,6 +111,11 @@
 .prep-match-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
 .prep-match-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .prep-match-result { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+@media (max-width: 768px) {
+  /* 觸控目標 ≥44px（375px 靜態審計 2026-12-12）。 */
+  .prep-tab { padding: 12px 16px; }
+  .prep-status { padding: 12px 16px; }
+}
 @media (max-width: 640px) {
   .prep-overview { grid-template-columns: repeat(2, 1fr); }
   /* Issue #40：手機上學校選擇器置頂（可捲動）、分頁橫向滑動、卡片全寬。 */
@@ -225,7 +230,7 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=ec885b4f"></script>
+<script src="/assets/js/subscription.js?v=49aecbc0"></script>
 <script>
 
 (function () {
