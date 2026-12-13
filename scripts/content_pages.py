@@ -619,6 +619,8 @@ PROGRAM_PAGE_IDS = (
     "kagawa-gsm",
     "nagano-si",
     "kaishi-mba",
+    # Issue #48（2026-12-13）：APU MBA 指定校先行新增（全英語、AACSB+AMBA）。
+    "apu-mba",
 )
 
 
