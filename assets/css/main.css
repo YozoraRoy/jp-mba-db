@@ -512,3 +512,28 @@ footer.disclaimer a:hover { text-decoration: underline; }
   .action-bar-right #subscribe-btn { flex: 1; text-align: center; }
   .hero-cta .btn-primary, .hero-cta .btn-secondary { flex: 1 1 100%; text-align: center; }
 }
+
+/* Issue #49：首頁新功能公告條＋/updates/ 更新日誌。 */
+.highlight-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: var(--primary-light); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin: 14px 0 4px; font-size: 0.92rem; }
+.highlight-badge { background: var(--primary); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; }
+.highlight-text { font-weight: 600; }
+.highlight-cta { color: var(--primary); font-weight: 700; text-decoration: none; }
+.highlight-more { color: var(--muted); text-decoration: none; margin-left: auto; }
+.highlight-cta:hover, .highlight-more:hover { text-decoration: underline; }
+.updates-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 22px; }
+.updates-overview a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: var(--text); text-decoration: none; }
+.updates-overview a strong { color: var(--primary); display: block; margin-bottom: 2px; }
+.updates-overview a span { font-size: 0.86rem; color: var(--muted); }
+.update-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.update-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.update-date { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.update-cat { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.update-cat-feature { background: var(--blue-bg); color: var(--blue-text); }
+.update-cat-data { background: var(--green-bg); color: var(--green-text); }
+.update-cat-ui { background: var(--gray-bg); color: var(--gray-text); }
+.update-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
+@media (max-width: 768px) {
+  /* 公告條連結觸控目標 ≥44px（比照 PR #44 標準）。 */
+  .highlight-bar a { padding: 12px 4px; }
+  .highlight-more { margin-left: 0; }
+}

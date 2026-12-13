@@ -9,6 +9,8 @@ Vestential MBA 靜態網站產生器 (SSG)
   （noindex、不列入 sitemap.xml）；全站產出 HTML 嚴禁 localStorage / Date.now()
 - Issue #23 Phase 1：雙語 /prep/ 申請準備工作台（noindex、不列入 sitemap.xml；
   倒數用 Worker 回傳的 todayJst 計算，嚴禁 localStorage / Date.now()）
+- Issue #49：首頁新功能公告條＋雙語 /updates/ 更新日誌（公開可索引、列入 sitemap.xml；
+  內容單一來源 data/updates.json，highlight.enabled=false 或檔案缺失時公告條不渲染）
 """
 
 from __future__ import annotations
@@ -27,13 +29,17 @@ from content_pages import (
     build_hsp_calculator_page,
     build_no_exam_guide,
     build_program_page,
+    build_updates_page,
     is_program_complete,
+    safe_relative_href,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 SCHOOLS_PATH = DATA_DIR / "schools.json"
 EXCLUDED_PATH = DATA_DIR / "excluded_schools.json"
+# Issue #49：更新日誌與首頁公告條單一來源；檔案缺失時公告條不渲染、/updates/ 仍生成。
+UPDATES_PATH = DATA_DIR / "updates.json"
 
 # Issue #34 第 1 項：教授免責聲明單一來源（與 worker/src/core.js 共用）。
 # 改字串只改 shared/professor_disclaimer.json；Worker 端以 JSON import 讀同一檔。
@@ -346,7 +352,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
             f'1. <strong>Data Freshness</strong>: Admission guidelines, deadlines, exam formats, tuition estimates, and MOJ designated university listings are compiled as of <strong>{html.escape(updated)}</strong>. Universities and the Immigration Services Agency of Japan (ISA) may revise policies at any time; always verify with the latest official guidelines before applying.<br />'
             f'2. <strong>Competition &amp; Unconfirmed Fields</strong>: Competition ratios marked as estimates are for reference only. Any unverified or unavailable field is explicitly displayed as "Not confirmed" and never assumed to mean "No" or "Ineligible".<br />'
             f'3. <strong>Visa &amp; Legal Compliance</strong>: HSP academic point caps (max 45 pts) and PR guidelines (revised Oct 1, 2026) follow current ISA public rules; final assessment rests solely with the Immigration Services Agency of Japan. This site is a third-party aggregation and does not constitute legal advice. Consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa filings.<br />'
-            f'4. <strong>Feedback &amp; Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>. This site uses Google Analytics for anonymous traffic statistics only.'
+            f'4. <strong>Feedback &amp; Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>. This site uses Google Analytics for anonymous traffic statistics only.<br />'
+            f'5. <strong>What\'s New</strong>: See <a href="/updates/">Updates &amp; New Features</a> for the latest feature launches and data changes.'
         ),
     },
     "zh-Hant": {
@@ -643,7 +650,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
             f'1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>{html.escape(updated)}</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />'
             f'2. <strong>推估數據與未確認欄位原則</strong>：表內所列之「估計倍率」若標註推估或參考，僅供選校參考；任何無官方來源或尚未確認之欄位一律標示為「未確認」，絕不會自動視為「否」或「不適用」。<br />'
             f'3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）學歷積分上限（45 分）及永住許可指引（含 2026/10/01 改定）均依現行公開法規彙整，最終點數採認與簽證核發以日本出入國在留管理廳實務審查為準。本網站為第三方資訊整理，不代表任何大學或官方背書；涉及具體簽證申請或法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />'
-            f'4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。'
+            f'4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。<br />'
+            f'5. <strong>更新紀錄</strong>：本站最新功能與資料異動請見<a href="/zh-tw/updates/">更新紀錄與新功能</a>。'
         ),
     },
 }
@@ -2636,6 +2644,39 @@ def render_manage_page(
 """
 
 
+def render_highlight_bar(lang: str, updates_doc: dict[str, Any] | None) -> str:
+    """Issue #49：首頁 1 行新功能公告條（Hero 下方，一次只顯示 1 條焦點）。
+
+    內容來自 data/updates.json 的 highlight；enabled 非 true、檔案缺失或
+    文字為空時回傳空字串（零破壞性）。href 僅允許站內相對路徑。
+    """
+    if not isinstance(updates_doc, dict):
+        return ""
+    highlight = updates_doc.get("highlight")
+    if not isinstance(highlight, dict) or highlight.get("enabled") is not True:
+        return ""
+    is_en = lang == "en"
+    text = str((highlight.get("textEn") if is_en else highlight.get("text")) or "").strip()
+    if not text:
+        return ""
+    badge = str(highlight.get("badge") or "NEW").strip() or "NEW"
+    cta_label = str((highlight.get("ctaLabelEn") if is_en else highlight.get("ctaLabel")) or "").strip()
+    cta_href = safe_relative_href(highlight.get("hrefEn") if is_en else highlight.get("hrefZh"))
+    cta_html = ""
+    if cta_href and cta_label:
+        cta_html = f'<a class="highlight-cta" href="{html.escape(cta_href)}">{html.escape(cta_label)} →</a>'
+    more_href = "/updates/" if is_en else "/zh-tw/updates/"
+    more_label = "View updates" if is_en else "查看更新紀錄"
+    return (
+        '<div class="highlight-bar" role="note">'
+        f'<span class="highlight-badge">{html.escape(badge)}</span>'
+        f'<span class="highlight-text">{html.escape(text)}</span>'
+        f"{cta_html}"
+        f'<a class="highlight-more" href="{more_href}">{html.escape(more_label)}</a>'
+        "</div>\n"
+    )
+
+
 def render_page(
     lang: str,
     schools_doc: dict[str, Any],
@@ -2643,6 +2684,7 @@ def render_page(
     schools_hash: str,
     assets_hash: str,
     today: date,
+    updates_doc: dict[str, Any] | None = None,
 ) -> str:
     ui = I18N_UI[lang]
     schools = schools_doc.get("schools", [])
@@ -2731,7 +2773,7 @@ def render_page(
     </div>
     <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), open_noexam=open_noexam, desig=desig_count))}</div>
   </header>
-
+{render_highlight_bar(lang, updates_doc)}
   <details class="hsp-accordion">
     <summary><span>{html.escape(ui['hspSummary'])}</span><span class="hsp-arrow" aria-hidden="true">▸</span></summary>
     <div class="hsp-content">{ui['hspBoxHtml']}</div>
@@ -2844,9 +2886,21 @@ def render_page(
 """
 
 
-def build_sitemap(schools_doc: dict[str, Any], program_entries: list[tuple[str, str]]) -> str:
+def build_sitemap(
+    schools_doc: dict[str, Any],
+    program_entries: list[tuple[str, str]],
+    updates_doc: dict[str, Any] | None = None,
+) -> str:
     lastmod = schools_doc.get("lastUpdated") or ""
-    lastmod_tag = f"\n    <lastmod>{html.escape(lastmod)}</lastmod>" if lastmod else ""
+    # Issue #49：/updates/ 的 lastmod 取最新一筆 entry 日期（無 entries 時退回資料基準日）。
+    updates_lastmod = lastmod
+    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
+        entry_dates = [
+            str(e.get("date")) for e in updates_doc["entries"]
+            if isinstance(e, dict) and e.get("date")
+        ]
+        if entry_dates:
+            updates_lastmod = max(entry_dates)
     base_urls = [
         (f"{BASE_URL}/", lastmod),
         (f"{BASE_URL}/zh-tw/", lastmod),
@@ -2858,6 +2912,8 @@ def build_sitemap(schools_doc: dict[str, Any], program_entries: list[tuple[str, 
         (f"{BASE_URL}/zh-tw/about/", lastmod),
         (f"{BASE_URL}/tools/hsp-calculator/", lastmod),
         (f"{BASE_URL}/zh-tw/tools/hsp-calculator/", lastmod),
+        (f"{BASE_URL}/updates/", updates_lastmod),
+        (f"{BASE_URL}/zh-tw/updates/", updates_lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -2886,6 +2942,11 @@ def main() -> None:
     if EXCLUDED_PATH.exists():
         excluded_doc = json.loads(EXCLUDED_PATH.read_text(encoding="utf-8"))
 
+    # Issue #49：updates.json 缺失時公告條不渲染、/updates/ 以空狀態生成。
+    updates_doc = None
+    if UPDATES_PATH.exists():
+        updates_doc = json.loads(UPDATES_PATH.read_text(encoding="utf-8"))
+
     # 使用 schools.json 的 lastUpdated 作為 build 日期基準，確保同資料重跑 SSG 結果完全穩定
     updated_str = schools_doc.get("lastUpdated") or "2026-11-29"
     try:
@@ -2895,16 +2956,26 @@ def main() -> None:
         baseline_date = datetime.now().date()
 
     (ROOT / "index.html").write_text(
-        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date),
+        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc),
         encoding="utf-8",
     )
 
     zh_dir = ROOT / "zh-tw"
     zh_dir.mkdir(parents=True, exist_ok=True)
     (zh_dir / "index.html").write_text(
-        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date),
+        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc),
         encoding="utf-8",
     )
+
+    # Issue #49：/updates/ 最後更新日取最新一筆 entry 日期（無 entries 時退回資料基準日）。
+    updates_updated = updated_str
+    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
+        entry_dates = [
+            str(e.get("date")) for e in updates_doc["entries"]
+            if isinstance(e, dict) and e.get("date")
+        ]
+        if entry_dates:
+            updates_updated = max(entry_dates)
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
@@ -2942,6 +3013,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "tools" / "hsp-calculator" / "index.html", build_hsp_calculator_page(
             "zh-Hant", schools_doc, assets_hash, zh_disc, hsp_js_hash,
             topbar_html=render_topbar("zh-Hant", "hsp", "/tools/hsp-calculator/", "/zh-tw/tools/hsp-calculator/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # Issue #49：雙語更新日誌（公開可索引，Topbar 不新增項目、active 無高亮）。
+        (ROOT / "updates" / "index.html", build_updates_page(
+            "en", updates_doc, assets_hash, en_disc, updates_updated,
+            topbar_html=render_topbar("en", "", "/updates/", "/zh-tw/updates/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "updates" / "index.html", build_updates_page(
+            "zh-Hant", updates_doc, assets_hash, zh_disc, updates_updated,
+            topbar_html=render_topbar("zh-Hant", "", "/updates/", "/zh-tw/updates/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
@@ -2985,7 +3065,7 @@ def main() -> None:
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
-    (ROOT / "sitemap.xml").write_text(build_sitemap(schools_doc, program_sitemap_entries), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(build_sitemap(schools_doc, program_sitemap_entries, updates_doc), encoding="utf-8")
     print(f"SSG_BUILD_OK: schools={len(schools_doc.get('schools', []))}, schools_hash={schools_hash}, assets_hash={assets_hash}")
 
 
