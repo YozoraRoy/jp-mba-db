@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T03:32:57Z",
+  "generatedAt": "2026-12-13T08:10:48Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -611,6 +611,38 @@
         "language": null,
         "notes": "試験会場はいずれも一橋大学国立西キャンパス。各筆記試験・口述試験の試験時刻は、試験日の一週間前までに経営管理研究科ウェブサイトに掲載される。口述試験の内容は「専門に関する事項、その他について」。",
         "notesEn": "All examinations are held on-site at Hitotsubashi University Kunitachi West Campus. The specific schedule for the written and oral examinations will be announced on the Graduate School website one week prior to the examination date. The oral examination covers specialized academic matters and other topics."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tmu-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "口頭試問では論理的な思考力とキャリアへの志向性を重視して判定されます。学力試験当日は南大沢キャンパスにて実施され、試験時間帯は9時～18時の間（筆答試問時間を除く）に設定されます。具体的な集合場所や個人の時間等は、事前に送付される当日の受験案内にて通知されます。受験票を必ず携帯・提示する必要があります。",
+        "notesEn": "The oral examination evaluates logical thinking ability and career orientation. The exam is held onsite at the Minami-Osawa Campus between 9:00 and 18:00 (excluding the written exam timeframe). Specific gathering locations and individual interview time slots will be designated in the exam admission guide sent prior to the examination date. Candidates must bring and present their examination voucher."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "ynu-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "出願書類に基づいて、これまで学んできたこと、入学後の研究計画の実行可能性、教育プログラムへの適性などを総合的に問います。解答は日本語で行うこと。辞書等の持ち込みは一切不可。第2次選抜（口述試験）受験には必ず受験票を持参してください。試験場所は横浜国立大学常盤台キャンパスです。",
+        "notesEn": "The oral examination comprehensively evaluates previous studies, the feasibility of the post-enrollment research plan, and aptitude for the educational program based on application documents. Answers must be provided in Japanese. Dictionaries and other auxiliary materials are strictly prohibited. Applicants must bring their examination voucher on the test day. The examination takes place onsite at the Tokiwadai Campus of Yokohama National University."
       },
       "keyPoints": null,
       "keyPointsEn": null,
