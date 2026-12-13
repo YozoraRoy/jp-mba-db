@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T03:33:44Z",
+  "generatedAt": "2026-12-13T08:10:03Z",
   "schools": [
     {
       "schoolId": "kyushu-qbs",
@@ -4269,6 +4269,412 @@
           "wordLimit": 2000,
           "notes": "所定様式（将来計画書）を表紙に用い、左横の上下2箇所をステープラー等で綴じて2部提出すること。募集要項出願書類一覧の摘要には「これまで行ってきたこと、本研究科で学びたいこと、その進め方、方法、及び修了後の計画等について日本語(2,000 字程度)で作成したもの」と記載。",
           "notesEn": "Use the prescribed form (Future Plan) as the cover sheet, staple each copy at 2 points on the left margin, and submit 2 copies. The application guidelines describe this as: 'A document written in Japanese (approx. 2,000 characters) outlining what you have done so far, what you wish to study at this graduate school, your proposed process and methodology, and your plans after completion.'"
+        }
+      ]
+    },
+    {
+      "schoolId": "tmu-mba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "入学志願票一式（写真票等含む）",
+          "nameEn": "Application Form Set (including photo sheet)",
+          "required": true,
+          "copies": 1,
+          "format": "本研究科所定様式",
+          "formatEn": "Designated form of the Graduate School",
+          "original": true,
+          "translation": false,
+          "notes": "本研究科所定の様式を使用し、写真票等は切り離さないでください。黒色ボールペン記入（消せるボールペン不可）。写真（縦5cm×横4cm、出願前3ヶ月以内撮影）を貼付。",
+          "notesEn": "Use the form prescribed by the Graduate School and do not detach the photograph sheet. Fill in using a black ballpoint pen (erasable ballpoint pens not allowed). Affix a photograph (5cm x 4cm, taken within 3 months prior to application)."
+        },
+        {
+          "itemId": "other_other_interview_sheet",
+          "name": "口頭試問面接票",
+          "nameEn": "Oral Examination Interview Sheet",
+          "required": true,
+          "copies": 1,
+          "format": "本研究科所定様式",
+          "formatEn": "Designated form of the Graduate School",
+          "original": true,
+          "translation": false,
+          "notes": "本研究科所定の様式を使用。「入学後希望する教育研究プロジェクト名」を必ず記入。",
+          "notesEn": "Use the designated form of the Graduate School. Must specify the name of the desired education and research project after enrollment."
+        },
+        {
+          "itemId": "transcript",
+          "name": "成績証明書",
+          "nameEn": "Academic Transcript",
+          "required": true,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": true,
+          "notes": "大学学部卒業（見込）者は学部の成績証明書、大学院修了（見込）者は学部及び大学院の成績証明書の原本（複写不可）。編入学等をした場合は編入学等前の学校の原本も必要。中国の大学出身者は別途CHSI認証等指定あり。",
+          "notesEn": "Original only (no copies). University graduates/prospective graduates submit undergraduate transcript; master's graduates/prospective graduates submit both undergraduate and graduate transcripts. Transfer students must also submit original transcript from prior institution. Graduates from Chinese universities must follow specific procedures such as CHSI."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "卒業（見込）証明書 / 学位授与証明書",
+          "nameEn": "Certificate of Graduation (or Expected Graduation) / Degree Certificate",
+          "required": true,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": true,
+          "notes": "原本（複写不可）。日本国外の大学・大学院を卒業・修了した者で卒業・修了証明書に学位取得の記載がない場合には学位取得証明書（原本）も提出。日本語又は英語以外の場合は大使館等の公的機関の訳文を添付（日本語学校・翻訳業者等不可）。中国の大学出身者は別途CHSI認証等指定あり。",
+          "notesEn": "Original only (no copies). If graduation certificate from an overseas institution does not indicate degree acquisition, submit a separate original degree certificate. If not in Japanese or English, attach an official translation certified by an embassy or official authority (translations by language schools or commercial translators are not accepted). Graduates from Chinese universities must follow CHSI requirements."
+        },
+        {
+          "itemId": "other_other_examination_fee_receipt",
+          "name": "入学考査料（30,000円）の「振込を証明する書類」",
+          "nameEn": "Document Proving Payment of Examination Fee (30,000 JPY)",
+          "required": true,
+          "copies": 1,
+          "format": "振込を証明する書類貼付用台紙に貼付",
+          "formatEn": "Affixed to the designated submission sheet for payment proof",
+          "original": true,
+          "translation": false,
+          "notes": "銀行振込時の「振込証明書」取扱銀行収納印済、またはWeb支払サイト（日本語サイトの「収納証明書」、英語サイトの「Result page」）を出願書類とともに提出。",
+          "notesEn": "Submit the bank transfer certificate stamped by the handling bank, or the payment certificate from the web payment site (Certificate of Payment from Japanese site, or printed 'Result page' from English site)."
+        },
+        {
+          "itemId": "jlpt_score",
+          "name": "日本語能力試験（JLPT）「日本語能力試験認定結果及び成績に関する証明書」",
+          "nameEn": "JLPT Certificate of Result and Scores (N1)",
+          "required": false,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "日本語を母語としない者のみ提出必須。N1（旧1級）の原本（複写不可）。合否結果通知書は不可。",
+          "notesEn": "Required only for non-native Japanese speakers. Original certificate of JLPT N1 (or old Level 1). Score reports/notifications of pass/fail are not accepted."
+        },
+        {
+          "itemId": "other_other_resident_certificate_or_passport",
+          "name": "住民票の写し（原本）またはパスポートの写し",
+          "nameEn": "Certificate of Residence (Juminhyo Copy - Original) or Copy of Passport",
+          "required": false,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "外国籍の方のみ提出。出願期間最終日から3か月以内に区市町村で発行された原本（自分でコピーしたものは不可、住民票記載事項証明書不可）。日本に住所が定まっていない場合はパスポートの写しを提出。",
+          "notesEn": "Required only for foreign nationals. Original certificate of residence issued by local municipality within 3 months prior to the final application date (photocopies not accepted). If residing outside Japan without an address in Japan, submit a copy of passport."
+        },
+        {
+          "itemId": "research_plan",
+          "name": "研究計画書（志望理由書を含む）",
+          "nameEn": "Research Plan (including Statement of Purpose)",
+          "required": true,
+          "copies": 1,
+          "format": "A4縦長用紙（横書き）片面印刷（ホチキス止め不可）",
+          "formatEn": "A4 vertical orientation (written horizontally), single-sided (no stapling)",
+          "original": true,
+          "translation": false,
+          "notes": "志望理由（A4用紙1枚）と研究計画（A4用紙4枚以内）で構成。日本語で記述。パソコン等での作成可。",
+          "notesEn": "Consists of Statement of Purpose (1 page A4) and Research Plan (up to 4 pages A4). Must be written in Japanese. Typed on computer allowed."
+        },
+        {
+          "itemId": "other_other_return_envelope",
+          "name": "受験票返信用封筒",
+          "nameEn": "Return Envelope for Examination Voucher",
+          "required": true,
+          "copies": 1,
+          "format": "長形3号封筒",
+          "formatEn": "Nagagata No. 3 envelope",
+          "original": true,
+          "translation": false,
+          "notes": "長形3号の封筒に郵便番号・住所・氏名を明記の上、110円切手を貼付。",
+          "notesEn": "Nagagata No. 3 envelope with applicant's postal code, address, and name clearly written, with a 110-yen postage stamp attached."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "推薦書",
+          "nameEn": "Letter of Recommendation",
+          "required": false,
+          "copies": 1,
+          "format": "任意様式、厳封",
+          "formatEn": "Free format, sealed strictly",
+          "original": true,
+          "translation": false,
+          "notes": "公共経営特別選抜（2月入試）のみ提出。現在従事している公共経営に関係する機関等の人事部長、所属長等が作成したものが望ましい。様式任意・厳封。",
+          "notesEn": "Required only for Special Selection for Public Management (February Exam). Preferably written by the head of HR or department head of the public management-related organization currently employed. Free format, strictly sealed."
+        },
+        {
+          "itemId": "work_certificate",
+          "name": "3年以上の職業実務経験を証明するもの（在職証明書でも可）",
+          "nameEn": "Proof of at least 3 years of professional work experience (Certificate of Employment accepted)",
+          "required": false,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "公共経営特別選抜（2月入試）のみ提出必須。",
+          "notesEn": "Required only for Special Selection for Public Management (February Exam)."
+        },
+        {
+          "itemId": "other_other_work_activity_report",
+          "name": "職業実務経験の活動報告書",
+          "nameEn": "Activity Report of Professional Work Experience",
+          "required": false,
+          "copies": 1,
+          "format": "A4縦長用紙（横書き）片面印刷2ページ以内（ホチキス止め不可）",
+          "formatEn": "A4 vertical orientation (written horizontally), single-sided, up to 2 pages (no stapling)",
+          "original": true,
+          "translation": false,
+          "notes": "公共経営特別選抜（2月入試）のみ提出必須。氏名を記入の上、日本語で本人が記述。",
+          "notesEn": "Required only for Special Selection for Public Management (February Exam). Must write applicant's name and be composed by the applicant in Japanese."
+        }
+      ],
+      "essayTopics": [
+        {
+          "year": 2027,
+          "round": "autumn",
+          "category": "statement_of_purpose",
+          "prompt": "志望理由 Ａ４用紙１枚（なぜ経営学を学びたいか、なぜ本学経営学プログラムを志望するのか） ※ ページ右上に氏名を記載してください。",
+          "promptEn": "Statement of Purpose: 1 page A4 (Why do you want to study business administration, and why do you choose this Business Administration Program?) * Please write your name at the top right of the page.",
+          "wordLimit": null,
+          "notes": "一般選抜9月入試。研究計画書の一部として提出。A4縦長用紙（横書き）片面印刷（ホチキス止め不可）。日本語で記述。",
+          "notesEn": "General Selection September Exam. Submitted as part of the Research Plan document. A4 portrait (horizontal text), single-sided, no stapling. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "autumn",
+          "category": "research_plan",
+          "prompt": "研究計画 Ａ４用紙４枚以内 ※ 1 ページ目の右上に氏名を記載してください。① 研究テーマ（修士論文若しくは課題研究のテーマとして考えていること。リサーチ・クエスチョンの形になっていることが望ましい） ② 研究の意義（その研究テーマにどのような学術上、あるいは実務上の意義があるのか） ③ 研究テーマに関連してこれまでに論文や専門書等で学んだこと、自分で調べたこと（これまでに読んだ主な文献やアクセスした情報のリストを付すこと）、関連した職務経験など。 ④ 今後の研究計画（研究を進めていくにあたって今後どのような取り組みが必要か。履修すべき科目、読むべき文献、習得すべき研究手法、アクセスすべき若しくはアクセス可能な情報源など） ※ 文献の表記にあたっては、論文の場合は「著者名、発行年、表題、誌名」を、書籍の場合は「著者名、発行年、表題、出版社名」を明記してください。",
+          "promptEn": "Research Plan: Up to 4 pages A4 * Please write your name at the top right of the 1st page. (1) Research Theme (Topic considered for Master's thesis or project study; preferably formulated as a research question) (2) Significance of the Research (What academic or practical significance does the theme hold?) (3) Previous learnings from papers/books, independent findings (include a list of major literature read or information accessed), related professional experience, etc. (4) Future Research Plan (What actions are necessary moving forward: courses to take, literature to read, research methodologies to acquire, information sources to access, etc.) * For references: papers must state Author, Publication Year, Title, Journal Name; books must state Author, Publication Year, Title, Publisher.",
+          "wordLimit": null,
+          "notes": "一般選抜9月入試。A4用紙4枚以内。日本語で記述。",
+          "notesEn": "General Selection September Exam. Up to 4 pages A4. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "winter",
+          "category": "statement_of_purpose",
+          "prompt": "志望理由 Ａ４用紙１枚（なぜ経営学を学びたいか、なぜ本学経営学プログラムを志望するのか） ※ ページ右上に氏名を記載してください。",
+          "promptEn": "Statement of Purpose: 1 page A4 (Why do you want to study business administration, and why do you choose this Business Administration Program?) * Please write your name at the top right of the page.",
+          "wordLimit": null,
+          "notes": "一般選抜2月入試。研究計画書の一部として提出。A4縦長用紙（横書き）片面印刷（ホチキス止め不可）。日本語で記述。",
+          "notesEn": "General Selection February Exam. Submitted as part of the Research Plan document. A4 portrait (horizontal text), single-sided, no stapling. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "winter",
+          "category": "research_plan",
+          "prompt": "研究計画 Ａ４用紙４枚以内 ※ 1 ページ目の右上に氏名を記載してください。① 研究テーマ（修士論文若しくは課題研究のテーマとして考えていること。リサーチ・クエスチョンの形になっていることが望ましい） ② 研究の意義（その研究テーマにどのような学術上、あるいは実務上の意義があるのか） ③ 研究テーマに関連してこれまでに論文や専門書等で学んだこと、自分で調べたこと（これまでに読んだ主な文献やアクセスした情報のリストを付すこと）、関連した職務経験など。 ④ 今後の研究計画（研究を進めていくにあたって今後どのような取り組みが必要か。履修すべき科目、読むべき文献、習得すべき研究手法、アクセスすべき若しくはアクセス可能な情報源など） ※ 文献の表記にあたっては、論文の場合は「著者名、発行年、表題、誌名」を、書籍の場合は「著者名、発行年、表題、出版社名」を明記してください。",
+          "promptEn": "Research Plan: Up to 4 pages A4 * Please write your name at the top right of the 1st page. (1) Research Theme (Topic considered for Master's thesis or project study; preferably formulated as a research question) (2) Significance of the Research (What academic or practical significance does the theme hold?) (3) Previous learnings from papers/books, independent findings (include a list of major literature read or information accessed), related professional experience, etc. (4) Future Research Plan (What actions are necessary moving forward: courses to take, literature to read, research methodologies to acquire, information sources to access, etc.) * For references: papers must state Author, Publication Year, Title, Journal Name; books must state Author, Publication Year, Title, Publisher.",
+          "wordLimit": null,
+          "notes": "一般選抜2月入試。A4用紙4枚以内。日本語で記述。",
+          "notesEn": "General Selection February Exam. Up to 4 pages A4. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "special",
+          "category": "statement_of_purpose",
+          "prompt": "志望理由 Ａ４用紙１枚（なぜ経営学を学びたいのか、なぜ本学経営学プログラムを志望するのか） ※ ページ右上に氏名を記載してください。",
+          "promptEn": "Statement of Purpose: 1 page A4 (Why do you want to study business administration, and why do you choose this Business Administration Program?) * Please write your name at the top right of the page.",
+          "wordLimit": null,
+          "notes": "公共経営特別選抜2月入試。研究計画書の一部として提出。A4縦長用紙（横書き）片面印刷（ホチキス止め不可）。日本語で記述。",
+          "notesEn": "Special Selection for Public Management February Exam. Submitted as part of the Research Plan document. A4 portrait (horizontal text), single-sided, no stapling. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "special",
+          "category": "research_plan",
+          "prompt": "研究計画 Ａ４用紙４枚以内 ※ 1 ページ目の右上に氏名を記載してください。① 研究テーマ（修士論文若しくは課題研究のテーマとして考えていること。リサーチ・クエスチョンの形になっていることが望ましい） ② 研究の意義（その研究テーマにどのような学術上、あるいは実務上の意義があるのか） ③ 研究テーマに関連してこれまでに論文や専門書等で学んだこと、自分で調べたこと（これまでに読んだ主な文献やアクセスした情報のリストを付すこと）、関連した職務経験など。 ④ 今後の研究計画（研究を進めていくにあたって今後どのような取組みが必要か。履修すべき科目、読むべき文献、習得すべき研究手法、アクセスすべき若しくはアクセス可能な情報源など） ※ 文献の表記にあたっては、論文の場合は「著者名、発行年、表題、誌名」を、書籍の場合は「著者名、発行年、表題、出版社名」を明記してください。",
+          "promptEn": "Research Plan: Up to 4 pages A4 * Please write your name at the top right of the 1st page. (1) Research Theme (Topic considered for Master's thesis or project study; preferably formulated as a research question) (2) Significance of the Research (What academic or practical significance does the theme hold?) (3) Previous learnings from papers/books, independent findings (include a list of major literature read or information accessed), related professional experience, etc. (4) Future Research Plan (What actions are necessary moving forward: courses to take, literature to read, research methodologies to acquire, information sources to access, etc.) * For references: papers must state Author, Publication Year, Title, Journal Name; books must state Author, Publication Year, Title, Publisher.",
+          "wordLimit": null,
+          "notes": "公共経営特別選抜2月入試。A4用紙4枚以内。日本語で記述。",
+          "notesEn": "Special Selection for Public Management February Exam. Up to 4 pages A4. Must be written in Japanese."
+        },
+        {
+          "year": 2027,
+          "round": "special",
+          "category": "essay",
+          "prompt": "職業実務経験の活動報告書は、Ａ４縦長用紙（横書き）片面印刷２ページ以内（ホチキス止め不可）に氏名を記入の上、日本語で記述してください。なお、この実務経験の活動報告書は選考の対象となりますので、必ず本人が記述してください。",
+          "promptEn": "Activity Report of Professional Work Experience: Describe in Japanese on A4 portrait paper (written horizontally), single-sided printing, within 2 pages (no stapling), with your name written. Since this report will be subject to evaluation, it must be written by the applicant himself/herself.",
+          "wordLimit": null,
+          "notes": "公共経営特別選抜2月入試提出書類。A4片面2ページ以内。実務経験に関する活動報告。",
+          "notesEn": "Document for Special Selection for Public Management February Exam. Up to 2 single-sided A4 pages. Activity report regarding professional experience."
+        }
+      ]
+    },
+    {
+      "schoolId": "ynu-mba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "入学願書",
+          "nameEn": "Application Form",
+          "required": true,
+          "copies": 1,
+          "format": "A4",
+          "formatEn": "A4 size",
+          "original": true,
+          "translation": false,
+          "notes": "Web出願システムにて必要事項入力後、A4サイズ用紙に印刷。2枚目に署名・日付を記入し、写真1枚を貼付して提出すること。",
+          "notesEn": "Print on A4 paper after completing the online entry via the Web Application System. Sign and date page 2, and paste one photo before submitting."
+        },
+        {
+          "itemId": "research_plan",
+          "name": "研究計画書",
+          "nameEn": "Research Proposal",
+          "required": true,
+          "copies": 1,
+          "format": "A4",
+          "formatEn": "A4 size",
+          "original": true,
+          "translation": false,
+          "notes": "日本語2,500字以内。Web出願システムにて入力・作成後、A4サイズに印刷して提出。内容に第1希望の研究指導教員を選んだ理由を含めること。Web上で入力できない計算式・図表・参考文献は別添可（様式自由）。日本語での作成が困難な場合は英語の研究計画書（800語以内）を別添可。",
+          "notesEn": "Within 2,500 Japanese characters. Complete on the Web Application System and print on A4 paper. Must include the reason for choosing the first-choice academic advisor. Formulas, charts, and references that cannot be entered online may be attached separately (free format). Applicants who have difficulty writing in Japanese may attach an English research proposal (within 800 words)."
+        },
+        {
+          "itemId": "other_other_record_of_years_of_education",
+          "name": "修学年数調書（外国人のみ）",
+          "nameEn": "Record of Years of Education (Foreign Applicants Only)",
+          "required": false,
+          "copies": 1,
+          "format": "A4",
+          "formatEn": "A4 size",
+          "original": true,
+          "translation": false,
+          "notes": "外国人のみ提出。Web出願システムにて必要事項入力後、A4用紙に印刷して提出。大学の入学年月および卒業年月は出身大学発行の証明書に基づき入力。入学資格審査で提出済みの者は再提出不要。",
+          "notesEn": "Required only for foreign applicants. Enter details in the Web Application System and print on A4 paper. Enter admission and graduation dates based on official university certificates. Those who already submitted this during the eligibility review need not resubmit."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "卒業証明書又は卒業見込証明書（原本）",
+          "nameEn": "Certificate of Graduation or Expected Graduation (Original)",
+          "required": true,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "原本を提出。外国の大学で学士を取得した場合は卒業と学士授与の双方が確認できるもの。複数大学を修了した場合は各大学の証明書を提出。中国の教育機関出身で原本提出が困難な場合、CSSDから本学学務係へOnline Verification Reportを直送手配すること。資格審査で提出済みの場合は再提出不要。",
+          "notesEn": "Must submit the original. If graduated from a foreign university, it must confirm both graduation and conferral of a bachelor's degree. Those who attended multiple universities must submit certificates from each. If graduating from an institution in China and unable to provide the original, have the CSSD email the Online Verification Report directly to the university. Those who already submitted it for eligibility screening need not resubmit."
+        },
+        {
+          "itemId": "transcript",
+          "name": "成績証明書（原本）",
+          "nameEn": "Academic Transcript (Original)",
+          "required": true,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "原本を提出。出身大学の学長又は学部長名で作成され、厳封されたものが望ましい。編入学者は編入学前の成績証明書も併せて提出。複数大学修了者は各大学のものを提出。資格審査で提出済みの場合は再提出不要。",
+          "notesEn": "Must submit the original. Issued by the university president or dean, preferably strictly sealed. Transfer students must also submit the transcript from their previous school. Those who graduated from multiple institutions must submit all transcripts. Those who submitted it for eligibility screening need not resubmit."
+        },
+        {
+          "itemId": "english_score",
+          "name": "TOEFL-iBTまたはTOEIC Listening & Reading Testの公式スコア",
+          "nameEn": "Official Score of TOEFL-iBT or TOEIC Listening & Reading Test",
+          "required": true,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": true,
+          "translation": false,
+          "notes": "第2次選抜日（口述試験日）から遡って2年以内かつ出願開始日より前に実施されたスコア。TOEFLはETSからの公式スコア直送手配（Code: 0410）とTest Taker Score Report写しの両方が必須（出願開始日前に直送手配を完了すること）。TOEIC L&RはOfficial Score Certificate原本を提出（日本国内受験はQRコード付きデジタル公式認定証コピー可）。TOEIC S&W、Bridge、IPは不可。",
+          "notesEn": "Test taken within 2 years prior to the secondary screening date (oral examination) and before the application start date. For TOEFL, both ETS official direct score reporting (Institution Code: 0410) and a copy of the Test Taker Score Report are required (order must be completed prior to the application start date). For TOEIC L&R, submit the original Official Score Certificate (a copy of digital score certificate with QR code is acceptable for tests taken in Japan). TOEIC S&W, Bridge, and IP scores are not accepted."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "推薦書（提出は任意）",
+          "nameEn": "Letter of Recommendation (Optional)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式",
+          "formatEn": "Designated form",
+          "original": true,
+          "translation": false,
+          "notes": "任意提出。出身大学の学部長又は指導教員によって作成され厳封されたものが望ましい。ウェブサイトからダウンロード可。手書き・ワープロいずれも可。",
+          "notesEn": "Optional. Preferably written and sealed by the dean or academic advisor of the graduated university. Downloadable from the official website. May be typed or handwritten."
+        },
+        {
+          "itemId": "other_other_photographs",
+          "name": "写真 2枚",
+          "nameEn": "Photographs (2 copies)",
+          "required": true,
+          "copies": 2,
+          "format": "縦4cm×横3cm",
+          "formatEn": "4 cm x 3 cm",
+          "original": true,
+          "translation": false,
+          "notes": "出願前3か月以内に撮影、上半身・脱帽。写真アプリ等で加工・修正不可。1枚は入学願書に貼付、もう1枚は受験票に貼付。",
+          "notesEn": "Taken within 3 months prior to application, upper body, bareheaded. Retouching or filtering with apps is strictly prohibited. Affix one photo to the application form and the other to the exam voucher."
+        },
+        {
+          "itemId": "passport_copy",
+          "name": "在留資格に関する証明（在留カードの両面写し又はパスポートの写し）",
+          "nameEn": "Proof of Residence Status (Copy of Residence Card or Passport)",
+          "required": false,
+          "copies": 1,
+          "format": "",
+          "formatEn": "",
+          "original": false,
+          "translation": false,
+          "notes": "外国人は在留カードの両面写しを提出。日本に居住していない場合や在留カード未保有者はパスポート（氏名・国籍・写真掲載頁）の写しを提出し、試験当日は原本を持参すること。",
+          "notesEn": "Foreign applicants residing in Japan must submit a copy of both sides of their Residence Card. Applicants residing outside Japan or without a Residence Card must submit a passport copy (pages with name, nationality, and photo) and bring the original passport on exam day."
+        },
+        {
+          "itemId": "work_certificate",
+          "name": "在職証明書",
+          "nameEn": "Certificate of Employment",
+          "required": false,
+          "copies": 1,
+          "format": "任意様式",
+          "formatEn": "Free format",
+          "original": true,
+          "translation": false,
+          "notes": "社会人入試出願要件(A)に該当する者は必須。現在又は過去の勤務先所属長により、大学卒業後2年以上の勤務経験を証明する文書を提出。",
+          "notesEn": "Mandatory for working adult applicants applying under requirement (A). Document issued by an employer certifying 2+ years of full-time employment after graduating from university."
+        },
+        {
+          "itemId": "other_other_company_recommendation_letter",
+          "name": "人物推薦書",
+          "nameEn": "Personal Recommendation / Nomination Letter",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式",
+          "formatEn": "Designated form",
+          "original": true,
+          "translation": false,
+          "notes": "社会人入試出願要件(B)に該当する者（勤務先から在職のまま派遣される者）は所定様式にて所属長作成の推薦状を必ず提出。",
+          "notesEn": "Mandatory for working adult applicants applying under requirement (B) (dispatched while employed). Must be prepared by the supervisor on the prescribed form."
+        },
+        {
+          "itemId": "other_other_long_term_study_application",
+          "name": "長期履修願書",
+          "nameEn": "Application for Long-Term Study System",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式",
+          "formatEn": "Designated form",
+          "original": true,
+          "translation": false,
+          "notes": "長期履修制度を希望する社会人等該当者のみ、専攻ウェブサイトから所定様式をダウンロードして提出。",
+          "notesEn": "Only for applicants seeking the Long-Term Study System. Download the prescribed form from the department's website and submit."
+        }
+      ],
+      "essayTopics": [
+        {
+          "year": 2027,
+          "round": "general",
+          "category": "research_plan",
+          "prompt": "研究計画書（内容に第１希望の研究指導教員を選んだ理由を含めること）",
+          "promptEn": "Research Proposal (Must include the reason for choosing your first-choice academic advisor)",
+          "wordLimit": 2500,
+          "notes": "日本語2,500字以内。Web出願システムにて入力・作成後印刷。Web上で入力できない計算式や図表、参考文献は別添可（様式自由）。日本語による作成が困難な出願者は英語の研究計画書（800語以内）を別添可。",
+          "notesEn": "Within 2,500 Japanese characters. Entered via the Web Application System and printed. Mathematical formulas, charts, and references may be attached separately (free format). Applicants who have difficulty writing in Japanese may attach an English research proposal within 800 words."
         }
       ]
     }
