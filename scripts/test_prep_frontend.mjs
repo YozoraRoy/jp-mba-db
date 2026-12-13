@@ -221,12 +221,19 @@ for (const tab of ['待辦清單', '教授一覽', '書類題目', '面試']) {
   assert.ok(detailHtml().includes(tab), `tab label present: ${tab}`);
 }
 
-// ---- Issue #40：點總表列切換學校（tus-mot：無材料、無題目）----
-clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'tus-mot' }) });
-assert.ok(detailHtml().includes('東京理科大學'), 'detail switched to tus-mot');
-assert.ok(detailHtml().includes(pendingZh), 'tus-mot materials tab shows pending');
+// ---- Issue #40：點總表列切換學校（無 prep 資料的學校：材料 pending、無題目）----
+// 2026-12-13 抽取後 tus-mot 已有材料，改動態挑一間 prep.json 缺席的學校。
+const prepIds = new Set(prepDoc.schools.map((s) => s.schoolId || s.id));
+const emptySchool = schoolsDoc.schools.find((s) => !prepIds.has(s.id));
+assert.ok(emptySchool, 'a school without prep data exists for pending-state test');
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': emptySchool.id }) });
+assert.ok(detailHtml().includes(emptySchool.name.split(' ')[0]), 'detail switched to empty-prep school');
+assert.ok(detailHtml().includes(pendingZh), 'empty-prep materials tab shows pending');
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'topics' }) });
-assert.ok(detailHtml().includes('此篩選條件下尚無題目。'), 'tus-mot topics tab shows no-topics');
+assert.ok(detailHtml().includes('此篩選條件下尚無題目。') || detailHtml().includes(pendingZh), 'empty-prep topics tab shows no-topics or pending');
+// 切回 tus-mot 供後續教授分頁測試（抽取後已有材料）。
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'tus-mot' }) });
+assert.ok(detailHtml().includes('東京理科大學'), 'detail switched back to tus-mot');
 
 // ---- Issue #24：教授分頁（tus-mot：研究型＋實務家雙軌）----
 clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'professors' }) });

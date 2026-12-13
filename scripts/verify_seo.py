@@ -31,6 +31,8 @@ PAGE_PAIRS = [
     ("tools/hsp-calculator/index.html", "zh-tw/tools/hsp-calculator/index.html", "/tools/hsp-calculator/", "/zh-tw/tools/hsp-calculator/"),
     # Issue #49：雙語更新日誌（公開可索引，公開頁數 68 → 70）。
     ("updates/index.html", "zh-tw/updates/index.html", "/updates/", "/zh-tw/updates/"),
+    ("pro/index.html", "zh-tw/pro/index.html", "/pro/", "/zh-tw/pro/"),
+    ("guides/japan-mba-application-timeline/index.html", "zh-tw/guides/japan-mba-application-timeline/index.html", "/guides/japan-mba-application-timeline/", "/zh-tw/guides/japan-mba-application-timeline/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

@@ -581,6 +581,183 @@ def build_updates_page(
     )
 
 
+def build_pro_page(
+    lang: str,
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """Pro 預售登記頁（/pro/，2026-12-13 成長驗證）。
+
+    誠實邊界：Pro 尚未開賣、不收費；本頁測意願登記與點擊，
+    價格為預售假設價，正式開賣前以公告為準。免費功能維持免費。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    rows = [
+        ("Deadline alerts (T-30/T-7/T-1)", "截止提醒（T-30/T-7/T-1）", "Free", "免費", "Free", "免費"),
+        ("Program comparison & COE data", "選校比較與 COE 資料", "Free", "免費", "Free", "免費"),
+        ("Prep checklists", "申請材料 checklist", "Free", "免費", "Free", "免費"),
+        ("AI mock interviews", "AI 模擬口試", "1/day, 3/month", "每日 1 場、每月 3 場", "Higher quota", "額度加量"),
+        ("Professor paper matching", "教授論文配對", "5/day", "每日 5 次", "Higher quota", "額度加量"),
+        ("Essay topic bank & interview archive", "書類題目庫與面試題庫", "Basic", "基本版", "Full archive", "完整版"),
+        ("Priority data updates", "資料優先更新通知", "—", "—", "Included", "包含"),
+    ]
+    rows_html = "\n".join(
+        "<tr>"
+        f"<td>{html.escape(feat_en if is_en else feat_zh)}</td>"
+        f"<td>{html.escape(free_en if is_en else free_zh)}</td>"
+        f"<td>{html.escape(pro_en if is_en else pro_zh)}</td>"
+        "</tr>"
+        for feat_en, feat_zh, free_en, free_zh, pro_en, pro_zh in rows
+    )
+    if is_en:
+        body = f"""<h2>Free stays free</h2>
+<p>Deadline alerts, program comparison, COE eligibility data, and prep checklists are free and will stay free. Pro is a planned paid tier for heavier prep usage during your application season.</p>
+<h2>Planned Pro season pass</h2>
+<p><strong>NT$1,990 per application season</strong> (pre-sale registration price, to be confirmed at launch). For reference, full-service study-abroad agencies in Taiwan typically charge NT$30,000–80,000 for Japan graduate applications; Pro is a self-serve tool, priced at a fraction of that.</p>
+<table class="pro-table"><thead><tr><th>Feature</th><th>Free</th><th>Pro (planned)</th></tr></thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>Register your interest</h2>
+<p>Pro is not on sale yet and no payment is taken on this page. Sign in and subscribe to the free deadline alerts; subscribers will be notified first when Pro opens, and your subscription tells us the demand is real.</p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+<p><a class="update-link" href="{prefix}/prep/">Open the prep workspace →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/pro/", zh_path="/zh-tw/pro/",
+            title="Pro Season Pass (Pre-sale) | Vestential Japan MBA Database",
+            description="Planned Pro tier for Japan MBA applicants: higher AI mock interview and professor matching quotas. Free deadline alerts stay free. Register interest via free subscription.",
+            h1="Pro Season Pass — Pre-sale Registration",
+            subtitle="Heavier prep quotas for your application season. Not on sale yet; register interest by subscribing free.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    body = f"""<h2>免費功能維持免費</h2>
+<p>截止提醒、選校比較、COE 資格資料與申請材料 checklist 都是免費的，之後也維持免費。Pro 是規劃中的付費方案，給申請季需要大量練習的人。</p>
+<h2>規劃中的 Pro 申請季包</h2>
+<p><strong>NT$1,990／申請季</strong>（預售登記假設價，正式開賣以公告為準）。對照台灣日本研究所全包代辦約 NT$30,000–80,000，Pro 是自助工具，定價約為其零頭。</p>
+<table class="pro-table"><thead><tr><th>功能</th><th>免費版</th><th>Pro（規劃中）</th></tr></thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>登記意願</h2>
+<p>Pro 尚未開賣，本頁不收款。請先登入訂閱免費截止提醒；Pro 開放時訂閱者優先通知，你的訂閱本身就是需求驗證。</p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+<p><a class="update-link" href="{prefix}/prep/">前往申請準備工作台 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/pro/", zh_path="/zh-tw/pro/",
+        title="Pro 申請季包（預售登記）｜日本 MBA／MOT 選校資料庫",
+        description="規劃中的 Pro 付費方案：AI 模擬口試與教授配對額度加量。免費截止提醒維持免費，先訂閱登記意願。",
+        h1="Pro 申請季包 — 預售登記",
+        subtitle="申請季大量練習用的進階額度。尚未開賣，先免費訂閱登記意願。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
+
+
+def build_timeline_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """日本 MBA/MOT 申請時程總表（/guides/japan-mba-application-timeline/）。
+
+    表格由 schools.json deadlineDates 於 build 時生成，資料更新自動跟隨；
+    無查證截止日的學校（stub）列為資料整理中，不捏造日期。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+    dated: list[tuple[str, dict[str, Any]]] = []
+    undated: list[dict[str, Any]] = []
+    for s in schools:
+        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
+        if dates:
+            for d in dates:
+                dated.append((d, s))
+        else:
+            undated.append(s)
+    dated.sort(key=lambda x: x[0])
+
+    def school_name(s: dict[str, Any]) -> str:
+        if is_en:
+            return str((s.get("en") or {}).get("name") or s.get("name") or "")
+        return str(s.get("name") or "")
+
+    def school_link(s: dict[str, Any]) -> str:
+        sid = str(s.get("id") or "")
+        name = html.escape(school_name(s))
+        if sid in PROGRAM_PAGE_IDS:
+            return f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        return name
+
+    upcoming = [(d, s) for d, s in dated if d >= updated]
+    past = [(d, s) for d, s in dated if d < updated]
+
+    def table_html(items: list[tuple[str, dict[str, Any]]]) -> str:
+        rows = "\n".join(
+            f"<tr><td>{html.escape(d)}</td><td>{school_link(s)}</td>"
+            f"<td>{html.escape(str(s.get('lang') or ''))}</td></tr>"
+            for d, s in items
+        )
+        head = ("<tr><th>Deadline</th><th>Program</th><th>Language</th></tr>" if is_en
+                else "<tr><th>出願截止</th><th>學校與專攻</th><th>授課語言</th></tr>")
+        return f'<table class="pro-table"><thead>{head}</thead><tbody>\n{rows}\n</tbody></table>'
+
+    undated_html = ""
+    if undated:
+        names = "、".join(school_link(s) for s in undated) if not is_en else ", ".join(school_link(s) for s in undated)
+        label = "Programs with deadlines still being compiled" if is_en else "截止日資料整理中的課程"
+        undated_html = f"<h2>{html.escape(label)}</h2>\n<p>{names}</p>\n"
+
+    if is_en:
+        body = f"""<p>Verified application deadlines for {len(schools)} Japanese MBA/MOT programs that sponsor the student-visa COE, generated from our database (last updated {html.escape(updated)}). Each date is one application round; always confirm against the official guidelines before applying.</p>
+<h2>Upcoming deadlines</h2>
+{table_html(upcoming) if upcoming else "<p>No upcoming verified deadlines right now.</p>"}
+<h2>Recent past deadlines (reference for the next cycle)</h2>
+{table_html(past)}
+{undated_html}<h2>Never miss a round</h2>
+<p>Subscribe free for T-30 / T-7 / T-1 email reminders matched to your filters.</p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/japan-mba-application-timeline/",
+            zh_path="/zh-tw/guides/japan-mba-application-timeline/",
+            title="Japan MBA Application Deadlines Timeline | Vestential Japan MBA Database",
+            description="Verified application deadline calendar for COE-eligible Japanese MBA/MOT programs, with free T-30/T-7/T-1 email reminders.",
+            h1="Japan MBA/MOT Application Timeline",
+            subtitle="Every verified application round in one table, updated with the database.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    body = f"""<p>本站收錄 {len(schools)} 個可辦留學簽證（COE）的日本 MBA／MOT 課程，下列為查證過的出願截止日總表（資料基準日 {html.escape(updated)}，build 時由資料庫生成）。每個日期為一輪出願；正式出願前請以各校官方募集要項為準。</p>
+<h2>即將截止</h2>
+{table_html(upcoming) if upcoming else "<p>目前無即將到來的查證截止日。</p>"}
+<h2>近期已截止（供下一週期參考）</h2>
+{table_html(past)}
+{undated_html}<h2>不要錯過任何一輪</h2>
+<p>免費訂閱依你的篩選條件寄送 T-30／T-7／T-1 截止提醒。</p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/japan-mba-application-timeline/",
+        zh_path="/zh-tw/guides/japan-mba-application-timeline/",
+        title="日本 MBA／MOT 申請時程總表｜出願截止日一覽",
+        description="可辦 COE 的日本 MBA/MOT 課程查證出願截止日總表，附免費 T-30/T-7/T-1 截止提醒訂閱。",
+        h1="日本 MBA／MOT 申請時程總表",
+        subtitle="所有查證過的出願輪次一表看完，隨資料庫更新。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
+
+
 # Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間先行。
 # Batch 2（2026-12-03）：coe == "check" 8 間逐間核對 COE 措辭後加入，共 28 間全數上線。
 PROGRAM_PAGE_IDS = (
