@@ -798,6 +798,11 @@ PROGRAM_PAGE_IDS = (
     "kaishi-mba",
     # Issue #48（2026-12-13）：APU MBA 指定校先行新增（全英語、AACSB+AMBA）。
     "apu-mba",
+    # Issue #48 batch2（2026-12-13）：tmu 全量 confirmed、ynu 全量 check（不代辦附註）、
+    # hyogo stub listed（COE 未確認）。
+    "tmu-mba",
+    "ynu-mba",
+    "hyogo-mba",
 )
 
 
