@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-12-13",
   "excluded": [
     {
       "id": "sbi-graduate",
@@ -56,6 +56,30 @@
       "reason": "夜間制不核發留學簽證（僅日間全日制可辦 COE）",
       "reasonEn": "Evening track does not sponsor COE (daytime full-time track only)",
       "lastVerified": "2026-11-29"
+    },
+    {
+      "id": "sagami-gsse",
+      "name": "相模女子大學社會起業專攻",
+      "nameEn": "Sagami Women's University GSSE (Social Entrepreneurship)",
+      "reason": "官方募集要項明示「留学ビザには対応していないため、留学ビザでの出願はできません」，不核發留學簽證（COE）",
+      "reasonEn": "Official guidelines state the program does not support student visas (COE)",
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "mpd-project-design",
+      "name": "事業構想大學院大學",
+      "nameEn": "The Graduate School of Project Design",
+      "reason": "COE 代辦未確認（在籍外國人留學生 0 名、海外線上就讀型社會人課程），暫不收錄；校方書面確認可代理申請 COE 後再評估",
+      "reasonEn": "COE sponsorship unconfirmed (zero enrolled international students; online working-professional model); listing deferred pending written confirmation from the school",
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "nit-mot",
+      "name": "日本工業大學 MOT（技術經營專攻）",
+      "nameEn": "Nippon Institute of Technology MOT",
+      "reason": "COE 代辦未確認（平日夜間＋週六在職者課程、5 年實務經驗＋27 歲門檻），暫不收錄；校方書面確認可代理申請 COE 後再評估",
+      "reasonEn": "COE sponsorship unconfirmed (evening/weekend working-professional program, 5+ years experience and age 27+ required); listing deferred pending written confirmation",
+      "lastVerified": "2026-12-13"
     }
   ]
 }
