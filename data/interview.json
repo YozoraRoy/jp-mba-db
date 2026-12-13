@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T06:56:17Z",
+  "generatedAt": "2026-12-13T03:32:57Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -347,14 +347,14 @@
     {
       "schoolId": "kobe-mba",
       "format": {
-        "status": "pending",
+        "status": "verified",
         "durationMinutes": null,
         "participants": null,
         "participantsEn": null,
-        "mode": "unknown",
+        "mode": "onsite",
         "language": null,
-        "notes": null,
-        "notesEn": null
+        "notes": "第1次選考合格者を対象に、提出された研究計画書等を中心とした口述試験により選考します。試験開始20分前までに試験場に集合してください（時間厳守）。",
+        "notesEn": "An oral examination focusing primarily on the submitted research proposal and related materials will be conducted for candidates who pass the first screening. Examinees must assemble at the test venue at least 20 minutes before the start of the examination (punctuality strictly required)."
       },
       "keyPoints": null,
       "keyPointsEn": null,
@@ -443,14 +443,14 @@
     {
       "schoolId": "tus-mot",
       "format": {
-        "status": "pending",
-        "durationMinutes": null,
+        "status": "verified",
+        "durationMinutes": 20,
         "participants": null,
         "participantsEn": null,
-        "mode": "unknown",
-        "language": null,
-        "notes": "出願者数により、面接が2日間に分かれて選考される場合があります（第1期、第3期、第4期）。",
-        "notesEn": "Depending on the number of applicants, interviews may be scheduled across two consecutive days (applicable to Admissions Rounds 1, 3, and 4)."
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "面接は受験者1人20分程度。最初に10分以内でプレゼンテーションによる自己アピールを行い、引き続き出願書類及びプレゼンテーション内容に係る質疑を行います（場合により専門知識等に係る質問を行うことがあります）。プレゼンテーション資料は自由に作成可能。大学側でノートPC（Windows、Microsoft Office）、プロジェクター、スクリーンを用意。自身のノートPC持ち込みは不可で、発表データはUSBメモリーに保存して持参し、予備の印刷物1部も併せて持参すること。その他配布資料がある場合は当日5部持参してください。",
+        "notesEn": "The interview lasts approximately 20 minutes per applicant. It begins with a self-presentation of up to 10 minutes, followed by a Q&A session regarding application documents and presentation content (questions on specialized knowledge may also be asked). Applicants may freely prepare presentation materials on their work achievements or statement of purpose. The university provides a laptop (Windows, Microsoft Office), projector, and screen. Bringing personal laptops is not permitted; presentation data must be brought on a USB flash drive, along with one printed copy as backup. If distributing handouts, bring 5 copies on the day."
       },
       "keyPoints": null,
       "keyPointsEn": null,
@@ -499,6 +499,118 @@
         "language": null,
         "notes": "技術専門分野における口述試験（プレゼンテーションを含む）が実施されます。筆答試験免除の口述試験の集合場所・時間・内容については別途通知されます。また、出願前に志望する教員と必ずコンタクトを取って了承を得る必要があります。",
         "notesEn": "An oral examination in the applicant's specialized technical field (including a presentation) will be conducted. Details regarding the meeting location, time, and content for the oral examination for applicants exempt from the written exam will be notified separately. In addition, applicants must contact their prospective supervising professor and obtain prior approval before submitting their application."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "ritsumeikan-rbs",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面試於立命館大學大阪茨木校區（OIC）實施。入室・說明及開始時間於第1日通知，個別考生的面試順序與時間於考試當天公布。考試原預定分2天進行，但亦有可能於第1天完成所有試程（詳情透過「Ritsu-Mate」通知）。",
+        "notesEn": "Interviews are held on-site at the Osaka Ibaraki Campus (OIC). Entry/briefing and start times will be announced on Day 1, and each candidate's interview order and time will be announced on the test day. Although scheduled over two days, all exams may potentially be completed on Day 1 (detailed via Ritsu-Mate)."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "apu-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": "No live interviewer is present (pre-recorded video interview). In some cases, an additional online interview may be required.",
+        "participantsEn": "No live interviewer is present (pre-recorded video interview). In some cases, an additional online interview may be required.",
+        "mode": "online",
+        "language": "English",
+        "notes": "The video interview takes 20-30 minutes, where applicants answer pre-recorded questions via a video interview platform on screen and record responses within a set time limit (no live interviewer is present). The online assessment also includes the Raven's Adaptive test (15 minutes). In some cases, an additional interview may be required, which will also be conducted online.",
+        "notesEn": "The video interview takes 20-30 minutes, where applicants answer pre-recorded questions via a video interview platform on screen and record responses within a set time limit (no live interviewer is present). The online assessment also includes the Raven's Adaptive test (15 minutes). In some cases, an additional interview may be required, which will also be conducted online."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "fukui-gcm",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語（英語で質問する場合があります）",
+        "notes": "面接開始予定時刻は10:30～（開始時刻が変更となることがあります）。面接ではコミュニケーション能力および学習意欲を評価します。英語で質問する場合があります。",
+        "notesEn": "The interview is scheduled to start at 10:30 AM (start time is subject to change). Communication skills and learning motivation will be evaluated. Questions may be asked in English."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kagawa-gsm",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "試験場所は香川大学経済学部。面接では提出書類を参考にしながら、思考力（着眼点及び論理性）、理解力、応用力、コミュニケーション能力、地域活性化に貢献することを志す意欲や倫理観、グローバルマインド、及び社会的実績（社会人選抜のみ）を評価する。試験当日は受験票を必ず持参し、自動車での入構は不可（一般選抜受験者は9:30集合、面接は13:00〜；社会人選抜は10:00〜面接実施）。外国人留学生については日本語能力も面接等で総合的に判断される。",
+        "notesEn": "The interview is held onsite at the Faculty of Economics, Kagawa University. Referencing submitted application documents, the interview evaluates thinking ability (focus and logic), comprehension, applied skills, communication ability, motivation and ethics to contribute to regional revitalization, global mindset, and social achievements (working adult selection only). Applicants must bring their examination voucher; vehicle access is prohibited (General Selection applicants must arrive by 9:30 AM, with interviews starting at 13:00; Working Adult Selection interviews start at 10:00 AM). For international students, Japanese language proficiency is also comprehensively evaluated through the interview and other materials."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "nagano-si",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 15,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接は一人15分程度行われます。最初に「志望理由・事業計画書（様式第2号）」に基づくパソコンを用いたプレゼンテーションを3分程度行い、終了後に質疑応答を行います。プレゼンテーション用データはUSBメモリに保存して当日持参してください（PC、プロジェクター等は大学側で準備、ネットワーク利用不可）。また、一般選抜方式および学部新卒選抜方式では別途「口頭試問」（一人10分程度）が実施され、課題の洞察力、論理的思考力、ディスカッション力が問われます。",
+        "notesEn": "The interview lasts approximately 15 minutes per applicant. It begins with a 3-minute presentation using a computer based on the 'Reason for Application and Business Plan (Form No. 2),' followed by a Q&A session on the contents. Presentation slides must be saved on a USB flash drive and brought on the examination day (the university provides PCs and projectors; no network connection is available). Additionally, for the General and Fresh Graduate admission tracks, an 'Oral Examination' (approx. 10 minutes per applicant) is conducted to evaluate insight into challenges, logical thinking, and discussion abilities."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "kaishi-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": null,
+        "notes": "原則としてICTを活用したオンラインで面接を実施します。本学会場のほか、自宅・職場・貸会議室等の静穏かつインターネット接続が可能な場所で受験可能です（パソコンまたはタブレット端末の準備が必要、スマートフォン不可、マイク付きのイヤホンかヘッドセットの使用を推奨）。課題審査を選択・指定された場合は提出された課題記述書の内容に関する質疑応答も行われます。実施時間は受験票交付時に個別通知されます。",
+        "notesEn": "Interviews are conducted online using ICT in principle. Applicants can take the interview from a quiet location with internet access such as home, workplace, or rental meeting rooms, as well as at university testing sites (PC or tablet required; smartphones not permitted; earphones or headsets with a microphone recommended). For applicants undergoing assignment screening, Q&A regarding the submitted assignment will be conducted during the interview. The specific interview time is individually notified upon issuing the examination voucher."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "hitotsubashi-sba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 20,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "試験会場はいずれも一橋大学国立西キャンパス。各筆記試験・口述試験の試験時刻は、試験日の一週間前までに経営管理研究科ウェブサイトに掲載される。口述試験の内容は「専門に関する事項、その他について」。",
+        "notesEn": "All examinations are held on-site at Hitotsubashi University Kunitachi West Campus. The specific schedule for the written and oral examinations will be announced on the Graduate School website one week prior to the examination date. The oral examination covers specialized academic matters and other topics."
       },
       "keyPoints": null,
       "keyPointsEn": null,
