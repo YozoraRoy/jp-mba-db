@@ -334,6 +334,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "badgeWorkingYesExam": "Working: Exam",
         "badgeGeneralNoExam": "General: No Exam",
         "badgeGeneralYesExam": "General: Exam",
+        "badgeWorkingUnknownExam": "Working: Exam TBC",
+        "badgeGeneralUnknownExam": "General: Exam TBC",
         "badgeCoeOk": "Official COE Confirmed",
         "badgeCoeCheck": "Confirm COE in Advance",
         "badgeCoeUnknown": "Not confirmed",
@@ -632,6 +634,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "badgeWorkingYesExam": "社會人須筆試",
         "badgeGeneralNoExam": "進學者免筆試",
         "badgeGeneralYesExam": "進學者須筆試",
+        "badgeWorkingUnknownExam": "社會人筆試未確認",
+        "badgeGeneralUnknownExam": "進學者筆試未確認",
         "badgeCoeOk": "官方確認可辦 COE",
         "badgeCoeCheck": "需事前確認 COE",
         "badgeCoeUnknown": "未確認",
@@ -716,17 +720,21 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
     ex_w = school.get("examWorking") or school.get("exam")
     track = school.get("applicantTrack")
     ex_g = school.get("examGeneral") or ("na" if track == "working_only" else school.get("exam"))
-    working_badge = (
-        f'<span class="badge b-green">{ui["badgeWorkingNoExam"]}</span>'
-        if ex_w == "no"
-        else f'<span class="badge b-amber">{ui["badgeWorkingYesExam"]}</span>'
-    )
+    # Issue #47：exam=unknown（stub 資料整理中）顯示未確認，不得誤標須筆試（Unknown ≠ Yes）。
+    if ex_w == "no":
+        working_badge = f'<span class="badge b-green">{ui["badgeWorkingNoExam"]}</span>'
+    elif ex_w == "yes":
+        working_badge = f'<span class="badge b-amber">{ui["badgeWorkingYesExam"]}</span>'
+    else:
+        working_badge = f'<span class="badge b-gray">{ui["badgeWorkingUnknownExam"]}</span>'
     if track == "working_only" or ex_g == "na":
         general_badge = f'<span class="badge b-gray">{ui["badgeTrackWorkingOnly"]}</span>'
     elif ex_g == "no":
         general_badge = f'<span class="badge b-blue">{ui["badgeGeneralNoExam"]}</span>'
-    else:
+    elif ex_g == "yes":
         general_badge = f'<span class="badge b-amber">{ui["badgeGeneralYesExam"]}</span>'
+    else:
+        general_badge = f'<span class="badge b-gray">{ui["badgeGeneralUnknownExam"]}</span>'
 
     coe_val = school.get("coe")
     if coe_val == "confirmed":

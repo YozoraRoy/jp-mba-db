@@ -613,6 +613,12 @@ PROGRAM_PAGE_IDS = (
     "tus-mot",
     "tsukuba-mba-ib",
     "tuat-mot",
+    # Issue #47（2026-12-13）：専門職清單 stub 4 校（status=listed，資料整理中，
+    # 基本資訊齊全）；COE 過篩後收錄，事業構想/日本工業暫緩、相模女子排除。
+    "fukui-gcm",
+    "kagawa-gsm",
+    "nagano-si",
+    "kaishi-mba",
 )
 
 
