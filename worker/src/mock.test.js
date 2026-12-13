@@ -876,6 +876,31 @@ test('POST start (a)2：token 上限觸發寄告警，同日第二次不重寄�
   assert.equal(alertCalls.length, 2);
 });
 
+test('POST start：token 上限告警非阻塞——寄信未完成 429 已回應，waitUntil 保活', async () => {
+  const mockFetch = makeMockFetch();
+  const day = new Date('2026-12-22T00:00:00Z');
+  const db = makeFakeDb(makeRow(), { tokens: { [todayJst(day)]: 1000 } });
+  const env = makeEnv(db, { interviewUrl: INTERVIEW_URL + '?t=token-alert-nonblocking', tokenCap: 1000 });
+  const token = await sessionToken();
+  let releaseAlert;
+  const sendAlert = () => new Promise((resolve) => { releaseAlert = resolve; });
+  const waited = [];
+  const ctx = { waitUntil: (p) => waited.push(p) };
+  const req = new Request(`${API_ORIGIN}/api/prep/interview/mock`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: `mba_session=${token}`, Origin: SITE_ORIGIN },
+    body: JSON.stringify({ action: 'start', schoolId: 'kyushu-qbs' }),
+  });
+  const res = await handleMockInterview(env, req, {
+    reportUsage: makeReportUsage(), fetchImpl: mockFetch, now: day, sendAlert, ctx,
+  });
+  assert.equal(res.status, 429);
+  assert.equal((await res.json()).error, 'site_daily_token_limit');
+  assert.equal(waited.length, 1, 'alert promise handed to ctx.waitUntil');
+  releaseAlert();
+  await waited[0];
+});
+
 test('parseCookies：畸形 cookie 值跳過該項、不拋錯（未登入回 401 而非 500）', async () => {
   const db = makeFakeDb(makeRow());
   const env = makeEnv(db);
