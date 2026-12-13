@@ -857,6 +857,127 @@ def build_english_mba_guide(
     )
 
 
+
+def build_tuition_ranking_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """日本 MBA/MOT 學費排行（/guides/tuition-ranking/）。
+
+    排名由 schools.json tuitionNum（萬日圓、課程總額口徑）於 build 時生成，
+    同額同名次（competition ranking）；無 tuitionNum 者列為資料整理中，
+    不捏造數字。tuitionText 明細原樣呈現，年制／區間／雙軌差異以明細為準。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+    missing = "Being compiled" if is_en else "資料整理中"
+
+    def tuition_num(s: dict[str, Any]) -> float | None:
+        v = s.get("tuitionNum")
+        return float(v) if isinstance(v, (int, float)) and v > 0 else None
+
+    ranked = sorted(
+        (s for s in schools if tuition_num(s) is not None),
+        key=lambda s: (tuition_num(s), str(s.get("id") or "")),
+    )
+    unranked = [s for s in schools if tuition_num(s) is None]
+
+    def field(s: dict[str, Any], key: str) -> str:
+        v = (s.get("en") or {}).get(key) or s.get(key) if is_en else s.get(key)
+        return html.escape(str(v)) if v else missing
+
+    def fmt_total(n: float) -> str:
+        if is_en:
+            return "¥" + f"{n / 100:.3f}".rstrip("0").rstrip(".") + "M"
+        return f"¥{n:g} 萬"
+
+    lang_labels = {"日語": "Japanese", "全英語": "English", "日語／英語": "Japanese / English"}
+    rows = []
+    prev_num: float | None = None
+    prev_rank = 0
+    for i, s in enumerate(ranked, start=1):
+        n = tuition_num(s)
+        rank = prev_rank if n == prev_num else i
+        prev_num, prev_rank = n, rank
+        sid = str(s.get("id") or "")
+        name = field(s, "name")
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        raw_lang = str(s.get("lang") or "")
+        lang_html = html.escape(lang_labels.get(raw_lang, raw_lang)) if is_en else html.escape(raw_lang)
+        coe = str(s.get("coe") or "")
+        coe_html = ("Confirmed" if coe == "confirmed" else "Check with school") if is_en else (
+            "可辦（confirmed）" if coe == "confirmed" else "需向校方確認")
+        rows.append(
+            f"<tr><td>{rank}</td><td>{name}</td><td>{lang_html or missing}</td>"
+            f"<td>{fmt_total(n)}</td><td>{field(s, 'tuitionText')}</td>"
+            f"<td>{coe_html}</td><td>{field(s, 'statusLabel')}</td></tr>"
+        )
+    rows_html = "\n".join(rows)
+
+    nums = [tuition_num(s) for s in ranked]
+    median = nums[len(nums) // 2] if len(nums) % 2 else (nums[len(nums) // 2 - 1] + nums[len(nums) // 2]) / 2
+    mode_num = max(set(nums), key=nums.count)
+    mode_count = nums.count(mode_num)
+    unranked_html = ""
+    if unranked:
+        names = (", " if is_en else "、").join(field(s, "name") for s in unranked)
+        label = "Programs with tuition still being compiled" if is_en else "學費資料整理中的課程"
+        unranked_html = f"<h2>{html.escape(label)}</h2>\n<p>{names}</p>\n"
+
+    if is_en:
+        head = ("<tr><th>Rank</th><th>Program</th><th>Language</th><th>Recorded total</th>"
+                "<th>Tuition detail</th><th>Student visa (COE)</th><th>Status</th></tr>")
+        body = f"""<p>All {len(schools)} Japanese MBA/MOT programs in our database ranked by recorded total tuition (database last updated {html.escape(updated)}; table generated at build time, ties share a rank). Totals range from {fmt_total(nums[0])} to {fmt_total(nums[-1])}, with a median of {fmt_total(median)}; the most common total is {fmt_total(mode_num)} ({mode_count} programs, mostly national/public universities). Always confirm tuition against each school's official guidelines before applying.</p>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+{unranked_html}<h2>How to read this ranking</h2>
+<p>The recorded total is the whole-program figure in our database, so 1-year and 2-year programs are ranked side by side — check the detail column for the length each total covers. Where a school offers both 1-year and 2-year tracks or quotes a range, the detail column shows both figures and the ranking uses the recorded total. Scholarships and tuition reductions are not deducted, and living costs are not included. Programs marked as still being compiled have basic data only; a COE status of \u201ccheck with school\u201d means sponsorship is unconfirmed, not unavailable.</p>
+<p><a class="update-link" href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison \u2192</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline \u2192</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts \u2192</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/tuition-ranking/",
+            zh_path="/zh-tw/guides/tuition-ranking/",
+            title=f"Japan MBA/MOT Tuition Ranking: {len(ranked)} Programs by Total Cost",
+            description="Japanese MBA/MOT programs ranked by recorded total tuition, with per-program detail, language, COE status and application status.",
+            h1="Japan MBA/MOT Tuition Ranking",
+            subtitle=f"{len(ranked)} programs ranked by recorded total tuition, lowest first.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    head = ("<tr><th>名次</th><th>學校與專攻</th><th>授課語言</th><th>收錄總額</th>"
+            "<th>學費明細</th><th>留學簽證（COE）</th><th>狀態</th></tr>")
+    body = f"""<p>本站收錄 {len(schools)} 個日本 MBA／MOT 課程，依收錄的課程總學費由低到高排行（資料基準日 {html.escape(updated)}，build 時由資料庫生成，同額同名次）。總額介於 {fmt_total(nums[0])} 至 {fmt_total(nums[-1])}，中位數 {fmt_total(median)}；最常見的總額為 {fmt_total(mode_num)}（共 {mode_count} 個課程，多為國公立大學）。正式出願前請以各校官方募集要項為準。</p>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+{unranked_html}<h2>怎麼看這份排行</h2>
+<p>收錄總額為整個課程的總學費口徑，1 年制與 2 年制並列排行——請看明細欄確認每個總額涵蓋的年制。學校同時有 1 年／2 年雙軌或學費為區間時，明細欄會列出兩種數字，排行以收錄總額為準。獎學金與學費減免未扣除，生活費亦未包含。狀態為「資料整理中」者僅有基本資訊；COE「需向校方確認」代表代辦狀態未確認，不等於不能辦。</p>
+<p><a class="update-link" href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較 \u2192</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 \u2192</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 \u2192</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/tuition-ranking/",
+        zh_path="/zh-tw/guides/tuition-ranking/",
+        title=f"日本 MBA／MOT 學費排行：{len(ranked)} 課程總學費由低到高",
+        description="日本 MBA/MOT 課程依收錄總學費排行，附逐校學費明細、授課語言、COE 狀態與申請狀態。",
+        h1="日本 MBA／MOT 學費排行",
+        subtitle=f"{len(ranked)} 個課程依收錄總學費由低到高一表看完。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
+
+
 # Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間先行。
 # Batch 2（2026-12-03）：coe == "check" 8 間逐間核對 COE 措辭後加入，共 28 間全數上線。
 PROGRAM_PAGE_IDS = (

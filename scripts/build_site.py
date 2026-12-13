@@ -33,6 +33,7 @@ from content_pages import (
     build_program_page,
     build_pro_page,
     build_timeline_guide,
+    build_tuition_ranking_guide,
     build_updates_page,
     is_program_complete,
     safe_relative_href,
@@ -2940,6 +2941,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/japan-mba-application-timeline/", lastmod),
         (f"{BASE_URL}/guides/english-mba-japan/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/english-mba-japan/", lastmod),
+        (f"{BASE_URL}/guides/tuition-ranking/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/tuition-ranking/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3066,6 +3069,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "english-mba-japan" / "index.html", build_english_mba_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/english-mba-japan/", "/zh-tw/guides/english-mba-japan/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 內容第三篇（2026-12-14）：學費排行（tuitionNum 全 40 校齊全，build 時生成）。
+        (ROOT / "guides" / "tuition-ranking" / "index.html", build_tuition_ranking_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/tuition-ranking/", "/zh-tw/guides/tuition-ranking/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "tuition-ranking" / "index.html", build_tuition_ranking_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/tuition-ranking/", "/zh-tw/guides/tuition-ranking/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
