@@ -388,6 +388,7 @@ def build_about_page(
 <h2>4. Third-Party Disclaimer &amp; Contact</h2>
 <p>This website is an independent third-party compilation and is <strong>not endorsed by or affiliated with any Japanese university or the Immigration Services Agency of Japan</strong>. Always verify details against official university guidelines before applying, and consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa or legal advice.</p>
 <p>For corrections, missing programs, or feedback, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>.</p>
+<p>See <a href="/updates/">Updates &amp; New Features</a> for the latest features and data changes on this site.</p>
 """
         return render_article_shell(
             lang="en",
@@ -426,6 +427,7 @@ def build_about_page(
 <h2>4. 第三方免責聲明與聯絡方式</h2>
 <p>本網站為第三方資訊整理專案，<strong>不代表任何日本大學或日本出入國在留管理廳之官方立場或背書</strong>。報考前請務必以各大學當年度正式募集要項為準；涉及具體簽證申請或法律文書代理，請諮詢日本持牌<strong>「行政書士」</strong>。</p>
 <p>若發現任何資料勘誤或希望補充收錄課程，歡迎來信：<a href="mailto:mba@vestential.com">mba@vestential.com</a>。</p>
+<p>本站最新功能與資料異動請見<a href="/zh-tw/updates/">更新紀錄</a>。</p>
 """
     return render_article_shell(
         lang="zh-Hant",
@@ -435,6 +437,141 @@ def build_about_page(
         description="了解 Vestential MBA 如何以 COE 資格為收錄紅線、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。",
         h1="關於本專案與資料方法論（Methodology）",
         subtitle="說明資料來源、SHA-256 變更偵測、人工審核流程與法規更新基準。",
+        updated=updated,
+        body_html=body,
+        disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash,
+        topbar_html=topbar_html,
+        auth_script=auth_script,
+    )
+
+
+def safe_relative_href(href: Any) -> str | None:
+    """Issue #49：updates.json 的 href 僅允許站內相對路徑。
+
+    必須以單一 `/` 開頭（拒絕 `//` protocol-relative、`javascript:`、
+    外部 URL 與含空白/控制字元者），否則回傳 None 不渲染連結。
+    """
+    if not isinstance(href, str):
+        return None
+    href = href.strip()
+    if not href.startswith("/") or href.startswith("//") or "\\" in href:
+        return None
+    if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in href):
+        return None
+    return href
+
+
+_UPDATE_CATEGORY_LABELS = {
+    "feature": ("New Feature", "新功能"),
+    "data": ("Data Update", "資料更新"),
+    "ui": ("UX Improvement", "體驗優化"),
+}
+
+
+def build_updates_page(
+    lang: str,
+    updates_doc: dict[str, Any] | None,
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """Issue #49：雙語更新日誌／功能總覽頁（/updates/）。
+
+    內容單一來源 data/updates.json 的 entries[]，依日期新到舊；
+    檔案缺失或 entries 為空時仍生成頁面（功能速覽＋空狀態），零破壞性。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    entries = []
+    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
+        entries = [e for e in updates_doc["entries"] if isinstance(e, dict)]
+    entries = sorted(entries, key=lambda e: str(e.get("date") or ""), reverse=True)
+
+    overview_items = [
+        (f"{prefix}/", "Compare Programs", "選校比較",
+         "COE eligibility, tuition, exams, and deadlines for every program.",
+         "逐校比較 COE 資格、學費、筆試面試與出願截止日。"),
+        (f"{prefix}/manage/", "Deadline Alerts", "截止提醒",
+         "Google sign-in subscriptions for T-30 / T-7 / T-1 deadline reminders.",
+         "Google 登入訂閱 T-30／T-7／T-1 出願截止提醒。"),
+        (f"{prefix}/tools/hsp-calculator/", "HSP Calculator", "HSP 試算",
+         "Estimate Highly Skilled Professional academic points per program.",
+         "試算各校高度人才（HSP）學歷積分上限。"),
+        (f"{prefix}/prep/", "Prep Workspace", "準備工作台",
+         "Material checklists, professor matching, and AI mock interviews.",
+         "材料 checklist、教授配對與 AI 模擬口試集中一處。"),
+    ]
+    overview_html = "\n".join(
+        f'<a href="{html.escape(href)}"><strong>{html.escape(title_en if is_en else title_zh)}</strong>'
+        f'<span>{html.escape(desc_en if is_en else desc_zh)}</span></a>'
+        for href, title_en, title_zh, desc_en, desc_zh in overview_items
+    )
+
+    cards = []
+    for e in entries:
+        category = str(e.get("category") or "")
+        cat_label = _UPDATE_CATEGORY_LABELS.get(category, (category, category))[0 if is_en else 1]
+        cat_class = category if category in _UPDATE_CATEGORY_LABELS else "ui"
+        title = str((e.get("titleEn") if is_en else e.get("title")) or "")
+        summary = str((e.get("summaryEn") if is_en else e.get("summary")) or "")
+        href = safe_relative_href(e.get("hrefEn") if is_en else e.get("hrefZh"))
+        link_html = ""
+        if href:
+            link_label = "Open feature →" if is_en else "前往功能 →"
+            link_html = f'<p><a class="update-link" href="{html.escape(href)}">{html.escape(link_label)}</a></p>'
+        cat_html = (
+            f'<span class="update-cat update-cat-{html.escape(cat_class)}">{html.escape(cat_label)}</span>'
+            if cat_label else ""
+        )
+        cards.append(
+            '<article class="update-card">\n'
+            f'<div class="update-meta"><span class="update-date">{html.escape(str(e.get("date") or ""))}</span>'
+            f"{cat_html}</div>\n"
+            f"<h3>{html.escape(title)}</h3>\n"
+            f"<p>{html.escape(summary)}</p>\n"
+            f"{link_html}</article>"
+        )
+    if not cards:
+        empty_text = "No updates recorded yet." if is_en else "目前尚無更新紀錄。"
+        cards.append(f'<p>{html.escape(empty_text)}</p>')
+
+    overview_title = "Site Features at a Glance" if is_en else "本站主要功能速覽"
+    timeline_title = "Update History" if is_en else "更新紀錄"
+    body = (
+        f"<h2>{html.escape(overview_title)}</h2>\n"
+        f'<div class="updates-overview">\n{overview_html}\n</div>\n'
+        f"<h2>{html.escape(timeline_title)}</h2>\n"
+        + "\n".join(cards)
+        + "\n"
+    )
+
+    if is_en:
+        return render_article_shell(
+            lang="en",
+            en_path="/updates/",
+            zh_path="/zh-tw/updates/",
+            title="Updates & New Features | Vestential Japan MBA Database",
+            description="Latest features and data updates on Vestential MBA: AI mock interviews, professor paper matching, the /prep/ workspace, and deadline alert subscriptions.",
+            h1="Updates & New Features",
+            subtitle="What is new on this site: feature launches and data updates, newest first.",
+            updated=updated,
+            body_html=body,
+            disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash,
+            topbar_html=topbar_html,
+            auth_script=auth_script,
+        )
+    return render_article_shell(
+        lang="zh-Hant",
+        en_path="/updates/",
+        zh_path="/zh-tw/updates/",
+        title="更新紀錄與新功能｜日本 MBA／MOT 選校資料庫",
+        description="Vestential MBA 最新功能與資料更新：AI 模擬口試、教授論文配對、/prep/ 申請準備工作台與截止提醒訂閱。",
+        h1="更新紀錄與新功能",
+        subtitle="本站功能上線與資料異動紀錄，依日期由新到舊排列。",
         updated=updated,
         body_html=body,
         disclaimer_html=disclaimer_html,

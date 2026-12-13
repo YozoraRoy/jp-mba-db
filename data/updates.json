@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "category": "feature",
+      "date": "2026-12-11",
+      "hrefEn": "/prep/",
+      "hrefZh": "/zh-tw/prep/",
+      "id": "2026-12-11-mock-interview",
+      "summary": "登入後可在 /prep/ 面試分頁進行 6 輪 AI 模擬口試（含免費語音輸入／朗讀），並瀏覽 21 校面試形式與 12 題雙語通用題；投稿經審核通過可獲得額外模擬場次。",
+      "summaryEn": "Signed-in users can practice 6-round AI mock interviews (with free Web Speech input/TTS) in the /prep/ interview tab, alongside 21 schools' interview formats and 12 bilingual generic questions. Approved community submissions earn bonus mock sessions.",
+      "title": "AI 模擬口試與社群面試題庫投稿上線",
+      "titleEn": "AI Mock Interview & Community Question Submissions"
+    },
+    {
+      "category": "feature",
+      "date": "2026-12-11",
+      "hrefEn": "/prep/",
+      "hrefZh": "/zh-tw/prep/",
+      "id": "2026-12-11-professor-matching",
+      "summary": "輸入研究主題，系統以 OpenAlex＋CiNii 真實論文資料比對教授研究方向，推薦相關教授並附論文連結（先行支援 4 校）。",
+      "summaryEn": "Enter a research topic and get professor recommendations grounded in real OpenAlex + CiNii publication data, each with paper links (pilot: 4 schools).",
+      "title": "教授論文相關度配對上線",
+      "titleEn": "Professor Paper Relevance Matching"
+    },
+    {
+      "category": "feature",
+      "date": "2026-12-11",
+      "hrefEn": "/prep/",
+      "hrefZh": "/zh-tw/prep/",
+      "id": "2026-12-11-prep-workspace",
+      "summary": "逐校材料 checklist（20 校）、書類題目庫與截止倒數集中在同一工作台，登入後進度自動保存。",
+      "summaryEn": "Per-school material checklists (20 schools), an essay-topic bank, and deadline countdowns in one workspace, with progress saved after sign-in.",
+      "title": "申請準備工作台 /prep/ 上線",
+      "titleEn": "Application Prep Workspace (/prep/)"
+    },
+    {
+      "category": "feature",
+      "date": "2026-12-11",
+      "hrefEn": "/manage/",
+      "hrefZh": "/zh-tw/manage/",
+      "id": "2026-12-11-deadline-alerts",
+      "summary": "以 Google 帳號登入即可訂閱出願截止提醒（T-30／T-7／T-1），可依篩選條件或指定學校接收，每日彙整一封。",
+      "summaryEn": "Sign in with Google to subscribe to application deadline reminders (T-30 / T-7 / T-1), matched by your filters or chosen schools, in one daily digest.",
+      "title": "Google 登入截止提醒訂閱上線",
+      "titleEn": "Deadline Alert Subscriptions via Google Sign-In"
+    },
+    {
+      "category": "data",
+      "date": "2026-11-29",
+      "hrefEn": "/tools/hsp-calculator/",
+      "hrefZh": "/zh-tw/tools/hsp-calculator/",
+      "id": "2026-11-29-database-hsp",
+      "summary": "收錄 29 個可辦 COE 的日本 MBA／MOT 課程（COE、學費、筆試面試、截止日），並提供高度人才（HSP）學歷積分試算。",
+      "summaryEn": "29 COE-eligible Japanese MBA/MOT programs with COE, tuition, exam format, and deadline data, plus a Highly Skilled Professional (HSP) academic-points calculator.",
+      "title": "29 校課程資料庫與 HSP 積分試算",
+      "titleEn": "29-Program Database & HSP Points Calculator"
+    }
+  ],
+  "highlight": {
+    "badge": "NEW",
+    "ctaLabel": "前往準備工作台",
+    "ctaLabelEn": "Open Prep Workspace",
+    "date": "2026-12-11",
+    "enabled": true,
+    "hrefEn": "/prep/",
+    "hrefZh": "/zh-tw/prep/",
+    "text": "AI 模擬口試＋教授論文配對上線",
+    "textEn": "New: AI Mock Interview & Professor Paper Matching"
+  },
+  "version": 1
+}
