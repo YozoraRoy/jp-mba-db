@@ -562,10 +562,16 @@ events.push({ schoolId: school.id, eventType: 'T1', targetDate: d, daysLeft});
 }
 
 // 異動偵測：首次建立快照不群發（規格 §六步驟 3）。
+// Issue #47：status='listed' 為 stub 清單條目（資料整理中），不觸發
+// NEW_SCHOOL / DEADLINE_CHANGED；待資料補齊、status 由 listed 轉為
+// 正式狀態（open_spring / open_fall）時才觸發 NEW_SCHOOL 通知
+//（Roy 2026-12-13 決策：不觸發 NEW_SCHOOL，等資料補齊再通知）。
 if (!isFirstRun) {
 const snap = snapshots.get(school.id);
-if (!snap) {
-if (filters.notifyEvents?.newSchool!== false) {
+const isListedStub = school.status === 'listed';
+const wasListedStub = snap?.status === 'listed';
+if (!snap || (wasListedStub && !isListedStub)) {
+if (!isListedStub && filters.notifyEvents?.newSchool!== false) {
 events.push({
 schoolId: school.id,
 eventType: 'NEW_SCHOOL',
@@ -573,7 +579,7 @@ targetDate: school.lastUpdated || lastUpdated || today,
 daysLeft: null,
 });
 }
-} else {
+} else if (!isListedStub) {
 const prev = new Set(snap.deadline_dates || []);
 for (const d of dates) {
 if (parseYmd(d) === null) continue;

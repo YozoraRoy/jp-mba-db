@@ -219,6 +219,38 @@ test('異動偵測：新學校 NEW_SCHOOL、新增未來截止日 DEADLINE_CHANG
   assert.ok(!got.some(([id, t]) => id === 'old-1' && ['T30', 'T7', 'T1'].includes(t)));
 });
 
+test('Issue #47：listed stub 不觸發 NEW_SCHOOL，轉正後才通知', () => {
+  const snapshots = new Map([['old-1', { deadline_dates: [], status: 'open_spring' }]]);
+  // 新 stub 首次出現：不通知。
+  const stub = school({ id: 'stub-1', status: 'listed', deadlineDates: [] });
+  const first = buildEvents({
+    schools: [stub], lastUpdated: '2026-12-13', subscriptions: [sub()],
+    snapshots, today: '2026-12-13',
+  });
+  assert.deepEqual(first.perSubscription[0].events, []);
+  // stub 資料補齊、status 轉 open_spring：觸發 NEW_SCHOOL。
+  const completed = school({ id: 'stub-1', status: 'open_spring', deadlineDates: [], lastUpdated: '2027-02-01' });
+  const second = buildEvents({
+    schools: [completed], lastUpdated: '2027-02-01', subscriptions: [sub()],
+    snapshots: new Map([['stub-1', { deadline_dates: [], status: 'listed' }]]),
+    today: '2027-02-01',
+  });
+  assert.deepEqual(
+    second.perSubscription[0].events.map((e) => [e.schoolId, e.eventType, e.targetDate]),
+    [['stub-1', 'NEW_SCHOOL', '2027-02-01']],
+  );
+});
+
+test('Issue #47：listed stub 新增未來截止日不觸發 DEADLINE_CHANGED', () => {
+  const stub = school({ id: 'stub-1', status: 'listed', deadlineDates: ['2027-03-01'] });
+  const { perSubscription } = buildEvents({
+    schools: [stub], lastUpdated: '2026-12-13', subscriptions: [sub()],
+    snapshots: new Map([['stub-1', { deadline_dates: [], status: 'listed' }]]),
+    today: '2026-12-13',
+  });
+  assert.deepEqual(perSubscription[0].events, []);
+});
+
 test('notifyEvents 關閉的事件類型不產生', () => {
   const s = school({ id: 's1', deadlineDates: ['2026-12-11'] });
   const filters = { ...defaultFilters(), notifyEvents: { ...defaultFilters().notifyEvents, deadlineT1: false } };
