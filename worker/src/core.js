@@ -857,10 +857,20 @@ if (value === 'no') return t.examNo;
 return t.examNa;
 }
 
+// 摘要截斷：超過上限時在詞界（空白/標點）切並加省略號，避免 Keio digest
+// 「…genera」式半詞截斷（2026-12-13 首封真實 digest 發現）。
+function truncateSummary(text, max) {
+if (text.length <= max) return text;
+const cut = text.slice(0, max);
+const boundary = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('、'), cut.lastIndexOf('，'), cut.lastIndexOf('。'));
+const base = boundary >= max * 0.6? cut.slice(0, boundary): cut;
+return base.replace(/[\s,;:.，。；：、]+$/, '') + '…';
+}
+
 function schoolCardHtml(school, event, locale, t) {
 const name = locale === 'en' && school.en?.name? school.en.name: school.name;
 const examText = locale === 'en' && school.en?.examText? school.en.examText: school.examText;
-const examSummary = examText? escapeHtml(String(examText).slice(0, 120)): '';
+const examSummary = examText? escapeHtml(truncateSummary(String(examText), 120)): '';
 const badges = [];
 if (school.examWorking!== undefined) badges.push(`${t.examWorking}：${examBadge(school.examWorking, locale)}`);
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}：${examBadge(school.examGeneral, locale)}`);

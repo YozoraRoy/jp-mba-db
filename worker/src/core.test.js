@@ -438,3 +438,20 @@ test('PKCE S256 challenge 與獨立計算一致', async () => {
   assert.equal(await pkceChallenge(verifier), expected);
   assert.equal(b64urlEncode('hello'), 'aGVsbG8');
 });
+
+test('Digest 筆試摘要截斷在詞界並加省略號（2026-12-13 Keio 半詞截斷回歸）', () => {
+  const longExam = 'Written exam in basic analytical reasoning & general knowledge of business administration, followed by an oral interview for all applicants.';
+  const s = school({
+    id: 's-long', name: '長摘要大學', examText: longExam,
+    sourceUrl: 'https://example.ac.jp/admission',
+    en: { name: 'Long Summary University', examText: longExam },
+  });
+  const mail = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 's-long', eventType: 'T30', targetDate: '2027-01-12' }],
+    schoolsById: new Map([['s-long', s]]),
+  });
+  assert.ok(mail.html.includes('…'), 'ellipsis present');
+  assert.ok(!mail.html.includes('genera</'), 'no mid-word cut');
+  assert.ok(!/genera(?!l)/.test(mail.html.replace('general', '')), 'no partial word genera');
+});
