@@ -63,12 +63,12 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "canonical": f"{BASE_URL}/",
         "title": "Japan MBA & MOT Programs | COE, Tuition & Admissions",
         "description": "Compare Japanese MBA and MOT programs for international students. Explore student visa COE eligibility, tuition, admission requirements and application deadlines.",
-        "h1": "All-in-One Japan MBA & MOT Admissions Hub (COE-Eligible Only)",
-        "desc": "Compare {total} verified COE-eligible programs, set deadline alerts, and calculate HSP points in one place.",
+        "h1": "All-in-One Japan MBA & MOT Admissions Hub (COE Status Checked Per Program)",
+        "desc": "Compare {total} programs — COE sponsorship officially confirmed for {coe_confirmed}, the rest flagged for advance confirmation — set deadline alerts, and calculate HSP points in one place.",
         "heroCtaMain": "Start comparing schools \u2193",
         "heroSubscribe": "Get free deadline alerts",
         "heroBadgeUpdated": "Last updated",
-        "trustBar": "{total} COE-eligible programs \u00b7 {open_noexam} no written exam \u00b7 {desig} designated schools \u00b7 HSP up to 45 pts",
+        "trustBar": "{total} programs \u00b7 COE confirmed for {coe_confirmed} \u00b7 {open_noexam} no written exam \u00b7 {desig} designated schools \u00b7 HSP up to 45 pts",
         "hspSummary": "HSP academic points & PR rules",
         "regTitle": "Sign in free \u2014 your alerts follow your account",
         "regDesc": "Deadline alerts land in your inbox, and your subscription stays with your Google account on any device.",
@@ -366,12 +366,12 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "canonical": f"{BASE_URL}/zh-tw/",
         "title": "日本 MBA／MOT 學校比較｜COE 留學簽證、學費與入學條件",
         "description": "比較日本 MBA／MOT 大學院的留學簽證 COE、入學條件、筆試面試、學費與招生期限，附大學官方資料來源。",
-        "h1": "日本留學 MBA／MOT 申請準備平台（僅收錄可辦 COE 課程）",
-        "desc": "從 {total} 所官方簡章選校、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
+        "h1": "日本留學 MBA／MOT 申請準備平台（COE 狀態逐校標示）",
+        "desc": "從 {total} 所官方簡章選校（{coe_confirmed} 校 COE 代辦已確認，其餘逐校標示需事前確認）、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
         "heroCtaMain": "開始篩選學校 ↓",
         "heroSubscribe": "免費開啟截止提醒",
         "heroBadgeUpdated": "最後更新",
-        "trustBar": "{total} 所 COE 課程 · {open_noexam} 所免筆試 · {desig} 所指定校 · HSP 最高 45 分",
+        "trustBar": "{total} 個課程 · {coe_confirmed} 校 COE 代辦已確認 · {open_noexam} 所免筆試 · {desig} 所指定校 · HSP 最高 45 分",
         "hspSummary": "HSP 學歷加分與永住規則說明",
         "regTitle": "免費登入，訂閱跟著帳號走",
         "regDesc": "截止提醒寄到你的信箱，換手機、換電腦都能繼續管理訂閱。",
@@ -2709,6 +2709,7 @@ def render_page(
         1 for s in schools if s.get("status") in ("open_spring", "open_fall") and s.get("exam") == "no"
     )
     desig_count = sum(1 for s in schools if s.get("designated") == "yes")
+    coe_confirmed = sum(1 for s in schools if s.get("coe") == "confirmed")
 
     if excluded_doc and isinstance(excluded_doc.get("excluded"), list):
         sep = "; " if lang == "en" else "、"
@@ -2776,13 +2777,13 @@ def render_page(
   <header class="hero">
     <div class="hero-badge">{html.escape(period_short)} · {html.escape(ui['heroBadgeUpdated'])} {html.escape(updated)}</div>
     <h1>{html.escape(ui['h1'])}</h1>
-    <p>{html.escape(ui['desc'].format(total=len(schools)))}</p>
+    <p>{html.escape(ui['desc'].format(total=len(schools), coe_confirmed=coe_confirmed))}</p>
     <div class="hero-cta">
       <a class="btn-primary hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
       <button type="button" class="btn-secondary hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSubscribe'])}</button>
       <a class="btn-secondary hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
     </div>
-    <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), open_noexam=open_noexam, desig=desig_count))}</div>
+    <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), coe_confirmed=coe_confirmed, open_noexam=open_noexam, desig=desig_count))}</div>
   </header>
 {render_highlight_bar(lang, updates_doc)}
   <details class="hsp-accordion">

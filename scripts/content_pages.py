@@ -368,7 +368,7 @@ def build_about_page(
     if lang == "en":
         body = f"""
 <h2>1. Project Mission &amp; COE Inclusion Policy</h2>
-<p><strong>Vestential MBA</strong> (<a href="https://mba.vestential.com/">mba.vestential.com</a>) is a bilingual, open-access database tracking <strong>{total} Japanese MBA and MOT programs</strong>. Our single strict inclusion criterion is <strong>Student Visa (COE) sponsorship eligibility</strong>: 100% online programs and non-COE evening/weekend tracks are explicitly excluded so overseas applicants do not waste time preparing ineligible applications.</p>
+<p><strong>Vestential MBA</strong> (<a href="https://mba.vestential.com/">mba.vestential.com</a>) is a bilingual, open-access database tracking <strong>{total} Japanese MBA and MOT programs</strong>. COE status is checked and labeled <strong>per program</strong>: programs with officially confirmed Student Visa (COE) sponsorship are marked as such, programs whose guidelines do not explicitly confirm overseas COE filing are flagged for advance confirmation, and verified non-COE programs (e.g. 100% online tracks) are explicitly excluded.</p>
 
 <h2>2. Data Collection &amp; Verification Pipeline</h2>
 <ul>
@@ -408,7 +408,7 @@ def build_about_page(
 
     body = f"""
 <h2>1. 專案目標與 COE 收錄紅線</h2>
-<p><strong>Vestential MBA</strong>（<a href="https://mba.vestential.com/zh-tw/">mba.vestential.com</a>）是一個專為赴日留學規劃設計的雙語選校資料庫，目前收錄 <strong>{total} 個日本 MBA / MOT 學程</strong>。本專案以「<strong>能否合法申請日本留學簽證（COE）</strong>」作為核心收錄紅線，明確排除純線上通信制與不發放學生簽證的夜間／週末班。</p>
+<p><strong>Vestential MBA</strong>（<a href="https://mba.vestential.com/zh-tw/">mba.vestential.com</a>）是一個專為赴日留學規劃設計的雙語選校資料庫，目前收錄 <strong>{total} 個日本 MBA / MOT 學程</strong>。本專案逐校查核並標示「<strong>日本留學簽證（COE）代辦狀態</strong>」：官方確認可辦者明確標示、簡章未明載海外 COE 程序者標示需事前確認，經查證不發放學生簽證者（如純線上通信制）明確排除。</p>
 
 <h2>2. 資料取得、自動追蹤與人工審核流程</h2>
 <ul>
@@ -434,7 +434,7 @@ def build_about_page(
         en_path="/about/",
         zh_path="/zh-tw/about/",
         title="關於本專案與資料方法論｜日本 MBA／MOT 選校資料庫",
-        description="了解 Vestential MBA 如何以 COE 資格為收錄紅線、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。",
+        description="了解 Vestential MBA 如何逐校查核 COE 代辦狀態、透過 SHA-256 追蹤官方簡章 PDF，並結合人工審核 PR 維護雙語選校資料。",
         h1="關於本專案與資料方法論（Methodology）",
         subtitle="說明資料來源、SHA-256 變更偵測、人工審核流程與法規更新基準。",
         updated=updated,
@@ -718,7 +718,7 @@ def build_timeline_guide(
         undated_html = f"<h2>{html.escape(label)}</h2>\n<p>{names}</p>\n"
 
     if is_en:
-        body = f"""<p>Verified application deadlines for {len(schools)} Japanese MBA/MOT programs that sponsor the student-visa COE, generated from our database (last updated {html.escape(updated)}). Each date is one application round; always confirm against the official guidelines before applying.</p>
+        body = f"""<p>Verified application deadlines for the {len(schools)} Japanese MBA/MOT programs in our database (COE sponsorship status is labeled per program), generated from our database (last updated {html.escape(updated)}). Each date is one application round; always confirm against the official guidelines before applying.</p>
 <h2>Upcoming deadlines</h2>
 {table_html(upcoming) if upcoming else "<p>No upcoming verified deadlines right now.</p>"}
 <h2>Recent past deadlines (reference for the next cycle)</h2>
@@ -731,13 +731,13 @@ def build_timeline_guide(
             lang="en", en_path="/guides/japan-mba-application-timeline/",
             zh_path="/zh-tw/guides/japan-mba-application-timeline/",
             title="Japan MBA Application Deadlines Timeline | Vestential Japan MBA Database",
-            description="Verified application deadline calendar for COE-eligible Japanese MBA/MOT programs, with free T-30/T-7/T-1 email reminders.",
+            description="Verified application deadline calendar for Japanese MBA/MOT programs with per-program COE status, with free T-30/T-7/T-1 email reminders.",
             h1="Japan MBA/MOT Application Timeline",
             subtitle="Every verified application round in one table, updated with the database.",
             updated=updated, body_html=body, disclaimer_html=disclaimer_html,
             assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
         )
-    body = f"""<p>本站收錄 {len(schools)} 個可辦留學簽證（COE）的日本 MBA／MOT 課程，下列為查證過的出願截止日總表（資料基準日 {html.escape(updated)}，build 時由資料庫生成）。每個日期為一輪出願；正式出願前請以各校官方募集要項為準。</p>
+    body = f"""<p>本站收錄 {len(schools)} 個日本 MBA／MOT 課程（COE 代辦狀態逐校標示），下列為查證過的出願截止日總表（資料基準日 {html.escape(updated)}，build 時由資料庫生成）。每個日期為一輪出願；正式出願前請以各校官方募集要項為準。</p>
 <h2>即將截止</h2>
 {table_html(upcoming) if upcoming else "<p>目前無即將到來的查證截止日。</p>"}
 <h2>近期已截止（供下一週期參考）</h2>
@@ -750,7 +750,7 @@ def build_timeline_guide(
         lang="zh-Hant", en_path="/guides/japan-mba-application-timeline/",
         zh_path="/zh-tw/guides/japan-mba-application-timeline/",
         title="日本 MBA／MOT 申請時程總表｜出願截止日一覽",
-        description="可辦 COE 的日本 MBA/MOT 課程查證出願截止日總表，附免費 T-30/T-7/T-1 截止提醒訂閱。",
+        description="日本 MBA/MOT 課程（COE 狀態逐校標示）查證出願截止日總表，附免費 T-30/T-7/T-1 截止提醒訂閱。",
         h1="日本 MBA／MOT 申請時程總表",
         subtitle="所有查證過的出願輪次一表看完，隨資料庫更新。",
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
@@ -1102,7 +1102,7 @@ def build_program_page(
 <h2>11. Related Programs</h2>
 <ul>
 {related_links}
-<li><a href="/">Compare all 28 COE-eligible programs on the main database</a></li>
+<li><a href="/">Compare all programs on the main database (COE status labeled per program)</a></li>
 <li><a href="/guides/japan-mba-student-visa-coe/">Japan MBA Student Visa (COE) Eligibility Guide</a></li>
 </ul>
 """
@@ -1163,7 +1163,7 @@ def build_program_page(
 <h2>11. 相關推薦學程與指南（Related Programs）</h2>
 <ul>
 {related_links}
-<li><a href="/zh-tw/">返回選校資料庫比較全部 28 所可辦 COE 學校</a></li>
+<li><a href="/zh-tw/">返回選校資料庫比較全部課程（COE 狀態逐校標示）</a></li>
 <li><a href="/zh-tw/guides/japan-mba-student-visa-coe/">日本 MBA / MOT 留學簽證（COE）申請條件指南</a></li>
 </ul>
 """

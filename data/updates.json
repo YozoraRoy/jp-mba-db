@@ -50,8 +50,8 @@
       "hrefEn": "/tools/hsp-calculator/",
       "hrefZh": "/zh-tw/tools/hsp-calculator/",
       "id": "2026-11-29-database-hsp",
-      "summary": "收錄 29 個可辦 COE 的日本 MBA／MOT 課程（COE、學費、筆試面試、截止日），並提供高度人才（HSP）學歷積分試算。",
-      "summaryEn": "29 COE-eligible Japanese MBA/MOT programs with COE, tuition, exam format, and deadline data, plus a Highly Skilled Professional (HSP) academic-points calculator.",
+      "summary": "收錄 29 個日本 MBA／MOT 課程（COE 狀態逐校標示、學費、筆試面試、截止日），並提供高度人才（HSP）學歷積分試算。",
+      "summaryEn": "29 Japanese MBA/MOT programs with per-program COE status, tuition, exam format, and deadline data, plus a Highly Skilled Professional (HSP) academic-points calculator.",
       "title": "29 校課程資料庫與 HSP 積分試算",
       "titleEn": "29-Program Database & HSP Points Calculator"
     }
