@@ -68,6 +68,15 @@
 
   let schools = [];
 
+  // 專頁連結以 SSG 預渲染列為準：PROGRAM_PAGE_IDS 的單一來源在 Python 端
+  // （scripts/content_pages.py），JS 重渲染時沿用 SSR 的 href，
+  // 避免在這裡硬編碼一份清單而漂移（曾只剩 3 校）。
+  const programHrefById = new Map();
+  document.querySelectorAll("#tableBody tr[data-school-id]").forEach((tr) => {
+    const a = tr.querySelector(".school-name a[href]");
+    if (a) programHrefById.set(tr.getAttribute("data-school-id"), a.getAttribute("href"));
+  });
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -231,10 +240,10 @@
         ? `<a class="source-link" data-school-id="${escapeHtml(s.id || "")}" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${LABELS.officialLink}</a>`
         : "";
 
-      const progIds = new Set(["kyushu-qbs", "doshisha-dbs", "keio-kbs"]);
+      const progHref = programHrefById.get(s.id);
       const escName = escapeHtml(getField(s, "name"));
-      const nameHtml = progIds.has(s.id)
-        ? `<a href="${pageLang === "en" ? "/programs/" : "/zh-tw/programs/"}${escapeHtml(s.id)}/" style="color:inherit;text-decoration:none;">${escName}</a>`
+      const nameHtml = progHref
+        ? `<a href="${escapeHtml(progHref)}" style="color:inherit;text-decoration:none;">${escName}</a>`
         : escName;
 
       return `
