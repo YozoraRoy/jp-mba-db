@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T08:10:48Z",
+  "generatedAt": "2026-12-13T09:27:48Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -643,6 +643,22 @@
         "language": "日本語",
         "notes": "出願書類に基づいて、これまで学んできたこと、入学後の研究計画の実行可能性、教育プログラムへの適性などを総合的に問います。解答は日本語で行うこと。辞書等の持ち込みは一切不可。第2次選抜（口述試験）受験には必ず受験票を持参してください。試験場所は横浜国立大学常盤台キャンパスです。",
         "notesEn": "The oral examination comprehensively evaluates previous studies, the feasibility of the post-enrollment research plan, and aptitude for the educational program based on application documents. Answers must be provided in Japanese. Dictionaries and other auxiliary materials are strictly prohibited. Applicants must bring their examination voucher on the test day. The examination takes place onsite at the Tokiwadai Campus of Yokohama National University."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "doshisha-gmba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": "Global Business and Management Studies 専任教員2名、受験生1名",
+        "participantsEn": "Two Global Business and Management Studies professors, one applicant",
+        "mode": "online",
+        "language": "英語",
+        "notes": "面接はZoom等のビデオ会議システムを利用してオンラインで実施される。面接日時は指定された面接日程の9:30〜16:30（日本時間）の間で事務局により割り当てられ、受験者側の個人的な都合は考慮されない。日時はメールにて個別に通知される。",
+        "notesEn": "All applicants will be interviewed online using a video conferencing service such as Zoom. The DBS admissions team will allocate the interview date and time between 9:30 and 16:30 (JST) within the formal interview schedule, and applicants' convenience will not be considered. Applicants will be notified of the interview date individually by email."
       },
       "keyPoints": null,
       "keyPointsEn": null,
