@@ -21,7 +21,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=ec885b4f" />
+<link rel="stylesheet" href="/assets/css/main.css?v=49aecbc0" />
 
 <style>
 .prep-box { max-width: 860px; }
@@ -111,6 +111,11 @@
 .prep-match-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
 .prep-match-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .prep-match-result { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+@media (max-width: 768px) {
+  /* 觸控目標 ≥44px（375px 靜態審計 2026-12-12）。 */
+  .prep-tab { padding: 12px 16px; }
+  .prep-status { padding: 12px 16px; }
+}
 @media (max-width: 640px) {
   .prep-overview { grid-template-columns: repeat(2, 1fr); }
   /* Issue #40：手機上學校選擇器置頂（可捲動）、分頁橫向滑動、卡片全寬。 */
@@ -225,7 +230,7 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "zh-Hant", "strings": {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=ec885b4f"></script>
+<script src="/assets/js/subscription.js?v=49aecbc0"></script>
 <script>
 
 (function () {

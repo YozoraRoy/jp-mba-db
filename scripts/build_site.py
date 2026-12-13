@@ -2229,6 +2229,11 @@ PREP_PAGE_CSS = """
 .prep-match-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
 .prep-match-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .prep-match-result { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+@media (max-width: 768px) {
+  /* 觸控目標 ≥44px（375px 靜態審計 2026-12-12）。 */
+  .prep-tab { padding: 12px 16px; }
+  .prep-status { padding: 12px 16px; }
+}
 @media (max-width: 640px) {
   .prep-overview { grid-template-columns: repeat(2, 1fr); }
   /* Issue #40：手機上學校選擇器置頂（可捲動）、分頁橫向滑動、卡片全寬。 */

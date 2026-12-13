@@ -493,9 +493,16 @@ footer.disclaimer a:hover { text-decoration: underline; }
 @media (max-width: 768px) {
   .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: 6px 12px; margin: -10px -10px 12px; padding: 8px 12px; }
   .topbar-links { order: 3; flex-basis: 100%; gap: 2px 4px; }
-  .topbar-links a { padding: 4px 7px; font-size: 0.85rem; }
+  /* 觸控目標 ≥44px（375px 靜態審計 2026-12-12）：連結/語系/登入鈕加大 padding。 */
+  .topbar-links a { padding: 12px 10px; font-size: 0.85rem; }
+  .lang-btn { padding: 12px 14px; }
+  .header-login-btn { padding: 11px 16px; }
   .topbar-right { gap: 8px; }
   .header-account { max-width: 140px; }
+  /* iOS Safari 聚焦放大防護：表單控制項字體 ≥16px（同上審計）。 */
+  .control-group input, .control-group select,
+  .sub-form-grid select,
+  .hsp-field select, .hsp-field input[type="number"] { font-size: 16px; }
 }
 @media (max-width: 640px) {
   .sub-form-grid { grid-template-columns: 1fr; }
