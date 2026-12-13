@@ -533,7 +533,8 @@ footer.disclaimer a:hover { text-decoration: underline; }
 .update-cat-ui { background: var(--gray-bg); color: var(--gray-text); }
 .update-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
 @media (max-width: 768px) {
-  /* 公告條連結觸控目標 ≥44px（比照 PR #44 標準）。 */
+  /* 公告條與更新卡片連結觸控目標 ≥44px（比照 PR #44 標準）。 */
   .highlight-bar a { padding: 12px 4px; }
   .highlight-more { margin-left: 0; }
+  .update-link { display: inline-block; padding: 10px 0; }
 }

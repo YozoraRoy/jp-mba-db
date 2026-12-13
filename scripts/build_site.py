@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -2886,21 +2887,28 @@ def render_page(
 """
 
 
+_YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _latest_update_date(updates_doc: dict[str, Any] | None, fallback: str) -> str:
+    """取 updates.json 最新一筆合法 YYYY-MM-DD entry 日期；無合法日期時退回 fallback。"""
+    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
+        entry_dates = [
+            str(e.get("date")).strip() for e in updates_doc["entries"]
+            if isinstance(e, dict) and isinstance(e.get("date"), str) and _YMD_RE.match(e["date"].strip())
+        ]
+        if entry_dates:
+            return max(entry_dates)
+    return fallback
+
+
 def build_sitemap(
     schools_doc: dict[str, Any],
     program_entries: list[tuple[str, str]],
     updates_doc: dict[str, Any] | None = None,
 ) -> str:
     lastmod = schools_doc.get("lastUpdated") or ""
-    # Issue #49：/updates/ 的 lastmod 取最新一筆 entry 日期（無 entries 時退回資料基準日）。
-    updates_lastmod = lastmod
-    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
-        entry_dates = [
-            str(e.get("date")) for e in updates_doc["entries"]
-            if isinstance(e, dict) and e.get("date")
-        ]
-        if entry_dates:
-            updates_lastmod = max(entry_dates)
+    updates_lastmod = _latest_update_date(updates_doc, lastmod)
     base_urls = [
         (f"{BASE_URL}/", lastmod),
         (f"{BASE_URL}/zh-tw/", lastmod),
@@ -2967,15 +2975,8 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Issue #49：/updates/ 最後更新日取最新一筆 entry 日期（無 entries 時退回資料基準日）。
-    updates_updated = updated_str
-    if isinstance(updates_doc, dict) and isinstance(updates_doc.get("entries"), list):
-        entry_dates = [
-            str(e.get("date")) for e in updates_doc["entries"]
-            if isinstance(e, dict) and e.get("date")
-        ]
-        if entry_dates:
-            updates_updated = max(entry_dates)
+    # Issue #49：/updates/ 最後更新日取最新一筆合法 entry 日期（無 entries 時退回資料基準日）。
+    updates_updated = _latest_update_date(updates_doc, updated_str)
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)

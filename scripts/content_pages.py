@@ -455,9 +455,9 @@ def safe_relative_href(href: Any) -> str | None:
     if not isinstance(href, str):
         return None
     href = href.strip()
-    if not href.startswith("/") or href.startswith("//"):
+    if not href.startswith("/") or href.startswith("//") or "\\" in href:
         return None
-    if any(ord(ch) <= 0x20 for ch in href):
+    if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in href):
         return None
     return href
 
@@ -522,10 +522,14 @@ def build_updates_page(
         if href:
             link_label = "Open feature →" if is_en else "前往功能 →"
             link_html = f'<p><a class="update-link" href="{html.escape(href)}">{html.escape(link_label)}</a></p>'
+        cat_html = (
+            f'<span class="update-cat update-cat-{html.escape(cat_class)}">{html.escape(cat_label)}</span>'
+            if cat_label else ""
+        )
         cards.append(
             '<article class="update-card">\n'
             f'<div class="update-meta"><span class="update-date">{html.escape(str(e.get("date") or ""))}</span>'
-            f'<span class="update-cat update-cat-{html.escape(cat_class)}">{html.escape(cat_label)}</span></div>\n'
+            f"{cat_html}</div>\n"
             f"<h3>{html.escape(title)}</h3>\n"
             f"<p>{html.escape(summary)}</p>\n"
             f"{link_html}</article>"
