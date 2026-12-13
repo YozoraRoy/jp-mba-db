@@ -262,6 +262,16 @@ test('notifyEvents 關閉的事件類型不產生', () => {
   assert.deepEqual(perSubscription[0].events, []);
 });
 
+test('listed stub 即使帶有未來 T-7 截止日也不產生任何提醒', () => {
+  const stub = school({ id: 'stub-t7', status: 'listed', deadlineDates: ['2026-12-17'] });
+  const { perSubscription } = buildEvents({
+    schools: [stub], lastUpdated: '2026-12-10', subscriptions: [sub()],
+    snapshots: new Map([['existing', { deadline_dates: [], status: 'open_spring' }]]),
+    today: '2026-12-10',
+  });
+  assert.deepEqual(perSubscription[0].events, []);
+});
+
 // ---------------------------------------------------------------------------
 // 冪等、排序、額度
 // ---------------------------------------------------------------------------

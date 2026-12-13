@@ -543,8 +543,8 @@ for (const sub of subscriptions) {
 const filters = sub.filters || defaultFilters();
 const events = [];
 for (const school of schools) {
-// status closed 的學校不產生任何提醒（規格 §六步驟 3）。
-if (school.status === 'closed') continue;
+// status closed 或 listed（stub 清單條目）的學校不產生任何提醒（T30/T7/T1、NEW_SCHOOL、DEADLINE_CHANGED）。
+if (school.status === 'closed' || school.status === 'listed') continue;
 if (!matchesFilters(school, filters)) continue;
 
 const dates = Array.isArray(school.deadlineDates)? school.deadlineDates: [];
