@@ -80,6 +80,14 @@
       "reason": "COE 代辦未確認（平日夜間＋週六在職者課程、5 年實務經驗＋27 歲門檻），暫不收錄；校方書面確認可代理申請 COE 後再評估",
       "reasonEn": "COE sponsorship unconfirmed (evening/weekend working-professional program, 5+ years experience and age 27+ required); listing deferred pending written confirmation",
       "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "hitotsubashi-ba",
+      "name": "一橋大學 SBA 經營管理課程（夜間/週六）",
+      "nameEn": "Hitotsubashi SBA Business Management Program (Evening/Saturday)",
+      "reason": "外國人出願須日本滯在通算 4 年以上＋實務經驗 3 年，海外申請者無法以留學簽證就讀（平日日間的經營分析課程可辦 COE，已收錄）",
+      "reasonEn": "Foreign applicants must have 4+ years cumulative residence in Japan plus 3 years work experience; overseas applicants cannot study on a student visa (the daytime Business Analysis program does sponsor COE and is listed)",
+      "lastVerified": "2026-12-13"
     }
   ]
 }
