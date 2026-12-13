@@ -445,6 +445,17 @@ export async function maybeSendTokenCapAlert(env, fetchImpl, today, opts = {}) {
   return true;
 }
 
+/**
+ * 非阻塞排程 token 上限告警：429 回應不等待寄信完成。
+ * 有 ctx.waitUntil 時交給 Worker 生命週期保活；沒有時 fire-and-forget
+ * （maybeSendTokenCapAlert 內部已 catch，Promise 不會 unhandled reject）。
+ */
+function scheduleTokenCapAlert(env, fetchImpl, today, opts = {}) {
+  const p = maybeSendTokenCapAlert(env, fetchImpl, today, { sendAlert: opts.sendAlert });
+  if (opts.ctx && typeof opts.ctx.waitUntil === 'function') opts.ctx.waitUntil(p);
+  return p;
+}
+
 // 每月獎勵場次來自 3B 投稿審核（核准投稿每篇＋5 場，見 submissions.js）。
 async function getUsageCounts(env, googleSub, now) {
   const today = todayJst(now);
@@ -510,7 +521,7 @@ export async function handleMockInterview(env, request, opts = {}) {
     const todayTokens = await getTodayTokens(env.DB, counts.today);
     if (todayTokens >= dailyTokenCap(env)) {
       // 站內 token 上限告警（同一 JST 日期只寄一次，見 maybeSendTokenCapAlert）。
-      await maybeSendTokenCapAlert(env, fetchImpl, counts.today, { sendAlert: opts.sendAlert });
+      scheduleTokenCapAlert(env, fetchImpl, counts.today, opts);
       return jsonResponse({
         error: 'site_daily_token_limit',
         remainingToday: counts.remainingToday,
@@ -591,7 +602,7 @@ export async function handleMockInterview(env, request, opts = {}) {
   const counts = await getUsageCounts(env, googleSub, now);
   const todayTokens = await getTodayTokens(env.DB, counts.today);
   if (todayTokens >= dailyTokenCap(env)) {
-    await maybeSendTokenCapAlert(env, fetchImpl, counts.today, { sendAlert: opts.sendAlert });
+    scheduleTokenCapAlert(env, fetchImpl, counts.today, opts);
     return jsonResponse({
       error: 'site_daily_token_limit',
       remainingToday: counts.remainingToday,

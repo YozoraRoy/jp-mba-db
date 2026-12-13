@@ -1376,8 +1376,9 @@ PREP_JS = r"""
         renderDetail();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:429") === 0) return;
+        // 其他錯誤（5xx／網路）：不重繪，保留已輸入的研究主題，只提示並恢復按鈕。
+        if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
         setMockMsg(STR.mockServiceError, true);
-        renderDetail();
       });
       return;
     }
@@ -1433,8 +1434,9 @@ PREP_JS = r"""
         renderDetail();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:400") === 0) return;
+        // 其他錯誤（5xx／網路）：不重繪，保留會話進度與已輸入回答，只提示並恢復按鈕。
+        if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; }
         setMockMsg(STR.mockServiceError, true);
-        renderDetail();
       });
       return;
     }

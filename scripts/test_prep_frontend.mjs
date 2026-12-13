@@ -118,6 +118,12 @@ async function fetchStub(url, opts = {}) {
       if (String(body.answer).includes('TRIGGER_401')) {
         return { ok: false, status: 401, json: async () => ({ error: 'unauthorized' }) };
       }
+      if (String(body.answer).includes('TRIGGER_404')) {
+        return { ok: false, status: 404, json: async () => ({ error: 'session_not_found' }) };
+      }
+      if (String(body.answer).includes('TRIGGER_500')) {
+        return { ok: false, status: 500, json: async () => ({ error: 'internal' }) };
+      }
       if (body.sessionId !== 'mock-1') return { ok: false, status: 404, json: async () => ({ error: 'session_not_found' }) };
       if (String(body.answer).includes('結束')) {
         return ok({ question: null, feedback: '回饋：結尾回答完整。', round: 6, maxRounds: 6, done: true, summary: '總結建議測試：多舉具體例子。' });
@@ -436,6 +442,16 @@ assert.ok(els['mock-msg'].textContent.includes('登入已過期'), 'mock answer 
 assert.equal(sendBtn401.disabled, false, 'send button re-enabled after 401');
 assert.equal(sendBtn401.textContent, '送出回答', 'send button label restored after 401');
 assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'session kept after mock 401');
+// Issue #42 尾巴：回答 500——不重繪，會話與已輸入文字保留、按鈕恢復可用。
+const sendBtn500 = { disabled: false, textContent: '送出回答', getAttribute: (n) => (n === 'data-mock-action' ? 'send' : null) };
+documentStub.getElementById('mock-answer').value = 'TRIGGER_500 我的回答';
+clickOn('prep-detail', { '[data-mock-action]': sendBtn500 });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['mock-msg'].textContent.includes('暫時無法使用'), 'mock 500 service-error message shown');
+assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'session kept after mock 500');
+assert.ok(documentStub.getElementById('mock-answer').value.includes('TRIGGER_500'), 'typed answer kept after mock 500');
+assert.equal(sendBtn500.disabled, false, 'send button re-enabled after 500');
+assert.equal(sendBtn500.textContent, '送出回答', 'send button label restored after 500');
 // 第 6 輪結束顯示總結建議
 documentStub.getElementById('mock-answer').value = '結束回答';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
@@ -443,6 +459,18 @@ await new Promise((r) => setTimeout(r, 50));
 assert.ok(detailHtml().includes('模擬口試已完成。'), 'mock done shown');
 assert.ok(detailHtml().includes('總結建議測試：多舉具體例子。'), 'mock summary shown');
 assert.ok(detailHtml().includes('開始新的一場'), 'mock new-session button shown');
+// Issue #42 尾巴：回答 404 session_not_found——會話清空、顯示失效提示、回到開始畫面。
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'new' }) });
+documentStub.getElementById('mock-topic').value = '';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'start' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(detailHtml().includes('模擬提問：請自我介紹。'), 'new session started before 404 test');
+documentStub.getElementById('mock-answer').value = 'TRIGGER_404';
+clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['mock-msg'].textContent.includes('已失效'), 'session_not_found invalid message shown');
+assert.ok(!detailHtml().includes('模擬提問：請自我介紹。'), 'session cleared after session_not_found');
+assert.ok(detailHtml().includes('開始模擬口試'), 'back to start UI after session_not_found');
 // 429：額度用完顯示剩餘歸零與恢復說明
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'new' }) });
 documentStub.getElementById('mock-topic').value = 'TRIGGER_429';
