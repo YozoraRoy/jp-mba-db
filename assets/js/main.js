@@ -15,6 +15,8 @@
       badgeWorkingYesExam: "Working: Exam",
       badgeGeneralNoExam: "General: No Exam",
       badgeGeneralYesExam: "General: Exam",
+      badgeWorkingUnknownExam: "Working: Exam TBC",
+      badgeGeneralUnknownExam: "General: Exam TBC",
       badgeCoeOk: "Official COE Confirmed",
       badgeCoeCheck: "Confirm COE in Advance",
       badgeCoeUnknown: "Not confirmed",
@@ -44,6 +46,8 @@
       badgeWorkingYesExam: "社會人須筆試",
       badgeGeneralNoExam: "進學者免筆試",
       badgeGeneralYesExam: "進學者須筆試",
+      badgeWorkingUnknownExam: "社會人筆試未確認",
+      badgeGeneralUnknownExam: "進學者筆試未確認",
       badgeCoeOk: "官方確認可辦 COE",
       badgeCoeCheck: "需事前確認 COE",
       badgeCoeUnknown: "未確認",
@@ -199,15 +203,19 @@
 
       const exW = s.examWorking || s.exam;
       const exG = s.examGeneral || (s.applicantTrack === "working_only" ? "na" : s.exam);
+      // Issue #47：exam=unknown（stub 資料整理中）顯示未確認，不得誤標須筆試。
       const workingBadge =
         exW === "no" ? `<span class="badge b-green">${LABELS.badgeWorkingNoExam}</span>` :
-        `<span class="badge b-amber">${LABELS.badgeWorkingYesExam}</span>`;
+        exW === "yes" ? `<span class="badge b-amber">${LABELS.badgeWorkingYesExam}</span>` :
+        `<span class="badge b-gray">${LABELS.badgeWorkingUnknownExam}</span>`;
       const generalBadge =
         s.applicantTrack === "working_only" || exG === "na"
           ? `<span class="badge b-gray">${LABELS.badgeTrackWorkingOnly}</span>`
           : exG === "no"
             ? `<span class="badge b-blue">${LABELS.badgeGeneralNoExam}</span>`
-            : `<span class="badge b-amber">${LABELS.badgeGeneralYesExam}</span>`;
+            : exG === "yes"
+              ? `<span class="badge b-amber">${LABELS.badgeGeneralYesExam}</span>`
+              : `<span class="badge b-gray">${LABELS.badgeGeneralUnknownExam}</span>`;
 
       const coeBadge =
         s.coe === "confirmed" ? `<span class="badge b-green">${LABELS.badgeCoeOk}</span>` :
