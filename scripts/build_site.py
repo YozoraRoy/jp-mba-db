@@ -30,6 +30,8 @@ from content_pages import (
     build_hsp_calculator_page,
     build_no_exam_guide,
     build_program_page,
+    build_pro_page,
+    build_timeline_guide,
     build_updates_page,
     is_program_complete,
     safe_relative_href,
@@ -2930,6 +2932,10 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/tools/hsp-calculator/", lastmod),
         (f"{BASE_URL}/updates/", updates_lastmod),
         (f"{BASE_URL}/zh-tw/updates/", updates_lastmod),
+        (f"{BASE_URL}/pro/", lastmod),
+        (f"{BASE_URL}/zh-tw/pro/", lastmod),
+        (f"{BASE_URL}/guides/japan-mba-application-timeline/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/japan-mba-application-timeline/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3031,6 +3037,23 @@ def main() -> None:
         (ROOT / "zh-tw" / "updates" / "index.html", build_updates_page(
             "zh-Hant", updates_doc, assets_hash, zh_disc, updates_updated,
             topbar_html=render_topbar("zh-Hant", "", "/updates/", "/zh-tw/updates/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 成長驗證（2026-12-13）：Pro 預售登記頁＋申請時程總表（公開可索引）。
+        (ROOT / "pro" / "index.html", build_pro_page(
+            "en", assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/pro/", "/zh-tw/pro/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "pro" / "index.html", build_pro_page(
+            "zh-Hant", assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/pro/", "/zh-tw/pro/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "guides" / "japan-mba-application-timeline" / "index.html", build_timeline_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/japan-mba-application-timeline/", "/zh-tw/guides/japan-mba-application-timeline/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-application-timeline" / "index.html", build_timeline_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/japan-mba-application-timeline/", "/zh-tw/guides/japan-mba-application-timeline/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:

@@ -538,3 +538,12 @@ footer.disclaimer a:hover { text-decoration: underline; }
   .highlight-more { margin-left: 0; }
   .update-link { display: inline-block; padding: 10px 0; }
 }
+
+/* 成長驗證（2026-12-13）：Pro 預售頁與時程總表 */
+.pro-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+.pro-table th, .pro-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+.pro-table th { background: var(--primary-light, #eef2ff); }
+@media (max-width: 768px) {
+  .pro-table { font-size: 14px; }
+  .pro-table th, .pro-table td { padding: 8px 6px; }
+}
