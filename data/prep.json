@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T08:10:03Z",
+  "generatedAt": "2026-12-13T09:27:14Z",
   "schools": [
     {
       "schoolId": "kyushu-qbs",
@@ -4677,6 +4677,155 @@
           "notesEn": "Within 2,500 Japanese characters. Entered via the Web Application System and printed. Mathematical formulas, charts, and references may be attached separately (free format). Applicants who have difficulty writing in Japanese may attach an English research proposal within 800 words."
         }
       ]
+    },
+    {
+      "schoolId": "doshisha-gmba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "Application Form（包括 Mailing Labels 及 Request Letter for Return of Documents）",
+          "nameEn": "Application Form (including Mailing Labels and Request Letter for Return of Documents)",
+          "required": true,
+          "copies": 1,
+          "format": "Excel 格式，透過電子郵件提交",
+          "formatEn": "Excel format via email",
+          "original": false,
+          "translation": false,
+          "notes": "須使用官方指定 Excel 表格填寫，於截止日前以電子郵件傳送。",
+          "notesEn": "Must be completed in the official Excel format and submitted via email before the deadline."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "University Graduation Certificate(s) (or Certificate of Expected Graduation)",
+          "nameEn": "University Graduation Certificate(s) (or Certificate of Expected Graduation)",
+          "required": true,
+          "copies": 1,
+          "format": "紙本正本郵寄或由大學官方直接寄送之 PDF 電子檔",
+          "formatEn": "Original (hard copy) by post or PDF via email directly from the university",
+          "original": true,
+          "translation": true,
+          "notes": "證明書須記載獲得或預計獲得之學位名稱。非日文或英文文件須附官方認證翻譯。中國大學畢業者須另附學信網（CHSI/CSSD）線上驗證報告列印本。",
+          "notesEn": "Must state the degree title obtained or to be obtained. Official certified translation required if not in English or Japanese. Graduates from mainland Chinese universities must also submit the CHSI/CSSD Online Verification Report."
+        },
+        {
+          "itemId": "transcript",
+          "name": "Academic Transcript(s)",
+          "nameEn": "Academic Transcript(s)",
+          "required": true,
+          "copies": 1,
+          "format": "紙本正本郵寄或由大學官方直接寄送之 PDF 電子檔",
+          "formatEn": "Original (hard copy) by post or PDF via email directly from the university",
+          "original": true,
+          "translation": true,
+          "notes": "須包含所有修習科目成績。若成績單未載明英文成績評分標準（Grading Scale），須另附大學出具之說明文件或官方網頁連結。不接受 Marksheet。",
+          "notesEn": "Must include detailed results of all courses. If the grading scale in English is not listed, an additional document or university website URL must be submitted. Marksheets are not accepted."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "Letters of Recommendation",
+          "nameEn": "Letters of Recommendation",
+          "required": true,
+          "copies": 2,
+          "format": "指定格式，由推薦人直接以 PDF 電子郵件寄送",
+          "formatEn": "Prescribed form via email directly from the referee",
+          "original": false,
+          "translation": false,
+          "notes": "一般入學（General Admission）須提交2封（原則上1封學術推薦、1封工作推薦）；企業推薦入學（Company Recommendation）須提交1封。須由推薦人使用機構公務信箱直接寄送至商學院信箱。",
+          "notesEn": "Two letters required for General Admission (in principle, one academic and one employment-related); one required for Company Recommendation. Referees must email directly using their institutional email accounts."
+        },
+        {
+          "itemId": "other_employer_consent_letter",
+          "name": "Letter of Consent from the employer (Only for company recommendation)",
+          "nameEn": "Letter of Consent from the employer (Only for company recommendation)",
+          "required": false,
+          "copies": 1,
+          "format": "指定格式，由雇主直接以電子郵件寄送",
+          "formatEn": "Prescribed form via email directly from the employer",
+          "original": false,
+          "translation": false,
+          "notes": "僅適用於企業推薦入學（Company Recommendation）。雇主須填妥指定格式以英文或日文撰寫，並由雇主直接寄至商學院信箱。",
+          "notesEn": "Required only for company recommendation applicants. Must be completed in English or Japanese and emailed directly by the employer."
+        },
+        {
+          "itemId": "english_score",
+          "name": "Certificate of English Language Proficiency",
+          "nameEn": "Certificate of English Language Proficiency",
+          "required": false,
+          "copies": 1,
+          "format": "正本紙本或測驗機構直接寄送之官方報告",
+          "formatEn": "Original (hard copy) or PDF via test center",
+          "original": true,
+          "translation": false,
+          "notes": "非英語母語且未具備全英語授課學位者必須繳交。接受 TOEFL iBT（代碼 8759，最低標準 86 或 2026/1/21 後新制 4.5）、IELTS Academic（最低 6.0）、TOEIC L&R（最低 760）或 Cambridge FCE。不接受影本或家考版。",
+          "notesEn": "Required for non-native English speakers without a degree taught in English. Accepted tests: TOEFL iBT (DI Code 8759, min 86, or 4.5 after Jan 21, 2026), IELTS Academic (min 6.0), TOEIC L&R (min 760), or Cambridge FCE. Home editions and score copies are not accepted."
+        },
+        {
+          "itemId": "passport_copy",
+          "name": "Personal Identification Material(s)",
+          "nameEn": "Personal Identification Material(s)",
+          "required": true,
+          "copies": 1,
+          "format": "PDF 或照片檔（.jpg / .png），透過電子郵件寄送",
+          "formatEn": "PDF or photo (.jpg or .png) via email",
+          "original": false,
+          "translation": false,
+          "notes": "海外申請者繳交護照個人資料頁（若有多重國籍須提供全部護照）；在日居留外籍申請者須同時繳交護照與在留卡正反面；日本籍申請者繳交護照或政府核發身分證件影本。",
+          "notesEn": "Overseas applicants must submit passport page(s); foreign residents in Japan must submit passport and both sides of the residence card; Japanese nationals submit passport or official identity document."
+        },
+        {
+          "itemId": "other_application_fee_receipt",
+          "name": "Application Fee Receipt",
+          "nameEn": "Application Fee Receipt",
+          "required": true,
+          "copies": 1,
+          "format": "PDF 或照片檔（.jpg / .png），透過電子郵件寄送",
+          "formatEn": "PDF or photo (.jpg or .png) of payment receipt via email",
+          "original": false,
+          "translation": false,
+          "notes": "報名費為 15,000 日圓（海外匯款手續費外加 2,500 日圓）。信用卡線上繳費請提供繳費完成結果畫面；銀行轉帳請提供匯款證明掃描檔。",
+          "notesEn": "Application fee is 15,000 JPY (plus 2,500 JPY remittance fee for overseas bank transfer). Submit credit card payment result page or bank transfer receipt via email."
+        },
+        {
+          "itemId": "other_photo",
+          "name": "Digital Photograph Data",
+          "nameEn": "Digital Photograph Data",
+          "required": true,
+          "copies": 1,
+          "format": ".jpeg 或 .png 檔，透過電子郵件寄送",
+          "formatEn": ".jpeg or .png via email",
+          "original": false,
+          "translation": false,
+          "notes": "近 3 個月內拍攝、正面半身脫帽、白底或素色背景之彩色證件照片。檔案名稱須為申請者全名，錄取後將作為學生證使用。",
+          "notesEn": "Taken within the last 3 months, face-to-shoulder color photo, plain white background. File name must be the applicant's full name; used for student ID card."
+        },
+        {
+          "itemId": "gmat_gre",
+          "name": "GMAT or GRE Official Score Report",
+          "nameEn": "GMAT or GRE Official Score Report",
+          "required": false,
+          "copies": 1,
+          "format": "透過官方機構直接寄送",
+          "formatEn": "Via GMAT/GRE Official Website",
+          "original": true,
+          "translation": false,
+          "notes": "非強制繳交，但強烈建議提出以展現能力，亦為獎學金審查評估參考依據。GMAT 代碼：QJK-PK-35，GRE 代碼：3575。",
+          "notesEn": "Optional but highly recommended to demonstrate capabilities and for scholarship evaluation. GMAT code: QJK-PK-35; GRE code: 3575."
+        },
+        {
+          "itemId": "other_work_experience_statement",
+          "name": "Work Experience Statement",
+          "nameEn": "Work Experience Statement",
+          "required": false,
+          "copies": 1,
+          "format": "A4 規格自由格式 PDF，透過電子郵件寄送",
+          "formatEn": "PDF via email (A4-sized, free-format)",
+          "original": false,
+          "translation": false,
+          "notes": "僅限工作經驗未滿 3 年但欲申請同等工作經驗認可之極特殊情況申請者繳交，且該類申請者僅限報名第 5 梯次（Round 5）。",
+          "notesEn": "Required only for applicants with less than 3 years of work experience seeking equivalent work experience evaluation; applicable to Round 5 applicants only."
+        }
+      ],
+      "essayTopics": []
     }
   ]
 }
