@@ -803,6 +803,11 @@ PROGRAM_PAGE_IDS = (
     "tmu-mba",
     "ynu-mba",
     "hyogo-mba",
+    # Issue #48 batch3（2026-12-13）：doshisha-gmba 全量 confirmed、osaka stub
+    # （要項 PDF 待釘選查證日期）、shizenkan stub listed（COE 未確認）。
+    "doshisha-gmba",
+    "osaka-mba",
+    "shizenkan-mba",
 )
 
 
