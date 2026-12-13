@@ -758,6 +758,105 @@ def build_timeline_guide(
     )
 
 
+ENGLISH_MBA_IDS = ("apu-mba", "iuj-gsim", "nucb-english", "globis-english", "waseda-imba")
+
+
+def build_english_mba_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """全英語 MBA 比較（/guides/english-mba-japan/）。
+
+    五校（APU／IUJ／NUCB／GLOBIS／早稻田 IMBA）欄位全由 schools.json 於
+    build 時生成；缺值顯示資料整理中，不捏造數字。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    by_id = {s.get("id"): s for s in schools_doc.get("schools", []) if isinstance(s, dict)}
+    missing = "Being compiled" if is_en else "資料整理中"
+
+    def field(s: dict[str, Any], key: str) -> str:
+        if is_en:
+            v = (s.get("en") or {}).get(key) or s.get(key)
+        else:
+            v = s.get(key)
+        return html.escape(str(v)) if v else missing
+
+    rows = []
+    for sid in ENGLISH_MBA_IDS:
+        s = by_id.get(sid)
+        if not s:
+            rows.append(f"<tr><td>{html.escape(sid)}</td><td colspan=\"6\">{missing}</td></tr>")
+            continue
+        name = field(s, "name")
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
+        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        coe = str(s.get("coe") or "")
+        coe_html = ("Confirmed" if coe == "confirmed" else "Check with school") if is_en else (
+            "可辦（confirmed）" if coe == "confirmed" else "需向校方確認")
+        hsp = s.get("hspMax")
+        designated = str(s.get("designated") or "")
+        hsp_html = f"{html.escape(str(hsp))}" if hsp else missing
+        if designated == "yes":
+            hsp_html += "（指定校）" if not is_en else " (designated)"
+        rows.append(
+            f"<tr><td>{name}</td><td>{field(s, 'meta')}</td><td>{field(s, 'tuitionText')}</td>"
+            f"<td>{dates_html}</td><td>{coe_html}</td><td>{hsp_html}</td><td>{field(s, 'focus')}</td></tr>"
+        )
+    rows_html = "\n".join(rows)
+
+    if is_en:
+        head = ("<tr><th>Program</th><th>Type / Location</th><th>Tuition</th><th>Deadlines</th>"
+                "<th>Student visa (COE)</th><th>HSP points</th><th>Focus</th></tr>")
+        body = f"""<p>Five fully English-taught MBA programs in Japan that sponsor the student-visa COE, compared from our database (last updated {html.escape(updated)}; table generated at build time). All five are confirmed COE sponsors and screen by documents/interview rather than an on-site written exam. Always confirm tuition and deadlines against each school's official guidelines before applying.</p>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>How to choose</h2>
+<p>By budget and length: NUCB (1-yr ¥2.88M) and Waseda IMBA (2-yr approx. ¥3.98M) are the lowest totals here; APU (¥4.4M/2 yrs) offers 30–100% tuition-reduction scholarships at application, and GLOBIS (¥4.725M/1 yr) up to 50%. By HSP points: IUJ and Waseda IMBA reach 45 (designated universities), APU 40. By location: GLOBIS and Waseda are in Tokyo; NUCB in Nagoya, IUJ in Niigata, APU in Beppu, Oita.</p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/english-mba-japan/",
+            zh_path="/zh-tw/guides/english-mba-japan/",
+            title="English-Taught MBA in Japan Compared: APU, IUJ, NUCB, GLOBIS, Waseda IMBA",
+            description="Side-by-side comparison of five English-taught, COE-sponsoring MBA programs in Japan: tuition, deadlines, HSP points and focus.",
+            h1="English-Taught MBA in Japan — 5 Programs Compared",
+            subtitle="APU, IUJ, NUCB, GLOBIS and Waseda IMBA: tuition, deadlines, COE and HSP points in one table.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    head = ("<tr><th>學校與專攻</th><th>類型／地點</th><th>學費</th><th>出願截止</th>"
+            "<th>留學簽證（COE）</th><th>HSP 積分</th><th>特色</th></tr>")
+    body = f"""<p>五個全英語授課、可辦留學簽證（COE）的日本 MBA 課程比較，欄位全由本站資料庫生成（資料基準日 {html.escape(updated)}）。五校 COE 皆為 confirmed，選考以書審／面試為主、無現場筆試。學費與截止日正式出願前請以各校官方募集要項為準。</p>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>怎麼挑</h2>
+<p>看預算與年制：NUCB（1 年 ¥288 萬）與早稻田 IMBA（2 年約 ¥398 萬）總額最低；APU（2 年 ¥440 萬）出願時可申請 30–100% 學費減免，GLOBIS（1 年 ¥472.5 萬）最高 50% 減免。看 HSP 積分：IUJ 與早稻田 IMBA 達 45 分（指定校），APU 40 分。看地點：GLOBIS、早稻田在東京，NUCB 名古屋、IUJ 新潟、APU 大分別府。</p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/english-mba-japan/",
+        zh_path="/zh-tw/guides/english-mba-japan/",
+        title="日本全英語 MBA 比較：APU／IUJ／NUCB／GLOBIS／早稻田 IMBA",
+        description="五個全英語授課、可辦 COE 的日本 MBA 課程並排比較：學費、出願截止日、HSP 積分與特色。",
+        h1="日本全英語 MBA 比較 — 五校一表看完",
+        subtitle="APU、IUJ、NUCB、GLOBIS、早稻田 IMBA 的學費、截止日、COE 與 HSP 積分。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
+
+
 # Batch 1（2026-12-03）：coe == "confirmed" 全部 20 間先行。
 # Batch 2（2026-12-03）：coe == "check" 8 間逐間核對 COE 措辭後加入，共 28 間全數上線。
 PROGRAM_PAGE_IDS = (
