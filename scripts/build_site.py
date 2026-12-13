@@ -27,6 +27,7 @@ from content_pages import (
     PROGRAM_PAGE_IDS,
     build_about_page,
     build_coe_guide,
+    build_english_mba_guide,
     build_hsp_calculator_page,
     build_no_exam_guide,
     build_program_page,
@@ -2937,6 +2938,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/pro/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-application-timeline/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/japan-mba-application-timeline/", lastmod),
+        (f"{BASE_URL}/guides/english-mba-japan/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/english-mba-japan/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3055,6 +3058,14 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "japan-mba-application-timeline" / "index.html", build_timeline_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/japan-mba-application-timeline/", "/zh-tw/guides/japan-mba-application-timeline/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "guides" / "english-mba-japan" / "index.html", build_english_mba_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/english-mba-japan/", "/zh-tw/guides/english-mba-japan/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "english-mba-japan" / "index.html", build_english_mba_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/english-mba-japan/", "/zh-tw/guides/english-mba-japan/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
