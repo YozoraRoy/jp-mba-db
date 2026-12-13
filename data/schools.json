@@ -482,7 +482,10 @@
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-07-30",
+        "2026-10-22"
+      ]
     },
     {
       "id": "ritsumeikan-mot",
@@ -560,7 +563,10 @@
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-10-13",
+        "2026-11-10"
+      ]
     },
     {
       "id": "kobe-mba",
@@ -598,7 +604,9 @@
       "applicantTrack": "working_only",
       "examWorking": "yes",
       "examGeneral": "na",
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-11-12"
+      ]
     },
     {
       "id": "tsukuba-mba",
@@ -636,7 +644,9 @@
       "applicantTrack": "both",
       "examWorking": "no",
       "examGeneral": "yes",
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-09-26"
+      ]
     },
     {
       "id": "hitotsubashi-ics",
@@ -877,7 +887,10 @@
         "ratio": "High (Top National Tech)",
         "focus": "Management of Technology (MOT): R&D commercialization, IP & tech innovation"
       },
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-06-10",
+        "2026-10-29"
+      ]
     },
     {
       "id": "kwansei-iba-imc",
@@ -996,7 +1009,9 @@
         "ratio": "Approx. 2.0x (ref.)",
         "focus": "English-taught global business management, multinational corporate strategy, and Japanese business practices; capstone includes ICP, BPD, IRR, or internships (Professional Degree)"
       },
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-09-11"
+      ]
     },
     {
       "id": "kyoto-imba",
@@ -1034,7 +1049,9 @@
         "ratio": "High (Top-tier)",
         "focus": "Business Leadership, Service & Hospitality Management, Finance & Accounting, Sustainability."
       },
-      "deadlineDates": []
+      "deadlineDates": [
+        "2026-08-28"
+      ]
     },
     {
       "id": "waseda-imba",
