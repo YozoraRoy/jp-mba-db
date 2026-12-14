@@ -152,6 +152,29 @@ async function fetchStub(url, opts = {}) {
     }
     return ok({ id: 's-new', status: 'pending' });
   }
+  if (String(url).includes('/api/prep/research-topics')) {
+    const body = JSON.parse(opts.body);
+    if (body.keywords === 'TRIGGER_429') {
+      return { ok: false, status: 429, json: async () => ({ error: 'daily_limit', remainingToday: 0, remainingMonth: 9 }) };
+    }
+    return ok({
+      topics: [{
+        title: '半導體供應鏈韌性研究',
+        background: '八年供應鏈經驗可直接延伸。',
+        researchQuestion: '雙源化如何影響缺料風險？',
+        professors: [{
+          schoolId: 'kyushu-qbs', nameJa: '目代武史', nameEn: 'Takefumi Mokudai', title: '教授',
+          field: '企業戰略', practitioner: false, reason: '生產管理專長相符', researchmapUrl: null,
+          papers: [{ title: 'オープン&クローズ戦略の有効性検証', year: 2022, doi: null, url: 'https://cir.nii.ac.jp/crid/1390011959360205824', source: 'cinii' }],
+        }],
+        courses: [{ name: 'オペレーションズ・マネジメント', nameZh: '營運管理', nameEn: 'Operations Management', category: 'required' }],
+        interviewFollowUps: ['雙源化最大的阻力是什麼？'],
+      }],
+      schoolId: body.schoolId || null,
+      remainingToday: 2, remainingMonth: 9, dailyLimit: 3, monthlyLimit: 10,
+      disclaimer: 'AI 產生的研究方向僅供構思參考，請以個人真實經歷與各校最新招生簡章為準；教授與課程引用以本站資料為準，申請前請再向學校官方頁面確認。',
+    });
+  }
   if (String(url).includes('/api/prep/professors/match')) {
     return ok({
       matches: [{
@@ -554,4 +577,67 @@ assert.ok(enPrepJs, 'PREP_JS found in prep/index.html');
 const enM = /"disclaimer":\s*"((?:[^"\\]|\\.)*)"/.exec(enPrepJs);
 assert.ok(enM, 'STR.disclaimer present in EN built page');
 assert.equal(JSON.parse(`"${enM[1]}"`), disclaimerDoc.en, 'EN page disclaimer matches single source');
+// ---- Issue #76：履歷／經歷匯入 → AI 研究主題方向 ----
+// 靜態區塊：隱私提醒（不填個資、瀏覽器端抽字、不儲存）、檔案欄位、字數上限、免責。
+assert.ok(html.includes('id="research-file"'), 'research file input present');
+assert.ok(html.includes('accept=".pdf,.txt,application/pdf,text/plain"'), 'research file accept pdf/txt');
+assert.ok(html.includes('請勿填寫姓名'), 'no-PII reminder present (zh)');
+assert.ok(html.includes('檔案僅在你的瀏覽器內讀取'), 'browser-side extraction notice (zh)');
+assert.ok(/id="research-resume"[^>]*maxlength="5000"/.test(html), 'research resume 5000 char limit');
+assert.ok(html.includes('AI 產生的研究方向僅供構思參考'), 'research disclaimer present (zh)');
+assert.ok(enHtml.includes('Do not include personal information'), 'no-PII reminder present (en)');
+assert.ok(enHtml.includes('brainstorming only'), 'research disclaimer present (en)');
+assert.ok(prepJs.includes('pdf.min.js'), 'pdf.js loaded for browser-side PDF extraction');
+assert.ok(els['research-school'].innerHTML.includes('value="kyushu-qbs"'), 'research school select filled with all schools');
+const researchPosts = () => postCalls.filter((c) => c.url.includes('/api/prep/research-topics'));
+// TXT 上傳：瀏覽器端抽字進可編輯預覽，抽字本身不發 POST（檔案不上傳）。
+documentStub.getElementById('research-file').files = [{
+  name: 'resume.txt', type: 'text/plain', size: 200,
+  text: async () => '抽取測試經歷文字，負責供應鏈管理與產能規劃。'.repeat(3),
+}];
+const fileChange = listeners['research-file:change'][0];
+assert.ok(fileChange, 'research file change listener wired');
+fileChange();
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(documentStub.getElementById('research-resume').value.includes('抽取測試經歷文字'), 'TXT extracted into editable preview');
+assert.ok(els['research-msg'].textContent.includes('已抽取'), 'extraction notice shown');
+assert.equal(researchPosts().length, 0, 'no POST on file extraction (file never uploaded)');
+// 太短不送出。
+documentStub.getElementById('research-resume').value = '太短';
+const researchClick = listeners['research-btn:click'][0];
+assert.ok(researchClick, 'research button listener wired');
+researchClick();
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(researchPosts().length, 0, 'no POST for too-short resume');
+assert.ok(els['research-msg'].textContent.includes('至少輸入 20 字'), 'too-short message shown');
+// 正常送出：結果含主題／教授／課程／追問／帶入按鈕與剩餘額度。
+documentStub.getElementById('research-resume').value = '我在半導體設備廠擔任供應鏈管理師八年，負責原物料採購與產能規劃，曾主導供應商雙源化專案。';
+documentStub.getElementById('research-school').value = 'kyushu-qbs';
+documentStub.getElementById('research-keywords').value = '供應鏈、半導體';
+researchClick();
+await new Promise((r) => setTimeout(r, 50));
+assert.equal(researchPosts().length, 1, 'one research-topics POST issued');
+assert.equal(researchPosts()[0].body.schoolId, 'kyushu-qbs', 'research POST schoolId');
+assert.equal(researchPosts()[0].body.locale, 'zh-Hant', 'research POST locale');
+assert.ok(!('file' in researchPosts()[0].body), 'research POST carries text only, no file');
+const researchHtml = els['research-results'].innerHTML;
+assert.ok(researchHtml.includes('半導體供應鏈韌性研究'), 'research topic title shown');
+assert.ok(researchHtml.includes('目代武史'), 'research professor shown');
+assert.ok(researchHtml.includes('營運管理'), 'research course shown');
+assert.ok(researchHtml.includes('雙源化最大的阻力是什麼？'), 'interview follow-up shown');
+assert.ok(researchHtml.includes('帶入模擬口試練習'), 'bring-to-mock button shown');
+assert.equal(els['research-remaining'].textContent, '今日剩餘 2 次 · 本月剩餘 9 次（每日 3 次、每月 10 次）');
+// 一鍵帶入模擬口試：切到該校面試分頁，mock-topic 預填主題。
+clickOn('research-results', { '[data-research-mock]': fakeEl({ 'data-research-mock': '0' }) });
+assert.ok(detailHtml().includes('id="mock-topic"'), 'mock topic field rendered after bring-to-mock');
+assert.ok(detailHtml().includes('半導體供應鏈韌性研究'), 'topic carried into mock interview field');
+assert.ok(documentStub.getElementById('mock-topic').value.includes('半導體供應鏈韌性研究'), 'mock-topic value set');
+assert.ok(els['research-msg'].textContent.includes('已帶入'), 'brought message shown');
+// 429：額度訊息＋剩餘歸零。
+documentStub.getElementById('research-keywords').value = 'TRIGGER_429';
+researchClick();
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['research-msg'].textContent.includes('額度已用完'), 'research 429 limit message shown');
+assert.ok(els['research-remaining'].textContent.includes('今日剩餘 0 次'), 'research quota zero after 429');
+
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);

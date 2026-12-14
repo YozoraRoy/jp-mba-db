@@ -331,6 +331,41 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profRelevanceHigh": "High relevance",
         "profRelevanceMedium": "Medium relevance",
         "profRelevanceLow": "Low relevance",
+        # Issue #76：履歷／經歷匯入 → AI 研究主題方向建議
+        "researchTitle": "Research topic directions from your experience",
+        "researchDesc": "Paste a career summary or upload a resume (PDF/TXT) and AI will suggest 3–5 research topic directions linked to real professors and courses. Up to 3 per day, 10 per month.",
+        "researchPrivacy": "Do not include personal information such as your name, contact details, or ID numbers. Files are read only in your browser — the file itself is never uploaded, and the text is not stored on our server. Review and edit the text below to remove anything personal before sending.",
+        "researchResumeLabel": "Experience summary (editable preview, max 5,000 characters)",
+        "researchResumePlaceholder": "e.g. Eight years in supply-chain management at a semiconductor equipment maker; led a dual-sourcing project that cut line stoppages by 60%…",
+        "researchFileLabel": "Upload resume (PDF/TXT, text extracted in your browser)",
+        "researchSchoolLabel": "Target school (optional)",
+        "researchSchoolCross": "No specific school (cross-school directions)",
+        "researchKeywordsLabel": "Industry / function keywords (optional)",
+        "researchKeywordsPlaceholder": "e.g. supply chain, semiconductors, DX",
+        "researchBtn": "Suggest research topics",
+        "researchRunning": "Thinking…",
+        "researchRemaining": lambda t, m: f"{t} left today · {m} left this month (3/day, 10/month)",
+        "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.",
+        "researchLogin": "Sign in to use research topic suggestions.",
+        "researchTooShort": "Please enter at least 20 characters of experience summary.",
+        "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.",
+        "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.",
+        "researchSessionExpired": "Your session has expired. Please sign in again.",
+        "researchExtracting": "Extracting text in your browser…",
+        "researchExtracted": lambda n: f"Extracted {n} characters. Please review and remove personal information before sending.",
+        "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.",
+        "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.",
+        "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.",
+        "researchCharCount": lambda n: f"{n} / 5,000 characters",
+        "researchBackground": "Link to your experience",
+        "researchQuestionLabel": "Research question",
+        "researchProfessors": "Matching professors",
+        "researchCourses": "Related courses",
+        "researchFollowUps": "Likely interview follow-ups",
+        "researchPractitioner": "Practitioner faculty",
+        "researchBringMock": "Practice in mock interview",
+        "researchBrought": "Brought into the mock interview topic field below.",
+        "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying.",
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
@@ -646,6 +681,41 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "profRelevanceHigh": "高度相關",
         "profRelevanceMedium": "中度相關",
         "profRelevanceLow": "低度相關",
+        # Issue #76：履歷／經歷匯入 → AI 研究主題方向建議
+        "researchTitle": "從經歷發想研究主題方向",
+        "researchDesc": "貼上職涯摘要或上傳履歷（PDF／TXT），AI 將結合真實教授與課程，給出 3–5 個研究主題方向。每日最多 3 次、每月最多 10 次。",
+        "researchPrivacy": "請勿填寫姓名、聯絡方式、證件號碼等個人資料。檔案僅在你的瀏覽器內讀取，檔案本身不會上傳，文字也不會儲存在伺服器；送出前請先檢查並編輯下方文字，刪去個人資料。",
+        "researchResumeLabel": "經歷摘要（可編輯預覽，上限 5,000 字）",
+        "researchResumePlaceholder": "例如：在半導體設備廠擔任供應鏈管理師八年，主導供應商雙源化專案，將缺料停線次數降低六成…",
+        "researchFileLabel": "上傳履歷（PDF／TXT，於瀏覽器端抽取文字）",
+        "researchSchoolLabel": "目標學校（可選）",
+        "researchSchoolCross": "不指定學校（跨校方向）",
+        "researchKeywordsLabel": "想發展的產業／職能關鍵字（可選）",
+        "researchKeywordsPlaceholder": "例如：供應鏈、半導體、DX",
+        "researchBtn": "產生研究主題方向",
+        "researchRunning": "思考中…",
+        "researchRemaining": lambda t, m: f"今日剩餘 {t} 次 · 本月剩餘 {m} 次（每日 3 次、每月 10 次）",
+        "researchLimit": "研究主題方向建議額度已用完。每日額度明日恢復，每月額度下月恢復。",
+        "researchLogin": "登入後即可使用研究主題方向建議。",
+        "researchTooShort": "請至少輸入 20 字的經歷摘要。",
+        "researchTooLong": "文字超過 5,000 字，請縮短後再試一次。",
+        "researchServiceError": "研究主題方向建議暫時無法使用，請稍後再試。",
+        "researchSessionExpired": "登入已過期，請重新登入。",
+        "researchExtracting": "正在瀏覽器端抽取文字…",
+        "researchExtracted": lambda n: f"已抽取 {n} 字。送出前請檢查並刪去個人資料。",
+        "researchExtractTruncated": "抽取文字已截斷為 5,000 字。送出前請檢查並刪去個人資料。",
+        "researchFileError": "無法讀取此檔案。請上傳含文字層的 PDF 或 TXT，或改為直接貼上摘要。",
+        "researchFileTooLarge": "檔案超過 5 MB，請上傳較小的檔案或改為直接貼上摘要。",
+        "researchCharCount": lambda n: f"{n} / 5,000 字",
+        "researchBackground": "與你的經歷連結",
+        "researchQuestionLabel": "研究問題",
+        "researchProfessors": "可對接的教授",
+        "researchCourses": "相關課程",
+        "researchFollowUps": "面試可能追問",
+        "researchPractitioner": "實務家教員",
+        "researchBringMock": "帶入模擬口試練習",
+        "researchBrought": "已帶入下方模擬口試的研究主題欄位。",
+        "researchDisclaimer": "AI 產生的研究方向僅供構思參考，請以個人真實經歷與各校最新招生簡章為準；教授與課程引用以本站資料為準，申請前請再向學校官方頁面確認。",
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
@@ -999,6 +1069,12 @@ PREP_JS = r"""
   var myLoading = false;
   var allTopics = [];
   var subscription = null;
+  // Issue #76：研究主題方向結果（純記憶體；履歷原文不存任何 storage）與
+  // 「帶入模擬口試」暫存主題（renderMockSection 據此預填 mock-topic）。
+  var researchResults = [];
+  var researchSchoolId = null;
+  var pendingMockTopic = "";
+  var pendingMockSchoolId = null;
 
   function setMsg(text, isError) {
     var m = $("prep-msg");
@@ -1342,8 +1418,11 @@ PREP_JS = r"""
     html += '<p id="mock-msg" class="sub-msg' + (mockMsgState && mockMsgState.isError ? " sub-msg-error" : "") + '" role="status" aria-live="polite">' + (mockMsgState ? esc(mockMsgState.text) : "") + "</p>";
     var session = mockSession && mockSession.schoolId === school.id ? mockSession : null;
     if (!session) {
+      // Issue #76：「帶入模擬口試練習」預填主題（僅該校或未指定學校時）。
+      var pendingTopic = pendingMockTopic && (!pendingMockSchoolId || pendingMockSchoolId === school.id)
+        ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
-        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '"></textarea></label>'
+        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
     }
@@ -1996,6 +2075,228 @@ PREP_JS = r"""
     });
   }
 
+  // Issue #76：履歷／經歷匯入 → AI 研究主題方向（POST /api/prep/research-topics）。
+  // 隱私：PDF／TXT 一律在瀏覽器端抽取純文字（pdf.js 於選到 PDF 時才由 CDN
+  // 動態載入；TXT 用 FileReader／file.text()），檔案本身永不上傳；抽取結果
+  // 放進可編輯 textarea 讓使用者刪去個資後才送出，原文不存任何 storage。
+  var RESEARCH_MAX_CHARS = 5000;
+  var RESEARCH_MIN_CHARS = 20;
+  var RESEARCH_MAX_FILE_BYTES = 5 * 1024 * 1024;
+  var PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  var PDFJS_WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  function setResearchMsg(text, isError) {
+    var m = $("research-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function setResearchRemaining(today, month) {
+    var el = $("research-remaining");
+    if (!el) return;
+    if (today === null || today === undefined || month === null || month === undefined) { el.hidden = true; return; }
+    el.textContent = fmt(STR.researchRemainingTemplate, { t: today, m: month });
+    el.hidden = false;
+  }
+  function updateResearchCharCount() {
+    var el = $("research-char-count");
+    var ta = $("research-resume");
+    if (!el || !ta) return;
+    el.textContent = fmt(STR.researchCharCountTemplate, { n: (ta.value || "").length });
+  }
+  function fillResearchSchools(schools) {
+    var sel = $("research-school");
+    if (!sel) return;
+    sel.innerHTML = '<option value="">' + esc(STR.researchSchoolCross) + "</option>"
+      + schools.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(schoolName(s)) + "</option>";
+      }).join("");
+  }
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise(function (resolve, reject) {
+      if (!document.createElement || !document.head) { reject(new Error("pdfjs:unsupported")); return; }
+      var script = document.createElement("script");
+      script.src = PDFJS_URL;
+      script.onload = function () {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+          resolve(window.pdfjsLib);
+        } else { reject(new Error("pdfjs:load")); }
+      };
+      script.onerror = function () { reject(new Error("pdfjs:load")); };
+      document.head.appendChild(script);
+    });
+  }
+  function extractPdfText(file) {
+    return loadPdfJs().then(function (pdfjsLib) {
+      return file.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      }).then(function (pdf) {
+        var pages = Math.min(pdf.numPages, 20);
+        var chain = Promise.resolve([]);
+        var collect = function (n) {
+          return function (parts) {
+            return pdf.getPage(n).then(function (page) { return page.getTextContent(); })
+              .then(function (tc) {
+                parts.push(tc.items.map(function (it) { return it.str || ""; }).join(" "));
+                return parts;
+              });
+          };
+        };
+        for (var i = 1; i <= pages; i++) chain = chain.then(collect(i));
+        return chain.then(function (parts) { return parts.join("\n"); });
+      });
+    });
+  }
+  function extractTxtText(file) {
+    if (typeof file.text === "function") return file.text();
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("txt:read")); };
+      reader.readAsText(file);
+    });
+  }
+  function handleResearchFile() {
+    var input = $("research-file");
+    var ta = $("research-resume");
+    if (!input || !ta || !input.files || input.files.length === 0) return;
+    var file = input.files[0];
+    if (file.size > RESEARCH_MAX_FILE_BYTES) { setResearchMsg(STR.researchFileTooLarge, true); return; }
+    var name = String(file.name || "").toLowerCase();
+    var isPdf = name.slice(-4) === ".pdf" || file.type === "application/pdf";
+    var isTxt = name.slice(-4) === ".txt" || file.type === "text/plain";
+    if (!isPdf && !isTxt) { setResearchMsg(STR.researchFileError, true); return; }
+    setResearchMsg(STR.researchExtracting, false);
+    (isPdf ? extractPdfText(file) : extractTxtText(file)).then(function (text) {
+      var cleaned = String(text || "").replace(/[ \t]+\n/g, "\n").trim();
+      if (!cleaned) { setResearchMsg(STR.researchFileError, true); return; }
+      var truncated = cleaned.length > RESEARCH_MAX_CHARS;
+      ta.value = cleaned.slice(0, RESEARCH_MAX_CHARS);
+      updateResearchCharCount();
+      setResearchMsg(truncated ? STR.researchExtractTruncated
+        : fmt(STR.researchExtractedTemplate, { n: ta.value.length }), false);
+    }).catch(function () {
+      setResearchMsg(STR.researchFileError, true);
+    });
+  }
+  function renderResearchResults(json) {
+    var host = $("research-results");
+    if (!host) return;
+    researchResults = json.topics || [];
+    researchSchoolId = json.schoolId || null;
+    host.innerHTML = researchResults.map(function (t, idx) {
+      var profs = (t.professors || []).map(function (p) {
+        var school = schoolsById[p.schoolId] || { name: p.schoolId };
+        var papers = (p.papers || []).map(function (paper) {
+          return "<li>" + paperLink(paper) + "</li>";
+        }).join("");
+        return '<div class="prep-research-prof"><span class="prep-prof-name">' + professorName(p) + "</span>"
+          + ' <span class="prep-prof-title-text">' + esc(schoolName(school))
+          + (p.title ? " · " + esc(p.title) : "") + "</span>"
+          + (p.practitioner ? ' <span class="badge b-gray">' + esc(STR.researchPractitioner) + "</span>" : "")
+          + (p.reason ? '<div class="prep-item-notes">' + esc(p.reason) + "</div>" : "")
+          + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+          + "</div>";
+      }).join("");
+      var courses = (t.courses || []).map(function (c) {
+        var disp = pickLang(c.nameZh || c.name, c.nameEn || c.name);
+        var label = disp + (c.name && c.name !== disp ? " (" + c.name + ")" : "");
+        return '<span class="badge b-blue">' + esc(label) + "</span>";
+      }).join(" ");
+      var followUps = (t.interviewFollowUps || []).map(function (q) {
+        return "<li>" + esc(q) + "</li>";
+      }).join("");
+      return '<div class="prep-research-result">'
+        + '<div class="prep-prof-name">' + esc(t.title) + "</div>"
+        + "<p><strong>" + esc(STR.researchBackground) + "：</strong>" + esc(t.background) + "</p>"
+        + "<p><strong>" + esc(STR.researchQuestionLabel) + "：</strong>" + esc(t.researchQuestion) + "</p>"
+        + (profs ? '<h4 class="prep-prof-group">' + esc(STR.researchProfessors) + "</h4>" + profs : "")
+        + (courses ? '<h4 class="prep-prof-group">' + esc(STR.researchCourses) + "</h4><p>" + courses + "</p>" : "")
+        + (followUps ? '<h4 class="prep-prof-group">' + esc(STR.researchFollowUps) + '</h4><ul class="prep-research-followups">' + followUps + "</ul>" : "")
+        + '<div class="prep-match-controls"><button type="button" class="btn-secondary" data-research-mock="' + idx + '">'
+        + esc(STR.researchBringMock) + "</button></div>"
+        + "</div>";
+    }).join("")
+      + '<p class="prep-disclaimer">' + esc(json.disclaimer || STR.researchDisclaimer) + "</p>";
+  }
+  function bringResearchToMock(idx) {
+    var topic = researchResults[idx];
+    if (!topic) return;
+    pendingMockTopic = (topic.title + (topic.researchQuestion ? " — " + topic.researchQuestion : "")).slice(0, 500);
+    var sid = researchSchoolId
+      || (topic.professors && topic.professors[0] && topic.professors[0].schoolId)
+      || selectedSchoolId;
+    pendingMockSchoolId = sid || null;
+    if (sid && schoolsById[sid]) {
+      selectedSchoolId = sid;
+      activeTab = "interview";
+      var dash = $("prep-dashboard");
+      if (dash) dash.hidden = false;
+      renderSchoolTable();
+      var topicEl = $("mock-topic");
+      if (topicEl) {
+        topicEl.value = pendingMockTopic;
+        if (topicEl.focus) topicEl.focus();
+      }
+      var detail = $("prep-detail");
+      if (detail && detail.scrollIntoView) detail.scrollIntoView();
+    }
+    setResearchMsg(STR.researchBrought, false);
+  }
+  function runResearchTopics() {
+    var ta = $("research-resume");
+    var btn = $("research-btn");
+    if (!ta || !btn) return;
+    var resumeText = (ta.value || "").trim();
+    if (resumeText.length < RESEARCH_MIN_CHARS) { setResearchMsg(STR.researchTooShort, true); return; }
+    if (resumeText.length > RESEARCH_MAX_CHARS) { setResearchMsg(STR.researchTooLong, true); return; }
+    var body = { resumeText: resumeText, locale: PAGE_LANG === "en" ? "en" : "zh-Hant" };
+    var schoolEl = $("research-school");
+    if (schoolEl && schoolEl.value) body.schoolId = schoolEl.value;
+    var kwEl = $("research-keywords");
+    if (kwEl && kwEl.value && kwEl.value.trim()) body.keywords = kwEl.value.trim().slice(0, 200);
+    btn.disabled = true;
+    btn.textContent = STR.researchRunning;
+    setResearchMsg("", false);
+    var loginNote = $("research-login");
+    if (loginNote) loginNote.hidden = true;
+    fetch(API_BASE + "/api/prep/research-topics", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (res.status === 401) {
+          if (loginNote) loginNote.hidden = false;
+          setResearchMsg(STR.researchSessionExpired, true);
+          throw new Error("research:401");
+        }
+        if (res.status === 429) {
+          setResearchMsg(STR.researchLimit, true);
+          setResearchRemaining(json.remainingToday, json.remainingMonth);
+          throw new Error("research:429");
+        }
+        if (!res.ok) {
+          if (json.error === "resume_too_short") setResearchMsg(STR.researchTooShort, true);
+          else if (json.error === "resume_too_long") setResearchMsg(STR.researchTooLong, true);
+          else setResearchMsg(STR.researchServiceError, true);
+          throw new Error("research:" + res.status);
+        }
+        return json;
+      });
+    }).then(function (json) {
+      renderResearchResults(json);
+      setResearchRemaining(json.remainingToday, json.remainingMonth);
+      setResearchMsg("", false);
+    }).catch(function () {
+      // 錯誤訊息已在上方依狀態設定，此處只負責恢復按鈕（下方 then）。
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = STR.researchBtn;
+    });
+  }
+
   function fetchJson(url) {
     return fetch(url, { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("fetch:" + res.status);
@@ -2045,6 +2346,9 @@ PREP_JS = r"""
         (curriculumDoc.schools || []).forEach(function (entry) { curriculumBySchool[entry.schoolId] = entry; });
         var schools = schoolsDoc.schools || [];
         schools.forEach(function (s) { schoolsById[s.id] = s; });
+        // Issue #76：研究主題方向的目標學校選單（全部學校，可選）。
+        fillResearchSchools(schools);
+        updateResearchCharCount();
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
         if (prog) {
           todayJst = prog.todayJst || null;
@@ -2105,6 +2409,20 @@ PREP_JS = r"""
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
   var matchBtn = $("prof-match-btn");
   if (matchBtn) matchBtn.addEventListener("click", runProfessorMatch);
+  // Issue #76：研究主題方向（產生按鈕、檔案抽字、字數計數、帶入模擬口試）。
+  var researchBtn = $("research-btn");
+  if (researchBtn) researchBtn.addEventListener("click", runResearchTopics);
+  var researchFile = $("research-file");
+  if (researchFile) researchFile.addEventListener("change", handleResearchFile);
+  var researchResume = $("research-resume");
+  if (researchResume) researchResume.addEventListener("input", updateResearchCharCount);
+  var researchResultsHost = $("research-results");
+  if (researchResultsHost) researchResultsHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var bringBtn = t.closest("[data-research-mock]");
+    if (bringBtn) bringResearchToMock(Number(bringBtn.getAttribute("data-research-mock")));
+  });
   ["prep-filter-school", "prep-filter-year", "prep-filter-round"].forEach(function (id) {
     var el = $(id);
     if (el) el.addEventListener("change", renderTopics);
@@ -2258,6 +2576,31 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "relevanceMedium": ui["profRelevanceMedium"],
         "relevanceLow": ui["profRelevanceLow"],
         "remainingTemplate": ui["profMatchRemaining"](12345).replace("12345", "{n}"),
+        # Issue #76：研究主題方向
+        "researchSchoolCross": ui["researchSchoolCross"],
+        "researchBtn": ui["researchBtn"],
+        "researchRunning": ui["researchRunning"],
+        "researchRemainingTemplate": ui["researchRemaining"](12345, 67890).replace("12345", "{t}").replace("67890", "{m}"),
+        "researchLimit": ui["researchLimit"],
+        "researchTooShort": ui["researchTooShort"],
+        "researchTooLong": ui["researchTooLong"],
+        "researchServiceError": ui["researchServiceError"],
+        "researchSessionExpired": ui["researchSessionExpired"],
+        "researchExtracting": ui["researchExtracting"],
+        "researchExtractedTemplate": ui["researchExtracted"](12345).replace("12345", "{n}"),
+        "researchExtractTruncated": ui["researchExtractTruncated"],
+        "researchFileError": ui["researchFileError"],
+        "researchFileTooLarge": ui["researchFileTooLarge"],
+        "researchCharCountTemplate": ui["researchCharCount"](12345).replace("12345", "{n}"),
+        "researchBackground": ui["researchBackground"],
+        "researchQuestionLabel": ui["researchQuestionLabel"],
+        "researchProfessors": ui["researchProfessors"],
+        "researchCourses": ui["researchCourses"],
+        "researchFollowUps": ui["researchFollowUps"],
+        "researchPractitioner": ui["researchPractitioner"],
+        "researchBringMock": ui["researchBringMock"],
+        "researchBrought": ui["researchBrought"],
+        "researchDisclaimer": ui["researchDisclaimer"],
     }
     js = (
         PREP_JS.replace("__API_BASE__", API_BASE)
@@ -2356,6 +2699,19 @@ PREP_PAGE_CSS = """
 .prep-match-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
 .prep-match-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .prep-match-result { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+/* Issue #76：研究主題方向（經歷貼上／上傳抽字預覽／結果卡）。 */
+.prep-research-box label { display: block; font-size: 0.9rem; color: #334155; margin: 10px 0 4px; }
+.prep-research-box textarea, .prep-research-box input[type="text"], .prep-research-box select { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font: inherit; margin-top: 4px; }
+.prep-research-box textarea { resize: vertical; }
+.prep-research-box input[type="file"] { display: block; margin-top: 4px; font: inherit; max-width: 100%; }
+.prep-research-privacy { border: 1px solid #fde68a; background: #fffbeb; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+.prep-research-result { border-top: 1px solid #f1f5f9; padding: 14px 0; }
+.prep-research-prof { padding: 6px 0; }
+.prep-research-followups { margin: 4px 0 0; padding-left: 18px; font-size: 0.92rem; }
+@media (max-width: 768px) {
+  /* iOS focus zoom 防護：表單字體 ≥16px（375px 靜態審計 2026-12-12）。 */
+  .prep-research-box textarea, .prep-research-box input[type="text"], .prep-research-box select { font-size: 16px; }
+}
 @media (max-width: 768px) {
   /* 觸控目標 ≥44px（375px 靜態審計 2026-12-12）。 */
   .prep-tab { padding: 12px 16px; }
@@ -2511,6 +2867,34 @@ def render_prep_page(
           <p class="sub-desc">{html.escape(ui['prepSelectHint'])}</p>
           <div id="prep-school-table-wrap" class="prep-school-table-wrap"><div id="prep-cards"></div></div>
           <div id="prep-detail"></div>
+        </section>
+        <section id="prep-research-section">
+          <h2 class="prep-section-title">{html.escape(ui['researchTitle'])}</h2>
+          <p class="sub-desc">{html.escape(ui['researchDesc'])}</p>
+          <p class="prep-research-privacy">{html.escape(ui['researchPrivacy'])}</p>
+          <div class="prep-research-box">
+            <label>{html.escape(ui['researchFileLabel'])}
+              <input type="file" id="research-file" accept=".pdf,.txt,application/pdf,text/plain" />
+            </label>
+            <label>{html.escape(ui['researchResumeLabel'])}
+              <textarea id="research-resume" rows="8" maxlength="5000" placeholder="{html.escape(ui['researchResumePlaceholder'])}" aria-label="{html.escape(ui['researchResumeLabel'])}"></textarea>
+            </label>
+            <p id="research-char-count" class="sub-desc"></p>
+            <label>{html.escape(ui['researchSchoolLabel'])}
+              <select id="research-school"><option value="">{html.escape(ui['researchSchoolCross'])}</option></select>
+            </label>
+            <label>{html.escape(ui['researchKeywordsLabel'])}
+              <input type="text" id="research-keywords" maxlength="200" placeholder="{html.escape(ui['researchKeywordsPlaceholder'])}" aria-label="{html.escape(ui['researchKeywordsLabel'])}" />
+            </label>
+            <div class="prep-match-controls">
+              <button type="button" class="btn-primary" id="research-btn">{html.escape(ui['researchBtn'])}</button>
+            </div>
+            <p id="research-msg" class="sub-msg" role="status" aria-live="polite"></p>
+            <p id="research-login" class="sub-desc" hidden>{html.escape(ui['researchLogin'])}</p>
+            <p id="research-remaining" class="sub-desc" hidden></p>
+            <div id="research-results"></div>
+            <p class="prep-disclaimer">{html.escape(ui['researchDisclaimer'])}</p>
+          </div>
         </section>
         <section id="prep-match-section">
           <h2 class="prep-section-title">{html.escape(ui['profMatchTitle'])}</h2>
