@@ -61,6 +61,7 @@ import {
 } from './core.js';
 import { handleMockInterview, handleMockInterviewUsage } from './mock.js';
 import { handleResearchTopics } from './research.js';
+import { callLlmJsonWithFallback } from './llm.js';
 import {
   handleCreateInterviewSubmission,
   handleListApprovedSubmissions,
@@ -858,48 +859,11 @@ export async function reportUsageToControlCenter(env, fetchImpl, usage) {
 }
 
 export async function callGeminiProfessorMatch(env, fetchImpl, prompt, opts = {}) {
-  if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
-  const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
-    ? env.GEMINI_MODEL.trim()
-    : GEMINI_MODEL;
-  const startedAt = Date.now();
-  const res = await fetchImpl(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.2,
-          // 關閉深度思考（實測 35 教授 26KB prompt 開 thinking 需 18.7s 易撞逾時，
-          // thinkingBudget=0 降至 ~9s 且省 ~1,500 thinking tokens）。
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
-    },
-  );
-  if (!res.ok) throw new Error(`gemini_http_${res.status}`);
-  const data = await res.json().catch(() => null);
-  if (typeof opts.onUsage === 'function') {
-    const meta = data?.usageMetadata || {};
-    const promptTokens = Number(meta.promptTokenCount) || 0;
-    const completionTokens = Number(meta.candidatesTokenCount) || 0;
-    const totalTokens = Number(meta.totalTokenCount) || (promptTokens + completionTokens);
-    opts.onUsage({
-      model,
-      usedFallback: 0,
-      promptTokens,
-      completionTokens,
-      totalTokens,
-      executionMs: Date.now() - startedAt,
-    });
-  }
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-  const parsed = parseGeminiMatchResponse(text);
-  if (!parsed.ok) throw new Error(parsed.error);
+  const parsed = await callLlmJsonWithFallback(env, fetchImpl, prompt, {
+    temperature: 0.2,
+    onUsage: opts.onUsage,
+    parse: (text) => parseGeminiMatchResponse(text),
+  });
   return parsed.matches;
 }
 

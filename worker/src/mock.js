@@ -32,6 +32,7 @@ import {
   todayJst,
   verifySessionJwt,
 } from './core.js';
+import { callLlmJsonWithFallback } from './llm.js';
 import { getMonthlyBonus } from './submissions.js';
 
 /** 會話制 quota：每日 1 場 AND 每月 3 場（AND 解讀，待 Roy 複核）。 */
@@ -323,50 +324,12 @@ export function parseGeminiMockResponse(text, { final = false } = {}) {
  * opts.onUsage 收到 usageMetadata token 數（呼叫端用於站內 token 上限與 control center 上報）。
  */
 export async function callGeminiMockInterview(env, fetchImpl, prompt, opts = {}) {
-  if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
-  const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
-    ? env.GEMINI_MODEL.trim()
-    : GEMINI_MODEL;
-  const startedAt = Date.now();
-  const res = await fetchImpl(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: MOCK_TEMPERATURE,
-          maxOutputTokens: MOCK_MAX_OUTPUT_TOKENS,
-          // 關閉深度思考（#35：35 教授 prompt 開 thinking 需 18.7s 易撞逾時，
-          // thinkingBudget=0 降至 ~9s 且省 ~1,500 thinking tokens）。
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
-    },
-  );
-  if (!res.ok) throw new Error(`gemini_http_${res.status}`);
-  const data = await res.json().catch(() => null);
-  if (typeof opts.onUsage === 'function') {
-    const meta = data?.usageMetadata || {};
-    const promptTokens = Number(meta.promptTokenCount) || 0;
-    const completionTokens = Number(meta.candidatesTokenCount) || 0;
-    const totalTokens = Number(meta.totalTokenCount) || (promptTokens + completionTokens);
-    opts.onUsage({
-      model,
-      usedFallback: 0,
-      promptTokens,
-      completionTokens,
-      totalTokens,
-      executionMs: Date.now() - startedAt,
-    });
-  }
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-  const parsed = parseGeminiMockResponse(text, { final: !!opts.final });
-  if (!parsed.ok) throw new Error(parsed.error);
-  return parsed;
+  return callLlmJsonWithFallback(env, fetchImpl, prompt, {
+    temperature: MOCK_TEMPERATURE,
+    maxOutputTokens: MOCK_MAX_OUTPUT_TOKENS,
+    onUsage: opts.onUsage,
+    parse: (text) => parseGeminiMockResponse(text, { final: !!opts.final }),
+  });
 }
 
 // ---------------------------------------------------------------------------
