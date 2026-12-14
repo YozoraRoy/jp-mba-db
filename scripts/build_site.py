@@ -30,6 +30,7 @@ from content_pages import (
     build_coe_student_visa_guide,
     build_english_mba_guide,
     build_hsp_calculator_page,
+    build_mot_vs_mba_guide,
     build_no_exam_guide,
     build_program_page,
     build_pro_page,
@@ -3436,6 +3437,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/tuition-ranking/", lastmod),
         (f"{BASE_URL}/guides/coe-student-visa/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/coe-student-visa/", lastmod),
+        (f"{BASE_URL}/guides/mot-vs-mba-japan/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/mot-vs-mba-japan/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3580,6 +3583,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "coe-student-visa" / "index.html", build_coe_student_visa_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/coe-student-visa/", "/zh-tw/guides/coe-student-visa/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 內容第五篇：MOT vs MBA 怎麼選（分類與統計 build 時由 schools.json 生成）。
+        (ROOT / "guides" / "mot-vs-mba-japan" / "index.html", build_mot_vs_mba_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/mot-vs-mba-japan/", "/zh-tw/guides/mot-vs-mba-japan/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "mot-vs-mba-japan" / "index.html", build_mot_vs_mba_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/mot-vs-mba-japan/", "/zh-tw/guides/mot-vs-mba-japan/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:

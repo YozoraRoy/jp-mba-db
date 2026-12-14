@@ -943,6 +943,7 @@ def build_tuition_ranking_guide(
 {unranked_html}<h2>How to read this ranking</h2>
 <p>The recorded total is the whole-program figure in our database, so 1-year and 2-year programs are ranked side by side — check the detail column for the length each total covers. Where a school offers both 1-year and 2-year tracks or quotes a range, the detail column shows both figures and the ranking uses the recorded total. Scholarships and tuition reductions are not deducted, and living costs are not included. Programs marked as still being compiled have basic data only; a COE status of \u201ccheck with school\u201d means sponsorship is unconfirmed, not unavailable.</p>
 <p><a class="update-link" href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison \u2192</a></p>
+<p><a class="update-link" href="{prefix}/guides/mot-vs-mba-japan/">MOT vs MBA in Japan: how to choose \u2192</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline \u2192</a></p>
 <p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts \u2192</a></p>
 """
@@ -965,6 +966,7 @@ def build_tuition_ranking_guide(
 {unranked_html}<h2>怎麼看這份排行</h2>
 <p>收錄總額為整個課程的總學費口徑，1 年制與 2 年制並列排行——請看明細欄確認每個總額涵蓋的年制。學校同時有 1 年／2 年雙軌或學費為區間時，明細欄會列出兩種數字，排行以收錄總額為準。獎學金與學費減免未扣除，生活費亦未包含。狀態為「資料整理中」者僅有基本資訊；COE「需向校方確認」代表代辦狀態未確認，不等於不能辦。</p>
 <p><a class="update-link" href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較 \u2192</a></p>
+<p><a class="update-link" href="{prefix}/guides/mot-vs-mba-japan/">日本 MOT vs MBA 怎麼選 \u2192</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 \u2192</a></p>
 <p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 \u2192</a></p>
 """
@@ -1700,3 +1702,154 @@ def build_program_page(
         auth_script=auth_script,
     )
 
+
+
+def build_mot_vs_mba_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """MOT vs MBA 怎麼選（/guides/mot-vs-mba-japan/，內容第五篇）。
+
+    分類口徑透明化：focus 欄位明示「技術經營（MOT）」者列為 MOT 導向，
+    其餘收錄課程列為 MBA／經營管理類（含研究型經營學碩士，不宣稱全為
+    MBA 學位）。筆數、學費中位數／區間、授課語言與 COE 統計全由
+    schools.json 於 build 時生成，不硬編碼、不捏造。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+    mot = [s for s in schools if "技術經營（MOT）" in str(s.get("focus") or "")]
+    other = [s for s in schools if s not in mot]
+    missing = "Being compiled" if is_en else "資料整理中"
+
+    def field(s: dict[str, Any], key: str) -> str:
+        v = (s.get("en") or {}).get(key) or s.get(key) if is_en else s.get(key)
+        return html.escape(str(v)) if v else missing
+
+    def fmt_total(n: float) -> str:
+        if is_en:
+            return "¥" + f"{n / 100:.3f}".rstrip("0").rstrip(".") + "M"
+        return f"¥{n:g} 萬"
+
+    def stats(group: list[dict[str, Any]]) -> dict[str, Any]:
+        nums = sorted(float(s["tuitionNum"]) for s in group
+                      if isinstance(s.get("tuitionNum"), (int, float)) and s["tuitionNum"] > 0)
+        median = (nums[len(nums) // 2] if len(nums) % 2
+                  else (nums[len(nums) // 2 - 1] + nums[len(nums) // 2]) / 2) if nums else None
+        return {
+            "count": len(group),
+            "median": fmt_total(median) if median else missing,
+            "range": f"{fmt_total(nums[0])}–{fmt_total(nums[-1])}" if nums else missing,
+            "coe_confirmed": sum(1 for s in group if s.get("coe") == "confirmed"),
+            "japanese": sum(1 for s in group if s.get("lang") == "日語"),
+            "english": sum(1 for s in group if s.get("lang") == "全英語"),
+            "open": sum(1 for s in group if str(s.get("status") or "").startswith("open")),
+        }
+
+    ms, os_ = stats(mot), stats(other)
+
+    rows = []
+    for s in sorted(mot, key=lambda x: (x.get("tuitionNum") or 10**9, str(x.get("id") or ""))):
+        sid = str(s.get("id") or "")
+        name = field(s, "name")
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
+        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        coe = str(s.get("coe") or "")
+        coe_html = ("Confirmed" if coe == "confirmed" else "Check with school") if is_en else (
+            "可辦（confirmed）" if coe == "confirmed" else "需向校方確認")
+        rows.append(
+            f"<tr><td>{name}</td><td>{field(s, 'meta')}</td><td>{field(s, 'tuitionText')}</td>"
+            f"<td>{dates_html}</td><td>{coe_html}</td><td>{field(s, 'focus')}</td></tr>"
+        )
+    rows_html = "\n".join(rows)
+
+    if is_en:
+        head = ("<tr><th>Program</th><th>Type / Location</th><th>Tuition</th><th>Deadlines</th>"
+                "<th>Student visa (COE)</th><th>Focus</th></tr>")
+        summary = (
+            "<table class=\"pro-table\"><thead><tr><th></th><th>MOT-leaning</th>"
+            "<th>MBA / management (rest of database)</th></tr></thead><tbody>"
+            f"<tr><td>Programs listed</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
+            f"<tr><td>Median recorded total tuition</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
+            f"<tr><td>Tuition range</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
+            f"<tr><td>Japanese-taught / English-taught</td><td>{ms['japanese']} / {ms['english']}</td>"
+            f"<td>{os_['japanese']} / {os_['english']}</td></tr>"
+            f"<tr><td>COE sponsorship confirmed</td><td>{ms['coe_confirmed']} of {ms['count']}</td>"
+            f"<td>{os_['coe_confirmed']} of {os_['count']}</td></tr>"
+            f"<tr><td>Currently open (spring/fall intake)</td><td>{ms['open']}</td><td>{os_['open']}</td></tr>"
+            "</tbody></table>"
+        )
+        body = f"""<p>“Should I apply for an MOT or an MBA in Japan?” is the first fork most engineers and R&amp;D professionals hit. Of the {len(schools)} programs in our database (last updated {html.escape(updated)}), {ms['count']} state Management of Technology (MOT) explicitly in their focus and {os_['count']} are MBA / management programs (including research-track management master's degrees). Every number below is generated from the database at build time — confirm details against each school's official guidelines before applying.</p>
+<h2>The short answer</h2>
+<p>An MBA trains general management: strategy, marketing, finance, accounting, organisational leadership — the toolkit for running a business unit or company. An MOT (Management of Technology, 技術経営) applies management to technology itself: R&amp;D management, intellectual-property strategy, technology commercialisation, innovation and DX. If your career asset is technical expertise and you want to lead product, R&amp;D or technology strategy, MOT builds directly on it; if you want to move into general management, marketing or finance roles, an MBA's breadth usually fits better. The boundary is porous — several business schools teach MOT themes inside an MBA, and degree titles vary by school — so judge each program by its curriculum and faculty, not the label alone.</p>
+<h2>Side by side in our database</h2>
+{summary}
+<p>Two practical consequences stand out. First, language: every MOT-leaning program we list is Japanese-taught, while the English-taught options all sit on the MBA side — if you need English instruction, start from the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>. Second, cost: the MOT median recorded total ({ms['median']}) sits below the MBA-side median ({os_['median']}), largely because most MOT programs here are national universities; see the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> for program-by-program figures. COE sponsorship also needs care on the MOT side — only {ms['coe_confirmed']} of {ms['count']} are confirmed sponsors, so check the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees.</p>
+<h2>The {ms['count']} MOT-leaning programs</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>How to decide</h2>
+<p>Ask three questions. (1) What will you sell after graduation — technical leadership (product/R&amp;D/IP strategy) or general management? (2) Can you study in Japanese? All {ms['count']} MOT-leaning programs above are Japanese-taught, so check each program page for exam format and whether an on-site written exam applies (see also <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>). (3) Does the school sponsor your COE and fit your timeline? Cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>. When in doubt, compare curricula and faculty on the individual program pages linked above rather than relying on the MOT/MBA label.</p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">Tuition ranking →</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/mot-vs-mba-japan/",
+            zh_path="/zh-tw/guides/mot-vs-mba-japan/",
+            title=f"MOT vs MBA in Japan: How to Choose ({ms['count']} MOT Programs Compared)",
+            description="MOT (Management of Technology) vs MBA in Japan: curriculum focus, language, tuition medians, COE status and the MOT-leaning programs in our database.",
+            h1="MOT vs MBA in Japan — How to Choose",
+            subtitle=f"{ms['count']} MOT-leaning vs {os_['count']} MBA/management programs: focus, language, tuition and COE in one comparison.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    head = ("<tr><th>學校與專攻</th><th>類型／地點</th><th>學費</th><th>出願截止</th>"
+            "<th>留學簽證（COE）</th><th>特色</th></tr>")
+    summary = (
+        "<table class=\"pro-table\"><thead><tr><th></th><th>MOT 導向</th>"
+        "<th>MBA／經營管理類（其餘收錄）</th></tr></thead><tbody>"
+        f"<tr><td>收錄課程數</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
+        f"<tr><td>收錄總學費中位數</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
+        f"<tr><td>學費區間</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
+        f"<tr><td>日語授課／全英語授課</td><td>{ms['japanese']}／{ms['english']}</td>"
+        f"<td>{os_['japanese']}／{os_['english']}</td></tr>"
+        f"<tr><td>COE 代辦已確認</td><td>{ms['coe_confirmed']}／{ms['count']}</td>"
+        f"<td>{os_['coe_confirmed']}／{os_['count']}</td></tr>"
+        f"<tr><td>目前開放申請（春／秋入學）</td><td>{ms['open']}</td><td>{os_['open']}</td></tr>"
+        "</tbody></table>"
+    )
+    body = f"""<p>「去日本讀 MOT 還是 MBA？」是工程師與研發背景申請者最先遇到的分岔。本站收錄 {len(schools)} 個課程（資料基準日 {html.escape(updated)}），其中 {ms['count']} 個在特色欄位明示技術經營（MOT），{os_['count']} 個為 MBA／經營管理類（含研究型經營學碩士）。以下所有數字皆於 build 時由資料庫生成；正式出願前請以各校官方募集要項為準。</p>
+<h2>一句話結論</h2>
+<p>MBA 訓練的是綜合經營管理：策略、行銷、財務、會計、組織領導——經營一個事業單位或公司所需的工具箱。MOT（Management of Technology，技術經營）則把管理用在「技術」本身：研發管理、智慧財產戰略、技術商品化、創新與 DX。若你的職涯資產是技術專業，想往產品、研發或技術戰略領導走，MOT 直接疊加在既有優勢上；若想轉向綜合管理、行銷或財務職能，MBA 的廣度通常更合適。兩者邊界並不絕對——不少商學院在 MBA 內教 MOT 主題，各校學位名稱也不同——請以課程與師資判斷，不要只看標籤。</p>
+<h2>本站資料並排比較</h2>
+{summary}
+<p>兩個實務後果最值得注意。第一是語言：本站 MOT 導向課程全為日語授課，全英語選項都在 MBA 側——需要英語授課者請先看<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>。第二是費用：MOT 收錄總學費中位數（{ms['median']}）低於 MBA 側（{os_['median']}），主因是 MOT 多為國立大學；逐校數字見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>。COE 方面 MOT 側僅 {ms['coe_confirmed']}／{ms['count']} 已確認代辦，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。</p>
+<h2>{ms['count']} 個 MOT 導向課程</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>怎麼決定</h2>
+<p>問自己三個問題。（1）畢業後要賣的是什麼——技術領導（產品／研發／智財戰略）還是綜合管理？（2）能用日語上課嗎？上表 {ms['count']} 個 MOT 導向課程全為日語授課，請逐校看專頁確認選考方式與是否需現場筆試（另見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。（3）學校是否代辦 COE、時程是否配合？截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。拿不定主意時，比較上表連結的各校專頁課程與師資，比只看 MOT／MBA 標籤可靠。</p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">學費排行 →</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/mot-vs-mba-japan/",
+        zh_path="/zh-tw/guides/mot-vs-mba-japan/",
+        title=f"日本 MOT vs MBA 怎麼選：{ms['count']} 個技術經營課程比較",
+        description="日本 MOT（技術經營）與 MBA 的差別：課程重點、授課語言、學費中位數、COE 狀態，以及本站 MOT 導向課程一表比較。",
+        h1="日本 MOT vs MBA 怎麼選",
+        subtitle=f"{ms['count']} 個 MOT 導向 vs {os_['count']} 個 MBA／經營管理課程：重點、語言、學費與 COE 一次看完。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
