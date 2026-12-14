@@ -47,6 +47,7 @@ const facultyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faculty_pape
 // 免責聲明單一來源（Issue #34 第 1 項）：測試內的 stub 回應與斷言皆讀此檔，不再硬編碼。
 const disclaimerDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/professor_disclaimer.json'), 'utf-8'));
 const interviewDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/interview.json'), 'utf-8'));
+const curriculumDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/curriculum.json'), 'utf-8'));
 
 // Issue #40 fix：面試分頁合成測試資料——真實通用題＋3 間合成校屬條目。
 // kyushu-qbs：verified、有校屬題、形式有 mode＋language、duration／participants／keyPoints 為 null。
@@ -175,6 +176,7 @@ async function fetchStub(url, opts = {}) {
   if (String(url).includes('/data/prep.json')) return ok(prepDoc);
   if (String(url).includes('/data/faculty_papers.json')) return ok(facultyDoc);
   if (String(url).includes('/data/interview.json')) return ok(interviewTestDoc);
+  if (String(url).includes('/data/curriculum.json')) return ok(curriculumDoc);
   if (String(url).includes('/api/prep/progress')) return ok({ todayJst: '2026-12-11', items: [] });
   throw new Error(`unexpected fetch ${url}`);
 }
@@ -504,6 +506,15 @@ assert.deepEqual(putCalls[1].body, { schoolId: 'kyushu-qbs', itemId: firstItem, 
 assert.ok(detailHtml().includes('已完成 1/9'), 'qbs progress 1/9 after done');
 assert.ok(els['prep-overview'].innerHTML.includes(`1/${totalMaterials}`), `overview materials 1/${totalMaterials}`);
 assert.ok(tableHtml().includes('已完成 1/9'), 'table row progress updated');
+
+// ---- Issue #75：課程講義分頁（published 校顯示代表性科目；缺資料校顯示整理中） ----
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'yamaguchi-mot' }) });
+clickOn('prep-detail', { '[data-tab]': fakeEl({ 'data-tab': 'curriculum' }) });
+assert.ok(detailHtml().includes('創新管理'), 'yamaguchi-mot curriculum course rendered');
+assert.ok(detailHtml().includes('イノベーション・マネジメント'), 'yamaguchi-mot original JP course name rendered');
+assert.ok(detailHtml().includes('必修'), 'yamaguchi-mot required category badge rendered');
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+assert.ok(detailHtml().includes('課程內容整理中'), 'school without curriculum shows pending fallback');
 
 // ---- Issue #40：再點已選學校收起詳細內容 ----
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
