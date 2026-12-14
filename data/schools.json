@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-14",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -81,6 +81,10 @@
       "examGeneral": "no",
       "deadlineDates": [
         "2027-01-04"
+      ],
+      "guidelinePdfUrls": [
+        "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_Special.pdf",
+        "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_General.pdf"
       ]
     },
     {
@@ -121,6 +125,10 @@
       "examGeneral": "no",
       "deadlineDates": [
         "2027-01-19"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.aoyamabs.jp/admissions/files/mba/download/2027_mba_youkou_zentai.pdf",
+        "https://www.aoyamabs.jp/admissions/files/mba/download/2027_mba_no1.pdf"
       ]
     },
     {
@@ -161,6 +169,9 @@
       "examGeneral": "na",
       "deadlineDates": [
         "2027-01-18"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.meiji.ac.jp/mbs/exam/6t5h7p000000rk15-att/02_bs2027apr_guidline(JP)_1.pdf"
       ]
     },
     {
@@ -201,6 +212,10 @@
       "examGeneral": "na",
       "deadlineDates": [
         "2027-01-13"
+      ],
+      "guidelinePdfUrls": [
+        "https://bs.doshisha.ac.jp/file/2027_youkou_ippan.pdf",
+        "https://bs.doshisha.ac.jp/file/2027_youkou_kigyo.pdf"
       ]
     },
     {
@@ -242,6 +257,9 @@
       "deadlineDates": [
         "2027-01-12",
         "2027-02-02"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.chuo-u.ac.jp/media/academics/pro_graduateschool/business/mba_admission/mba_admission_00_20260914.pdf"
       ]
     },
     {
@@ -282,6 +300,10 @@
       "examGeneral": "yes",
       "deadlineDates": [
         "2027-01-14"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.kitakyu-u.ac.jp/uploads/dafd5ee7c8655e41572d451316314f21.pdf",
+        "https://www.kitakyu-u.ac.jp/uploads/e5e2c14c1fe5783bb41594705717dc8d_3.pdf"
       ]
     },
     {
@@ -323,6 +345,10 @@
       "deadlineDates": [
         "2027-01-22",
         "2027-05-06"
+      ],
+      "guidelinePdfUrls": [
+        "https://mot.yamaguchi-u.ac.jp/images/2027.4boshuu.pdf",
+        "https://mot.yamaguchi-u.ac.jp/images/Viewing_2027.10.General.pdf"
       ]
     },
     {
@@ -364,6 +390,10 @@
       "deadlineDates": [
         "2027-01-20",
         "2027-02-10"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf",
+        "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/nyuukinn1_2027.pdf"
       ]
     },
     {
@@ -404,6 +434,10 @@
       "examGeneral": "no",
       "deadlineDates": [
         "2027-01-12"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.rikkyo.ac.jp/campuslife/support/scholarship/qo9edr0000006nfi-att/2027_inyoyaku.pdf",
+        "https://www.rikkyo.ac.jp/campuslife/support/scholarship/qo9edr0000006nfi-att/2027_bosyu.pdf"
       ]
     },
     {
@@ -444,6 +478,10 @@
       "examGeneral": "yes",
       "deadlineDates": [
         "2027-01-05"
+      ],
+      "guidelinePdfUrls": [
+        "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/entre_youkou2027.pdf",
+        "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/2027nitteihyo_daigakuin.pdf"
       ]
     },
     {
@@ -485,6 +523,9 @@
       "deadlineDates": [
         "2026-07-30",
         "2026-10-22"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.ritsumei.ac.jp/gr/April2027EntranceExaminationforInternationalStudentsRJMethod.pdf"
       ]
     },
     {
@@ -525,7 +566,10 @@
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Varies by round",
         "focus": "Management of Technology (MOT): R&D strategy, technology commercialization, AI & DX innovation implementation, and tech venture management."
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.ritsumei.ac.jp/file.jsp?id=651871"
+      ]
     },
     {
       "id": "kyoto-gsm",
@@ -566,6 +610,9 @@
       "deadlineDates": [
         "2026-10-13",
         "2026-11-10"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.gsm.kyoto-u.ac.jp/wp-content/uploads/e5c0ae5c352a6b2140e2fa6253cce09e.pdf"
       ]
     },
     {
@@ -606,6 +653,9 @@
       "examGeneral": "na",
       "deadlineDates": [
         "2026-11-12"
+      ],
+      "guidelinePdfUrls": [
+        "https://mba.kobe-u.ac.jp/kobemba_wp/wp-content/uploads/2026/06/1.R9MBA_application_procedure.pdf"
       ]
     },
     {
@@ -646,6 +696,10 @@
       "examGeneral": "yes",
       "deadlineDates": [
         "2026-09-26"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/03/06-1_Essay-Guideline.pdf",
+        "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/08/06-2_How-to-Submit-Essay_rev1.pdf"
       ]
     },
     {
@@ -728,6 +782,9 @@
         "2026-12-10",
         "2027-02-11",
         "2027-04-14"
+      ],
+      "guidelinePdfUrls": [
+        "https://www2.iuj.ac.jp/admission/pdf/2027/Instructions_M_E.pdf"
       ]
     },
     {
@@ -809,6 +866,9 @@
       "deadlineDates": [
         "2027-02-16",
         "2027-04-13"
+      ],
+      "guidelinePdfUrls": [
+        "https://school.globis.ac.jp/public/files/English/S01_t05_admission_guide_ft.pdf"
       ]
     },
     {
@@ -849,6 +909,10 @@
       },
       "deadlineDates": [
         "2027-01-12"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.kbs.keio.ac.jp/pdf/2027_mba_yoko.pdf",
+        "https://www.kbs.keio.ac.jp/pdf/2027_emba_yoko.pdf"
       ]
     },
     {
@@ -930,6 +994,10 @@
       },
       "deadlineDates": [
         "2027-01-20"
+      ],
+      "guidelinePdfUrls": [
+        "https://iba.kwansei.ac.jp/dl/admission/youkou_2026fall_2027spring.pdf",
+        "https://iba.kwansei.ac.jp/dl/admission/admissionpolicy_iba_202704.pdf"
       ]
     },
     {
@@ -976,7 +1044,11 @@
         "2026-12-15",
         "2027-01-22"
       ],
-      "applicationUrl": "https://dept.tus.ac.jp/mot/entranceexamination/"
+      "applicationUrl": "https://dept.tus.ac.jp/mot/entranceexamination/",
+      "guidelinePdfUrls": [
+        "https://www.tus.ac.jp/admissions/university/guideline/graduateschool/file/2026/2027spr_mot_app_guide_01.pdf",
+        "https://www.tus.ac.jp/today/archive/2026/20261210_0476.pdf"
+      ]
     },
     {
       "id": "tsukuba-mba-ib",
@@ -1016,6 +1088,10 @@
       },
       "deadlineDates": [
         "2026-09-11"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/03/06-1_Essay-Guideline.pdf",
+        "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/08/06-2_How-to-Submit-Essay_rev1.pdf"
       ]
     },
     {
@@ -1056,6 +1132,10 @@
       },
       "deadlineDates": [
         "2026-08-28"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.gsm.kyoto-u.ac.jp/en/wp-content/uploads/AY2027_Admission-Guidelines_2027.pdf",
+        "https://www.gsm.kyoto-u.ac.jp/en/wp-content/uploads/iMBA_QA_2027.pdf"
       ]
     },
     {
@@ -1137,6 +1217,9 @@
       },
       "deadlineDates": [
         "2026-07-10"
+      ],
+      "guidelinePdfUrls": [
+        "https://www.sba.hub.hit-u.ac.jp/admission/guidebook/asset/3-1_2027.pdf"
       ]
     },
     {
@@ -1177,7 +1260,10 @@
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Approx. 1.5x (2026 official figures: 59 applicants / 40 places)",
         "focus": "Management of Technology (MOT): Integrating cutting-edge science and engineering fields (Life Science, Chemistry, Mechanics, and Information Science) with management strategy to develop innovative leaders, researchers, and project managers (STEM-oriented, lab-based system)."
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://mot.tuat.ac.jp/_files/ugd/63740b_05b672be02fa403c82c559de89cbb43f.pdf"
+      ]
     },
     {
       "id": "fukui-gcm",
@@ -1215,7 +1301,10 @@
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
         "focus": "Management leaders tackling globalization challenges for regional firms and municipalities; intake 7, Master of Global and Community Management (professional), 2 years"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.u-fukui.ac.jp/wp/wp-content/uploads/bsy27_gcm_boshuyoko_m.pdf"
+      ]
     },
     {
       "id": "kagawa-gsm",
@@ -1223,7 +1312,7 @@
       "meta": "國立・香川（高松）｜日語授課（平日夜間＋週六）",
       "lang": "日語",
       "status": "open_spring",
-      "statusLabel": "2027/4 入學冬期受理中",
+      "statusLabel": "2027/4 入學冬期即將受理",
       "deadline": "2027/4 入學冬期出願至 2027-01-22（夏期 2026-06-26、秋期 2026-09-25 已截止）",
       "deadlineDates": [
         "2026-06-26",
@@ -1234,36 +1323,40 @@
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "examText": "小論文＋面接＋志望理由書（外國人日語能力綜合判定；一般選抜無在職要求）",
+      "examText": "一般選拔：小論文＋面試＋志望理由書等書類；社會人選拔：面試＋書類（必要時加考小論文）。外國人留學生以小論文、面試及書類綜合判定日語能力",
       "coe": "confirmed",
-      "coeText": "可辦 COE（大學可代理申請在留資格認定証明書；專攻一般選抜接受外國人留學生／海外出願。平日夜間＋週六時間割之留學身分適格性建議向校方確認）",
+      "coeText": "可辦 COE（大學官方確認可代理申請在留資格認定證明書；接受外國籍考生出願。因排課包含平日夜間與週六，海外留學生簽證適用性建議事前向教務確認）",
       "tuitionNum": 135.4,
-      "tuitionText": "2 年約 ¥135.4 萬（入學料 ¥28.2 萬、年授業料 ¥53.58 萬）",
+      "tuitionText": "2 年約 135.4 萬日圓（入學料 28.2 萬、年授業料 53.58 萬日圓）",
       "designated": "no",
       "hspMax": 35,
       "hspDetail": "35 分（專門職 25+日 10+無指定 0）",
       "ratio": "依官網公告",
-      "focus": "商業與地域公共領域融合的地域領導者培育；定員 30 名，經營修士（専門職）MBA，2 年",
-      "sourceUrl": "https://www.kagawa-u.ac.jp/faculty/15461/management/",
-      "lastVerified": "2026-12-13",
+      "focus": "培育融合商業變革與地域公共振興之領導人才；定員 30 名，授予經營修士（專門職）MBA，標準修業 2 年",
+      "sourceUrl": "http://www.gsm.kagawa-u.ac.jp/",
+      "lastVerified": "2026-12-14",
       "en": {
         "name": "Kagawa University Regional Management (MBA)",
         "meta": "National · Kagawa (Takamatsu) | Japanese-taught (weekday evenings + Sat)",
-        "statusLabel": "Apr 2027 intake — winter round open",
-        "deadline": "Apr 2027 intake winter round until Jan 22, 2027 (summer/autumn rounds closed)",
-        "examText": "Essay + interview + statement of purpose (Japanese ability assessed holistically for international applicants)",
-        "coeText": "COE sponsorship available (the university can apply for the Certificate of Eligibility on your behalf; general track accepts international/overseas applicants — confirm student-status eligibility for the evening/weekend schedule)",
-        "tuitionText": "Approx. ¥1.354M for 2 years (admission ¥282k, tuition ¥535.8k/yr)",
-        "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
+        "statusLabel": "Apr 2027 Intake — Winter Round Opening Soon",
+        "deadline": "Apr 2027 intake winter round until Jan 22, 2027 (Summer Jun 26 & Autumn Sep 25, 2026 closed)",
+        "examText": "General track: Essay + Interview + Document screening; Working adult track: Interview + Documents (essay may be required). Japanese proficiency for international applicants is evaluated holistically.",
+        "coeText": "COE confirmed (University sponsors COE applications for international students; foreign applicants accepted. As lectures are scheduled on weekday evenings and Saturdays, please verify visa eligibility with the office)",
+        "tuitionText": "Approx. JPY 1.354M for 2 years (Admission fee JPY 282,000, Annual tuition JPY 535,800)",
+        "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Regional leaders bridging business and the public sector; intake 30, MBA (professional), 2 years"
+        "focus": "Developing regional business leaders and public sector innovators; total enrollment 30, Master of Business Administration (Professional), 2 years"
       },
       "applicationStartDates": [
         "2026-06-15",
         "2026-09-11",
         "2027-01-08"
       ],
-      "applicationUrl": "https://www.kagawa-u.ac.jp/admission/transfer-graduate/graduate_school/"
+      "applicationUrl": "https://www.kagawa-u.ac.jp/admission/transfer-graduate/graduate_school/",
+      "guidelinePdfUrls": [
+        "http://www.gsm.kagawa-u.ac.jp/pdf/2026bosyuyoukou.pdf",
+        "https://www.kagawa-u.ac.jp/files/3017/7967/0091/2026.4.17.pdf"
+      ]
     },
     {
       "id": "nagano-si",
@@ -1304,7 +1397,10 @@
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
         "focus": "Social innovation through collaboration across business, government, and NPOs; intake 10, MBA (professional), 2 years"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.u-nagano.ac.jp/media/SI_2027bosyuuyoukou_260529.pdf"
+      ]
     },
     {
       "id": "kaishi-mba",
@@ -1342,7 +1438,10 @@
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
         "focus": "Entrepreneurship and new-business creation (formerly Graduate Institute for Entrepreneurial Studies; many international students); intake 90, MBA (professional), 2 years, April/October intakes"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://kaishi.ac.jp/graduate-school/pdf/2027/application/y_ja2027-4.pdf"
+      ]
     },
     {
       "id": "apu-mba",
@@ -1386,7 +1485,10 @@
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
         "focus": "AACSB + AMBA accredited, Asia-Pacific multicultural campus; intake 40/yr, MBA, 2 years (1.5-year accelerated possible), April/September intakes; specializations: Japanese Management, Accounting & Finance, Marketing & Management, Entrepreneurship, Innovation & Operations"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://s3-ap-northeast-1.amazonaws.com/apumate-doc/international/application_handbook_GR_27.pdf"
+      ]
     },
     {
       "id": "tmu-mba",
@@ -1427,7 +1529,10 @@
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
         "focus": "Working-professional MBA at Marunouchi satellite campus; intake ~30, Master of Business Administration, 2 years, thesis (30 credits) or project paper (36 credits)"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.biz.tmu.ac.jp/wp-content/uploads/sites/19/2026/06/MBA2027zenki_adguide.pdf"
+      ]
     },
     {
       "id": "ynu-mba",
@@ -1468,7 +1573,10 @@
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
         "focus": "Research-oriented Master of Business Administration, not a working-professional MBA; intake 30 (round 1), 2 years, master's thesis. Note: the YBS working-professional course cannot sponsor a student visa and is not listed"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.b.ynu.ac.jp/admission/master/202704/guidelines.pdf"
+      ]
     },
     {
       "id": "hyogo-mba",
@@ -1510,7 +1618,10 @@
         "hspDetail": "45 pts (Professional 25 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
         "focus": "Regional innovation / healthcare / nursing-care management; intake 45, Master of Business Administration (professional), 1.5 years, Saturday classes"
-      }
+      },
+      "guidelinePdfUrls": [
+        "https://www.u-hyogo.ac.jp/mba/pdf/mba_2027.pdf"
+      ]
     },
     {
       "id": "doshisha-gmba",
@@ -1556,7 +1667,10 @@
         "ratio": "See official announcement",
         "focus": "Full-time English-taught MBA (Global Business and Management Studies); intake 45, 2 years, 46 credits + thesis or research report, September entry; sustainability and global management"
       },
-      "applicationUrl": "https://gmba.doshisha.ac.jp/gmba/en/admissions_and_scholarships/how-to-apply.html"
+      "applicationUrl": "https://gmba.doshisha.ac.jp/gmba/en/admissions_and_scholarships/how-to-apply.html",
+      "guidelinePdfUrls": [
+        "https://gmba.doshisha.ac.jp/files/gmba/page/2026_Admissions_Guide_(GENERAL_COMPANY).pdf"
+      ]
     },
     {
       "id": "osaka-mba",
@@ -1574,30 +1688,33 @@
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "examText": "夏季：專門科目筆記（経営研究 9 題選 2／ビジネス 9 題選 1）＋口頭試問＋書類；冬季：口頭試問＋書類；外國人原則須 JLPT N1 證明，另必交 TOEFL iBT／TOEIC L&R／IELTS 任一（英語授課學位等可免）；研究計畫書用所定様式",
+      "examText": "夏季：專門科目筆試（經營研究課程 9 題選 2 / 商務課程 9 題選 1）＋口頭試問＋書類審查；冬季：僅口頭試問＋書類審查（無筆試）。外國人留學生原則上須繳交 JLPT N1 原本，並須提交 TOEFL-iBT / TOEIC L&R / IELTS 成績單（符合英語授課等條件可免除）；研究計畫書須使用所定樣式。",
       "coe": "confirmed",
-      "coeText": "明確可辦 COE（大學サポートオフィス代理申請「留学」在留資格，約 3–8 週）",
+      "coeText": "明確可辦 COE（國立大學全日制正規課程，由大學國際學生支援單位協助代理向出入國在留管理局申請留學簽證 COE）",
       "tuitionNum": 135.4,
-      "tuitionText": "2 年合計 ¥135.4 萬（入學料 ¥28.2 萬、年授業料 ¥53.58 萬，2027 要項確認；檢定料 ¥3 萬另計）",
+      "tuitionText": "2 年合計 135.4 萬日圓（入學金 28.2 萬日圓、年學費 53.58 萬日圓；檢定料 3 萬日圓另計）",
       "designated": "yes",
       "hspMax": 40,
       "hspDetail": "40 分（一般修士 20+日 10+指定 10）",
       "ratio": "依官網公告",
-      "focus": "研究型修士（經營學），非社會人 MBA；経営研究／ビジネスコース，定員 28 名，2 年，修士論文",
+      "focus": "研究型經營學碩士（修士），設經營研究課程與商務課程（定員共 28 名），2 年全日制，須撰寫修士論文",
       "sourceUrl": "https://www.econ.osaka-u.ac.jp/admission/g-notice/",
       "lastVerified": "2026-12-14",
       "en": {
         "name": "University of Osaka, Business Administration (Research Master's)",
         "meta": "National · Osaka (Toyonaka) | Japanese-taught (weekday daytime)",
-        "statusLabel": "Apr 2027 intake closed",
-        "deadline": "Apr 2027 intake: summer postal deadline Jul 1, 2026, 17:00 JST (AAD registration by Jun 17, 17:00); winter postal deadline Nov 18, 2026, 17:00 JST (AAD registration by Oct 26, 17:00); both rounds closed",
-        "examText": "Summer: specialist written exam (Business Research: 2 of 9 subjects / Business: 1 of 9) + oral exam + documents; winter: oral exam + documents; international applicants in principle need JLPT N1 certificate plus TOEFL iBT / TOEIC L&R / IELTS (waivable for English-medium degrees etc.); research plan on prescribed form",
-        "coeText": "COE sponsorship confirmed (university Support Office applies for the student status on your behalf, approx. 3–8 weeks)",
-        "tuitionText": "¥1.354M total for 2 years (admission ¥282k, tuition ¥535.8k/yr, confirmed in 2027 guidelines; ¥30k exam fee extra)",
-        "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
+        "statusLabel": "April 2027 intake closed",
+        "deadline": "April 2027 entry: Summer round postal deadline July 1, 2026 (AAD registration by June 17, 2026); Winter round postal deadline November 18, 2026 (AAD registration by October 26, 2026); both rounds closed.",
+        "examText": "Summer round: Specialized subject written exam (Business Research track: 2 of 9 topics; Business track: 1 of 9 topics) + oral exam + document screening. Winter round: Oral exam + document screening only (no written exam). International applicants generally must submit official JLPT N1 score report, plus TOEFL-iBT / TOEIC L&R / IELTS (waivable if previous degree was English-taught). Prescribed research proposal form required.",
+        "coeText": "COE confirmed (full-time regular degree at a national university; supported by Osaka University International Student Support Office for student visa sponsorship).",
+        "tuitionText": "¥1.354M total for 2 years (Admission fee ¥282,000, Annual tuition ¥535,800; Examination fee ¥30,000 separate).",
+        "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Research-oriented Master of Business Administration, not a working-professional MBA; Business Research / Business courses, intake 28, 2 years, master's thesis"
-      }
+        "focus": "Academic research master's program in Management / Business Administration (Business Research and Business tracks; total quota 28), 2-year full-time requiring master's thesis."
+      },
+      "guidelinePdfUrls": [
+        "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/05/01_2027%E5%B9%B4%E5%BA%A6-%E5%8D%9A%E5%A3%AB%E5%89%8D%E6%9C%9F%E8%AA%B2%E7%A8%8B%EF%BC%88%E5%A4%8F%E5%AD%A3%E5%86%AC%E5%AD%A3%EF%BC%89%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf"
+      ]
     },
     {
       "id": "shizenkan-mba",
