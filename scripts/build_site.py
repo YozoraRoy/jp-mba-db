@@ -143,6 +143,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvT1": "1 day before a deadline",
         "subEvNew": "New programs added",
         "subEvChanged": "Deadline changes",
+        "subEvOpenT3": "3 days before applications open",
         "subSave": "Save subscription",
         "subSaving": "Saving…",
         "subSaved": "Subscription saved.",
@@ -334,6 +335,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "dlFocus": "Competition & Core Focus",
         "unknown": "Not confirmed",
         "officialLink": "Official Admissions ↗",
+        "applicationLink": "Apply online ↗",
         "badgeTrackWorkingOnly": "Working Only",
         "badgeWorkingNoExam": "Working: No Exam",
         "badgeWorkingYesExam": "Working: Exam",
@@ -443,6 +445,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvT1": "截止前 1 天",
         "subEvNew": "新課程上架",
         "subEvChanged": "截止日異動",
+        "subEvOpenT3": "出願開始前 3 天",
         "subSave": "儲存訂閱",
         "subSaving": "儲存中…",
         "subSaved": "訂閱已儲存。",
@@ -634,6 +637,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "dlFocus": "估計倍率與核心課程",
         "unknown": "未確認",
         "officialLink": "官方招生頁 ↗",
+        "applicationLink": "出願網址 ↗",
         "badgeTrackWorkingOnly": "僅限社會人",
         "badgeWorkingNoExam": "社會人免筆試",
         "badgeWorkingYesExam": "社會人須筆試",
@@ -763,6 +767,11 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
         if source_url
         else ""
     )
+    app_url = school.get("applicationUrl") or ""
+    if app_url.startswith(("https://", "http://")):
+        source_link += (
+            f' <a class="source-link" data-school-id="{sid}" href="{html.escape(app_url)}" target="_blank" rel="noopener noreferrer">{ui["applicationLink"]}</a>'
+        )
 
     name = html.escape(get_field(school, "name", lang, ui["unknown"]))
     if school.get("id") in PROGRAM_PAGE_IDS:
@@ -2512,6 +2521,7 @@ def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list
       <label><input type="checkbox" id="sub-ev-t1" checked /> {html.escape(ui['subEvT1'])}</label>
       <label><input type="checkbox" id="sub-ev-new" checked /> {html.escape(ui['subEvNew'])}</label>
       <label><input type="checkbox" id="sub-ev-changed" checked /> {html.escape(ui['subEvChanged'])}</label>
+      <label><input type="checkbox" id="sub-ev-open-t3" checked /> {html.escape(ui['subEvOpenT3'])}</label>
     </div>"""
 
 

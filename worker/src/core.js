@@ -71,7 +71,7 @@ export function validatePrepProgress(input) {
   return { ok: true, value: { schoolId: input.schoolId, itemId: input.itemId, status: input.status } };
 }
 
-export const EVENT_TYPES = ['T30', 'T7', 'T1', 'NEW_SCHOOL', 'DEADLINE_CHANGED'];
+export const EVENT_TYPES = ['T30', 'T7', 'T1', 'OPEN_T3', 'NEW_SCHOOL', 'DEADLINE_CHANGED'];
 
 // ---------------------------------------------------------------------------
 // Issue #24 Phase 2：教授論文相關度分析（配對端點純邏輯層）
@@ -298,7 +298,7 @@ export function groundProfessorMatches(llmMatches, facultyData) {
   return out;
 }
 /** Daily Digest 內排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL（規格 §六）。 */
-export const EVENT_PRIORITY = { T1: 0, T7: 1, T30: 2, DEADLINE_CHANGED: 3, NEW_SCHOOL: 4};
+export const EVENT_PRIORITY = { T1: 0, T7: 1, OPEN_T3: 2, T30: 3, DEADLINE_CHANGED: 4, NEW_SCHOOL: 5};
 /** 超量降級時同樣以此緊急度排序（T1 最優先）。 */
 export const EVENT_URGENCY = EVENT_PRIORITY;
 
@@ -408,6 +408,7 @@ deadlineT7: true,
 deadlineT1: true,
 newSchool: true,
 deadlineChanged: true,
+openT3: true,
 },
 };
 }
@@ -455,7 +456,7 @@ if (input.notifyEvents!== undefined) {
 if (!input.notifyEvents || typeof input.notifyEvents!== 'object') {
 return { ok: false, error: 'notifyEvents must be an object'};
 }
-for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged']) {
+for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged', 'openT3']) {
 if (input.notifyEvents[key]!== undefined) {
 if (typeof input.notifyEvents[key]!== 'boolean') {
 return { ok: false, error: `notifyEvents.${key} must be a boolean`};
@@ -558,6 +559,16 @@ events.push({ schoolId: school.id, eventType: 'T30', targetDate: d, daysLeft});
 events.push({ schoolId: school.id, eventType: 'T7', targetDate: d, daysLeft});
 } else if (daysLeft === 1 && filters.notifyEvents?.deadlineT1!== false) {
 events.push({ schoolId: school.id, eventType: 'T1', targetDate: d, daysLeft});
+}
+}
+
+// OPEN_T3（Issue #73）：出願開始前 3 天，逐輪以 startDate 為 target_date。
+// listed/closed 已在上方 continue 抑制；舊訂閱無 openT3 鍵預設 true。
+const startDates = Array.isArray(school.applicationStartDates)? school.applicationStartDates: [];
+for (const d of [...new Set(startDates)]) {
+if (parseYmd(d) === null) continue;
+if (diffDays(d, today) === 3 && filters.notifyEvents?.openT3!== false) {
+events.push({ schoolId: school.id, eventType: 'OPEN_T3', targetDate: d, daysLeft: 3});
 }
 }
 
@@ -800,6 +811,9 @@ t7: '7 天後截止',
 t30: '30 天後截止',
 deadlineChanged: '截止日異動',
 newSchool: '新學校上架',
+openT3: '出願將於 3 天後開始',
+application: '出願網址',
+opensOn: '出願開始日',
 deadline: '截止日',
 updated: '更新日',
 examWorking: '社會人組',
@@ -826,6 +840,9 @@ t7: 'Deadline in 7 days',
 t30: 'Deadline in 30 days',
 deadlineChanged: 'Deadline changed',
 newSchool: 'New school listed',
+openT3: 'Application opens in 3 days',
+application: 'Application page',
+opensOn: 'Application opens',
 deadline: 'Deadline',
 updated: 'Updated',
 examWorking: 'Working track',
@@ -847,7 +864,7 @@ footer: 'Japan MBA DB · From Japan MBA DB <notify@mba.vestential.com>',
 
 export function eventLabel(eventType, locale) {
 const t = I18N[locale] || I18N['zh-Hant'];
-return { T1: t.t1, T7: t.t7, T30: t.t30, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool}[eventType] || eventType;
+return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool}[eventType] || eventType;
 }
 
 function examBadge(value, locale) {
@@ -876,7 +893,9 @@ if (school.examWorking!== undefined) badges.push(`${t.examWorking}：${examBadge
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}：${examBadge(school.examGeneral, locale)}`);
 const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
 const pdfLinks = pdfs.map((u) => `<a href="${escapeHtml(u)}">${t.guideline}</a>`).join(' · ');
-const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: t.deadline;
+const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: t.deadline;
+const appUrl = isSafeHttpUrl(school.applicationUrl)? school.applicationUrl: null;
+const appLink = appUrl? `<a href="${escapeHtml(appUrl)}">${t.application}</a>`: '';
 const officialLink = isSafeHttpUrl(school.sourceUrl)
 ? `<a href="${escapeHtml(school.sourceUrl)}">${t.official}</a>`
 : escapeHtml(t.official);
@@ -885,7 +904,7 @@ return `<div style="border:1px solid #ddd;border-radius:8px;padding:12px;margin:
 <p style="margin:0 0 6px;">${dateLabel}：${escapeHtml(event.targetDate)}</p>
 ${badges.length? `<p style="margin:0 0 6px;">${escapeHtml(badges.join(' · '))}</p>`: ''}
 ${examSummary? `<p style="margin:0 0 6px;">${examSummary}</p>`: ''}
-<p style="margin:0;">${officialLink}${pdfLinks? ` · ${pdfLinks}`: ''}</p>
+<p style="margin:0;">${appLink? `${appLink} · `: ''}${officialLink}${pdfLinks? ` · ${pdfLinks}`: ''}</p>
 </div>`;
 }
 
@@ -895,12 +914,13 @@ const badges = [];
 if (school.examWorking!== undefined) badges.push(`${t.examWorking}: ${examBadge(school.examWorking, locale)}`);
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}: ${examBadge(school.examGeneral, locale)}`);
 const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
-const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: t.deadline;
+const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: t.deadline;
 const lines = [
 `[${eventLabel(event.eventType, locale)}] ${name}`,
 `${dateLabel}: ${event.targetDate}`,
 ];
 if (badges.length) lines.push(badges.join(' · '));
+if (isSafeHttpUrl(school.applicationUrl)) lines.push(`${t.application}: ${school.applicationUrl}`);
 if (isSafeHttpUrl(school.sourceUrl)) lines.push(`${t.official}: ${school.sourceUrl}`);
 for (const u of pdfs) lines.push(`${t.guideline}: ${u}`);
 return lines.join('\n');
