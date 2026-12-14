@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T06:17:27Z",
+  "generatedAt": "2026-12-14T06:25:57Z",
   "schools": [
     {
       "schoolId": "kyushu-qbs",
@@ -4968,6 +4968,360 @@
           "wordLimit": 2000,
           "notes": "共通課題（各2,000字以内、1題選択）：K-1 未来の市場向け新製品・サービス開発と市場戦略／K-2 情報不十分な状況での重大な意思決定と限界・リスク／K-3 当たり前の製品・サービス消失時の影響と代替構想／K-4 直感・経験則に依拠した意思決定事例と客観的根拠による改善。",
           "notesEn": "Common Prompts (choose 1, up to 2,000 Japanese characters): K-1 Developing a new product/service for a future market and its strategy; K-2 Major decision under insufficient information and its limits/risks; K-3 Impact if an essential product/service disappeared and an improved alternative; K-4 Intuition/rule-of-thumb business decision and how objective evidence could improve it."
+        }
+      ]
+    },
+    {
+      "schoolId": "osaka-mba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "AAD申請書・入学願書（所定様式）",
+          "nameEn": "AAD Application Sheet & Admission Application Form (Prescribed Format)",
+          "required": true,
+          "copies": 1,
+          "format": "AADオンライン登録後、A4片面印刷して郵送",
+          "formatEn": "Register via AAD system, then print single-sided on A4 and submit by post",
+          "original": false,
+          "translation": false,
+          "notes": "AAD入学志願申請支援システムより出力した申請書と所定様式の入学願書を郵送（手書き可）。",
+          "notesEn": "Submit both the application sheet downloaded from the AAD system and the prescribed admission application form by post (handwriting permitted)."
+        },
+        {
+          "itemId": "other_exam_fee_receipt",
+          "name": "検定料収納証明書（所定様式）",
+          "nameEn": "Examination Fee Payment Certificate",
+          "required": true,
+          "copies": 1,
+          "format": "PDFをA4印刷して郵送",
+          "formatEn": "Print PDF on A4 and submit by post",
+          "original": false,
+          "translation": false,
+          "notes": "検定料納入後に発行される収納証明書をA4印刷して郵送（国費外国人留学生は不要）。",
+          "notesEn": "Print the payment certificate PDF on A4 and mail with application (exempt for MEXT scholars)."
+        },
+        {
+          "itemId": "transcript",
+          "name": "成績証明書（日本語または英語）",
+          "nameEn": "Academic Transcript (Japanese or English)",
+          "required": true,
+          "copies": 1,
+          "format": "AADアップロード＋原本郵送",
+          "formatEn": "Upload to AAD + mail original",
+          "original": true,
+          "translation": true,
+          "notes": "出身大学発行の原本。中国本土大学出身者はCHSI英語版成績験証報告で代替可。日英以外は公的機関証明付き翻訳を添付。",
+          "notesEn": "Original issued by university. Graduates from Mainland China may substitute CHSI English transcript verification. Other languages require officially certified translation."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "卒業（見込）証明書・学位授与証明書（日本語または英語）",
+          "nameEn": "Certificate of Graduation (or Expected Graduation) & Degree Certificate",
+          "required": true,
+          "copies": 1,
+          "format": "AADアップロード＋原本郵送",
+          "formatEn": "Upload to AAD + mail original",
+          "original": true,
+          "translation": true,
+          "notes": "入学年月記載の原本。外国大学卒業者は学位授与証明書も併せて提出（中国本土大学出身者はCHSI学歴・学位認証報告を使用）。",
+          "notesEn": "Original showing enrollment date. Foreign university graduates must also submit a Degree Certificate (Mainland China graduates use CHSI qualification & degree verification reports)."
+        },
+        {
+          "itemId": "research_plan",
+          "name": "研究計画書（経済学研究科所定様式）",
+          "nameEn": "Research Plan (Prescribed Graduate School of Economics Format)",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（A4片面印刷・郵送、日本語または英語）",
+          "formatEn": "Prescribed template (A4 single-sided by post, Japanese or English)",
+          "original": false,
+          "translation": false,
+          "notes": "経済学研究科ホームページ掲載の所定様式を使用。糊付け・ステープラー留め不可。",
+          "notesEn": "Use the official template from the Graduate School of Economics website. Do not glue or staple."
+        },
+        {
+          "itemId": "english_score",
+          "name": "TOEFL・TOEIC または IELTS スコア票",
+          "nameEn": "TOEFL, TOEIC, or IELTS Score Report",
+          "required": true,
+          "copies": 1,
+          "format": "原本郵送または公式機関直送",
+          "formatEn": "Original by post or official score dispatch",
+          "original": true,
+          "translation": false,
+          "notes": "入学時期から遡り2年以内に受験し、出願期間内に確認できるもの（英語授課学位等による免除規定あり）。",
+          "notesEn": "Test taken within 2 years prior to enrollment and verifiable within the application period (waiver rules apply for English-medium degrees)."
+        },
+        {
+          "itemId": "other_exam_voucher_and_envelope",
+          "name": "受験票・写真票・返信用封筒・宛名ラベル",
+          "nameEn": "Examination Voucher, Photo Card, Return Envelope & Address Labels",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（A4印刷＋写真貼付・郵送）",
+          "formatEn": "Prescribed forms (A4 print with 4x5cm photo, by post)",
+          "original": false,
+          "translation": false,
+          "notes": "3か月以内撮影の写真（横4cm×縦5cm）を貼付。海外在住で日本代理人がいない場合は事前に教務係へ相談（封筒・ラベル不要）。",
+          "notesEn": "Attach photo taken within 3 months (4x5cm). Overseas residents without a Japan proxy should consult the Academic Affairs Office in advance."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "推薦状（任意）",
+          "nameEn": "Letter of Recommendation (Optional)",
+          "required": false,
+          "copies": 1,
+          "format": "任意様式（厳封郵送）",
+          "formatEn": "Free format (sealed, by post)",
+          "original": true,
+          "translation": false,
+          "notes": "提出は義務づけられないが、提出する場合は任意様式で厳封のまま郵送。",
+          "notesEn": "Not mandatory; if submitted, use any format and submit in a sealed envelope."
+        },
+        {
+          "itemId": "other_application_checklist",
+          "name": "出願書類チェックリスト（所定様式）",
+          "nameEn": "Application Document Checklist (Prescribed Format)",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（A4印刷・郵送）",
+          "formatEn": "Prescribed template (A4 print, by post)",
+          "original": false,
+          "translation": false,
+          "notes": "所定様式をA4印刷しチェックを記入して同封。",
+          "notesEn": "Print prescribed checklist on A4, tick all items, and enclose."
+        },
+        {
+          "itemId": "jlpt_score",
+          "name": "日本語能力試験（JLPT N1）証明書原本（外国人留学生のみ）",
+          "nameEn": "JLPT Level N1 Official Certificate Original (International Applicants Only)",
+          "required": false,
+          "copies": 1,
+          "format": "原本郵送（複写不可）",
+          "formatEn": "Original certificate by post (photocopies not accepted)",
+          "original": true,
+          "translation": false,
+          "notes": "外国人留学生は原則提出必須（再発行可能な「証明書の原本」を提出）。日本の4年制大学を日本語で卒業（見込）の者は不要。",
+          "notesEn": "Mandatory for international applicants in principle (submit the re-issuable official certificate original). Exempt for graduates of Japanese 4-year universities taught in Japanese."
+        },
+        {
+          "itemId": "passport_copy",
+          "name": "在留カード両面コピー／パスポート顔写真ページコピー（外国人留学生のみ）",
+          "nameEn": "Copy of Residence Card (Japan Residents) or Passport Bio Page (Overseas)",
+          "required": false,
+          "copies": 1,
+          "format": "コピー郵送",
+          "formatEn": "Photocopy by post",
+          "original": false,
+          "translation": false,
+          "notes": "日本在住者は在留カード両面コピー、海外在住者はパスポート顔写真ページコピーを提出（AAD特記事項欄に「海外在住」と記入）。",
+          "notesEn": "Japan residents submit both sides of Residence Card; overseas residents submit passport bio page copy and note \"海外在住\" in AAD."
+        }
+      ],
+      "essayTopics": []
+    },
+    {
+      "schoolId": "hyogo-mba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "正式募集要項所定出願書類一式（郵送・窓口請求）",
+          "nameEn": "Official Application Package & Forms (Requested by Post / Campus Counter)",
+          "required": true,
+          "copies": 1,
+          "format": "冊子要項同封の所定様式",
+          "formatEn": "Prescribed forms enclosed in printed guideline booklet",
+          "original": true,
+          "translation": false,
+          "notes": "正式募集要項はWeb非公開のため、神戸商科キャンパス学務課へ郵送または窓口で請求のうえ所定書類を準備（原則2年以上の実務経験が必要）。",
+          "notesEn": "Full application guidelines are not published online; request the printed booklet from Kobe Campus for Commerce Academic Affairs Office (2+ years work experience required in principle)."
+        },
+        {
+          "itemId": "jlpt_score",
+          "name": "日本語能力試験（JLPT N1相当）要件確認書類（日本語非母語者）",
+          "nameEn": "JLPT N1 Equivalent Proof (Non-Native Japanese Speakers)",
+          "required": false,
+          "copies": 1,
+          "format": "要項所定方法",
+          "formatEn": "Per printed guidelines",
+          "original": true,
+          "translation": false,
+          "notes": "2027年度入学者選抜方法等にて、日本語を母語としない者は日本語能力試験N1相当を資格要件として明記。",
+          "notesEn": "2027 selection guidelines specify JLPT N1 equivalent proficiency as an eligibility requirement for non-native Japanese speakers."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "推薦書（推薦選抜出願者のみ）",
+          "nameEn": "Letter of Recommendation (Recommendation Track Only)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式",
+          "formatEn": "Prescribed format",
+          "original": true,
+          "translation": false,
+          "notes": "11月試験の推薦選抜は企業・地方公共団体・経済団体・医療機関等からの推薦が必要（中小企業診断士登録養成課程は一般選抜のみ）。",
+          "notesEn": "Required for November Recommendation Track from employer, local government, economic association, or medical institution (SME Consultant track is General Track only)."
+        }
+      ],
+      "essayTopics": []
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "materials": [
+        {
+          "itemId": "application_form",
+          "name": "基本情報シート（Form A）",
+          "nameEn": "Basic Information Sheet (Form A)",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（オンラインアップロード、志望クラス言語）",
+          "formatEn": "Prescribed template (online upload, in Japanese or English matching chosen track)",
+          "original": false,
+          "translation": false,
+          "notes": "氏名・所属・学歴・職歴を記入。TOEFL/TOEIC/JLPT等の語学スコア保有者は資格欄に記入し写しを添付（スコア提出自体は任意、GMAT不要）。",
+          "notesEn": "Summarize personal info, education, and career history in the language of your chosen track. Optional language scores (TOEFL/TOEIC/JLPT) may be listed with a copy attached; GMAT is not required."
+        },
+        {
+          "itemId": "cv_resume",
+          "name": "学歴・職歴サマリー（Academic and Professional Career Summary）",
+          "nameEn": "Academic and Professional Career Summary",
+          "required": true,
+          "copies": 1,
+          "format": "任意様式（A4 1〜3ページ、オンラインアップロード）",
+          "formatEn": "Free format (1–3 A4 pages, online upload)",
+          "original": false,
+          "translation": false,
+          "notes": "学歴・職歴（勤務先・部署・期間・役職）と実績を時系列で記載。",
+          "notesEn": "Chronological summary of academic background, employers, departments, employment periods, roles, and key achievements."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "卒業証明書（原本または認証済写し）",
+          "nameEn": "Graduation Certificate (Original or Certified True Copy)",
+          "required": true,
+          "copies": 1,
+          "format": "郵送提出（1年以内発行、日本語または英語）",
+          "formatEn": "Submit by post (issued within 1 year, Japanese or English)",
+          "original": true,
+          "translation": true,
+          "notes": "オンライン出願後に郵送提出。他言語の場合は和訳または英訳を添付。海外大学で学位記載がない場合は学位授与証明書も併せて提出。",
+          "notesEn": "Mail to Admissions Office after online submission. Issued within the past year in Japanese or English (translation required otherwise). Foreign graduates must include degree conferral proof if not shown."
+        },
+        {
+          "itemId": "transcript",
+          "name": "成績証明書（原本または認証済写し）",
+          "nameEn": "Academic Transcript (Original or Certified True Copy)",
+          "required": true,
+          "copies": 1,
+          "format": "郵送提出（1年以内発行、日本語または英語）",
+          "formatEn": "Submit by post (issued within 1 year, Japanese or English)",
+          "original": true,
+          "translation": true,
+          "notes": "オンライン出願後に郵送提出。複数大学卒業者は各校分を提出。",
+          "notesEn": "Mail to Admissions Office after online submission. Submit transcripts from all universities attended."
+        },
+        {
+          "itemId": "statement_of_purpose",
+          "name": "志望理由書・エッセイ（Form B）",
+          "nameEn": "Statement of Purpose (Form B)",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（オンラインアップロード）",
+          "formatEn": "Prescribed template (online upload)",
+          "original": false,
+          "translation": false,
+          "notes": "3問に回答（目安：問1・問2は日本語約1,000字／英語約500語、問3は日本語約1,200字／英語約700語）。生成AIを使用した場合は末尾に使用目的・方法を明記。",
+          "notesEn": "Answer 3 prompts (guideline: ~500 words / 1,000 JP chars for Q1 & Q2; ~700 words / 1,200 JP chars for Q3). Disclose purpose and manner if generative AI was used."
+        },
+        {
+          "itemId": "recommendation_letter",
+          "name": "推薦状 2通（Form C）",
+          "nameEn": "Letters of Recommendation (2 Letters, Form C)",
+          "required": true,
+          "copies": 2,
+          "format": "所定様式（推薦者よりメールまたは郵送で大学へ直送）",
+          "formatEn": "Prescribed format (sent directly by recommenders via email or post)",
+          "original": true,
+          "translation": false,
+          "notes": "指導教員・上司・同僚など本人を熟知する2名（家族・親族不可）に依頼し、推薦者から直接提出（電子署名可）。",
+          "notesEn": "Two recommenders (academic advisor, supervisor, or colleague; family/relatives ineligible) send completed Form C directly to Shizenkan via email or post (electronic signature accepted)."
+        },
+        {
+          "itemId": "other_exam_fee_receipt",
+          "name": "選考料振込控（Form D）",
+          "nameEn": "Copy of Application Fee Payment Receipt (Form D)",
+          "required": true,
+          "copies": 1,
+          "format": "所定様式（オンラインアップロード）",
+          "formatEn": "Prescribed template (online upload)",
+          "original": false,
+          "translation": false,
+          "notes": "選考料35,000円を指定口座へ振込後、領収書写しまたはネットバンキング画面キャプチャをForm Dに添付。",
+          "notesEn": "Attach receipt or online banking screenshot for JPY 35,000 application fee transfer to Form D."
+        },
+        {
+          "itemId": "work_certificate",
+          "name": "企業・団体派遣証明書（Form E、該当者のみ）",
+          "nameEn": "Certificate of Company/Organization Sponsorship (Form E, If Sponsored)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式（オンラインアップロード）",
+          "formatEn": "Prescribed template (online upload)",
+          "original": false,
+          "translation": false,
+          "notes": "企業・組織からの派遣による出願者のみ提出。",
+          "notesEn": "Required only for applicants sponsored by a company or organization."
+        },
+        {
+          "itemId": "passport_copy",
+          "name": "パスポートの写し（外国籍者のみ）",
+          "nameEn": "Copy of Passport (Non-Japanese Citizens Only)",
+          "required": false,
+          "copies": 1,
+          "format": "オンラインアップロード",
+          "formatEn": "Online upload",
+          "original": false,
+          "translation": false,
+          "notes": "氏名・生年月日・旅券番号・顔写真記載ページのコピー（特別永住者は不要）。",
+          "notesEn": "Copy of bio page showing name, date of birth, passport number, and photo (not required for special permanent residents)."
+        },
+        {
+          "itemId": "other_residence_card",
+          "name": "在留カード両面コピー（日本在住の外国籍者のみ）",
+          "nameEn": "Copy of Residence Card Front & Back (Non-Japanese Citizens in Japan)",
+          "required": false,
+          "copies": 1,
+          "format": "オンラインアップロード",
+          "formatEn": "Online upload",
+          "original": false,
+          "translation": false,
+          "notes": "日本在住の外国籍者のみ両面コピーを提出（海外在住者は不要）。",
+          "notesEn": "Required for non-Japanese citizens currently residing in Japan (not required for overseas residents)."
+        },
+        {
+          "itemId": "other_credit_or_name_forms",
+          "name": "単位認定申請書（Form F）／通称名使用申請書（Form G）（該当者のみ）",
+          "nameEn": "Credit Recognition Request (Form F) / Preferred Name Form (Form G) (If Applicable)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式（オンラインアップロード）",
+          "formatEn": "Prescribed template (online upload)",
+          "original": false,
+          "translation": false,
+          "notes": "科目等履修生で既修単位がある場合（Form F）や旧姓等の通称名使用希望者（Form G）のみ提出。",
+          "notesEn": "Only if requesting credit transfer from prior non-degree study (Form F) or preferred/former name usage after enrollment (Form G)."
+        }
+      ],
+      "essayTopics": [
+        {
+          "year": 2027,
+          "round": "all",
+          "category": "statement_of_purpose",
+          "prompt": "Form B（志望理由書・3問）：(1) これまでのキャリアとそこから抱いた課題意識、至善館での学びへの期待、卒業後のアクションプラン（日本語約1,000字／英語約500語） (2) リーダーとして誇りに思う2つの実績（日本語約1,000字／英語約500語） (3) 経験した2つの失敗・挫折と、その克服プロセスおよび学び（日本語約1,200字／英語約700語）",
+          "promptEn": "Form B (Statement of Purpose, 3 Questions): (1) Describe your career to date, the issues and concerns you have developed through it, your expectations for learning at Shizenkan University, and your action plan after graduation (~500 words EN / ~1,000 chars JP). (2) Describe two achievements as a leader that you are proud of (~500 words EN / ~1,000 chars JP). (3) Describe two failures or setbacks you have experienced, explaining specifically how you overcame each one and what you learned (~700 words EN / ~1,200 chars JP).",
+          "wordLimit": 1200,
+          "notes": "生成AI（ChatGPT等）を使用した場合は、志望理由書の末尾に使用目的と使用方法を明記すること。",
+          "notesEn": "If generative AI such as ChatGPT was used, state the purpose and manner of its use at the end of Form B."
         }
       ]
     }

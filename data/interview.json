@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T06:17:27Z",
+  "generatedAt": "2026-12-14T06:25:57Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -675,6 +675,54 @@
         "language": "日本語",
         "notes": "全区分とも池袋キャンパスで対面の口頭試問（所要時間約20分）を実施。一般区分・社会人区分は提出された課題エッセイを中心に試問（秋季2026年9月12日／春季2027年2月20日）。外国人区分は秋季のみ実施で、一次選考（日本語筆記試験60分）合格者に対し提出書類および筆記試験解答を中心に口頭試問を行う。集合時間の詳細は登録メールアドレス宛に通知、試験開始15分前集合。",
         "notesEn": "In-person oral examination (approx. 20 minutes) held at Ikebukuro Campus for all tracks. General and Working Professional tracks focus on the submitted Assignment Essay (Fall: Sep 12, 2026; Spring: Feb 20, 2027). International Track is Fall-only: applicants who pass the 1st-stage 60-minute Japanese written exam take the oral exam focusing on submitted documents and written exam answers. Exact arrival times are emailed to registered applicants; arrive 15 minutes before start."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "osaka-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "大阪大学豊中キャンパスにて対面で口頭試問を実施。提出された研究計画書等にもとづき志望分野の基礎的能力を判定。夏季入試（2026年9月4日）は筆記試験合格者のみ対象（合格発表時に集合場所・時間を指示）、冬季入試（2027年1月30日）は書類審査と口頭試問の総合判定。",
+        "notesEn": "In-person oral examination held at Osaka University Toyonaka Campus, assessing foundational research capability based on the submitted research plan and application documents. Summer round (Sep 4, 2026) is for written-exam passers only (time/room announced with 1st-stage results); Winter round (Jan 30, 2027) evaluates documents and oral examination together."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "hyogo-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "兵庫県立大学神戸商科キャンパスにて対面実施。推薦選抜（11月試験）は10:00より口述試験を実施し出願書類と総合判定。一般選抜（11月・1月・2月試験）は10:00〜12:00の小論文試験後、13:30より面接を実施。",
+        "notesEn": "Held in person at University of Hyogo Kobe Campus for Commerce. Recommendation Track (Nov) conducts an oral exam starting at 10:00 combined with document screening. General Track (Nov, Jan, Feb) holds a written essay exam (10:00–12:00) followed by an interview starting at 13:30."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 60,
+        "participants": "教員およびアドミッションズオフィス職員（パネル面接）",
+        "participantsEn": "Panel of faculty members and Admissions Office staff",
+        "mode": "online",
+        "language": "日本語または英語（志望クラス言語）",
+        "notes": "一次書類審査通過者に対し、Zoomによるオンライン面接（所要時間約1時間）を実施。面接日程はアドミッションズオフィスから候補日時がメールで提示される。志望クラスの言語が母語でない場合は面接内で語学力も評価される。",
+        "notesEn": "Conducted online via Zoom (approx. 1 hour) for applicants who pass the initial document screening, by a panel of faculty members and Admissions Office staff. Proposed dates are emailed by the Admissions Office. Language proficiency is also assessed during the interview if the chosen track language is not the applicant's native language."
       },
       "keyPoints": null,
       "keyPointsEn": null,
