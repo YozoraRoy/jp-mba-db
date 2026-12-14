@@ -2,6 +2,39 @@
   "entries": [
     {
       "category": "feature",
+      "date": "2026-12-14",
+      "hrefEn": "/prep/",
+      "hrefZh": "/zh-tw/prep/",
+      "id": "2026-12-14-resume-research-topics",
+      "summary": "登入後可在 /prep/ 貼上經歷或上傳履歷（PDF／TXT，瀏覽器端抽字、原文不儲存），AI 依目標校教授論文與課程資料推薦研究主題方向，並可一鍵帶入模擬口試練習。",
+      "summaryEn": "Signed-in users can paste their experience or upload a resume (PDF/TXT, extracted in-browser and never stored) in /prep/; AI suggests research-topic directions grounded in the target school's faculty papers and courses, ready to carry into mock-interview practice.",
+      "title": "履歷匯入 AI 研究主題配對上線",
+      "titleEn": "Resume Import with AI Research-Topic Matching"
+    },
+    {
+      "category": "data",
+      "date": "2026-12-14",
+      "hrefEn": "/",
+      "hrefZh": "/zh-tw/",
+      "id": "2026-12-14-40-schools",
+      "summary": "收錄擴充至 40 校，新增同志社 Global MBA、東京都立、橫濱國立、香川、兵庫、至善館等校的截止日、學費與 COE 狀態；訂閱者另新增出願開始前 3 天提醒（OPEN_T3）與出願連結。",
+      "summaryEn": "Coverage expanded to 40 programs, adding Doshisha Global MBA, Tokyo Metropolitan, Yokohama National, Kagawa, Hyogo, Shizenkan and more with deadlines, tuition, and COE status. Subscribers also get a new reminder 3 days before applications open, with application links.",
+      "title": "收錄擴充至 40 校＋出願開始提醒",
+      "titleEn": "40 Programs Covered + Application-Opening Reminders"
+    },
+    {
+      "category": "feature",
+      "date": "2026-12-14",
+      "hrefEn": "/guides/coe-student-visa/",
+      "hrefZh": "/zh-tw/guides/coe-student-visa/",
+      "id": "2026-12-14-coe-guide-curriculum",
+      "summary": "新增 COE 留學簽證說明指南（雙語），並在課程頁與 /prep/ 上線首批學校的課程地圖（curriculum），方便對照研究方向與修課內容。",
+      "summaryEn": "New bilingual guide to the COE student-visa process, plus curriculum maps for the first batch of schools on program pages and in /prep/, to compare research directions with actual coursework.",
+      "title": "COE 簽證指南與課程地圖上線",
+      "titleEn": "COE Visa Guide & Curriculum Maps"
+    },
+    {
+      "category": "feature",
       "date": "2026-12-11",
       "hrefEn": "/prep/",
       "hrefZh": "/zh-tw/prep/",
@@ -60,12 +93,12 @@
     "badge": "NEW",
     "ctaLabel": "前往準備工作台",
     "ctaLabelEn": "Open Prep Workspace",
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "enabled": true,
     "hrefEn": "/prep/",
     "hrefZh": "/zh-tw/prep/",
-    "text": "AI 模擬口試＋教授論文配對上線",
-    "textEn": "New: AI Mock Interview & Professor Paper Matching"
+    "text": "履歷匯入 AI 研究主題配對上線",
+    "textEn": "New: Resume Import with AI Research-Topic Matching"
   },
   "version": 1
 }
