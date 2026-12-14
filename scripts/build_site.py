@@ -30,6 +30,7 @@ from content_pages import (
     build_coe_student_visa_guide,
     build_english_mba_guide,
     build_hsp_calculator_page,
+    build_hsp_points_guide,
     build_mot_vs_mba_guide,
     build_no_exam_guide,
     build_program_page,
@@ -3475,6 +3476,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/coe-student-visa/", lastmod),
         (f"{BASE_URL}/guides/mot-vs-mba-japan/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/mot-vs-mba-japan/", lastmod),
+        (f"{BASE_URL}/guides/japan-mba-hsp-points/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/japan-mba-hsp-points/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3628,6 +3631,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "mot-vs-mba-japan" / "index.html", build_mot_vs_mba_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/mot-vs-mba-japan/", "/zh-tw/guides/mot-vs-mba-japan/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 內容第六篇：HSP 高度人才加分校總整理（hspMax/designated 全校齊全，build 時生成）。
+        (ROOT / "guides" / "japan-mba-hsp-points" / "index.html", build_hsp_points_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/japan-mba-hsp-points/", "/zh-tw/guides/japan-mba-hsp-points/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "japan-mba-hsp-points" / "index.html", build_hsp_points_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/japan-mba-hsp-points/", "/zh-tw/guides/japan-mba-hsp-points/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:

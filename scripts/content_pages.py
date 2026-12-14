@@ -1853,3 +1853,201 @@ def build_mot_vs_mba_guide(
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
         assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
     )
+
+
+def build_hsp_points_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """HSP 高度人才加分校總整理（/guides/japan-mba-hsp-points/，內容第六篇）。
+
+    排名口徑：schools.json 的 hspMax（學位基礎分＋日本學位加分＋
+    法務大臣指定校加分後的收錄上限）由高到低，同分以 tuitionNum
+    由低到高。分級筆數、指定校／COE／開放申請統計與學費區間全於
+    build 時生成，不硬編碼。coe=check 一律標示「需向校方確認」，
+    不宣稱可辦；hspDetail 含區間者（如學位認列未定）另行註明，
+    不把區間上限當成確定分數。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+    missing = "Being compiled" if is_en else "資料整理中"
+
+    def field(s: dict[str, Any], key: str) -> str:
+        v = (s.get("en") or {}).get(key) or s.get(key) if is_en else s.get(key)
+        return html.escape(str(v)) if v else missing
+
+    def fmt_total(n: float) -> str:
+        if is_en:
+            return "¥" + f"{n / 100:.3f}".rstrip("0").rstrip(".") + "M"
+        return f"¥{n:g} 萬"
+
+    def coe_html(s: dict[str, Any]) -> str:
+        if s.get("coe") == "confirmed":
+            return "Confirmed" if is_en else "可辦（confirmed）"
+        return "Check with school" if is_en else "需向校方確認（check）"
+
+    def designated_html(s: dict[str, Any]) -> str:
+        if s.get("designated") == "yes":
+            return "Yes" if is_en else "是"
+        return "No" if is_en else "否"
+
+    ranked = sorted(
+        schools,
+        key=lambda s: (-(s.get("hspMax") or 0), s.get("tuitionNum") or 10**9,
+                       str(s.get("id") or "")),
+    )
+    tiers = sorted({int(s["hspMax"]) for s in schools
+                    if isinstance(s.get("hspMax"), (int, float))}, reverse=True)
+    top_tier = tiers[0] if tiers else 0
+    top = [s for s in schools if s.get("hspMax") == top_tier]
+    designated = [s for s in schools if s.get("designated") == "yes"]
+    range_schools = [s for s in schools if "–" in str(s.get("hspDetail") or "")]
+    # 短名單：最高分級＋COE 已確認＋目前開放申請，依學費取前五（全生成）。
+    shortlist = [s for s in ranked
+                 if s.get("hspMax") == top_tier and s.get("coe") == "confirmed"
+                 and str(s.get("status") or "").startswith("open")][:5]
+
+    def tier_stats(tier: int) -> dict[str, Any]:
+        group = [s for s in schools if s.get("hspMax") == tier]
+        nums = sorted(float(s["tuitionNum"]) for s in group
+                      if isinstance(s.get("tuitionNum"), (int, float)) and s["tuitionNum"] > 0)
+        return {
+            "count": len(group),
+            "designated": sum(1 for s in group if s.get("designated") == "yes"),
+            "coe_confirmed": sum(1 for s in group if s.get("coe") == "confirmed"),
+            "coe_check": sum(1 for s in group if s.get("coe") != "confirmed"),
+            "open": sum(1 for s in group if str(s.get("status") or "").startswith("open")),
+            "range": f"{fmt_total(nums[0])}–{fmt_total(nums[-1])}" if nums else missing,
+        }
+
+    summary_rows = "\n".join(
+        f"<tr><td>{tier}</td><td>{st['count']}</td><td>{st['designated']}</td>"
+        f"<td>{st['coe_confirmed']} / {st['coe_check']}</td><td>{st['open']}</td>"
+        f"<td>{st['range']}</td></tr>"
+        for tier in tiers for st in [tier_stats(tier)]
+    )
+
+    rows = []
+    for s in ranked:
+        sid = str(s.get("id") or "")
+        name = field(s, "name")
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        rows.append(
+            f"<tr><td>{name}</td><td>{field(s, 'meta')}</td>"
+            f"<td>{html.escape(str(s.get('hspMax') if s.get('hspMax') is not None else missing))}</td>"
+            f"<td>{field(s, 'hspDetail')}</td><td>{designated_html(s)}</td>"
+            f"<td>{field(s, 'tuitionText')}</td><td>{field(s, 'statusLabel')}</td>"
+            f"<td>{coe_html(s)}</td></tr>"
+        )
+    rows_html = "\n".join(rows)
+
+    shortlist_items = "\n".join(
+        f'<li><a href="{prefix}/programs/{html.escape(str(s.get("id") or ""))}/">'
+        f"{field(s, 'name')}</a> — {field(s, 'tuitionText')} · {field(s, 'statusLabel')}</li>"
+        if str(s.get("id") or "") in PROGRAM_PAGE_IDS else
+        f"<li>{field(s, 'name')} — {field(s, 'tuitionText')} · {field(s, 'statusLabel')}</li>"
+        for s in shortlist
+    )
+    range_note_names = "、".join(field(s, "name") for s in range_schools) if not is_en else \
+        ", ".join(field(s, "name") for s in range_schools)
+
+    if is_en:
+        head = ("<tr><th>Program</th><th>Type / Location</th><th>Recorded HSP ceiling</th>"
+                "<th>Points breakdown</th><th>MOJ-designated</th><th>Tuition</th>"
+                "<th>Status</th><th>Student visa (COE)</th></tr>")
+        summary = (
+            "<table class=\"pro-table\"><thead><tr><th>Recorded ceiling</th><th>Programs</th>"
+            "<th>MOJ-designated</th><th>COE confirmed / check</th><th>Currently open</th>"
+            "<th>Tuition range</th></tr></thead><tbody>\n"
+            f"{summary_rows}\n</tbody></table>"
+        )
+        range_note = (
+            f"<p>Note: {range_note_names} show a points range in their breakdown because how "
+            "Immigration counts the degree title is not settled in our data; the table sorts by "
+            "the recorded ceiling value, so treat that program's figure as unconfirmed until "
+            "verified.</p>" if range_schools else ""
+        )
+        body = f"""<p>“Which Japanese MBA gives me the most Highly Skilled Professional (HSP) points?” Of the {len(schools)} programs in our database (last updated {html.escape(updated)}), {len(designated)} are MOJ-designated schools and {len(top)} reach the highest recorded ceiling of {top_tier} points. Every count, tier and tuition range below is generated from the database at build time — confirm your own score with the <a href="{prefix}/tools/hsp-calculator/">HSP points calculator</a> and the official ISA points table before relying on it.</p>
+<h2>How the school-side points stack</h2>
+<p>The ceiling in the table combines three school-side components recorded per program: the degree base (a professional MBA/MOT degree scores higher than a general master's), the bonus for graduating from a Japanese university, and the additional bonus for an MOJ-designated school. That is why two programs with the same degree title can differ: a designated professional-degree program sits at the top tier, while a non-designated one loses the designated-school bonus, and a general master's loses a further step on the degree base. The breakdown column shows exactly how each program's recorded ceiling is composed, so you can see which component is missing rather than guessing from the school's reputation.</p>
+<p>School-side points are only part of an HSP application: age, relevant work experience, expected income in Japan and Japanese proficiency are scored on you, not the school, and the income floor and category rules still apply. Points also do not guarantee permanent residence — filings follow the ISA guidelines in force for the application period. Use the <a href="{prefix}/tools/hsp-calculator/">calculator</a> to model your total now vs. after graduation, and check the <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">official ISA points table</a>.</p>
+<h2>Tiers at a glance</h2>
+{summary}
+<p>Read the COE column carefully: a high HSP ceiling does not mean the school sponsors a student-visa COE for overseas applicants. Programs marked “Check with school” are not confirmed sponsors in our data — see the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees. Likewise, “currently open” follows each program's recorded status; cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>.</p>
+<h2>All {len(schools)} programs ranked by recorded HSP ceiling</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+{range_note}
+<h2>A practical shortlist</h2>
+<p>If HSP points are a deciding factor, start from programs that combine the top recorded ceiling ({top_tier}), confirmed COE sponsorship and an open intake, cheapest first:</p>
+<ul>
+{shortlist_items}
+</ul>
+<p>Then filter by fit, not points alone: language of instruction (see the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>), whether a written exam applies (see <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>), total cost (see the <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a>) and curriculum — the <a href="{prefix}/guides/mot-vs-mba-japan/">MOT vs MBA guide</a> helps if you are choosing between degree types, which also affects the degree-base component above. The designated-school list and points rules can change; verify the current list with ISA and each school's official guidelines before applying.</p>
+<p><a class="update-link" href="{prefix}/tools/hsp-calculator/">HSP points calculator →</a></p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">Tuition ranking →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/japan-mba-hsp-points/",
+            zh_path="/zh-tw/guides/japan-mba-hsp-points/",
+            title=f"Japan MBA HSP Points: {len(top)} Programs at the {top_tier}-Point Ceiling",
+            description="Which Japanese MBA/MOT programs give the most Highly Skilled Professional (HSP) points: recorded ceiling, designated-school bonus, COE status and tuition for every program in our database.",
+            h1="Japan MBA Programs Ranked by HSP Points",
+            subtitle=f"{len(top)} of {len(schools)} programs reach the {top_tier}-point recorded ceiling; {len(designated)} are MOJ-designated schools.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    head = ("<tr><th>學校與專攻</th><th>類型／地點</th><th>收錄 HSP 上限</th>"
+            "<th>分數組成</th><th>法務大臣指定校</th><th>學費</th>"
+            "<th>申請狀態</th><th>留學簽證（COE）</th></tr>")
+    summary = (
+        "<table class=\"pro-table\"><thead><tr><th>收錄上限</th><th>課程數</th>"
+        "<th>指定校數</th><th>COE 可辦／需確認</th><th>目前開放申請</th>"
+        "<th>學費區間</th></tr></thead><tbody>\n"
+        f"{summary_rows}\n</tbody></table>"
+    )
+    range_note = (
+        f"<p>註：{range_note_names} 的分數組成呈現為區間，因其學位名稱的入管認列方式在本站資料中尚未定案；"
+        "上表以收錄上限值排序，該校分數請視為未確認，申請前務必查證。</p>" if range_schools else ""
+    )
+    body = f"""<p>「讀哪間日本 MBA，高度人才（HSP）加分最多？」本站收錄 {len(schools)} 個課程（資料基準日 {html.escape(updated)}），其中 {len(designated)} 個為法務大臣指定校、{len(top)} 個達到最高收錄上限 {top_tier} 分。以下所有筆數、分級與學費區間皆於 build 時由資料庫生成；自己的總分請用<a href="{prefix}/tools/hsp-calculator/">HSP 高度人才積分試算器</a>與入管廳官方ポイント計算表確認，不要只看學校側分數。</p>
+<h2>學校側分數怎麼疊</h2>
+<p>表中上限由三個逐校收錄的學校側項目組成：學位基礎分（専門職学位 MBA／MOT 高於一般修士）、日本大學畢業加分、以及法務大臣指定校的額外加分。因此學位名稱相同的課程分數也可能不同：指定校的専門職課程位居最高級距，非指定校少了指定校加分，一般修士則在學位基礎分再少一階。「分數組成」欄逐校寫明上限如何組成，缺哪一項一目瞭然，不必用學校名氣猜。</p>
+<p>學校側分數只是高度専門職申請的一部分：年齡、相關職歷、在日本的預估年收與日語能力是算在你身上，不是學校；年收門檻與類別要件同樣適用。分數達標也不保證永住核准，永住申請須依申請期間適用的入管廳指引判定。請用<a href="{prefix}/tools/hsp-calculator/">試算器</a>對照目前與畢業後的總分，並查<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">入管廳官方ポイント計算表</a>。</p>
+<h2>分級一覽</h2>
+{summary}
+<p>請特別看 COE 欄：HSP 上限高，不代表學校會為海外申請者代辦留學 COE。標示「需向校方確認（check）」者在本站資料中尚未確認可辦——繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。「目前開放申請」依各課程收錄狀態計算，截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。</p>
+<h2>{len(schools)} 個課程依收錄 HSP 上限排名</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+{range_note}
+<h2>實務短名單</h2>
+<p>若 HSP 分數是決定因素，先從同時滿足最高收錄上限（{top_tier} 分）、COE 已確認可辦、且目前開放申請的課程看起，依學費由低到高：</p>
+<ul>
+{shortlist_items}
+</ul>
+<p>接著用適配度篩選，不要只看分數：授課語言（見<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>）、是否需現場筆試（見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）、總費用（見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>）與課程內容——若在學位類型間猶豫，<a href="{prefix}/guides/mot-vs-mba-japan/">MOT vs MBA 怎麼選</a>可協助判斷，該選擇也會影響上表的學位基礎分。指定校名單與積分規則可能調整，出願前請以入管廳現行名單與各校官方募集要項為準。</p>
+<p><a class="update-link" href="{prefix}/tools/hsp-calculator/">HSP 高度人才積分試算器 →</a></p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">學費排行 →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/japan-mba-hsp-points/",
+        zh_path="/zh-tw/guides/japan-mba-hsp-points/",
+        title=f"日本 MBA 高度人才加分校總整理：{len(top)} 校達 {top_tier} 分上限",
+        description="日本 MBA／MOT 哪間高度人才（HSP）加分最多：逐校收錄上限、法務大臣指定校加分、COE 狀態與學費一表排名，數字由資料庫生成。",
+        h1="日本 MBA 高度人才（HSP）加分校總整理",
+        subtitle=f"{len(schools)} 個課程中 {len(top)} 個達 {top_tier} 分收錄上限，{len(designated)} 個為法務大臣指定校。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
