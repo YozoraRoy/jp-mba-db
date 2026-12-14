@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T09:27:14Z",
+  "generatedAt": "2026-12-14T06:17:27Z",
   "schools": [
     {
       "schoolId": "kyushu-qbs",
@@ -4826,6 +4826,150 @@
         }
       ],
       "essayTopics": []
+    },
+    {
+      "schoolId": "rikkyo-mba",
+      "materials": [
+        {
+          "itemId": "transcript",
+          "name": "成績・単位証明書（原本）",
+          "nameEn": "Academic Transcript (Original)",
+          "required": true,
+          "copies": 1,
+          "format": "PDFアップロード（合格発表後に原本提出）",
+          "formatEn": "Scanned PDF upload (original required after admission)",
+          "original": true,
+          "translation": true,
+          "notes": "出身大学学部の全学期の成績・取得単位が記載された日本語または英語の原本（他言語の場合は大使館・公証処証明付きの和訳または英訳を添付）。立教大学卒業（見込）者は不要。中国最終学歴者はCHSI/CSSD英文成績認証報告書の直送も可。",
+          "notesEn": "Original undergraduate transcript covering all terms in Japanese or English (certified translation required if in another language). Exempt for Rikkyo graduates. Graduates from Chinese institutions may have CSSD/CHSI email the English transcript verification directly."
+        },
+        {
+          "itemId": "graduation_certificate",
+          "name": "卒業（見込）証明書（原本）",
+          "nameEn": "Certificate of Graduation (or Expected Graduation)",
+          "required": true,
+          "copies": 1,
+          "format": "PDFアップロード（合格発表後に原本提出）",
+          "formatEn": "Scanned PDF upload (original required after admission)",
+          "original": true,
+          "translation": true,
+          "notes": "生年月日および卒業（見込）年月記載のもの。成績・単位証明書に両方が記載されている場合は不要（ただし中国最終学歴者は別途CSSD認証が必須）。立教大学卒業（見込）者は不要。",
+          "notesEn": "Must show date of birth and graduation (or expected graduation) month/year. Not required if already stated on the transcript (CSSD verification still required for Chinese institutions). Exempt for Rikkyo graduates."
+        },
+        {
+          "itemId": "other_chsi_verification",
+          "name": "Online Verification Report of Higher Education Qualification Certificate（CSSD/CHSI）",
+          "nameEn": "CSSD/CHSI Online Verification Report of Higher Education Qualification Certificate",
+          "required": false,
+          "copies": 1,
+          "format": "CSSD（旧CHESICC）またはCHSI日本よりメール直送",
+          "formatEn": "Direct email dispatch from CSSD (formerly CHESICC) or CHSI Japan",
+          "original": true,
+          "translation": false,
+          "notes": "区分を問わず中国（香港・マカオ除く）の教育機関が最終学校の者は全員必須。出願締切までに本研究科受付（biz-ad@rikkyo.ac.jp）へ英語版を直送手配（発行に5週間程度要する場合あり）。",
+          "notesEn": "Mandatory for all applicants whose final degree is from Mainland China (excluding Hong Kong and Macau). Must be emailed directly in English to biz-ad@rikkyo.ac.jp by the application deadline (processing may take ~5 weeks)."
+        },
+        {
+          "itemId": "essay",
+          "name": "課題エッセイ（一般区分・社会人区分）",
+          "nameEn": "Assignment Essay (General & Working Professional Tracks)",
+          "required": false,
+          "copies": 1,
+          "format": "PDFアップロード（A4縦・横書き・各課題2,000字以内）",
+          "formatEn": "PDF upload (A4 portrait, horizontal Japanese text, up to 2,000 characters per topic)",
+          "original": false,
+          "translation": false,
+          "notes": "一般区分（一般課題I＋共通課題から1題）または社会人区分（社会人課題S＋共通課題から1題）の計2題を1つのPDFにまとめて提出。企業派遣証明書提出者、または実務経験30年以上かつ役員経験者は免除。外国人区分は不要。",
+          "notesEn": "Required for General Track (Prompt I + 1 Common Prompt) and Working Professional Track (Prompt S + 1 Common Prompt), combined into one PDF. Exempt for company-sponsored applicants with sponsorship certificate or applicants with 30+ years experience including executive roles. Not required for International Track."
+        },
+        {
+          "itemId": "research_plan",
+          "name": "研究計画書（外国人区分のみ）",
+          "nameEn": "Research Plan (International Applicant Track Only)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式（PDFアップロード）",
+          "formatEn": "Prescribed template (PDF upload)",
+          "original": false,
+          "translation": false,
+          "notes": "外国人区分（秋季実施分のみ実施）出願者のみ提出。所定の様式をダウンロードして記入し、PDF形式でアップロード。",
+          "notesEn": "Required only for International Applicant Track (offered in Fall round only). Download and complete the prescribed form and upload as PDF."
+        },
+        {
+          "itemId": "other_withdrawal_certificate",
+          "name": "退学証明書（本学退学者のみ）",
+          "nameEn": "Certificate of Withdrawal (Former Rikkyo Students Only)",
+          "required": false,
+          "copies": 1,
+          "format": "PDFアップロード（合格発表後に原本提出）",
+          "formatEn": "Scanned PDF upload (original required after admission)",
+          "original": true,
+          "translation": false,
+          "notes": "立教大学（大学院含む）を退学した者が再入学する場合、入学金半額減免の適用を受けるために出願期間内に提出。",
+          "notesEn": "Applicable only to former Rikkyo University (including graduate school) students who withdrew and seek the 50% admission fee reduction."
+        },
+        {
+          "itemId": "work_certificate",
+          "name": "派遣証明書（企業等組織からの派遣者のみ）",
+          "nameEn": "Certificate of Corporate Sponsorship (Company-Sponsored Only)",
+          "required": false,
+          "copies": 1,
+          "format": "所定様式（PDFアップロード・合格発表後に原本提出）",
+          "formatEn": "Prescribed form (PDF upload; original required after admission)",
+          "original": true,
+          "translation": false,
+          "notes": "企業等の組織からの派遣により就学する者のみ提出（所定様式をダウンロード記入）。提出者は課題エッセイ免除。",
+          "notesEn": "Required only for applicants sponsored by a company or organization (prescribed template). Submitting this exempts the applicant from the Assignment Essay."
+        },
+        {
+          "itemId": "passport_copy",
+          "name": "パスポートの写し（外国人区分のみ）",
+          "nameEn": "Copy of Passport (International Applicant Track Only)",
+          "required": false,
+          "copies": 1,
+          "format": "PDFアップロード",
+          "formatEn": "Scanned PDF upload",
+          "original": false,
+          "translation": false,
+          "notes": "外国人区分出願者のみ提出。国籍・英字氏名・サインの記載されたページのコピーをPDFでアップロード。",
+          "notesEn": "Required only for International Applicant Track. Upload a scanned copy of the pages showing nationality, English name, and signature."
+        },
+        {
+          "itemId": "other_name_change_proof",
+          "name": "戸籍抄本等の氏名変更を証明する公的書類（該当者のみ）",
+          "nameEn": "Official Proof of Name Change (If Applicable)",
+          "required": false,
+          "copies": 1,
+          "format": "PDFアップロード",
+          "formatEn": "Scanned PDF upload",
+          "original": false,
+          "translation": false,
+          "notes": "卒業時の氏名が現在と異なる場合、新旧氏名が併記された公的書類（マイナンバー記載のない戸籍抄本または住民票記載事項証明書）1通を提出。",
+          "notesEn": "Required if current name differs from the name on graduation documents. Submit 1 official certificate showing both former and current names (e.g., family register extract without My Number)."
+        }
+      ],
+      "essayTopics": [
+        {
+          "year": 2027,
+          "round": "general",
+          "category": "essay",
+          "prompt": "＜一般入試課題 I＞あなたのさまざまな経験のなかで直面した課題をとりあげ、その課題への取り組みとその結果について、本研究科への志望動機や修得したい専門知識などと関連づけて述べなさい。（加えて共通課題 K-1～K-4 から1題選択し、各2,000字以内で解答）",
+          "promptEn": "General Track Prompt I: Select a challenge you faced among your various experiences, and discuss your approach and outcomes in connection with your motivation for applying to this graduate school and the specialized knowledge you wish to acquire. (Plus choose 1 of Common Prompts K-1 to K-4; up to 2,000 Japanese characters each.)",
+          "wordLimit": 2000,
+          "notes": "A4判たて長・横書き・日本語（横40字×縦35行）、計2題を1つのPDFにまとめて提出。秋季・春季共通。",
+          "notesEn": "A4 portrait, horizontal Japanese text (40 chars x 35 lines), combine both essays into one PDF. Same for Fall and Spring rounds."
+        },
+        {
+          "year": 2027,
+          "round": "working",
+          "category": "essay",
+          "prompt": "＜社会人入試課題 S＞あなたは大学院で修得する知識やスキルを、ご自身の現在の業務やこれからのキャリアデザインにどのように活かしていきたいと考えていますか。実務経験のなかでの具体的な課題を取り上げ、本研究科への志望動機と関連づけて述べなさい。（加えて共通課題 K-1～K-4 から1題選択し、各2,000字以内で解答）",
+          "promptEn": "Working Professional Track Prompt S: How do you intend to apply the knowledge and skills acquired in graduate school to your current work and future career design? Discuss a specific challenge from your practical work experience in connection with your motivation for applying to this graduate school. (Plus choose 1 of Common Prompts K-1 to K-4; up to 2,000 Japanese characters each.)",
+          "wordLimit": 2000,
+          "notes": "共通課題（各2,000字以内、1題選択）：K-1 未来の市場向け新製品・サービス開発と市場戦略／K-2 情報不十分な状況での重大な意思決定と限界・リスク／K-3 当たり前の製品・サービス消失時の影響と代替構想／K-4 直感・経験則に依拠した意思決定事例と客観的根拠による改善。",
+          "notesEn": "Common Prompts (choose 1, up to 2,000 Japanese characters): K-1 Developing a new product/service for a future market and its strategy; K-2 Major decision under insufficient information and its limits/risks; K-3 Impact if an essential product/service disappeared and an improved alternative; K-4 Intuition/rule-of-thumb business decision and how objective evidence could improve it."
+        }
+      ]
     }
   ]
 }

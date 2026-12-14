@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T09:27:48Z",
+  "generatedAt": "2026-12-14T06:17:27Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -659,6 +659,22 @@
         "language": "英語",
         "notes": "面接はZoom等のビデオ会議システムを利用してオンラインで実施される。面接日時は指定された面接日程の9:30〜16:30（日本時間）の間で事務局により割り当てられ、受験者側の個人的な都合は考慮されない。日時はメールにて個別に通知される。",
         "notesEn": "All applicants will be interviewed online using a video conferencing service such as Zoom. The DBS admissions team will allocate the interview date and time between 9:30 and 16:30 (JST) within the formal interview schedule, and applicants' convenience will not be considered. Applicants will be notified of the interview date individually by email."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "rikkyo-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": 20,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": "日本語",
+        "notes": "全区分とも池袋キャンパスで対面の口頭試問（所要時間約20分）を実施。一般区分・社会人区分は提出された課題エッセイを中心に試問（秋季2026年9月12日／春季2027年2月20日）。外国人区分は秋季のみ実施で、一次選考（日本語筆記試験60分）合格者に対し提出書類および筆記試験解答を中心に口頭試問を行う。集合時間の詳細は登録メールアドレス宛に通知、試験開始15分前集合。",
+        "notesEn": "In-person oral examination (approx. 20 minutes) held at Ikebukuro Campus for all tracks. General and Working Professional tracks focus on the submitted Assignment Essay (Fall: Sep 12, 2026; Spring: Feb 20, 2027). International Track is Fall-only: applicants who pass the 1st-stage 60-minute Japanese written exam take the oral exam focusing on submitted documents and written exam answers. Exact arrival times are emailed to registered applicants; arrive 15 minutes before start."
       },
       "keyPoints": null,
       "keyPointsEn": null,
