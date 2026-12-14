@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T04:16:42Z",
-  "dataAsOf": "2026-12-11",
+  "generatedAt": "2026-12-14T08:36:10Z",
+  "dataAsOf": "2026-12-14",
   "seededFromPoc": false,
-  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed. Expansion 2026-12-14: audited-sample fallback restored PoC-confirmed CiNii sample works for 12 confirmed faculty emptied by the live affiliation filter (kitakyushu-k2bs 11->18 of 32 with works, 97->116 works); removed unconfirmed CiNii researcher IDs (kitakyushu-k2bs 王効平, kyushu-qbs 小城武彦, both not_confirmed, 0 works). Not a refetch; generatedAt/dataAsOf unchanged.",
+  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed. Expansion 2026-12-14: audited-sample fallback restored PoC-confirmed CiNii sample works for 12 confirmed faculty emptied by the live affiliation filter (kitakyushu-k2bs 11->18 of 32 with works, 97->116 works); removed unconfirmed CiNii researcher IDs (kitakyushu-k2bs 王効平, kyushu-qbs 小城武彦, both not_confirmed, 0 works). Not a refetch; generatedAt/dataAsOf unchanged. Expansion 2026-12-14 (batch 2): added waseda-wbs (28/42 confirmed, 65 sample works), hitotsubashi-sba (44/74, 111), kyoto-gsm (16/27, 42) from CiNii-audited roster sample titles only; existing 4 schools unchanged, not a refetch. OpenAlex bindings for batch 2 are intentionally empty (no-key budget exhausted during audit); the keyed weekly fetch fills them via the topic-coherence gate.",
   "schools": [
     {
       "schoolId": "tus-mot",
@@ -6757,6 +6757,5463 @@
           "practitioner": false,
           "notes": "經濟學研究院產業管理部門；漢字未確認（研究者情報僅列片假名イカリ クニオ）",
           "sourceUrl": "https://hyoka.ofc.kyushu-u.ac.jp/search?m=field&l=ja&s=1&p=1&f1=A900&f2=A07080",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        }
+      ]
+    },
+    {
+      "schoolId": "waseda-wbs",
+      "faculty": [
+        {
+          "nameJa": "淺羽茂",
+          "nameEn": "Shigeru Asaba",
+          "title": "教授",
+          "field": "經營戰略、經濟學",
+          "fieldTags": [
+            "經營戰略",
+            "經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6073",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326222446720",
+          "researchmapUrl": "https://researchmap.jp/read0024244",
+          "papers": [
+            {
+              "title": "事業ポートフォリオ・マネジメントの変遷と展望：収益性 vs. 成長性・学習",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390022565147832448",
+              "source": "cinii",
+              "sourceId": "1390022565147832448",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "日本の産業進化とイノベーション",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "組織学会大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390570620394158592",
+              "source": "cinii",
+              "sourceId": "1390570620394158592",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "池上重輔",
+          "nameEn": "Jusuke Ikegami",
+          "title": "教授",
+          "field": "經營戰略、國際經營",
+          "fieldTags": [
+            "經營戰略",
+            "國際經營"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6035",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "クロス・ファンクショナル・チームにおける外部環境の認知の相違―尺度開発と妥当性・信頼性の検討―",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "経営行動科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390022543038007808",
+              "source": "cinii",
+              "sourceId": "1390022543038007808",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "イネステーラー笠章子",
+          "nameEn": "Akiko Ryu Innes-Taylor",
+          "title": "教授",
+          "field": "經營戰略、人力資源管理論、行銷",
+          "fieldTags": [
+            "經營戰略",
+            "人力資源管理論",
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/13418",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420871848615424640",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "理工系人材のキャリア開発におけるリーダーシップ教育フレームワークの策定",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "日本リーダーシップ学会論文集 = Transaction of Japan Leadership Association",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520295281505178752",
+              "source": "cinii",
+              "sourceId": "1520295281505178752",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "理工系グローバル経営人材育成のためのフレームワーク策定基盤となる教育要因 : 世界のExecutive Educationヒアリング調査より",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "異文化経営研究 = Transcultural management review / 異文化経営研究会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520577354295354368",
+              "source": "cinii",
+              "sourceId": "1520577354295354368",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "1A05 理工系経営人材育成のための海外連携・産学連携モデル",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "工学教育研究講演会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390856893076575872",
+              "source": "cinii",
+              "sourceId": "1390856893076575872",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "入山章栄",
+          "nameEn": "Akie Iriyama",
+          "title": "教授",
+          "field": "經營戰略、國際經營",
+          "fieldTags": [
+            "經營戰略",
+            "國際經營"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6072",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751157735424",
+          "researchmapUrl": "https://researchmap.jp/7000006110",
+          "papers": [
+            {
+              "title": "Interview AI時代の病院経営-データドリブンで変わる人材と組織のかたち",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "病院",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390868748556239360",
+              "source": "cinii",
+              "sourceId": "1390868748556239360",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "経営学から見た宗教の現代的意味",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "Voice = ボイス",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520873406374721536",
+              "source": "cinii",
+              "sourceId": "1520873406374721536",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "世界標準の経営理論(最終回)経営理論の哲学による拡張 世界標準の経営理論にコペルニクス的転回をもたらすのは、私たち日本人かもしれない",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "Harvard business review = Diamondハーバード・ビジネス・レビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520872630511895936",
+              "source": "cinii",
+              "sourceId": "1520872630511895936",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "佐藤克宏",
+          "nameEn": "Katsuhiro Sato",
+          "title": "教授",
+          "field": "經營戰略、公司財務",
+          "fieldTags": [
+            "經營戰略",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/10448",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "脱炭素社会に向けたビジネスモデル転換",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "BMAジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390858553267465856",
+              "source": "cinii",
+              "sourceId": "1390858553267465856",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "杉田浩章",
+          "nameEn": "Hiroaki Sugita",
+          "title": "教授",
+          "field": "經營學、轉型戰略、新事業",
+          "fieldTags": [
+            "經營學",
+            "轉型戰略",
+            "新事業"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/7117",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "沼上幹",
+          "nameEn": "Tsuyoshi Numagami",
+          "title": "研究院教授",
+          "field": "經營戰略、組織理論",
+          "fieldTags": [
+            "經營戰略",
+            "組織理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/10487",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "三品和広",
+          "nameEn": "Kazuhiro Mishina",
+          "title": "研究院教授",
+          "field": "經營戰略",
+          "fieldTags": [
+            "經營戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/15791",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326231453184",
+          "researchmapUrl": "https://researchmap.jp/kmishina",
+          "papers": [
+            {
+              "title": "企業成長と経営者",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "経済倶楽部講演録 / 経済倶楽部 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520576613232431104",
+              "source": "cinii",
+              "sourceId": "1520576613232431104",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "鉄の英米逆転と金のイノベーション",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "国民経済雑誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390856970593829504",
+              "source": "cinii",
+              "sourceId": "1390856970593829504",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "杉浦正和",
+          "nameEn": "Masakazu Sugiura",
+          "title": "教授",
+          "field": "人力資源管理論、經營學",
+          "fieldTags": [
+            "人力資源管理論",
+            "經營學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6065",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "竹内規彦",
+          "nameEn": "Norihiko Takeuchi",
+          "title": "教授",
+          "field": "人力資源管理論、組織行為論",
+          "fieldTags": [
+            "人力資源管理論",
+            "組織行為論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6064",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276173897728",
+          "researchmapUrl": "https://researchmap.jp/n_take",
+          "papers": [
+            {
+              "title": "持続可能性パラダイムにおける人的資源管理と人的資本：ミクロの視点からみた課題と展望",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390860609154897280",
+              "source": "cinii",
+              "sourceId": "1390860609154897280",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "リモートワークは従業員のパフォーマンスと創造性を高めるか",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "産政研フォーラム",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010013168632544640",
+              "source": "cinii",
+              "sourceId": "1010013168632544640",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "内藤知加恵",
+          "nameEn": "Chikae Naito",
+          "title": "准教授",
+          "field": "經營學、人力資源管理論",
+          "fieldTags": [
+            "經營學",
+            "人力資源管理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/15772",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "堀江徹",
+          "nameEn": "Tetsu Horie",
+          "title": "教授",
+          "field": "國際經營、人力資源管理論",
+          "fieldTags": [
+            "國際經營",
+            "人力資源管理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/11924",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "須田 敏子 著『ジョブ型・マーケット型人事と賃金決定―人的資本経営・賃上げ・リスキリングを実現するマネジメント―』",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本労務学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390587196510236416",
+              "source": "cinii",
+              "sourceId": "1390587196510236416",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "川上智子",
+          "nameEn": "Tomoko Kawakami",
+          "title": "教授",
+          "field": "行銷",
+          "fieldTags": [
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6036",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276181627520",
+          "researchmapUrl": "https://researchmap.jp/ktomoko-waseda",
+          "papers": [
+            {
+              "title": "新市場創造の実践理論と生成AIの活用可能性",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390306827062955648",
+              "source": "cinii",
+              "sourceId": "1390306827062955648",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "生成AI時代における学会誌のあり方を考える",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "流通研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390584121651013632",
+              "source": "cinii",
+              "sourceId": "1390584121651013632",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "より良い世界のためのパーパス・ドリブン・マーケティング ；CSRからコンシャス・キャピタリズムへの転換",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "流通情報",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668235176835",
+              "source": "cinii",
+              "sourceId": "1010298668235176835",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "澁谷覚",
+          "nameEn": "Satoru Shibuya",
+          "title": "教授",
+          "field": "行銷、消費者行為",
+          "fieldTags": [
+            "行銷",
+            "消費者行為"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/8988",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751135056128",
+          "researchmapUrl": "https://researchmap.jp/read0143860",
+          "papers": [
+            {
+              "title": "「関心がない人」を新顧客にする : 日常生活の言葉や感情から「想起」させよ",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "月刊金融ジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520304661195050240",
+              "source": "cinii",
+              "sourceId": "1520304661195050240",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ポジショニングからアクセシビリティへ つながる価値をいかにつくり上げるか?",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "宣伝会議",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520293125956914560",
+              "source": "cinii",
+              "sourceId": "1520293125956914560",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "UXとダイナミック・プライシング",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390572123145586560",
+              "source": "cinii",
+              "sourceId": "1390572123145586560",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "グェンフォンバオチャウ",
+          "nameEn": "Phuong Bao Chau Nguyen",
+          "title": "助教",
+          "field": "服務行銷、消費者行為",
+          "fieldTags": [
+            "服務行銷",
+            "消費者行為"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/13686",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "薄井彰",
+          "nameEn": "Akira Usui",
+          "title": "教授",
+          "field": "會計、公司財務",
+          "fieldTags": [
+            "會計",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6032",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801213502720",
+          "researchmapUrl": "https://researchmap.jp/read0206420",
+          "papers": [
+            {
+              "title": "中井源左衛門家大田原店（中井源三郎）による上州小泉十一屋酒店の会計管理",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "滋賀大学経済学部附属史料館研究紀要",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680187368196",
+              "source": "cinii",
+              "sourceId": "1010869680187368196",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "会計とテクノロジーー過去から次世代に向けて",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "會計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680187368199",
+              "source": "cinii",
+              "sourceId": "1010869680187368199",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中井源左衛門家による上州小泉十一屋酒店の経営管理",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "滋賀大学経済学部附属史料館研究紀要",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010584168911815552",
+              "source": "cinii",
+              "sourceId": "1010584168911815552",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "清水信匡",
+          "nameEn": "Nobumasa Shimizu",
+          "title": "教授",
+          "field": "會計、經營學",
+          "fieldTags": [
+            "會計",
+            "經營學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6044",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751155888512",
+          "researchmapUrl": "https://researchmap.jp/read0181324",
+          "papers": [
+            {
+              "title": "投資の将来キャッシュ・フロー予測の実施要因：探索的研究",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "経営経理研究（拓殖大学経営経理研究所）",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643848804481",
+              "source": "cinii",
+              "sourceId": "1010865643848804481",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "投資経済性評価とマネジメントプロセスの実態調査",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "会計科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010017193265144321",
+              "source": "cinii",
+              "sourceId": "1010017193265144321",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "西山茂",
+          "nameEn": "Shigeru Nishiyama",
+          "title": "教授",
+          "field": "會計、公司財務",
+          "fieldTags": [
+            "會計",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6060",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "David LAU",
+          "nameEn": "David Lau",
+          "title": "准教授",
+          "field": "資訊揭露、財務報表審計、公司治理",
+          "fieldTags": [
+            "資訊揭露",
+            "財務報表審計",
+            "公司治理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6025",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "蟻川靖浩",
+          "nameEn": "Yasuhiro Arikawa",
+          "title": "准教授",
+          "field": "經濟學、公司財務",
+          "fieldTags": [
+            "經濟學",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6049",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751167122304",
+          "researchmapUrl": "https://researchmap.jp/read_0063812",
+          "papers": [
+            {
+              "title": "Capital Structure Adjustment in Emerging Markets: Evidence from Vietnam",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "Working paper",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010580143234376839",
+              "source": "cinii",
+              "sourceId": "1010580143234376839",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Distribution of Long-run Stock Returns: Evidence from Japan and the US",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "RIETI Discussion Paper Series",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010580143234376704",
+              "source": "cinii",
+              "sourceId": "1010580143234376704",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "伊藤敬介",
+          "nameEn": "Keisuke Ito",
+          "title": "教授",
+          "field": "投資、應用財務",
+          "fieldTags": [
+            "投資",
+            "應用財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/14246",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "内田交謹",
+          "nameEn": "Konari Uchida",
+          "title": "教授",
+          "field": "公司財務、應用財務",
+          "fieldTags": [
+            "公司財務",
+            "應用財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/11952",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751154922368",
+          "researchmapUrl": "https://researchmap.jp/read0062382",
+          "papers": [
+            {
+              "title": "コーポレート・ファイナンス研究のこれまでと近未来",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "応用経済学研究 / 日本応用経済学会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520308121033543424",
+              "source": "cinii",
+              "sourceId": "1520308121033543424",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "鈴木一功",
+          "nameEn": "Kazunori Suzuki",
+          "title": "教授",
+          "field": "公司財務",
+          "fieldTags": [
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6043",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751161663232",
+          "researchmapUrl": "https://researchmap.jp/icko_suzuki",
+          "papers": [
+            {
+              "title": "企業支配権市場は日本を席巻するか",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "旬刊商事法務",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730222978950",
+              "source": "cinii",
+              "sourceId": "1010306730222978950",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "アクティビスト・ファンドの現状と学術研究からみた投資先企業の株価、業績への影響",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "証券アナリストジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730222978955",
+              "source": "cinii",
+              "sourceId": "1010306730222978955",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "MBOとディスクロージャー",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "旬刊商事法務",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730222978946",
+              "source": "cinii",
+              "sourceId": "1010306730222978946",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "竹原均",
+          "nameEn": "Hitoshi Takehara",
+          "title": "教授",
+          "field": "投資、應用財務",
+          "fieldTags": [
+            "投資",
+            "應用財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6042",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326234699136",
+          "researchmapUrl": "https://researchmap.jp/read0047477",
+          "papers": [
+            {
+              "title": "ファンド・サイズとマネージャーの銘柄選択行動",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "証券アナリストジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680136072960",
+              "source": "cinii",
+              "sourceId": "1010869680136072960",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業価値創出のためのオフバランス無形資産ガバナンス",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "証券アナリストジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390309226888342400",
+              "source": "cinii",
+              "sourceId": "1390309226888342400",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業価値創出のためのオフバランス無形資産ガバナンス : 企業間異質性の影響に着目した分析",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520028051337209344",
+              "source": "cinii",
+              "sourceId": "1520028051337209344",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "張明恩",
+          "nameEn": "Ming Yan William Cheung",
+          "title": "准教授",
+          "field": "公司財務",
+          "fieldTags": [
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6027",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "中里大輔",
+          "nameEn": "Daisuke Nakazato",
+          "title": "教授",
+          "field": "應用財務、技術經營論",
+          "fieldTags": [
+            "應用財務",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6041",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "西出勝正",
+          "nameEn": "Katsumasa Nishide",
+          "title": "教授",
+          "field": "投資、應用財務",
+          "fieldTags": [
+            "投資",
+            "應用財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/11918",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751139667968",
+          "researchmapUrl": "https://researchmap.jp/read0128189",
+          "papers": [
+            {
+              "title": "分散型取引所(DEX)における価格形成に関するサーベイ",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520024953979430144",
+              "source": "cinii",
+              "sourceId": "1520024953979430144",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "等ウェイト投資戦略についての一考察",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "証券レビュー / 日本証券経済研究所 [編]",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520587903931801600",
+              "source": "cinii",
+              "sourceId": "1520587903931801600",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "金融システミック・リスクの理論研究に関するサーベイ",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520579621204788096",
+              "source": "cinii",
+              "sourceId": "1520579621204788096",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "根本直子",
+          "nameEn": "Naoko Nemoto",
+          "title": "教授",
+          "field": "金融機構經營、中小企業金融、公司治理、ESG投資",
+          "fieldTags": [
+            "金融機構經營",
+            "中小企業金融",
+            "公司治理",
+            "ESG投資"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6151",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276186791680",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "企業価値を損なうESGウォッシュと開示のあり方",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "環境情報科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390022457807928832",
+              "source": "cinii",
+              "sourceId": "1390022457807928832",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "財務データとコーポレート・ガバナンス評価指標を用いた企業不祥事の分析 : 企業不祥事を予測できるのか",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "経営財務研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520307746561570048",
+              "source": "cinii",
+              "sourceId": "1520307746561570048",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ESGへの取り組みが非上場企業の財務と持続可能性に与える影響 : COVID-19ショック下の財務パフォーマンス分析",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "商工金融",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520023627020391936",
+              "source": "cinii",
+              "sourceId": "1520023627020391936",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "樋原伸彦",
+          "nameEn": "Nobuhiko Hibara",
+          "title": "准教授",
+          "field": "公司財務、創業家精神",
+          "fieldTags": [
+            "公司財務",
+            "創業家精神"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6056",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326206214912",
+          "researchmapUrl": "https://researchmap.jp/read0210374",
+          "papers": [
+            {
+              "title": "エフェクチュエーション・ロジック入門 - 新事業創出のための新思考様式 -",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "BMAジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390582154177697024",
+              "source": "cinii",
+              "sourceId": "1390582154177697024",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "CVC（コーポレート・ベンチャー・キャピタル）は事業会社の企業価値を高めるのか？",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390575751452381056",
+              "source": "cinii",
+              "sourceId": "1390575751452381056",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "本田桂子",
+          "nameEn": "Keiko Honda",
+          "title": "教授",
+          "field": "國際經營、公司財務",
+          "fieldTags": [
+            "國際經營",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/13425",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "伊藤友則",
+          "nameEn": "Tomonori Ito",
+          "title": "研究院教授",
+          "field": "公司財務、應用財務",
+          "fieldTags": [
+            "公司財務",
+            "應用財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/7992",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "長内厚",
+          "nameEn": "Atsushi Osanai",
+          "title": "教授",
+          "field": "技術經營論、經營戰略",
+          "fieldTags": [
+            "技術經營論",
+            "經營戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6068",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276166284160",
+          "researchmapUrl": "https://researchmap.jp/osanaia",
+          "papers": [
+            {
+              "title": "地方紙新聞社におけるデジタル提供の収斂と分岐",
+              "titleEn": null,
+              "year": 2026,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2070027652846200064",
+              "source": "cinii",
+              "sourceId": "2070027652846200064",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業変革における人的資源の再構成",
+              "titleEn": null,
+              "year": 2026,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2070872022106475648",
+              "source": "cinii",
+              "sourceId": "2070872022106475648",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Beyond 5Gに向けた日本の技術開発とその収益化の課題：IOWN構想と環境技術の収益化",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "研究 技術 計画",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390022222478086656",
+              "source": "cinii",
+              "sourceId": "1390022222478086656",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "菅野寛",
+          "nameEn": "Hiroshi Kanno",
+          "title": "教授",
+          "field": "經營戰略、營運管理",
+          "fieldTags": [
+            "經營戰略",
+            "營運管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6033",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "斉藤賢爾",
+          "nameEn": "Kenji Saito",
+          "title": "教授",
+          "field": "技術經營論、創業家精神、金融科技",
+          "fieldTags": [
+            "技術經營論",
+            "創業家精神",
+            "金融科技"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6377",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326228315136",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "AGIとメタ・ネイチャーがある世界におけるイノベーションと研究",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "研究 技術 計画",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866647408217088",
+              "source": "cinii",
+              "sourceId": "1390866647408217088",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "メタバースとWeb3，NFT（非代替性トークン），DAO（分散型自律組織）のリアリティ",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "電子情報通信学会　通信ソサイエティマガジン",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390016880929267328",
+              "source": "cinii",
+              "sourceId": "1390016880929267328",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "田村泰一",
+          "nameEn": "Yasukazu Tamura",
+          "title": "准教授",
+          "field": "經營戰略、創業家精神、技術經營論",
+          "fieldTags": [
+            "經營戰略",
+            "創業家精神",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6063",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "大学等の産学連携に影響を及ぼす要因について",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "経済政策ジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390303697453009408",
+              "source": "cinii",
+              "sourceId": "1390303697453009408",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "大学等の産学連携による地域の成長産業への促進効果について",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "産学連携学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390855886882807808",
+              "source": "cinii",
+              "sourceId": "1390855886882807808",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "Alex COAD",
+          "nameEn": "Alex Coad",
+          "title": "教授",
+          "field": "經營學、應用財務、創業家精神、技術經營論",
+          "fieldTags": [
+            "經營學",
+            "應用財務",
+            "創業家精神",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6667",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "長谷川博和",
+          "nameEn": "Hirokazu Hasegawa",
+          "title": "教授",
+          "field": "創業家精神",
+          "fieldTags": [
+            "創業家精神"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6058",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "SDGsとベンチャー企業",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390294276475697024",
+              "source": "cinii",
+              "sourceId": "1390294276475697024",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "東出浩教",
+          "nameEn": "Hironori Higashide",
+          "title": "教授",
+          "field": "創業家精神",
+          "fieldTags": [
+            "創業家精神"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6057",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276174881024",
+          "researchmapUrl": "https://researchmap.jp/Higashide",
+          "papers": [
+            {
+              "title": "起業家の最初のセールスに関する考察",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本ベンチャー学会 第25回全国大会 報告要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205215216768",
+              "source": "cinii",
+              "sourceId": "1010588205215216768",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "起業家を特徴づける児童期の遊び",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本ベンチャー学会 第25回全国大会 報告要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205215216769",
+              "source": "cinii",
+              "sourceId": "1010588205215216769",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "起業家のブートストラップ戦略に関する考察",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本ベンチャー学会 第25回全国大会 報告要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205215216770",
+              "source": "cinii",
+              "sourceId": "1010588205215216770",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "牧兼充",
+          "nameEn": "Kanetaka Maki",
+          "title": "准教授",
+          "field": "創業家精神、技術經營論",
+          "fieldTags": [
+            "創業家精神",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6029",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276187175168",
+          "researchmapUrl": "https://researchmap.jp/kanetaka",
+          "papers": [
+            {
+              "title": "大学発スタートアップにおける研究者の存在が創業初期のマイルストーン達成に与える影響",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591630758122368",
+              "source": "cinii",
+              "sourceId": "1390591630758122368",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業研究者の技術知識の個人内多様性が発明の質に与える影響",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "研究 技術 計画",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390590293357124608",
+              "source": "cinii",
+              "sourceId": "1390590293357124608",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "スター・サイエンティストの産学連携戦略",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390589297241305472",
+              "source": "cinii",
+              "sourceId": "1390589297241305472",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "尾崎弘之",
+          "nameEn": "Hiroyuki Ozaki",
+          "title": "研究院教授",
+          "field": "大學新創經營、開放式創新",
+          "fieldTags": [
+            "大學新創經營",
+            "開放式創新"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/13478",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276187337088",
+          "researchmapUrl": "https://researchmap.jp/hiro_ams66",
+          "papers": [
+            {
+              "title": "フュージョンスタートアップのビジネスモデル",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本エネルギー学会機関誌えねるみくす",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390588534714030208",
+              "source": "cinii",
+              "sourceId": "1390588534714030208",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中小企業によるオープンイノベーション : トップの関与とOI「司令塔」による組織変革",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "ひょうご経済",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520582772433966080",
+              "source": "cinii",
+              "sourceId": "1520582772433966080",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "伊藤秀史",
+          "nameEn": "Hideshi Itoh",
+          "title": "教授",
+          "field": "組織理論、經濟學",
+          "fieldTags": [
+            "組織理論",
+            "經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6030",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801212436096",
+          "researchmapUrl": "https://researchmap.jp/go2hitoh",
+          "papers": [
+            {
+              "title": "長期継続的関係を円滑なものとするために契約はどのような役割を果たすのか？",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "現代経済学の潮流",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390861405163735680",
+              "source": "cinii",
+              "sourceId": "1390861405163735680",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "対談 会計情報が人を動かす : 会計学と経済学の交差点",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "経済セミナー = The keizai seminar",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520591376687362560",
+              "source": "cinii",
+              "sourceId": "1520591376687362560",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "関係的契約の経済学 : 長期継続的関係が支える自己規律のメカニズム(第11回)私的情報の選別",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "経済セミナー = The keizai seminar",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520292472590530816",
+              "source": "cinii",
+              "sourceId": "1520292472590530816",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "柴崎暁",
+          "nameEn": "Satoru Shibazaki",
+          "title": "教授",
+          "field": "法律",
+          "fieldTags": [
+            "法律"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.waseda.jp/fcom/wbs/faculty-jp/6037",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326210300160",
+          "researchmapUrl": "https://researchmap.jp/read0063811",
+          "papers": [
+            {
+              "title": "デリバティブ取引に基づくCSA契約による国債の担保差入れの法的性質[東京高裁平成22.10.27判決]",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "別冊jurist",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520872697661384576",
+              "source": "cinii",
+              "sourceId": "1520872697661384576",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "所持人の重大なフォートを理由とする解雇により失効するBSA〔株式引受権証券〕 : フランス企業法判例研究[破毀院商事部判決2024.7.10]",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "比較法学 = Comparative law review",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520027731538542976",
+              "source": "cinii",
+              "sourceId": "1520027731538542976",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "商事法判例研究 両替機管理運営委託者と装填金銭の所有権 : 両替準備金等返還請求控訴事件[大阪高判令和4.5.27]",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "金融・商事判例 = The financial and business law precedents",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520023306349905920",
+              "source": "cinii",
+              "sourceId": "1520023306349905920",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        }
+      ]
+    },
+    {
+      "schoolId": "hitotsubashi-sba",
+      "faculty": [
+        {
+          "nameJa": "青木哲也",
+          "nameEn": "Tetsuya Aoki",
+          "title": "准教授",
+          "field": "平台戰略、行銷戰略",
+          "fieldTags": [
+            "平台戰略",
+            "行銷戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002966.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420014591581661184",
+          "researchmapUrl": "https://researchmap.jp/tetsuya_aoki",
+          "papers": [
+            {
+              "title": "消費者はプラットフォームに従うー協調フィルタリングによるリコメンドが持つ客観的特注感ー",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "AD STUDIES",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205182733568",
+              "source": "cinii",
+              "sourceId": "1010588205182733568",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "オンラインプラットフォームにおけるマーケティング戦略：YouTube上のビッグデータ分析より",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643901631232",
+              "source": "cinii",
+              "sourceId": "1010865643901631232",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "顧客対応の可視性とカスタマー・エンゲージメント管理",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390007005094791040",
+              "source": "cinii",
+              "sourceId": "1390007005094791040",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "青木康晴",
+          "nameEn": "Yasuharu Aoki",
+          "title": "教授",
+          "field": "財務會計、企業財務、管理控制",
+          "fieldTags": [
+            "財務會計",
+            "企業財務",
+            "管理控制"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000553.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "青島矢一",
+          "nameEn": "Yaichi Aoshima",
+          "title": "教授",
+          "field": "創新管理",
+          "fieldTags": [
+            "創新管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000554.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751142671488",
+          "researchmapUrl": "https://researchmap.jp/1728",
+          "papers": [
+            {
+              "title": "イノベーション政策の複雑性の帰結",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "研究 技術 計画",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866647408215808",
+              "source": "cinii",
+              "sourceId": "1390866647408215808",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ビジネスケース・ユニファ　TOPPAN CVCとの価値共創",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010025255267426692",
+              "source": "cinii",
+              "sourceId": "1010025255267426692",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "R&D資源の外部調達と企業の研究者の転出",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390017378357180928",
+              "source": "cinii",
+              "sourceId": "1390017378357180928",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "荒井耕",
+          "nameEn": "Ko Arai",
+          "title": "教授",
+          "field": "會計",
+          "fieldTags": [
+            "會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000555.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751167174912",
+          "researchmapUrl": "https://researchmap.jp/ko.arai",
+          "papers": [
+            {
+              "title": "論評 無床診療所におけるICT充実度の長期的進展状況-無形固定資産額の増加率に着目して",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "社会保険旬報",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390590602794034304",
+              "source": "cinii",
+              "sourceId": "1390590602794034304",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "病院建築の満足度に影響を与える要素",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本医療・病院管理学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390588534714056960",
+              "source": "cinii",
+              "sourceId": "1390588534714056960",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "医療材料SPDの業務委託範囲に関する考察",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "医療と社会",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390588589913604480",
+              "source": "cinii",
+              "sourceId": "1390588589913604480",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "Brent Amburgey",
+          "nameEn": "Brent Amburgey",
+          "title": "Assistant Professor",
+          "field": "社會科學、商業溝通",
+          "fieldTags": [
+            "社會科學",
+            "商業溝通"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002768.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "池田直史",
+          "nameEn": "Naoshi Ikeda",
+          "title": "准教授",
+          "field": "金融、公司財務",
+          "fieldTags": [
+            "金融",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/003092.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "石田惣平",
+          "nameEn": "Sohei Ishida",
+          "title": "准教授",
+          "field": "財務會計",
+          "fieldTags": [
+            "財務會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002650.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801195475328",
+          "researchmapUrl": "https://researchmap.jp/souhei_ishida",
+          "papers": [
+            {
+              "title": "Management Forecasting Ability and Predictive Ability of Dividend Changes for Future Earnings",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "Journal of Accounting, Auditing and Finance",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021218985002240",
+              "source": "cinii",
+              "sourceId": "1010021218985002240",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ESG連動報酬制度に関する実態調査",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "信託研究奨励金論集 / 信託協会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520869680293336832",
+              "source": "cinii",
+              "sourceId": "1520869680293336832",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "株式分割がもたらす経済的帰結",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520579985688623232",
+              "source": "cinii",
+              "sourceId": "1520579985688623232",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "文敏鳴",
+          "nameEn": "Minming Wen",
+          "title": "教授",
+          "field": "公司財務、風險管理、公司治理",
+          "fieldTags": [
+            "公司財務",
+            "風險管理",
+            "公司治理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000610.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "上原渉",
+          "nameEn": "Wataru Uehara",
+          "title": "教授",
+          "field": "行銷、消費者行為",
+          "fieldTags": [
+            "行銷",
+            "消費者行為"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000608.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801207486336",
+          "researchmapUrl": "https://researchmap.jp/read0142275",
+          "papers": [
+            {
+              "title": "デザインとマーケティング",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591222713544832",
+              "source": "cinii",
+              "sourceId": "1390591222713544832",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "観光業のレジリエンス",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390301684514569856",
+              "source": "cinii",
+              "sourceId": "1390301684514569856",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "文化とマーケティング",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390014128338835072",
+              "source": "cinii",
+              "sourceId": "1390014128338835072",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "宇野舞",
+          "nameEn": "Mai Uno",
+          "title": "講師",
+          "field": "行銷",
+          "fieldTags": [
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/003342.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420585636967363968",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "戦略的販売組織の特徴を切り口とした営業・販売組織の分類構築",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "流通研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390304891685253504",
+              "source": "cinii",
+              "sourceId": "1390304891685253504",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ビジネス・ケース(No.195)ジーニーラボ : 小規模ITサービス企業が推進する間接材購買取引の標準化",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "一橋ビジネスレビュー / 一橋大学イノベーション研究センター 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520862010972263040",
+              "source": "cinii",
+              "sourceId": "1520862010972263040",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "マーケティング研究領域におけるパラダイムの現状と課題 : より活発な理論発展へ向けて",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "一橋商学論叢 = Hitotsubashi review of commerce and management / 一橋商学会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520012711613576960",
+              "source": "cinii",
+              "sourceId": "1520012711613576960",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "大橋和彦",
+          "nameEn": "Kazuhiko Ohashi",
+          "title": "教授",
+          "field": "金融市場、能源財務",
+          "fieldTags": [
+            "金融市場",
+            "能源財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000699.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751140432896",
+          "researchmapUrl": "https://researchmap.jp/Kazu_Ohashi",
+          "papers": [
+            {
+              "title": "九州地域における太陽光発電の出力抑制に関する施策の経済価値と分配構造",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "太陽エネルギー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390027751911639296",
+              "source": "cinii",
+              "sourceId": "1390027751911639296",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "41　九州地域の太陽光発電の出力抑制に関する施策の経済価値と分配構造",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本太陽エネルギー学会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390588589914360576",
+              "source": "cinii",
+              "sourceId": "1390588589914360576",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "22　固定価格買取制度における太陽光発電の卸電力市場への影響と経済的便益の評価",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本太陽エネルギー学会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390021615644195584",
+              "source": "cinii",
+              "sourceId": "1390021615644195584",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "岡畑信秀",
+          "nameEn": "Nobuhide Okahata",
+          "title": "特任准教授",
+          "field": "總體經濟學、金融論",
+          "fieldTags": [
+            "總體經濟學",
+            "金融論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/003033.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "岡本純也",
+          "nameEn": "Junya Okamoto",
+          "title": "准教授",
+          "field": "運動產業、運動觀光",
+          "fieldTags": [
+            "運動產業",
+            "運動觀光"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000591.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276169311616",
+          "researchmapUrl": "https://researchmap.jp/read0191102",
+          "papers": [
+            {
+              "title": "格差なく楽しめるジオパークを目指して ―ユニバーサルツーリズムの取り組みに対する実践報告―",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "山口学研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680186919047",
+              "source": "cinii",
+              "sourceId": "1010869680186919047",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "「ウォーキングツーリズム×物語」で地域活性化－地域への愛着形成と再訪を目指して－",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "スポーツ産業学研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390862721214511616",
+              "source": "cinii",
+              "sourceId": "1390862721214511616",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "Gavin O'Neill",
+          "nameEn": "Gavin O'Neill",
+          "title": "講師",
+          "field": "社會科學、商業溝通",
+          "fieldTags": [
+            "社會科學",
+            "商業溝通"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001573.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "折原正訓",
+          "nameEn": "Masanori Orihara",
+          "title": "准教授",
+          "field": "公司財務",
+          "fieldTags": [
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002929.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801203236608",
+          "researchmapUrl": "https://researchmap.jp/oriharam",
+          "papers": [
+            {
+              "title": "Corporate Assessments of Cash Sufficiency and Implications for Business Strategies",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "RIETI Discussion Paper Series",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730192078976",
+              "source": "cinii",
+              "sourceId": "1010306730192078976",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "内部留保課税",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "証券レビュー / 日本証券経済研究所 [編]",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520300152472157568",
+              "source": "cinii",
+              "sourceId": "1520300152472157568",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "加賀谷哲之",
+          "nameEn": "Tetsuyuki Kagaya",
+          "title": "教授",
+          "field": "財務會計、企業價值評估",
+          "fieldTags": [
+            "財務會計",
+            "企業價值評估"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000565.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801212629248",
+          "researchmapUrl": "https://researchmap.jp/read0065729",
+          "papers": [
+            {
+              "title": "持続可能な資本市場の形成に向けた非財務情報開示革新",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "資本市場",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680152257792",
+              "source": "cinii",
+              "sourceId": "1010869680152257792",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ガバナンス改革のもとでの知財部門の役割",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "知財管理",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021218963233410",
+              "source": "cinii",
+              "sourceId": "1010021218963233410",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "低PBRを解消する知財・無形資産の開示・投資の革新",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "資本市場",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021218963233408",
+              "source": "cinii",
+              "sourceId": "1010021218963233408",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "加藤俊彦",
+          "nameEn": "Toshihiko Kato",
+          "title": "教授",
+          "field": "經營戰略論、經營組織",
+          "fieldTags": [
+            "經營戰略論",
+            "經營組織"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000570.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276160486400",
+          "researchmapUrl": "https://researchmap.jp/read0051539",
+          "papers": [
+            {
+              "title": "組織の〈重さ〉調査の全体像：調査デザインを中心として",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390305488974453376",
+              "source": "cinii",
+              "sourceId": "1390305488974453376",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "木川大輔著『医薬品研究開発のエコシステム』",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "企業家研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390015753041206272",
+              "source": "cinii",
+              "sourceId": "1390015753041206272",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "鎌田裕美",
+          "nameEn": "Hiromi Kamata",
+          "title": "教授",
+          "field": "觀光行銷、觀光客行為",
+          "fieldTags": [
+            "觀光行銷",
+            "觀光客行為"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000566.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326205163136",
+          "researchmapUrl": "https://researchmap.jp/hiromikamata",
+          "papers": [
+            {
+              "title": "宿泊業へのハイ・パフォーマンス・ワーク・システム導入による職務満足向上",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "運輸政策研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390870385390955520",
+              "source": "cinii",
+              "sourceId": "1390870385390955520",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "自然災害被災地の復興と観光の役割",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390301684514053248",
+              "source": "cinii",
+              "sourceId": "1390301684514053248",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "軽部大",
+          "nameEn": "Masaru Karube",
+          "title": "教授",
+          "field": "創新研究、經營戰略論、組織理論",
+          "fieldTags": [
+            "創新研究",
+            "經營戰略論",
+            "組織理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000569.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276190408320",
+          "researchmapUrl": "https://researchmap.jp/read0097353",
+          "papers": [
+            {
+              "title": "中国上場企業のもう一つの「顔」",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390026347287883904",
+              "source": "cinii",
+              "sourceId": "1390026347287883904",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "IPO後におけるTMT成員の退出と企業成長",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390307822264594176",
+              "source": "cinii",
+              "sourceId": "1390307822264594176",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "アクセラレーターによるスタートアップの育成",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本経営学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390586654425812352",
+              "source": "cinii",
+              "sourceId": "1390586654425812352",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "神原浩年",
+          "nameEn": "Hirotoshi Kambara",
+          "title": "准教授",
+          "field": "競爭戰略",
+          "fieldTags": [
+            "競爭戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002642.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "カン ビョンウ",
+          "nameEn": "Byungwoo Kang",
+          "title": "教授",
+          "field": "技術經營論",
+          "fieldTags": [
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000568.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "熊本方雄",
+          "nameEn": "Masao Kumamoto",
+          "title": "教授",
+          "field": "國際金融、貨幣總體經濟學",
+          "fieldTags": [
+            "國際金融",
+            "貨幣總體經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000965.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276161634944",
+          "researchmapUrl": "https://researchmap.jp/7000024307",
+          "papers": [
+            {
+              "title": "円安の原因と影響(第7回)円安と国際収支",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日経研月報 = The Japan Economic Research Institute bimonthly report",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520868671321400320",
+              "source": "cinii",
+              "sourceId": "1520868671321400320",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "人口構造の変化が株式の超過リターンに与える影響",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520020220630682752",
+              "source": "cinii",
+              "sourceId": "1520020220630682752",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ポストコロナにおけるグローバルリスク(第7回)COVID-19によるグローバルリスクが株式市場に与えた影響",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "日経研月報 = The Japan Economic Research Institute bimonthly report",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520855886863402368",
+              "source": "cinii",
+              "sourceId": "1520855886863402368",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "小泉秀人",
+          "nameEn": "Hideto Koizumi",
+          "title": "講師",
+          "field": "公共經濟學",
+          "fieldTags": [
+            "公共經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002970.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "小西大",
+          "nameEn": "Masaru Konishi",
+          "title": "教授",
+          "field": "金融系統、公司財務",
+          "fieldTags": [
+            "金融系統",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000574.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "小林健太",
+          "nameEn": "Kenta Kobayashi",
+          "title": "教授",
+          "field": "數值解析",
+          "fieldTags": [
+            "數值解析"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000572.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326211766400",
+          "researchmapUrl": "https://researchmap.jp/kenta_kobayashi",
+          "papers": [
+            {
+              "title": "Lectures on the error analysis of interpolation on simplicial triangulations without the shape regularity assumption and its applications to finite element methods, Part 2: Lagrange interpolation on tetrahedrons",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "Memoirs of the Faculty of Science, Ehime University",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010861618170950658",
+              "source": "cinii",
+              "sourceId": "1010861618170950658",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Lectures on the Error Analysis of Interpolation on Simplicial Triangulations without the Shape-Regularity Assumption Part 2: Lagrange Interpolation on Tetrahedrons",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "愛媛大学理学部紀要",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390299318829938432",
+              "source": "cinii",
+              "sourceId": "1390299318829938432",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "齊木吉隆",
+          "nameEn": "Yoshitaka Saiki",
+          "title": "教授",
+          "field": "動力系統、數值解析",
+          "fieldTags": [
+            "動力系統",
+            "數值解析"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000594.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276160737024",
+          "researchmapUrl": "https://researchmap.jp/saiki_yoshitaka",
+          "papers": [
+            {
+              "title": "有限時間後に望ましい状態に導く最適介入問題",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "ながれ : 日本流体力学会誌 = Nagare : journal of Japan Society of Fluid Mechanics",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520591387499956480",
+              "source": "cinii",
+              "sourceId": "1520591387499956480",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "酒井健",
+          "nameEn": "Ken Sakai",
+          "title": "教授",
+          "field": "經營組織、經營史",
+          "fieldTags": [
+            "經營組織",
+            "經營史"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002339.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751164423168",
+          "researchmapUrl": "https://researchmap.jp/ken_sakai",
+          "papers": [
+            {
+              "title": "佐久：伝統とビジネスイノベーションの相互作用",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205201833601",
+              "source": "cinii",
+              "sourceId": "1010588205201833601",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Rhetorical Strategies that Legitimized Exploitation: Lessons from Assistant Nursing in Japan, 1951-2000",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Journal of Evolutionary Studies in Business",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205201833602",
+              "source": "cinii",
+              "sourceId": "1010588205201833602",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "佐々木隆志",
+          "nameEn": "Takashi Sasaki",
+          "title": "特任教授",
+          "field": "財務會計、審計、公共會計",
+          "fieldTags": [
+            "財務會計",
+            "審計",
+            "公共會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000596.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "佐々木将人",
+          "nameEn": "Masato Sasaki",
+          "title": "教授",
+          "field": "經營組織、經營戰略論",
+          "fieldTags": [
+            "經營組織",
+            "經營戰略論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000595.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326211838464",
+          "researchmapUrl": "https://researchmap.jp/7000018964",
+          "papers": [
+            {
+              "title": "「組織調査2020」の基本的な発見事実：イノベーティブな組織状態とイノベーティブな個人状態にリンクはあるか",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390586963951164928",
+              "source": "cinii",
+              "sourceId": "1390586963951164928",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "イノベーション・ユニットの組織デザイン： 組織的要因と人的要因の相互作用",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋商学論叢",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205159296000",
+              "source": "cinii",
+              "sourceId": "1010588205159296000",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "テレワークの導入によるコミュニケーション障害と組織レジリエンスの効果",
+              "titleEn": null,
+              "year": 2022,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2071433316857832448",
+              "source": "cinii",
+              "sourceId": "2071433316857832448",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "篠崎裕司",
+          "nameEn": "Yuji Shinozaki",
+          "title": "准教授",
+          "field": "數理財務",
+          "fieldTags": [
+            "數理財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002944.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "篠沢義勝",
+          "nameEn": "Yoshikatsu Shinozawa",
+          "title": "特任教授",
+          "field": "公司治理、公司財務",
+          "fieldTags": [
+            "公司治理",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001667.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "篠原克寿",
+          "nameEn": "Katsutoshi Shinohara",
+          "title": "教授",
+          "field": "動力系統",
+          "fieldTags": [
+            "動力系統"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000600.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326210931584",
+          "researchmapUrl": "https://researchmap.jp/katsutoshishinohara",
+          "papers": [
+            {
+              "title": "非双曲型力学系の野性的な振る舞いについて",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "数学 / 日本数学会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520868383538861696",
+              "source": "cinii",
+              "sourceId": "1520868383538861696",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "島本実",
+          "nameEn": "Minoru Shimamoto",
+          "title": "教授",
+          "field": "經營史",
+          "fieldTags": [
+            "經營史"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000597.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751137211904",
+          "researchmapUrl": "https://researchmap.jp/read0138717",
+          "papers": [
+            {
+              "title": "佐藤俊樹著　『社会学の新地平─ウェーバーからルーマンへ─』",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "企業家研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390868361812514304",
+              "source": "cinii",
+              "sourceId": "1390868361812514304",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "「社会の変化、組織の変化」に寄せて",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668241671297",
+              "source": "cinii",
+              "sourceId": "1010298668241671297",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "書評『組織衰退のメカニズム―歴史活用がもたらす罠―』",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668241671299",
+              "source": "cinii",
+              "sourceId": "1010298668241671299",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "清水良樹",
+          "nameEn": "Yoshiki Shimizu",
+          "title": "准教授",
+          "field": "資產定價、不動產財務、都市經濟學",
+          "fieldTags": [
+            "資產定價",
+            "不動產財務",
+            "都市經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002649.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "朱曦済",
+          "nameEn": "Xiji Zhu",
+          "title": "准教授",
+          "field": "組織行為論、人力資源管理論",
+          "fieldTags": [
+            "組織行為論",
+            "人力資源管理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002423.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "Zheng Hao",
+          "nameEn": "Zheng Hao",
+          "title": "講師",
+          "field": "公司財務、創業財務、金融科技",
+          "fieldTags": [
+            "公司財務",
+            "創業財務",
+            "金融科技"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/003344.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "徐文臻",
+          "nameEn": "Wenzhen Xu",
+          "title": "准教授",
+          "field": "社會心理學、計算社會科學",
+          "fieldTags": [
+            "社會心理學",
+            "計算社會科學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002321.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420867111937420288",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "スマートホンログやウェアラブルデバイスデータを用いた行動主体感の推定",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "人工知能学会全国大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390015333244657408",
+              "source": "cinii",
+              "sourceId": "1390015333244657408",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "罰情報が歩きスマホにおける行動受容の低減に及ぼす効果",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "日本教育心理学会総会発表論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390289155101643648",
+              "source": "cinii",
+              "sourceId": "1390289155101643648",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "鈴木雅貴",
+          "nameEn": "Masaki Suzuki",
+          "title": "准教授",
+          "field": "商業經濟學、資產定價、計量財務",
+          "fieldTags": [
+            "商業經濟學",
+            "資產定價",
+            "計量財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001545.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "Song Jun Myung",
+          "nameEn": "Song Jun Myung",
+          "title": "講師",
+          "field": "氣候財務、ESG投資、公司治理、公司財務",
+          "fieldTags": [
+            "氣候財務",
+            "ESG投資",
+            "公司治理",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002737.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "髙須悠介",
+          "nameEn": "Yusuke Takasu",
+          "title": "准教授",
+          "field": "公司財務、財務會計",
+          "fieldTags": [
+            "公司財務",
+            "財務會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002967.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "高田直樹",
+          "nameEn": "Naoki Takada",
+          "title": "講師",
+          "field": "創新管理、經營組織、技術經營論",
+          "fieldTags": [
+            "創新管理",
+            "經營組織",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002643.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "田中一弘",
+          "nameEn": "Kazuhiro Tanaka",
+          "title": "教授",
+          "field": "經營哲學、公司治理",
+          "fieldTags": [
+            "經營哲學",
+            "公司治理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000604.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751142725504",
+          "researchmapUrl": "https://researchmap.jp/read0078886",
+          "papers": [
+            {
+              "title": "稲盛哲学にとっての「宇宙の意志」",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "稲盛和夫研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390022853126705408",
+              "source": "cinii",
+              "sourceId": "1390022853126705408",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "経営倫理としての先義後利―渋沢栄一の経営哲学とグローバル資本主義再生への示唆",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "『企業と社会フォーラム学会誌』",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680193133696",
+              "source": "cinii",
+              "sourceId": "1010869680193133696",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "稲盛哲学と〈誠実さ〉",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "稲盛和夫研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390010292841626496",
+              "source": "cinii",
+              "sourceId": "1390010292841626496",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "田村俊夫",
+          "nameEn": "Toshio Tamura",
+          "title": "特任教授",
+          "field": "併購、企業價值評估、公司財務",
+          "fieldTags": [
+            "併購",
+            "企業價值評估",
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000603.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "スピンオフと企業価値創造 : なぜ「フォーカス」が価値を創造するのか",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "資本市場アップデート（みずほ証券／日本投資環境研究所）",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1570291382490593408",
+              "source": "cinii",
+              "sourceId": "1570291382490593408",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "新リース会計と財務分析 : IFRS第16号が財務指標に与える影響",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "資本市場アップデート（みずほ証券／日本投資環境研究所）",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1574232032164546944",
+              "source": "cinii",
+              "sourceId": "1574232032164546944",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ROIC 経営の光と影（後編） : 実務上の論点を中心に",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "資本市場アップデート（みずほ証券／日本投資環境研究所）",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1571698602571557248",
+              "source": "cinii",
+              "sourceId": "1571698602571557248",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "台坂博",
+          "nameEn": "Hiroshi Daisaka",
+          "title": "教授",
+          "field": "行星科學、天文學、計算機科學",
+          "fieldTags": [
+            "行星科學",
+            "天文學",
+            "計算機科學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000556.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801212759040",
+          "researchmapUrl": "https://researchmap.jp/read0077235",
+          "papers": [
+            {
+              "title": "ファインマン積分の数値計算法：DCMによる電弱高次補正計算III",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "日本物理学会講演概要集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390306730280736640",
+              "source": "cinii",
+              "sourceId": "1390306730280736640",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "角ヶ谷典幸",
+          "nameEn": "Noriyuki Tsunogaya",
+          "title": "教授",
+          "field": "財務會計、國際會計",
+          "fieldTags": [
+            "財務會計",
+            "國際會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001638.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801212557312",
+          "researchmapUrl": "https://researchmap.jp/tsunogaya",
+          "papers": [
+            {
+              "title": "日本におけるIFRS 研究の整理と展望",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "會計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390872387398183168",
+              "source": "cinii",
+              "sourceId": "1390872387398183168",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "リース会計基準（案）の経緯と課題―借手のオペレーティング・リースの会計処理－",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "會計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010025255192083584",
+              "source": "cinii",
+              "sourceId": "1010025255192083584",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "リース会計・使用権アプローチの未解決課題",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "會計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643841667585",
+              "source": "cinii",
+              "sourceId": "1010865643841667585",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "坪山雄樹",
+          "nameEn": "Yuki Tsuboyama",
+          "title": "教授",
+          "field": "經營組織",
+          "fieldTags": [
+            "經營組織"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000605.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801187397248",
+          "researchmapUrl": "https://researchmap.jp/7000018966",
+          "papers": [
+            {
+              "title": "佐久：伝統とビジネスイノベーションの相互作用",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205201833601",
+              "source": "cinii",
+              "sourceId": "1010588205201833601",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Rhetorical Strategies that Legitimized Exploitation: Lessons from Assistant Nursing in Japan, 1951-2000",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Journal of Evolutionary Studies in Business",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205201833602",
+              "source": "cinii",
+              "sourceId": "1010588205201833602",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "組織ファサードの下での組織内の議論の歪み：国鉄再建計画を事例として",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390856428678866688",
+              "source": "cinii",
+              "sourceId": "1390856428678866688",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "円谷昭一",
+          "nameEn": "Shoichi Tsumuraya",
+          "title": "教授",
+          "field": "財務會計",
+          "fieldTags": [
+            "財務會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000606.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751167335040",
+          "researchmapUrl": "https://researchmap.jp/7000000089",
+          "papers": [
+            {
+              "title": "上場会社のESG情報開示の現状と課題",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "年報　信用格付研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390867344225498880",
+              "source": "cinii",
+              "sourceId": "1390867344225498880",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "日本企業のキャピタルアロケーション開示の実態",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "旬刊商事法務 = Commercial law review",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520591299701947264",
+              "source": "cinii",
+              "sourceId": "1520591299701947264",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "IFRS適用企業のコーポレート・ガバナンスの特徴",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "国際会計研究学会年報 = Bulletin of Japanese Association for International Accounting Studies / 国際会計研究学会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520872697662140288",
+              "source": "cinii",
+              "sourceId": "1520872697662140288",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "中川秀敏",
+          "nameEn": "Hidetoshi Nakagawa",
+          "title": "教授",
+          "field": "金融風險、數理財務",
+          "fieldTags": [
+            "金融風險",
+            "數理財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000700.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276183900160",
+          "researchmapUrl": "https://researchmap.jp/h_nakagawa",
+          "papers": [
+            {
+              "title": "カウンターパーティーリスクの数理",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "応用数理",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390864634467501312",
+              "source": "cinii",
+              "sourceId": "1390864634467501312",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "中島賢太郎",
+          "nameEn": "Kentaro Nakajima",
+          "title": "教授",
+          "field": "空間經濟學、應用個體經濟學",
+          "fieldTags": [
+            "空間經濟學",
+            "應用個體經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000581.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801199620608",
+          "researchmapUrl": "https://researchmap.jp/knakajima",
+          "papers": [
+            {
+              "title": "GVC とレジリエンス",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "フィナンシャル・レビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390307900755138048",
+              "source": "cinii",
+              "sourceId": "1390307900755138048",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "The Role of Human Interaction in Innovation: Evidence from the 1918 Influenza Pandemic in Japan",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Japanese Economic Review",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730233899139",
+              "source": "cinii",
+              "sourceId": "1010306730233899139",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "土地利用規制が地価に与える影響の分析：福岡市における建物高さ規制の事例による検証",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "住宅土地経済",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010025255248353667",
+              "source": "cinii",
+              "sourceId": "1010025255248353667",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "中野誠",
+          "nameEn": "Makoto Nakano",
+          "title": "教授",
+          "field": "公司財務、財務會計",
+          "fieldTags": [
+            "公司財務",
+            "財務會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000584.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276169226112",
+          "researchmapUrl": "https://researchmap.jp/read0138747",
+          "papers": [
+            {
+              "title": "人的資本に関する会計・ファイナンス視点からの考察",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390016184224766720",
+              "source": "cinii",
+              "sourceId": "1390016184224766720",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Aggregate earnings informativeness and economic shocks: international evidence",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "Asia-Pacific Journal of Accounting & Economics",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010580143258134400",
+              "source": "cinii",
+              "sourceId": "1010580143258134400",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "新潮流としての会計ベータ研究",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "証券アナリストジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010580143258134401",
+              "source": "cinii",
+              "sourceId": "1010580143258134401",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "中村恒",
+          "nameEn": "Hisashi Nakamura",
+          "title": "教授",
+          "field": "風險管理、保險、資產定價、金融系統",
+          "fieldTags": [
+            "風險管理",
+            "保險",
+            "資產定價",
+            "金融系統"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000583.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "中村英仁",
+          "nameEn": "Hidenori Nakamura",
+          "title": "准教授",
+          "field": "運動管理",
+          "fieldTags": [
+            "運動管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000582.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751161066624",
+          "researchmapUrl": "https://researchmap.jp/7000018967",
+          "papers": [
+            {
+              "title": "「書いて競技力を伸ばす」ことは可能か？（ある研修の記録）",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "一橋大学スポーツ研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390871768333288960",
+              "source": "cinii",
+              "sourceId": "1390871768333288960",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業スポーツ選手として成長するために学ばねばならないこと（ある講演の記録）",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "一橋大学スポーツ研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866800029323264",
+              "source": "cinii",
+              "sourceId": "1390866800029323264",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ゴールデンゲームズinのべおかの運営",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋大学スポーツ研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390862699742393984",
+              "source": "cinii",
+              "sourceId": "1390862699742393984",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "西野和美",
+          "nameEn": "Kazumi Nishino",
+          "title": "教授",
+          "field": "經營戰略論、技術經營論",
+          "fieldTags": [
+            "經營戰略論",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000585.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "野間幹晴",
+          "nameEn": "Mikiharu Noma",
+          "title": "教授",
+          "field": "財務會計、企業價值評估、企業變革",
+          "fieldTags": [
+            "財務會計",
+            "企業價值評估",
+            "企業變革"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000704.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801190465664",
+          "researchmapUrl": "https://researchmap.jp/mikiharu_noma",
+          "papers": [
+            {
+              "title": "実質賃金の引き上げ―必要な具体策は何か",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "わたしの構想",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390872630448367872",
+              "source": "cinii",
+              "sourceId": "1390872630448367872",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "成長投資と株主還元 : 二項対立を超えて",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "企業会計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205191519872",
+              "source": "cinii",
+              "sourceId": "1010588205191519872",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "平成28年・29年度税制改正で導入された株式報酬の決定要因",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "産業經理",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010302693939952512",
+              "source": "cinii",
+              "sourceId": "1010302693939952512",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "畑宏明",
+          "nameEn": "Hiroaki Hata",
+          "title": "教授",
+          "field": "隨機控制、數理財務",
+          "fieldTags": [
+            "隨機控制",
+            "數理財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001544.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276158754816",
+          "researchmapUrl": "https://researchmap.jp/7000000097",
+          "papers": [
+            {
+              "title": "Optimal investment and reinsurance of insurers with a nonlinear stochastic factor model",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Applied Mathematics and Optimization",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730242238464",
+              "source": "cinii",
+              "sourceId": "1010306730242238464",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Policy improvement algorithm for an optimal consumption and investment problem under a certain nonlinear stochastic factor model",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "ICIAM2023 SPRINGER SERIES ``Recent Developments in Stochastic Numerics and Computational Finance\"",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730242238465",
+              "source": "cinii",
+              "sourceId": "1010306730242238465",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "確率的ファクタモデル下での最適消費・投資問題に対するPIA",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "京都大学数理解析研究所講究録",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010584168959165696",
+              "source": "cinii",
+              "sourceId": "1010584168959165696",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "蜂谷豊彦",
+          "nameEn": "Toyohiko Hachiya",
+          "title": "特任教授",
+          "field": "企業財務",
+          "fieldTags": [
+            "企業財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000562.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801203659264",
+          "researchmapUrl": "https://researchmap.jp/read0044219",
+          "papers": [
+            {
+              "title": "経営者交代と業績予想情報",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "現代ディスクロージャー研究 = Contemporary disclosure research",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520290884944429952",
+              "source": "cinii",
+              "sourceId": "1520290884944429952",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "Ivar Padrón-Hernández",
+          "nameEn": "Ivar Padrón-Hernández",
+          "title": "准教授",
+          "field": "經營戰略論、經營組織、創新管理",
+          "fieldTags": [
+            "經營戰略論",
+            "經營組織",
+            "創新管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001574.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "福川恭子",
+          "nameEn": "Kyoko Fukukawa",
+          "title": "教授",
+          "field": "行銷、倫理、消費者行為",
+          "fieldTags": [
+            "行銷",
+            "倫理",
+            "消費者行為"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001245.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801206812288",
+          "researchmapUrl": "https://researchmap.jp/kyokofukukawa",
+          "papers": [
+            {
+              "title": "倫理の次元を拡張する",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "企業と社会フォーラム学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390307435438140416",
+              "source": "cinii",
+              "sourceId": "1390307435438140416",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Interview マネジメント・フォーラム サステナビリティの実現に向けてアートやメディアに何ができるのか",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋ビジネスレビュー / 一橋大学イノベーション研究センター 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520020397610248576",
+              "source": "cinii",
+              "sourceId": "1520020397610248576",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業の「倫理」とどう向き合うか",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "Voice = ボイス",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520298046891322112",
+              "source": "cinii",
+              "sourceId": "1520298046891322112",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "福川裕徳",
+          "nameEn": "Hironori Fukukawa",
+          "title": "教授",
+          "field": "會計",
+          "fieldTags": [
+            "會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000561.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801190386688",
+          "researchmapUrl": "https://researchmap.jp/hironori_fukukawa",
+          "papers": [
+            {
+              "title": "会計プロフェッションの自主規制と公的機関による外部規制",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "現代監査",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390302172849404416",
+              "source": "cinii",
+              "sourceId": "1390302172849404416",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "会計プロフェッションの自主規制と公的機関による外部規制　－過剰な規制とその帰結－",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "現代監査",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010861618234845824",
+              "source": "cinii",
+              "sourceId": "1010861618234845824",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "３つの視点で俯瞰する会計・監査規制の現状と課題",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "企業会計",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010013168672709376",
+              "source": "cinii",
+              "sourceId": "1010013168672709376",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "福地宏之",
+          "nameEn": "Hiroyuki Fukuchi",
+          "title": "准教授",
+          "field": "經營戰略論、經營組織、行銷管理",
+          "fieldTags": [
+            "經營戰略論",
+            "經營組織",
+            "行銷管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000560.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276179749376",
+          "researchmapUrl": "https://researchmap.jp/fukuchi",
+          "papers": [
+            {
+              "title": "中小企業の成長経営:100億企業創出の加速に向けて",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "商工金融",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730179227009",
+              "source": "cinii",
+              "sourceId": "1010306730179227009",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "国内ホテル事業者の危機対応",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668247815170",
+              "source": "cinii",
+              "sourceId": "1010298668247815170",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ラオックス 観光立国下での創造的戦略転換と戦略アジリティー",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668247815171",
+              "source": "cinii",
+              "sourceId": "1010298668247815171",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "藤原雅俊",
+          "nameEn": "Masatoshi Fujiwara",
+          "title": "教授",
+          "field": "經營戰略論、創新管理",
+          "fieldTags": [
+            "經營戰略論",
+            "創新管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000559.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751137443840",
+          "researchmapUrl": "https://researchmap.jp/M_Fujiwara",
+          "papers": [
+            {
+              "title": "産業変革の起業家たち（第18回）職人からテック企業経営者へ：建設DXで世界をめざす",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643913431043",
+              "source": "cinii",
+              "sourceId": "1010865643913431043",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "社会を変えるパワー半導体の実用化をめざしたカーブアウトという決断",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680163519744",
+              "source": "cinii",
+              "sourceId": "1010869680163519744",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "FLOSFIA:α型酸化ガリウム半導体のイノベーション",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "一橋ビジネスレビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010302693879125376",
+              "source": "cinii",
+              "sourceId": "1010302693879125376",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "古江奈々美",
+          "nameEn": "Nanami Furue",
+          "title": "講師",
+          "field": "行銷",
+          "fieldTags": [
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002319.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276161265536",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "革新的コンセプトの可視化におけるコミュニケーション",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591222713033216",
+              "source": "cinii",
+              "sourceId": "1390591222713033216",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "古川慧",
+          "nameEn": "Satoshi Furukawa",
+          "title": "講師",
+          "field": "AI語音合成、計算語言學",
+          "fieldTags": [
+            "AI語音合成",
+            "計算語言學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002968.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "本多俊毅",
+          "nameEn": "Toshiki Honda",
+          "title": "教授",
+          "field": "金融、證券投資、資產定價",
+          "fieldTags": [
+            "金融",
+            "證券投資",
+            "資產定價"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000702.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276177106048",
+          "researchmapUrl": "https://researchmap.jp/7000019021",
+          "papers": [
+            {
+              "title": "株式投資における曖昧さ回避行動",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "証券アナリストジャーナル = Securities analysts journal",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1523951031018194048",
+              "source": "cinii",
+              "sourceId": "1523951031018194048",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "松井剛",
+          "nameEn": "Takeshi Matsui",
+          "title": "教授",
+          "field": "行銷、文化社會學、消費文化",
+          "fieldTags": [
+            "行銷",
+            "文化社會學",
+            "消費文化"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000579.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326234801536",
+          "researchmapUrl": "https://researchmap.jp/matsu_take",
+          "papers": [
+            {
+              "title": "吉村純一編著（2024）．『消費文化理論から見るブランドと社会』中央経済社",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390305721536944768",
+              "source": "cinii",
+              "sourceId": "1390305721536944768",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "オンライン空間において多様化する消費者の実践",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390023229738695680",
+              "source": "cinii",
+              "sourceId": "1390023229738695680",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "田中洋編『デジタル時代のブランド戦略』有斐閣、2023年11月",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "イノベーション・マネジメント",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866647406994432",
+              "source": "cinii",
+              "sourceId": "1390866647406994432",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "松本行平",
+          "nameEn": "Kohei Matsumoto",
+          "title": "講師",
+          "field": "經營戰略論",
+          "fieldTags": [
+            "經營戰略論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002969.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "安田行宏",
+          "nameEn": "Yukihiro Yasuda",
+          "title": "教授",
+          "field": "金融系統、銀行監管、中小企業金融、公司治理",
+          "fieldTags": [
+            "金融系統",
+            "銀行監管",
+            "中小企業金融",
+            "公司治理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000613.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326206034816",
+          "researchmapUrl": "https://researchmap.jp/7000018969",
+          "papers": [
+            {
+              "title": "コロナ禍における信用保証制度の効果・影響に関する実証研究",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "三菱経済研究所　経済研究書",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390870696573754624",
+              "source": "cinii",
+              "sourceId": "1390870696573754624",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "日本企業の資金調達－ゾンビ企業・無借金企業の存在",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "『日本の金融システム』 祝迫得夫編 、 東京大学出版会",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010302693883430407",
+              "source": "cinii",
+              "sourceId": "1010302693883430407",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Unit Cost of Financial Intermediation in Japan, 1954-2020",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "RIETI Discussion Paper Series",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643942137472",
+              "source": "cinii",
+              "sourceId": "1010865643942137472",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "横内大介",
+          "nameEn": "Daisuke Yokouchi",
+          "title": "教授",
+          "field": "數據科學、統計科學、資料庫",
+          "fieldTags": [
+            "數據科學",
+            "統計科學",
+            "資料庫"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000706.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751151801088",
+          "researchmapUrl": "https://researchmap.jp/read0138759",
+          "papers": [
+            {
+              "title": "POSデータによる企業業績予測可能性の検証",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "応用統計学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390871315603615872",
+              "source": "cinii",
+              "sourceId": "1390871315603615872",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "東京23区の中古マンション市場のデータ分割と統合",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "日本不動産学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390018198839852928",
+              "source": "cinii",
+              "sourceId": "1390018198839852928",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ニュースを用いた金融市場分析のためのマルチラベル教師ありトピックモデル",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "ジャフィー・ジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390577441946870272",
+              "source": "cinii",
+              "sourceId": "1390577441946870272",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "横江良祐",
+          "nameEn": "Ryosuke Yokoe",
+          "title": "准教授",
+          "field": "西洋史、醫學史、經營史",
+          "fieldTags": [
+            "西洋史",
+            "醫學史",
+            "經營史"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002767.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "吉岡徹",
+          "nameEn": null,
+          "title": "准教授",
+          "field": "創新管理、科技創新政策",
+          "fieldTags": [
+            "創新管理",
+            "科技創新政策"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/001219.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "James Routledge",
+          "nameEn": "James Routledge",
+          "title": "教授",
+          "field": "會計",
+          "fieldTags": [
+            "會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000593.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "Li Tongxia",
+          "nameEn": "Li Tongxia",
+          "title": "准教授",
+          "field": "公司財務、公司治理、財務會計",
+          "fieldTags": [
+            "公司財務",
+            "公司治理",
+            "財務會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002424.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "Lu Chun",
+          "nameEn": "Lu Chun",
+          "title": "准教授",
+          "field": "財務會計、公司財務、審計",
+          "fieldTags": [
+            "財務會計",
+            "公司財務",
+            "審計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/002322.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "鷲田祐一",
+          "nameEn": "Yuichi Washida",
+          "title": "教授",
+          "field": "技術普及、使用者創新、全球行銷",
+          "fieldTags": [
+            "技術普及",
+            "使用者創新",
+            "全球行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.sba.hub.hit-u.ac.jp/faculty/000609.php",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801201886080",
+          "researchmapUrl": "https://researchmap.jp/portercircle",
+          "papers": [
+            {
+              "title": "日本の大企業のインハウスデザイン組織のKPIとROEの関係",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028272759611648",
+              "source": "cinii",
+              "sourceId": "1390028272759611648",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Enhance Students' Resilience: A Case Study in Educating Data Design Programs within Traditional Business Academia",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "Proceedings of Persuasive Technology 2024",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010869680178070400",
+              "source": "cinii",
+              "sourceId": "1010869680178070400",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ホライゾン・スキャニングの自動化のための言語処理応用",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "自然言語処理",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390578934877071232",
+              "source": "cinii",
+              "sourceId": "1390578934877071232",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        }
+      ]
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "faculty": [
+        {
+          "nameJa": "Asli M. Colpan",
+          "nameEn": "Asli M. Colpan",
+          "title": "教授",
+          "field": "經營戰略、公司治理、國際經營",
+          "fieldTags": [
+            "經營戰略",
+            "公司治理",
+            "國際經營"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/194/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "砂川伸幸",
+          "nameEn": "Nobuyuki Isagawa",
+          "title": "教授",
+          "field": "ESG經營、公司財務、永續金融",
+          "fieldTags": [
+            "ESG經營",
+            "公司財務",
+            "永續金融"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/251/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276179273088",
+          "researchmapUrl": "https://researchmap.jp/read0143123",
+          "papers": [
+            {
+              "title": "資本コストや株価（PBR）を意識した経営：理論と事例",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "月刊資本市場",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010588205185247619",
+              "source": "cinii",
+              "sourceId": "1010588205185247619",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "財務指標への影響を予測するESG施策シミュレータの開発",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "人工知能学会全国大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390018971042418048",
+              "source": "cinii",
+              "sourceId": "1390018971042418048",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ESG株価指数の銘柄入れ替えと株価の動向",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "証券アナリストジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010302693951330695",
+              "source": "cinii",
+              "sourceId": "1010302693951330695",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "市川温",
+          "nameEn": "Yutaka Ichikawa",
+          "title": "教授",
+          "field": "水文學、水工規劃",
+          "fieldTags": [
+            "水文學",
+            "水工規劃"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/47970/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801184848000",
+          "researchmapUrl": "https://researchmap.jp/read0052016",
+          "papers": [
+            {
+              "title": "二次元格子に基づく下水道モデルを用いた内水氾濫計算",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "水文・水資源学会研究発表会要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028813863428992",
+              "source": "cinii",
+              "sourceId": "1390028813863428992",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "香川県における線引き廃止前後での水害曝露状況に関する分析",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "水文・水資源学会研究発表会要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028813863431424",
+              "source": "cinii",
+              "sourceId": "1390028813863431424",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "鉛直準二次元地表・地中流モデルへの地下水流動機構の導入",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "水文・水資源学会研究発表会要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028813863435136",
+              "source": "cinii",
+              "sourceId": "1390028813863435136",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "澤邉紀生",
+          "nameEn": "Norio Sawabe",
+          "title": "教授",
+          "field": "會計、管理會計、管理控制",
+          "fieldTags": [
+            "會計",
+            "管理會計",
+            "管理控制"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/262/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751154889856",
+          "researchmapUrl": "https://researchmap.jp/read0060272",
+          "papers": [
+            {
+              "title": "公益財団法人牧誠財団セミナー記録",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "メルコ管理会計研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390306827063116032",
+              "source": "cinii",
+              "sourceId": "1390306827063116032",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "研究倫理をめぐる諸問題にどう対応するか",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "メルコ管理会計研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390027652840196864",
+              "source": "cinii",
+              "sourceId": "1390027652840196864",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "事業ポートフォリオ組み換えの成功要因と会計情報の役割",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "メルコ管理会計研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390309127816907136",
+              "source": "cinii",
+              "sourceId": "1390309127816907136",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "関口倫紀",
+          "nameEn": "Tomoki Sekiguchi",
+          "title": "教授",
+          "field": "人力資源管理論、組織行為論",
+          "fieldTags": [
+            "人力資源管理論",
+            "組織行為論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/265/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276171684096",
+          "researchmapUrl": "https://researchmap.jp/tomsekiguchi",
+          "papers": [
+            {
+              "title": "これからの時代に必要なのは「両立思考」と「パラドキシカル・リーダーシップ」である",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "JOB SCOPE MAGAZINE",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021218991960449",
+              "source": "cinii",
+              "sourceId": "1010021218991960449",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Applications of agent-based modeling and simulation in organization management: A quarter-century review by bibliometric mapping: 1998-2022",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "Computational and Mathematical Organization Theory",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010298668263775744",
+              "source": "cinii",
+              "sourceId": "1010298668263775744",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "新たな職種の登場や労使関係などパラダイムシフト～AIが人をマネジメントする～",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "マイナビキャリアリサーチラボ",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010584168912232322",
+              "source": "cinii",
+              "sourceId": "1010584168912232322",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "肥後陽介",
+          "nameEn": "Yosuke Higo",
+          "title": "教授",
+          "field": "地盤防災、地盤工程",
+          "fieldTags": [
+            "地盤防災",
+            "地盤工程"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/45007/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276181903232",
+          "researchmapUrl": "https://researchmap.jp/read0070116",
+          "papers": [
+            {
+              "title": "u-p定式化に基づく陰的MPMにおける圧力の安定化と数値拡散の抑制",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "土木学会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390025894018882560",
+              "source": "cinii",
+              "sourceId": "1390025894018882560",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "大型模型実験による十字リブ杭の支持力増大メカニズムの検証",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "土木学会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028272759965184",
+              "source": "cinii",
+              "sourceId": "1390028272759965184",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "非圧縮性固体解析のための変位－体積ひずみ混合型MPM",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "土木学会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390307368995593600",
+              "source": "cinii",
+              "sourceId": "1390307368995593600",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "松井啓之",
+          "nameEn": "Hiroyuki Matsui",
+          "title": "教授",
+          "field": "規劃理論、決策支援、遊戲模擬",
+          "fieldTags": [
+            "規劃理論",
+            "決策支援",
+            "遊戲模擬"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/308/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276179266176",
+          "researchmapUrl": "https://researchmap.jp/7000008316",
+          "papers": [
+            {
+              "title": "意思決定と社会・経済システムエビデンスベースの意思決定とは何か",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "社会・経済システム",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390291767772868864",
+              "source": "cinii",
+              "sourceId": "1390291767772868864",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "The Current Status of Japanese Game Players and Its Impact on the Society",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "Gaming as a Cultural Commons",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010294643608056448",
+              "source": "cinii",
+              "sourceId": "1010294643608056448",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "新しい資本主義と社会・経済システムのデザイン",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "社会・経済システム",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390287540628610432",
+              "source": "cinii",
+              "sourceId": "1390287540628610432",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "山田忠史",
+          "nameEn": "Tadashi Yamada",
+          "title": "教授",
+          "field": "物流、最佳化、技術經營論",
+          "fieldTags": [
+            "物流",
+            "最佳化",
+            "技術經營論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/486/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276189269632",
+          "researchmapUrl": "https://researchmap.jp/tadashi_yamada",
+          "papers": [
+            {
+              "title": "GPSデータを用いたメッシュ人口に基づく観光者数の推定",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "土木学会論文集D3（土木計画学）",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390573571398835584",
+              "source": "cinii",
+              "sourceId": "1390573571398835584",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "サプライチェーンネットワークの強靭性を考慮した交通ネットワークの最適復旧順序に関する基礎的研究",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "2021年度土木学会関西支部年次学術講演会講演概要集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010290617243288192",
+              "source": "cinii",
+              "sourceId": "1010290617243288192",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "地域志向とエコ通勤に着目した地域企業の 社会的課題解決とワークモチベーション向上の 両立可能性に関する研究",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "グローバルビジネスジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390854882571112960",
+              "source": "cinii",
+              "sourceId": "1390854882571112960",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "若林直樹",
+          "nameEn": "Naoki Wakabayashi",
+          "title": "教授",
+          "field": "組織行為論、人力資源管理論、網絡組織",
+          "fieldTags": [
+            "組織行為論",
+            "人力資源管理論",
+            "網絡組織"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/310/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276178120448",
+          "researchmapUrl": "https://researchmap.jp/read0184508",
+          "papers": [
+            {
+              "title": "特異な出来事が変える組織の構造と過程",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "AAOS Transactions",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866117160356096",
+              "source": "cinii",
+              "sourceId": "1390866117160356096",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "井上雅雄著『戦後日本映画史─企業経営史からたどる─』",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "企業家研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390866492597138944",
+              "source": "cinii",
+              "sourceId": "1390866492597138944",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "山本貴士",
+          "nameEn": "Takashi Yamamoto",
+          "title": "教授",
+          "field": "基礎設施維護、混凝土工程",
+          "fieldTags": [
+            "基礎設施維護",
+            "混凝土工程"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/2453/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276177176448",
+          "researchmapUrl": "https://researchmap.jp/read0057332",
+          "papers": [
+            {
+              "title": "X線CTを用いた鉄筋周りの空隙がモルタルに埋め込んだ鉄筋の腐食およびひび割れ進展に与える影響の評価",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "材料",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390870916434075392",
+              "source": "cinii",
+              "sourceId": "1390870916434075392",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "X線CTを用いたモルタルに埋め込んだ鉄筋の腐食による内部ひび割れおよび欠陥がひび割れ進展に及ぼす影響の評価",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "材料",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390585803078242304",
+              "source": "cinii",
+              "sourceId": "1390585803078242304",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "プレキャストPC床版の橋軸方向機械式継手の耐荷性に関する研究",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "構造工学論文集 Ａ",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390018120873242880",
+              "source": "cinii",
+              "sourceId": "1390018120873242880",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "山内裕",
+          "nameEn": "Yutaka Yamauchi",
+          "title": "教授",
+          "field": "組織理論、服務設計、民族誌",
+          "fieldTags": [
+            "組織理論",
+            "服務設計",
+            "民族誌"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/319/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801198617984",
+          "researchmapUrl": "https://researchmap.jp/7000009017",
+          "papers": [
+            {
+              "title": "組織能力の積み重ねの実践",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "赤門マネジメント・レビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028813863989760",
+              "source": "cinii",
+              "sourceId": "1390028813863989760",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "大企業における両利きの実践：ソニーにおけるCMOSイメージセンサーの開発事例",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "研究 技術 計画",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390294982929095936",
+              "source": "cinii",
+              "sourceId": "1390294982929095936",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "価値は文化をつくることで生まれる",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "サービソロジー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021219012028035",
+              "source": "cinii",
+              "sourceId": "1010021219012028035",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "山田仁一郎",
+          "nameEn": "Jin-ichiro Yamada",
+          "title": "教授",
+          "field": "創業家精神、經營戰略、組織理論",
+          "fieldTags": [
+            "創業家精神",
+            "經營戰略",
+            "組織理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/46786/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801186023168",
+          "researchmapUrl": "https://researchmap.jp/J.Yamada",
+          "papers": [
+            {
+              "title": "起業家エコシステム概念の再定位",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "AAOS Transactions",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591686795680768",
+              "source": "cinii",
+              "sourceId": "1390591686795680768",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "感情を起点としたPMIの省察的センスメイキング・プロセス",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "組織科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390870086727128320",
+              "source": "cinii",
+              "sourceId": "1390870086727128320",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "William Baber",
+          "nameEn": "William Baber",
+          "title": "教授",
+          "field": "商業談判、跨文化管理",
+          "fieldTags": [
+            "商業談判",
+            "跨文化管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/320/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "Spring H. Han",
+          "nameEn": "Spring H. Han",
+          "title": "教授",
+          "field": "服務行銷、旅宿經營",
+          "fieldTags": [
+            "服務行銷",
+            "旅宿經營"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/326/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "安達貴教",
+          "nameEn": "Takanori Adachi",
+          "title": "教授",
+          "field": "產業組織論、競爭政策、應用個體經濟學",
+          "fieldTags": [
+            "產業組織論",
+            "競爭政策",
+            "應用個體經濟學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/45146/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276164143488",
+          "researchmapUrl": "https://researchmap.jp/read0153195",
+          "papers": [
+            {
+              "title": "<研究ノート>不完全競争の一般均衡モデルで考える競争政策の意義",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "經濟論叢",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390013397233705344",
+              "source": "cinii",
+              "sourceId": "1390013397233705344",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "マーケット・マネジメントとは何か : 「競争の促進ではなく、社会的共通資本としての市場の管理」を経済倫理の中核に",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "金融・資本市場リサーチ",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520309359994602368",
+              "source": "cinii",
+              "sourceId": "1520309359994602368",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "書評 トマ・フィリポン著(川添節子訳)『競争なきアメリカ 自由市場を再起動する経済学』",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "公正取引 / 公正取引協会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520867753218669440",
+              "source": "cinii",
+              "sourceId": "1520867753218669440",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "大庭哲治",
+          "nameEn": "Tetsuharu Oba",
+          "title": "教授",
+          "field": "都市計畫、地域規劃",
+          "fieldTags": [
+            "都市計畫",
+            "地域規劃"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/318/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751166328064",
+          "researchmapUrl": "https://researchmap.jp/read0134837",
+          "papers": [
+            {
+              "title": "データセンター立地にみる用途区分の制度的曖昧性と大域的・局所的集積性",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "都市計画論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028597565337728",
+              "source": "cinii",
+              "sourceId": "1390028597565337728",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "データセンター立地をめぐる英国・ロンドン都市圏の都市計画課題と日本への政策的示唆",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "都市計画報告集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390025020468596864",
+              "source": "cinii",
+              "sourceId": "1390025020468596864",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ふるさと納税制度を利用したシビッククラウドファンディングの成功要因",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "計画行政",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390024246557954816",
+              "source": "cinii",
+              "sourceId": "1390024246557954816",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "山田和郎",
+          "nameEn": "Kazuo Yamada",
+          "title": "准教授",
+          "field": "公司財務",
+          "fieldTags": [
+            "公司財務"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/49965/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276168716928",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "米国におけるVCセカンダリーマーケットの状況",
+              "titleEn": null,
+              "year": 2026,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2070589441466737408",
+              "source": "cinii",
+              "sourceId": "2070589441466737408",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "日本におけるベンチャーキャピタリストの投資意思決定について",
+              "titleEn": null,
+              "year": 2025,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2071996266811352064",
+              "source": "cinii",
+              "sourceId": "2071996266811352064",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "財務指標への影響を予測するESG施策シミュレータの開発",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "人工知能学会全国大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390018971042418048",
+              "source": "cinii",
+              "sourceId": "1390018971042418048",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "Ting Liu",
+          "nameEn": "Ting Liu",
+          "title": "准教授",
+          "field": "人力資源管理論、組織行為論",
+          "fieldTags": [
+            "人力資源管理論",
+            "組織行為論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/2323/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "天野良明",
+          "nameEn": "Yoshiaki Amano",
+          "title": "准教授",
+          "field": "財務會計、併購",
+          "fieldTags": [
+            "財務會計",
+            "併購"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/45126/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420569149867753472",
+          "researchmapUrl": "https://researchmap.jp/yoshiaki-amano-1013",
+          "papers": [
+            {
+              "title": "M&Aの目的は達成されているか？ 定性情報開示と業績・株価の関連性",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "M&A専門誌マール",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643913611520",
+              "source": "cinii",
+              "sourceId": "1010865643913611520",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "Michelle I-Chieh Yang",
+          "nameEn": "Michelle I-Chieh Yang",
+          "title": "准教授",
+          "field": "行銷、消費文化、觀光旅宿",
+          "fieldTags": [
+            "行銷",
+            "消費文化",
+            "觀光旅宿"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/49216/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "幸田博人",
+          "nameEn": "Hiroto Koda",
+          "title": "特別教授",
+          "field": "資本市場、私募股權、金融素養",
+          "fieldTags": [
+            "資本市場",
+            "私募股權",
+            "金融素養"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/325/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "竹中毅",
+          "nameEn": "Takeshi Takenaka",
+          "title": "特別教授",
+          "field": "服務工程、認知心理學、資料探勘",
+          "fieldTags": [
+            "服務工程",
+            "認知心理學",
+            "資料探勘"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/454/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "此本臣吾",
+          "nameEn": "Shingo Konomoto",
+          "title": "特別教授",
+          "field": "國際經營、技術經營論、數位戰略",
+          "fieldTags": [
+            "國際經營",
+            "技術經營論",
+            "數位戰略"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/56175/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "村上啓二",
+          "nameEn": "Keiji Murakami",
+          "title": "特別教授",
+          "field": "風險管理、供應鏈管理、金融、經營戰略",
+          "fieldTags": [
+            "風險管理",
+            "供應鏈管理",
+            "金融",
+            "經營戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/2462/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "吉田悠記子",
+          "nameEn": "Yukiko Yoshida",
+          "title": "特別准教授",
+          "field": "創新管理",
+          "fieldTags": [
+            "創新管理"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/56174/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "門傳藍香",
+          "nameEn": "Aika Monden",
+          "title": "講師",
+          "field": "行銷",
+          "fieldTags": [
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/51160/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801212259072",
+          "researchmapUrl": "https://researchmap.jp/aikamonden",
+          "papers": [
+            {
+              "title": "Cournot vs. Bertrand Competitions in a Vertical Relationship with Separate Downstream Markets",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "Kobe University Discussion Paper",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010021219007052673",
+              "source": "cinii",
+              "sourceId": "1010021219007052673",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "Samuel Mortimer",
+          "nameEn": "Samuel Mortimer",
+          "title": "講師",
+          "field": "商業倫理、組織行為論",
+          "fieldTags": [
+            "商業倫理",
+            "組織行為論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/faculty/56115/",
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
