@@ -35,6 +35,7 @@ PAGE_PAIRS = [
     ("guides/japan-mba-application-timeline/index.html", "zh-tw/guides/japan-mba-application-timeline/index.html", "/guides/japan-mba-application-timeline/", "/zh-tw/guides/japan-mba-application-timeline/"),
     ("guides/english-mba-japan/index.html", "zh-tw/guides/english-mba-japan/index.html", "/guides/english-mba-japan/", "/zh-tw/guides/english-mba-japan/"),
     ("guides/tuition-ranking/index.html", "zh-tw/guides/tuition-ranking/index.html", "/guides/tuition-ranking/", "/zh-tw/guides/tuition-ranking/"),
+    ("guides/coe-student-visa/index.html", "zh-tw/guides/coe-student-visa/index.html", "/guides/coe-student-visa/", "/zh-tw/guides/coe-student-visa/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

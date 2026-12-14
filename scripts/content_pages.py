@@ -161,6 +161,7 @@ def build_coe_guide(
 <li><a href="https://www.moj.go.jp/isa/applications/status/student.html" target="_blank" rel="noopener noreferrer">Immigration Services Agency of Japan: Student Status</a></li>
 <li><a href="https://www.studyinjapan.go.jp/en/planning/academic-visa/" target="_blank" rel="noopener noreferrer">JASSO / Study in Japan: Visa &amp; Residence Procedures</a></li>
 <li>Confirm whether a Feb/Mar admission announcement leaves enough time (typically 1.5–3 months) for April COE issuance.</li>
+<li>Step-by-step COE process, who applies and official timelines: <a href="/guides/coe-student-visa/">Japan COE &amp; student visa guide</a>.</li>
 <li>Return to the <a href="/">full searchable Japan MBA / MOT database</a>.</li>
 </ul>
 """
@@ -217,6 +218,7 @@ def build_coe_guide(
 <li><a href="https://www.moj.go.jp/isa/applications/status/student.html" target="_blank" rel="noopener noreferrer">日本出入國在留管理廳：在留資格「留学」官方說明</a></li>
 <li><a href="https://www.studyinjapan.go.jp/ja/planning/academic-visa/" target="_blank" rel="noopener noreferrer">JASSO / Study in Japan：日本留學簽證申請指南</a></li>
 <li>冬季 2 月放榜、4 月入學的梯次，辦理 COE 約需 1.5～3 個月，報考前請確認校方是否有短期滯在銜接或延後報到措施。</li>
+<li>COE 申請步驟、誰來申請與官方時程：<a href="/zh-tw/guides/coe-student-visa/">日本留學 COE 與學生簽證流程全解</a>。</li>
 <li>返回 <a href="/zh-tw/">日本留學 MBA / MOT 選校資料庫首頁</a> 篩選所有學校。</li>
 </ul>
 """
@@ -973,6 +975,173 @@ def build_tuition_ranking_guide(
         description="日本 MBA/MOT 課程依收錄總學費排行，附逐校學費明細、授課語言、COE 狀態與申請狀態。",
         h1="日本 MBA／MOT 學費排行",
         subtitle=f"{len(ranked)} 個課程依收錄總學費由低到高一表看完。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
+
+def build_coe_student_visa_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """COE 流程解說（/guides/coe-student-visa/，內容第四篇）。
+
+    與既有 /guides/japan-mba-student-visa-coe/（資格判斷＋逐校 COE 政策原文）
+    分工：本頁講 COE 是什麼、誰申請、步驟與時程；學校清單表由 schools.json
+    的 coe 欄位於 build 時生成（confirmed／check 分組、筆數不硬編碼），
+    逐校政策措辭連回既有指南。流程事實依出入國在留管理廳（ISA）官方頁、
+    外務省査証頁與 JASSO Study in Japan，來源列於文末。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+    confirmed = [s for s in schools if s.get("coe") == "confirmed"]
+    check_list = [s for s in schools if s.get("coe") == "check"]
+
+    def school_link(s: dict[str, Any]) -> str:
+        sid = str(s.get("id") or "")
+        name = html.escape(_field(s, "name", lang))
+        if sid in PROGRAM_PAGE_IDS:
+            return f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        return name
+
+    def table_html(items: list[dict[str, Any]], status_label: str) -> str:
+        rows = "\n".join(
+            f"<tr><td>{school_link(s)}</td><td>{html.escape(status_label)}</td></tr>"
+            for s in items
+        )
+        head = ("<tr><th>Program</th><th>COE sponsorship in our database</th></tr>" if is_en
+                else "<tr><th>學校與專攻</th><th>本站 COE 代辦標示</th></tr>")
+        return (f'<div class="table-wrap article-table"><table><thead>{head}</thead>'
+                f"<tbody>\n{rows}\n</tbody></table></div>")
+
+    isa_proc = "https://www.moj.go.jp/isa/applications/procedures/16-1.html"
+    isa_student = "https://www.moj.go.jp/isa/applications/status/student.html"
+    isa_qa = "https://www.moj.go.jp/isa/immigration/faq/kanri_qa.html"
+    mofa_student = "https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html"
+    mofa_days = "https://www.mofa.go.jp/j_info/visit/visa/procedure/day.html"
+    jasso = "https://www.studyinjapan.go.jp/en/planning/immigration-procedures/"
+
+    if is_en:
+        body = f"""<p>For most overseas applicants to a Japanese MBA/MOT, the student visa is a two-step process: first a <strong>Certificate of Eligibility (COE, 在留資格認定証明書)</strong> issued in Japan, then a visa at a Japanese embassy or consulate. This guide explains what the COE is, who files it, the steps and how long each stage takes, and which programs in our database sponsor it (table generated from our database, last updated {html.escape(updated)}). For per-program COE policy wording, see our <a href="{prefix}/guides/japan-mba-student-visa-coe/">COE eligibility guide</a>.</p>
+<h2>1. What the COE is — and is not</h2>
+<p>The COE is issued before entry by a regional immigration services bureau under Japan's Immigration Services Agency (ISA). It certifies that your planned activity in Japan — studying at a university, for the &ldquo;Student&rdquo; status of residence — fits the landing conditions under the Immigration Control Act. Presenting it makes both the visa application at the embassy/consulate and the landing examination on arrival go smoothly.</p>
+<ul>
+<li>It is <strong>not a visa</strong>: holding a COE alone does not let you enter Japan; you must still obtain a visa at a Japanese diplomatic mission abroad.</li>
+<li>It <strong>does not guarantee</strong> that a visa will be issued or that landing will be permitted if circumstances have changed.</li>
+<li>The period of stay for &ldquo;Student&rdquo; is designated individually, up to 4 years and 3 months.</li>
+<li>Since 17 March 2023 the COE can be received by email; the email (or a printout) is presented for the visa application and on landing. A paper COE can likewise be presented as a copy.</li>
+</ul>
+<h2>2. Who applies: the school as proxy, in most cases</h2>
+<p>Under ISA rules the COE application can be filed by the applicant, by staff of the receiving institution (or another prescribed proxy), or through an authorised intermediary when the applicant/proxy is in Japan. In practice, an overseas applicant is not in Japan, so <strong>in most cases the admitting school files as your proxy</strong> at the regional bureau covering the school's location; applications are not accepted by post, and an online filing route also exists. There is no ISA fee for the COE application itself.</p>
+<p>If a school will not act as proxy, ask admissions in writing what school-issued documents it will provide and whether another prescribed proxy (for example a family member or financial supporter in Japan) can file instead — the application still needs documents from the school. Some schools file only after enrollment procedures are completed, so follow the admitted school's instructions and deadlines rather than assuming filing starts at the admission offer. If you already live in Japan under another status, the route is normally a change of status of residence, not a COE.</p>
+<h2>3. Step by step</h2>
+<ol>
+<li><strong>Before applying:</strong> confirm the specific program track sponsors the COE (see the table below) — ideally before paying the application fee.</li>
+<li><strong>Admission and enrollment:</strong> accept the offer and complete the school's enrollment procedures.</li>
+<li><strong>Documents to the school:</strong> submit what the school requests for the COE filing — typically the COE application form, a photo, and evidence of ability to pay tuition and living costs (financial supporter documents). Foreign-language documents need a Japanese translation; certificates issued in Japan must be within 3 months of issue. ISA may ask for additional documents during examination.</li>
+<li><strong>School files with ISA:</strong> the school (as proxy) submits the application to the regional immigration services bureau.</li>
+<li><strong>COE issued and forwarded to you</strong> (by email or paper).</li>
+<li><strong>Visa application abroad:</strong> apply at the Japanese embassy/consulate for your place of residence with passport, visa application form, photograph and the COE (original, copy, or printed electronic COE). Additional documents may be required depending on nationality — check the mission's website.</li>
+<li><strong>Enter Japan:</strong> present passport, visa and COE at the landing examination. A residence card is issued to those staying over three months (at major airports, on arrival).</li>
+</ol>
+<h2>4. How long it takes</h2>
+<table class="pro-table"><thead><tr><th>Stage</th><th>Standard timing (official)</th></tr></thead><tbody>
+<tr><td>COE examination (ISA)</td><td>Standard processing period: <strong>1–3 months</strong>. File with enough margin before your planned entry; extra document requests can extend it.</td></tr>
+<tr><td>Visa issuance (embassy/consulate)</td><td><strong>5 working days</strong> from the day after receipt, provided there is no particular problem with the application.</td></tr>
+<tr><td>COE validity</td><td><strong>3 months from issue</strong>: you must apply for landing in Japan within that window or the COE loses effect. This is separate from the visa's validity.</td></tr>
+</tbody></table>
+<p>Practical consequence for MBA/MOT rounds: a February/March admission decision for April entry leaves a tight window against the 1–3 month COE standard. Before applying to a late round, ask admissions whether COE filing for April entry is realistic and what happens if issuance slips (late arrival, deferred enrollment).</p>
+<h2>5. Evening, weekend, part-time and online tracks: the caveat</h2>
+<p>COE sponsorship is decided <strong>per program track, not per university</strong>. Many evening/weekend tracks built for working professionals already living in Japan assume an existing long-term status and do not proxy COE applications for overseas applicants; others explicitly do, or decide case by case after advance confirmation. Purely online/correspondence programs involve no study activity in Japan and are excluded from this database. Never infer sponsorship from the university brand or from a daytime track at the same school — confirm for your exact track, in writing, before paying fees.</p>
+<h2>6. Programs in our database by COE status</h2>
+<p>Generated from our database at build time ({len(schools)} programs; data as of {html.escape(updated)}). &ldquo;Confirmed&rdquo; means the program's official guidelines or admissions office confirm COE sponsorship for overseas applicants; &ldquo;check&rdquo; means sponsorship is not explicitly stated or is format-dependent, so confirm with the school first. Per-program policy wording: <a href="{prefix}/guides/japan-mba-student-visa-coe/">COE eligibility guide</a>.</p>
+<h3>COE sponsorship confirmed ({len(confirmed)} programs)</h3>
+{table_html(confirmed, "Confirmed")}
+<h3>Confirm with the school first ({len(check_list)} programs)</h3>
+{table_html(check_list, "Check with school")}
+<h2>7. Official sources</h2>
+<ul>
+<li><a href="{isa_proc}" target="_blank" rel="noopener noreferrer">Immigration Services Agency: Application for Certificate of Eligibility</a> (who can file, where, no fee, 1–3 month standard processing, email issuance)</li>
+<li><a href="{isa_student}" target="_blank" rel="noopener noreferrer">Immigration Services Agency: Status of residence &ldquo;Student&rdquo;</a> (activity, period of stay, documents, translations)</li>
+<li><a href="{isa_qa}" target="_blank" rel="noopener noreferrer">Immigration Services Agency: Immigration/residence examination Q&amp;A</a> (COE validity 3 months; COE alone does not permit entry)</li>
+<li><a href="{mofa_student}" target="_blank" rel="noopener noreferrer">Ministry of Foreign Affairs: General visa — Student</a> (visa documents; COE does not guarantee visa issuance)</li>
+<li><a href="{mofa_days}" target="_blank" rel="noopener noreferrer">Ministry of Foreign Affairs: Visa processing time</a> (5 working days standard)</li>
+<li><a href="{jasso}" target="_blank" rel="noopener noreferrer">JASSO / Study in Japan: Immigration and student visas</a> (school as proxy in most cases; financial evidence; residence card)</li>
+</ul>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/coe-student-visa/",
+            zh_path="/zh-tw/guides/coe-student-visa/",
+            title="Japan COE Explained: Certificate of Eligibility & Student Visa Steps",
+            description="What Japan's Certificate of Eligibility (COE) is, who applies (school proxy vs self), step-by-step process, 1-3 month timeline, evening-program caveats, and MBA/MOT programs by COE status.",
+            h1="Japan COE & Student Visa: How the Certificate of Eligibility Works",
+            subtitle="Who files, the steps, official processing times, and which MBA/MOT programs sponsor the COE.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    body = f"""<p>多數海外申請者就讀日本 MBA／MOT 時，留學簽證是兩階段流程：先在日本取得<strong>在留資格認定證明書（Certificate of Eligibility，簡稱 COE）</strong>，再到日本駐外館處申請査証（簽證）。本頁說明 COE 是什麼、由誰申請、步驟與各階段時程，以及本站收錄課程的 COE 代辦狀態（表格於 build 時由資料庫生成，資料基準日 {html.escape(updated)}）。逐校 COE 政策原文見<a href="{prefix}/guides/japan-mba-student-visa-coe/">COE 資格指南</a>。</p>
+<h2>1. COE 是什麼、不是什麼</h2>
+<p>COE 由日本出入國在留管理廳所屬的地方出入國在留管理局在入境前交付，證明你在日本的活動（在大學就學，對應在留資格「留学」）符合入管法上的上陸條件。提出 COE 可讓駐外館處的査証申請與入境時的上陸審査順利進行。</p>
+<ul>
+<li>COE <strong>不是簽證</strong>：只持有 COE 不能入境，仍須到日本駐外館處取得査証。</li>
+<li>COE <strong>不保證</strong>査証核發或上陸許可；情況有變時仍可能不予許可。</li>
+<li>在留資格「留学」的在留期間由法務大臣個別指定，最長 4 年 3 個月。</li>
+<li>2023 年 3 月 17 日起 COE 可用電子郵件受領；査証申請與上陸時出示該郵件或列印本即可，紙本 COE 亦可以影本提出。</li>
+</ul>
+<h2>2. 誰來申請：多數由學校代理</h2>
+<p>依出入國在留管理廳規定，COE 交付申請可由申請人本人、受入機關職員（或其他法令所定代理人）提出，申請人或代理人在日本時也可經申請取次者提出。海外申請者本人不在日本，實務上<strong>多數由錄取學校擔任代理人</strong>，向學校所在地管轄的地方局申請；不接受郵寄申請，亦可線上申請。COE 交付申請本身不收手續費。</p>
+<p>若學校不代理，請以書面（email）向事務室確認：學校願意提供哪些校方文件、是否可由其他法定代理人（如在日親族或經費支弁者）申請——申請仍需要學校出具的文件。有些學校在入學手續完成後才送件，請依錄取學校的指示與期限辦理，不要假設拿到錄取通知就已開始送件。已持其他在留資格住在日本者，原則上走在留資格變更，而非 COE。</p>
+<h2>3. 申請步驟</h2>
+<ol>
+<li><strong>出願前確認</strong>：先確認目標課程（track）是否代辦 COE（見下方清單），最好在繳出願費之前。</li>
+<li><strong>錄取與入學手續</strong>：接受錄取並完成學校的入學手續。</li>
+<li><strong>繳交文件給學校</strong>：依學校要求準備 COE 申請文件，通常包括 COE 交付申請書、照片，以及支付學費與生活費能力的證明（經費支弁相關文件）。外語文件須附日文譯文；日本國內發行的證明書須為發行後 3 個月內。審査過程中出入國在留管理廳可能要求追加資料。</li>
+<li><strong>學校向地方局送件</strong>：學校以代理人身分向管轄的地方出入國在留管理局提出申請。</li>
+<li><strong>COE 交付並轉交給你</strong>（電子郵件或紙本）。</li>
+<li><strong>在海外申請査証</strong>：向居住地管轄的日本大使館／領事館提出護照、査証申請書、照片與 COE（正本、影本或電子 COE 列印本）。依國籍可能需要追加文件，請查該館處網站。</li>
+<li><strong>入境日本</strong>：上陸審査時出示護照、査証與 COE。滯在 3 個月以上者會交付在留卡（主要機場於入境時交付）。</li>
+</ol>
+<h2>4. 時程要多久</h2>
+<table class="pro-table"><thead><tr><th>階段</th><th>官方標準時程</th></tr></thead><tbody>
+<tr><td>COE 審査（出入國在留管理廳）</td><td>標準處理期間 <strong>1～3 個月</strong>。請預留充裕時間申請；被要求追加資料時可能更久。</td></tr>
+<tr><td>査証核發（駐外館處）</td><td>受理翌日起 <strong>5 個工作天</strong>（申請內容無特別問題時）。</td></tr>
+<tr><td>COE 有效期間</td><td><strong>交付日起 3 個月</strong>：須在期間內申請上陸，逾期失效。與査証本身的有效期間不同。</td></tr>
+</tbody></table>
+<p>對 MBA／MOT 梯次的實際影響：2～3 月放榜、4 月入學的冬季梯次，對照 COE 標準 1～3 個月非常緊湊。出願晚梯次前，先問事務室 4 月入學的 COE 是否來得及，以及來不及時的處理（延後報到、延後入學）。</p>
+<h2>5. 夜間／週末／在職與線上課程的注意事項</h2>
+<p>能否代辦 COE 是<strong>依課程（track）判斷，不是依學校</strong>。許多為已在日本工作的社會人設計的夜間／週末班，以持有既有長期在留資格為前提，不代理海外申請者的 COE；也有課程明確代辦，或須事前確認後個別判斷。純線上／通信制課程沒有在日本的就學活動，本站不收錄。不要用學校品牌或同校日間課程推定可辦——繳費前以書面確認你的課程是否代辦。</p>
+<h2>6. 本站收錄課程的 COE 狀態清單</h2>
+<p>下表於 build 時由本站資料庫生成（共 {len(schools)} 個課程，資料基準日 {html.escape(updated)}）。「可辦（confirmed）」表示官方簡章或事務室確認可代辦海外申請者 COE；「需向校方確認」表示簡章未明載或依授課型態而定，出願前請先向學校確認。逐校政策原文見<a href="{prefix}/guides/japan-mba-student-visa-coe/">COE 資格指南</a>。</p>
+<h3>官方確認可辦 COE（{len(confirmed)} 個課程）</h3>
+{table_html(confirmed, "可辦（confirmed）")}
+<h3>需事前向校方確認（{len(check_list)} 個課程）</h3>
+{table_html(check_list, "需向校方確認")}
+<h2>7. 官方來源</h2>
+<ul>
+<li><a href="{isa_proc}" target="_blank" rel="noopener noreferrer">出入國在留管理廳：在留資格認定証明書交付申請</a>（申請人／代理人、申請先、不收費、標準處理期間 1～3 個月、電子郵件受領）</li>
+<li><a href="{isa_student}" target="_blank" rel="noopener noreferrer">出入國在留管理廳：在留資格「留学」</a>（活動內容、在留期間、必要文件與譯文）</li>
+<li><a href="{isa_qa}" target="_blank" rel="noopener noreferrer">出入國在留管理廳：出入国審査・在留審査 Q&amp;A</a>（COE 有效期間 3 個月；只持 COE 不能入境）</li>
+<li><a href="{mofa_student}" target="_blank" rel="noopener noreferrer">外務省：General visa — Student</a>（査証必要文件；COE 不保證査証核發）</li>
+<li><a href="{mofa_days}" target="_blank" rel="noopener noreferrer">外務省：Visa processing time</a>（標準 5 個工作天）</li>
+<li><a href="{jasso}" target="_blank" rel="noopener noreferrer">JASSO / Study in Japan：Immigration and student visas</a>（多數由學校代理、經費證明、在留卡）</li>
+</ul>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/coe-student-visa/",
+        zh_path="/zh-tw/guides/coe-student-visa/",
+        title="日本留學 COE 是什麼？在留資格認定證明書申請流程與時程",
+        description="COE（在留資格認定證明書）是什麼、誰申請（學校代理或本人）、申請步驟、1～3 個月標準時程、夜間課程注意事項，以及日本 MBA／MOT 課程 COE 可辦／需確認清單。",
+        h1="日本留學 COE 與學生簽證：申請流程全解",
+        subtitle="誰來申請、步驟、官方處理時程，以及哪些 MBA／MOT 課程可辦 COE。",
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
         assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
     )

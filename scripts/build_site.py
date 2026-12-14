@@ -27,6 +27,7 @@ from content_pages import (
     PROGRAM_PAGE_IDS,
     build_about_page,
     build_coe_guide,
+    build_coe_student_visa_guide,
     build_english_mba_guide,
     build_hsp_calculator_page,
     build_no_exam_guide,
@@ -2945,6 +2946,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/english-mba-japan/", lastmod),
         (f"{BASE_URL}/guides/tuition-ranking/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/tuition-ranking/", lastmod),
+        (f"{BASE_URL}/guides/coe-student-visa/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/coe-student-visa/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3080,6 +3083,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "tuition-ranking" / "index.html", build_tuition_ranking_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/tuition-ranking/", "/zh-tw/guides/tuition-ranking/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 內容第四篇：COE 流程解說（與既有 COE 資格指南分工、互連）。
+        (ROOT / "guides" / "coe-student-visa" / "index.html", build_coe_student_visa_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/coe-student-visa/", "/zh-tw/guides/coe-student-visa/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "coe-student-visa" / "index.html", build_coe_student_visa_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/coe-student-visa/", "/zh-tw/guides/coe-student-visa/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
