@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T10:20:00Z",
+  "generatedAt": "2026-12-14T19:30:00Z",
   "schools": [
     {
       "schoolId": "yamaguchi-mot",
@@ -8059,6 +8059,495 @@
       ],
       "curriculumUrl": "https://gmba.doshisha.ac.jp/en/",
       "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "osaka-mba",
+      "status": "published",
+      "sourceUrl": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-15",
+      "overview": "大阪大學經濟學研究科經營學系專攻為研究型碩士（博士前期課程），下設經營研究與商務（ビジネスコース）兩課程，涵蓋經營學、會計學、經營科學、行銷與財務等研究分野，並與工學研究科合作提供技術經營取向課程。以下代表科目取自官方 2026 年度前期課程時間割（春～夏學期）的經營學系專攻開講科目；時間割未明載必修／選修，故分類標示為未明載。",
+      "overviewEn": "Osaka University's Business and Management major is a research master's program (doctoral first stage) with Management Research and Business courses spanning management, accounting, management science, marketing and finance, plus a technology-management link with the Graduate School of Engineering. Representative courses below are from the official AY2026 spring-summer timetable for the major; the timetable does not state required/elective status, so categories are marked unspecified.",
+      "tracks": [
+        {
+          "nameOriginal": "経営研究コース",
+          "nameZh": "經營研究課程",
+          "nameEn": "Management Research Course"
+        },
+        {
+          "nameOriginal": "ビジネスコース",
+          "nameZh": "商務課程",
+          "nameEn": "Business Course"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "投資理論",
+          "nameZh": "投資理論",
+          "nameEn": "Investment Theory",
+          "nameOriginal": "投資理論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232012（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為投資理論。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Investment Theory.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232012",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "人的資源管理",
+          "nameZh": "人力資源管理",
+          "nameEn": "Human Resource Management",
+          "nameOriginal": "人的資源管理",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232015（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為人力資源管理。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Human Resource Management.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232015",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "マネジメント・アカウンティング",
+          "nameZh": "管理會計",
+          "nameEn": "Management Accounting",
+          "nameOriginal": "マネジメント・アカウンティング",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232009（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為管理會計。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Management Accounting.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232009",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "マーケティング・サイエンス",
+          "nameZh": "行銷科學",
+          "nameEn": "Marketing Science",
+          "nameOriginal": "マーケティング・サイエンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232010（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為行銷科學。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Marketing Science.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232010",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "アジア企業・マネジメント",
+          "nameZh": "亞洲企業管理",
+          "nameEn": "Asian Business and Management",
+          "nameOriginal": "アジア企業・マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232016（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為亞洲企業管理。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Asian Business and Management.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232016",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "マーケティング・マネジメント",
+          "nameZh": "行銷管理",
+          "nameEn": "Marketing Management",
+          "nameOriginal": "マーケティング・マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232011（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為行銷管理。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Marketing Management.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232011",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "コーポレート・ファイナンス",
+          "nameZh": "企業財務",
+          "nameEn": "Corporate Finance",
+          "nameOriginal": "コーポレート・ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232107（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為企業財務。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Corporate Finance.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232107",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "財務諸表分析",
+          "nameZh": "財務報表分析",
+          "nameEn": "Financial Statement Analysis",
+          "nameOriginal": "財務諸表分析",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232008（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為財務報表分析。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Financial Statement Analysis.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232008",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "国際経営",
+          "nameZh": "國際經營",
+          "nameEn": "International Management",
+          "nameOriginal": "国際経営",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232110（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為國際經營。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: International Management.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232110",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "テキストマイニング論",
+          "nameZh": "文本探勘論",
+          "nameEn": "Text Mining",
+          "nameOriginal": "テキストマイニング論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232104（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為文本探勘論。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Text Mining.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232104",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "組織行動論",
+          "nameZh": "組織行為論",
+          "nameEn": "Organizational Behavior",
+          "nameOriginal": "組織行動論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232111（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為組織行為論。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Organizational Behavior.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232111",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        },
+        {
+          "nameJa": "統計基礎",
+          "nameZh": "統計基礎",
+          "nameEn": "Fundamentals of Statistics",
+          "nameOriginal": "統計基礎",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "2026年度前期課程時間割（春～夏学期）経営学系専攻科目 232001（必修・選修明示なし）",
+          "summary": "官方 2026 年度春～夏學期時間割列示的經營學系專攻代表科目，主題為統計基礎。",
+          "summaryEn": "Representative Business and Management major course in the official AY2026 spring-summer timetable: Fundamentals of Statistics.",
+          "sourceRef": {
+            "url": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+            "locator": "時間割コード 232001",
+            "verifiedAt": "2026-12-15"
+          },
+          "term": "2026年度 春～夏学期"
+        }
+      ],
+      "curriculumUrl": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf"
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "status": "published",
+      "sourceUrl": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+      "sourceType": "syllabus",
+      "sourceYear": 2025,
+      "lastVerified": "2026-12-15",
+      "overview": "至善館創新經營專攻 MBA 為兩年制業務持續型課程，一年次以全員必修為中心，由人文科（リベラルアーツ）、商業技能與內省三大科目群構成；二年次分全球經營革新、永續性與社會創新、創業精神與科技創新三個 track，以選修與個人演習為中心。修了須修滿必修 42 學分加選修 3 學分以上、合計 45 學分以上。以下代表科目取自官方 2025 年度授業科目 syllabus（2025 年 7 月 1 日時點計畫）。",
+      "overviewEn": "Shizenkan's MBA in Design and Leadership for Societal Innovation is a two-year work-compatible program. Year 1 centers on required courses across liberal arts, business skills and self-reflection; Year 2 splits into Global Management Innovation, Sustainability & Social Innovation, and Entrepreneurship & Tech Innovation tracks with electives and individual seminars. Completion requires 42 required credits plus 3+ elective credits (45+ total). Representative courses are from the official AY2025 syllabus (plan as of 1 July 2025).",
+      "tracks": [
+        {
+          "nameOriginal": "グローバル経営革新トラック",
+          "nameZh": "全球經營革新 track",
+          "nameEn": "Global Management Innovation Track"
+        },
+        {
+          "nameOriginal": "サステナビリティ・社会イノベーショントラック",
+          "nameZh": "永續性與社會創新 track",
+          "nameEn": "Sustainability & Social Innovation Track"
+        },
+        {
+          "nameOriginal": "起業家精神・テックイノベーショントラック",
+          "nameZh": "創業精神與科技創新 track",
+          "nameEn": "Entrepreneurship & Tech Innovation Track"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "企業論 ―企業、市場そして社会―",
+          "nameZh": "企業論：企業、市場與社會",
+          "nameEn": "Theory of the Firm: Business, Markets and Society",
+          "nameOriginal": "企業論 ―企業、市場そして社会―",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A101CL-25JP：2単位（必修科目）",
+          "summary": "從歷史與比較文化視角追問企業的本質與存在意義，探討企業對社會與地球的責任。",
+          "summaryEn": "Examines the nature and purpose of the corporation through history and comparative culture, including its responsibilities to society and the planet.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A101CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "リベラルアーツ科目群",
+          "credits": 2,
+          "term": "一年次前期"
+        },
+        {
+          "nameJa": "近代哲学、資本主義、人間存在の未来",
+          "nameZh": "近代哲學、資本主義與人類存在的未來",
+          "nameEn": "Modern Philosophy, Capitalism and the Future of Human Existence",
+          "nameOriginal": "近代哲学、資本主義、人間存在の未来",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A102CL-25JP：2単位（必修科目）",
+          "summary": "以西洋近代哲學為軸，考察資本主義與民主主義政治經濟體制的形成及其課題。",
+          "summaryEn": "Traces how modern Western philosophy shaped the capitalist-democratic order and confronts its current challenges.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A102CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "リベラルアーツ科目群",
+          "credits": 2,
+          "term": "一年次前期"
+        },
+        {
+          "nameJa": "宗教から考察する社会構造と世界の多様性",
+          "nameZh": "從宗教考察社會構造與世界多樣性",
+          "nameEn": "Social Structure and World Diversity through Religion",
+          "nameOriginal": "宗教から考察する社会構造と世界の多様性",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A103CL-25JP：2単位（必修科目）",
+          "summary": "以比較宗教社會學考察各文明的社會構造與行動原理，理解世界的多樣性。",
+          "summaryEn": "Uses comparative sociology of religion to examine civilizational social structures and the diversity of worldviews.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A103CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "リベラルアーツ科目群",
+          "credits": 2,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "科学技術・イノベーションと人間存在の未来",
+          "nameZh": "科學技術、創新與人類存在的未來",
+          "nameEn": "Science, Technology, Innovation and the Future of Human Existence",
+          "nameOriginal": "科学技術・イノベーションと人間存在の未来",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A105CL-25JP：1単位（必修科目）",
+          "summary": "回顧科學技術與社會的相互作用，探討 AI、生命科學前沿與領導者的責任。",
+          "summaryEn": "Reviews the interaction of science, technology and society, covering AI and life-science frontiers and leaders' responsibilities.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A105CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "リベラルアーツ科目群",
+          "credits": 1,
+          "term": "一年次前期"
+        },
+        {
+          "nameJa": "持続可能性への挑戦：ジレンマと向き合い、未来を探求する",
+          "nameZh": "永續性的挑戰：面對兩難、探求未來",
+          "nameEn": "The Sustainability Challenge: Facing Dilemmas, Exploring the Future",
+          "nameOriginal": "持続可能性への挑戦：ジレンマと向き合い、未来を探求する",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A107CL-25JP：1単位（必修科目）",
+          "summary": "學習永續性的根本，檢視氣候變遷等課題未見改善的原因並思考行動。",
+          "summaryEn": "Studies the fundamentals of sustainability and why conditions keep worsening despite widespread efforts.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A107CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "リベラルアーツ科目群",
+          "credits": 1,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "財務分析評価と経営管理の梃子",
+          "nameZh": "財務分析評價與經營管理的槓桿",
+          "nameEn": "Financial Analysis and the Levers of Management",
+          "nameOriginal": "財務分析評価と経営管理の梃子",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A301CL-25JP：2単位（必修科目）",
+          "summary": "從財務會計基礎到管理會計實務，培養以數字判讀經營狀況並行動的能力。",
+          "summaryEn": "From financial accounting basics to management accounting practice, building leaders' ability to read and act on numbers.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A301CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 2,
+          "term": "一年次前期"
+        },
+        {
+          "nameJa": "市場の原理と企業金融の理論",
+          "nameZh": "市場原理與企業金融理論",
+          "nameEn": "Market Principles and Corporate Finance Theory",
+          "nameOriginal": "市場の原理と企業金融の理論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A302CL-25JP：2単位（必修科目）",
+          "summary": "學習資本市場、投資、財務政策與企業價值評價等財務基礎與實務技能。",
+          "summaryEn": "Covers capital markets, investment, financial policy and valuation, from fundamentals to practical skills.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A302CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 2,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "システム思考：複雑性と対峙し、変化を生み出す",
+          "nameZh": "系統思考：面對複雜性、創造改變",
+          "nameEn": "Systems Thinking: Confronting Complexity, Creating Change",
+          "nameOriginal": "システム思考：複雑性と対峙し、変化を生み出す",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A303CL-25JP：2単位（必修科目）",
+          "summary": "以系統思考理解複雜的因果結構，找出介入點以推動組織與社會變革。",
+          "summaryEn": "Applies systems thinking to complex causal structures to find leverage points for organizational and social change.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A303CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 2,
+          "term": "一年次前期"
+        },
+        {
+          "nameJa": "マーケティングの原理と実践",
+          "nameZh": "行銷的原理與實踐",
+          "nameEn": "Principles and Practice of Marketing",
+          "nameOriginal": "マーケティングの原理と実践",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A304CL-25JP：2単位（必修科目）",
+          "summary": "從傳統行銷理論出發，探討數位化與永續時代的行銷典範轉移。",
+          "summaryEn": "Starts from classical marketing theory and examines its paradigm shift in the digital and sustainability era.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A304CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 2,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "構想する力",
+          "nameZh": "構想力",
+          "nameEn": "The Power to Conceive",
+          "nameOriginal": "構想する力",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A305CL-25JP：1単位（必修科目）",
+          "summary": "學習在不確定環境中發揮創造力、描繪未來構想的方法論與心態。",
+          "summaryEn": "Develops methods and mindsets for creative conception of the future under uncertainty.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A305CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 1,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "戦略手法と戦略思考",
+          "nameZh": "策略手法與策略思考",
+          "nameEn": "Strategy Tools and Strategic Thinking",
+          "nameOriginal": "戦略手法と戦略思考",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A307CL-25JP：2単位（必修科目）",
+          "summary": "以個案討論學習競爭策略等框架，並整合應用於事業經營的本質課題。",
+          "summaryEn": "Uses case discussion to learn competitive-strategy frameworks and integrate them into business leadership.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A307CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ビジネススキル科目群",
+          "credits": 2,
+          "term": "一年次後期"
+        },
+        {
+          "nameJa": "自己との対峙と基軸の確認",
+          "nameZh": "面對自我與確認基軸",
+          "nameEn": "Confronting the Self and Confirming One's Axis",
+          "nameOriginal": "自己との対峙と基軸の確認",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "2025年度授業科目シラバス A203CL-25JP：2単位（必修科目）",
+          "summary": "透過教練式體驗演習，從天賦、價值觀與人生目的確認領導者的基軸。",
+          "summaryEn": "Coaching-based experiential work to clarify one's gifts, values and life purpose as a leader's axis.",
+          "sourceRef": {
+            "url": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+            "locator": "科目コード A203CL-25JP",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "内省科目群",
+          "credits": 2,
+          "term": "一年次後期"
+        }
+      ],
+      "curriculumUrl": "https://shizenkan.ac.jp/cms/wp-content/uploads/2025/09/2-4_授業科目シラバス【2025年度】-.pdf",
+      "completionRequirements": "必修科目 42 単位＋選択科目 3 単位以上、合計 45 単位以上（2026年度募集要項）",
+      "completionRequirementsEn": "42 required credits plus 3+ elective credits, 45+ credits in total (AY2026 application guide)."
     }
   ]
 }
