@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T07:00:22Z",
+  "generatedAt": "2026-12-14T08:25:20Z",
   "schools": [
     {
       "schoolId": "yamaguchi-mot",
@@ -858,6 +858,1764 @@
       "curriculumUrl": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
       "completionRequirements": "第 1 年全員必修核心 8 科目＋第 2 年 60 門以上選修、ゼミ演習與碩士論文（主要以日語授課）",
       "completionRequirementsEn": "8 mandatory Year-1 Core Courses + Year-2 electives (60+ courses), Seminar & Research Seminar, and MBA thesis (primarily Japanese-taught)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "waseda-wbs",
+      "status": "published",
+      "sourceUrl": "https://www.waseda.jp/fcom/wbs/about/overview",
+      "sourceType": "curriculum_page",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "431f7f5799d30eee50a62982b9d50e05a90b2cedb59715aadd21c306fa4e997e",
+      "overview": "早稻田 WBS 全日制 MBA 為平日晝間 1 年制日語課程，2026 年度起適用新課程：必修核心 8 科（新增リーダーシップ、財務会計改稱ビジネス会計、企業データ分析改稱ビジネス統計）加選修、ゼミ與プロジェクト・ペーパー，修滿 50 學分以上畢業。",
+      "overviewEn": "Waseda WBS full-time MBA is a 1-year Japanese-taught daytime program. From AY2026 a new curriculum applies: 8 compulsory core courses (new Leadership; Business Accounting and Business Statistics renamed), electives, zemi and a project paper, 50+ credits to graduate.",
+      "tracks": [
+        {
+          "nameOriginal": "必修コア科目",
+          "nameZh": "必修核心科目",
+          "nameEn": "Compulsory Core Courses"
+        },
+        {
+          "nameOriginal": "一般選択科目",
+          "nameZh": "一般選修科目",
+          "nameEn": "General Elective Courses"
+        },
+        {
+          "nameOriginal": "ゼミ／プロジェクト研究",
+          "nameZh": "研討班／專題研究",
+          "nameEn": "Seminar / Project Research"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "リーダーシップ",
+          "nameZh": "領導力",
+          "nameEn": "Leadership",
+          "nameOriginal": "リーダーシップ",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "2026 新課程新設的必修核心，探究全人格領導力、倫理與自我理解。",
+          "summaryEn": "New compulsory core from AY2026 exploring holistic leadership, ethics and self-understanding.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "マーケティング",
+          "nameZh": "行銷",
+          "nameEn": "Marketing",
+          "nameOriginal": "マーケティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心，涵蓋行銷策略與市場創造的基礎。",
+          "summaryEn": "Compulsory core covering marketing strategy and market creation fundamentals.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "ファイナンス",
+          "nameZh": "財務金融",
+          "nameEn": "Finance",
+          "nameOriginal": "ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心，建立企業財務與投資決策基礎。",
+          "summaryEn": "Compulsory core building corporate finance and investment decision fundamentals.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "ビジネス会計",
+          "nameZh": "商業會計",
+          "nameEn": "Business Accounting",
+          "nameOriginal": "ビジネス会計",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心（舊稱財務会計），學習財務報表與會計資訊運用。",
+          "summaryEn": "Compulsory core (formerly Financial Accounting) on financial statements and accounting information.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "人材・組織",
+          "nameZh": "人才與組織",
+          "nameEn": "Management of People and Organizations",
+          "nameOriginal": "人材・組織",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心，探討組織設計、人才管理與組織行為。",
+          "summaryEn": "Compulsory core on organization design, people management and organizational behavior.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營策略",
+          "nameEn": "Corporate and Business Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心，建立企業與事業策略分析架構。",
+          "summaryEn": "Compulsory core building corporate and business strategy analysis frameworks.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "ビジネス統計",
+          "nameZh": "商業統計",
+          "nameEn": "Business Statistics",
+          "nameOriginal": "ビジネス統計",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心（舊稱企業データ分析），培養數據分析與統計判斷能力。",
+          "summaryEn": "Compulsory core (formerly Business Data Analysis) for data analysis and statistical judgment.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "技術・オペレーションのマネジメント",
+          "nameZh": "技術與營運管理",
+          "nameEn": "Technology & Operations Management",
+          "nameOriginal": "技術・オペレーションのマネジメント",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム必修コア",
+          "summary": "必修核心（原選擇必修核心），涵蓋技術與營運流程管理。",
+          "summaryEn": "Compulsory core (formerly compulsory-elective) on technology and operations management.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修コア科目"
+        },
+        {
+          "nameJa": "グローバル経営",
+          "nameZh": "全球經營",
+          "nameEn": "Global Management",
+          "nameOriginal": "グローバル経営",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム一般選択",
+          "summary": "新課程改列一般選修，探討全球事業經營課題。",
+          "summaryEn": "General elective under the new curriculum on global business management.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "一般選択科目"
+        },
+        {
+          "nameJa": "アントレプレヌールシップ",
+          "nameZh": "創業精神",
+          "nameEn": "Entrepreneurship",
+          "nameOriginal": "アントレプレヌールシップ",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "公式通知「2026年度からの新カリキュラム」コア科目区分表：新カリキュラム一般選択",
+          "summary": "新課程改列一般選修，學習創業與新事業開發。",
+          "summaryEn": "General elective under the new curriculum on entrepreneurship and new business development.",
+          "sourceRef": {
+            "url": "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/02/20260302_wbs.pdf",
+            "locator": "コア科目の科目区分表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "一般選択科目"
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/07/WBS_Brochure2027.pdf"
+      ],
+      "curriculumUrl": "https://www.waseda.jp/fcom/wbs/about/overview",
+      "completionRequirements": "1 年以上在學、50 単位以上＋プロジェクト研究・研究指導を経てプロジェクト・ペーパー執筆（全日制 MBA）",
+      "completionRequirementsEn": "1+ year, 50+ credits plus project research/supervision and a project paper (full-time MBA)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "hitotsubashi-ics",
+      "status": "published",
+      "sourceUrl": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "6ef263106f55d3f82eeba22eca031d0ad0424fad2f25b38b25b75016575b5778",
+      "overview": "一橋 ICS 為全英語 MBA（1 年／2 年制），2026-2027 課程表以 Term 1–4 編排必修、選修與選配科目：必修涵蓋策略、行銷、會計、財務、組織、知識創造與 Wise Leadership，並以 Capstone Project 與 Doing Business in Asia 收尾。",
+      "overviewEn": "Hitotsubashi ICS is an all-English MBA (1- or 2-year). The AY2026-2027 chart organizes required, elective and optional courses across Terms 1-4, from Strategy, Marketing, Accounting and Finance to Knowledge Creation, Wise Leadership, the Capstone Project and Doing Business in Asia.",
+      "tracks": [
+        {
+          "nameOriginal": "Required Courses",
+          "nameZh": "必修科目",
+          "nameEn": "Required Courses"
+        },
+        {
+          "nameOriginal": "Elective Courses",
+          "nameZh": "選修科目",
+          "nameEn": "Elective Courses"
+        },
+        {
+          "nameOriginal": "Seminar / Capstone",
+          "nameZh": "研討班／總整專題",
+          "nameEn": "Seminar / Capstone"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "Marketing",
+          "nameZh": "行銷",
+          "nameEn": "Marketing",
+          "nameOriginal": "Marketing",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，建立行銷管理基礎。",
+          "summaryEn": "Term 1 required course (2 credits) on marketing management fundamentals.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (1) 11001",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Financial Accounting",
+          "nameZh": "財務會計",
+          "nameEn": "Financial Accounting",
+          "nameOriginal": "Financial Accounting",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，學習財務報表與會計基礎。",
+          "summaryEn": "Term 1 required course (2 credits) on financial statements and accounting basics.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (1) 11002",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Organizational Behavior",
+          "nameZh": "組織行為",
+          "nameEn": "Organizational Behavior",
+          "nameOriginal": "Organizational Behavior",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，探討個人與組織行為。",
+          "summaryEn": "Term 1 required course (2 credits) on individual and organizational behavior.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (1) 11003",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Economics",
+          "nameZh": "經濟學",
+          "nameEn": "Economics",
+          "nameOriginal": "Economics",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，建立經營決策的經濟學基礎。",
+          "summaryEn": "Term 1 required course (2 credits) on economics for management decisions.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (1) 11004",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Data Analytics for Business",
+          "nameZh": "商業數據分析",
+          "nameEn": "Data Analytics for Business",
+          "nameOriginal": "Data Analytics for Business",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，培養數據驅動決策能力。",
+          "summaryEn": "Term 1 required course (2 credits) on data-driven decision making.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (2) 12001",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Technology & Operations Management",
+          "nameZh": "技術與營運管理",
+          "nameEn": "Technology & Operations Management",
+          "nameOriginal": "Technology & Operations Management",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，涵蓋技術與營運流程管理。",
+          "summaryEn": "Term 1 required course (2 credits) on technology and operations management.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (2) 12002",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Strategy",
+          "nameZh": "策略",
+          "nameEn": "Strategy",
+          "nameOriginal": "Strategy",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，建立企業策略分析架構。",
+          "summaryEn": "Term 1 required course (2 credits) on corporate strategy analysis.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (2) 12003",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Corporate Finance",
+          "nameZh": "企業財務",
+          "nameEn": "Corporate Finance",
+          "nameOriginal": "Corporate Finance",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 1 必修，2 學分，學習企業財務與評價基礎。",
+          "summaryEn": "Term 1 required course (2 credits) on corporate finance and valuation basics.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 1 (2) 12004",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Knowledge Creation",
+          "nameZh": "知識創造",
+          "nameEn": "Knowledge Creation",
+          "nameOriginal": "Knowledge Creation",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 2 必修，2 學分，ICS 招牌科目，探討組織知識創造。",
+          "summaryEn": "Term 2 required signature course (2 credits) on organizational knowledge creation.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 2 (1) 21001",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Wise Leadership",
+          "nameZh": "智慧領導",
+          "nameEn": "Wise Leadership",
+          "nameOriginal": "Wise Leadership",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column",
+          "summary": "Term 3 必修，2 學分，培養兼具實踐智慧的領導力。",
+          "summaryEn": "Term 3 required course (2 credits) cultivating leadership with practical wisdom.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 3 (2) 32001",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Required Courses",
+          "credits": 2
+        },
+        {
+          "nameJa": "Capstone Project",
+          "nameZh": "總整專題",
+          "nameEn": "Capstone Project",
+          "nameOriginal": "Capstone Project",
+          "nameOriginalLang": "en",
+          "category": "seminar_project",
+          "categoryEvidence": "Courses and Credits AY2026-2027: Required Courses column (Term 3 intensive)",
+          "summary": "Term 3 集中型必修專題，4 學分，整合所學完成企業專題。",
+          "summaryEn": "Term 3 intensive required capstone project (4 credits) integrating the program's learning.",
+          "sourceRef": {
+            "url": "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf",
+            "locator": "Term 3 (2) In 32101",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Seminar / Capstone",
+          "credits": 4
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://www.ics.hub.hit-u.ac.jp/hubfs/MBA%20Program/Courses%20and%20Credits/AY2026-2027%20Courses%20and%20Credits%2020260925%20(2).pdf"
+      ],
+      "curriculumUrl": "https://www.ics.hub.hit-u.ac.jp/mba",
+      "completionRequirements": "必修科目合計 37 単位（Courses and Credits AY2026-2027 合計欄）＋選修等所定単位",
+      "completionRequirementsEn": "37 required-course credits in total (AY2026-2027 chart) plus prescribed electives",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "kobe-mba",
+      "status": "published",
+      "sourceUrl": "https://mba.kobe-u.ac.jp/about/outline/",
+      "sourceType": "curriculum_page",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "be72567a15210bd4a243d75cd8f9db7ef983dc54861955a7dab345ef3e6aefdd",
+      "overview": "神戶大學 MBA 以週六集中授課、專案方式（PRM）為特色：1 年次週六下午修讀 5 領域核心科目，必修專案科目含個案、主題與碩士論文專案，另有週六上午／週五夜間的專門科目（含英語集中講義）。",
+      "overviewEn": "Kobe University MBA features Saturday intensive classes and the Project Research Method: five core areas on Saturday afternoons in Year 1, required case/theme/thesis projects, and specialized subjects on Saturday mornings and Friday evenings, including English intensives.",
+      "tracks": [
+        {
+          "nameOriginal": "コア科目",
+          "nameZh": "核心科目",
+          "nameEn": "Core Subjects"
+        },
+        {
+          "nameOriginal": "プロジェクト科目",
+          "nameZh": "專案科目",
+          "nameEn": "Project Subjects"
+        },
+        {
+          "nameOriginal": "専門科目",
+          "nameZh": "專門科目",
+          "nameEn": "Specialized Subjects"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "Sales and Marketing",
+          "nameZh": "行銷",
+          "nameEn": "Sales and Marketing",
+          "nameOriginal": "Sales and Marketing",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "MBAプログラムの概要：コア科目（5領域、1年次土曜午後）",
+          "summary": "核心科目行銷領域（2026 年度シラバス掲載），以講義與個案演習學習行銷標準知識。",
+          "summaryEn": "Core marketing area (2026 syllabus) combining lectures and case exercises.",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目"
+        },
+        {
+          "nameJa": "Technology and Operations Management",
+          "nameZh": "技術與營運管理",
+          "nameEn": "Technology and Operations Management",
+          "nameOriginal": "Technology and Operations Management",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "MBAプログラムの概要：コア科目（5領域、1年次土曜午後）",
+          "summary": "核心科目技術經營領域（2026 年度シラバス掲載）。",
+          "summaryEn": "Core technology/operations area (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目"
+        },
+        {
+          "nameJa": "Individuals & Groups",
+          "nameZh": "組織與人才",
+          "nameEn": "Individuals & Groups",
+          "nameOriginal": "Individuals & Groups",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "MBAプログラムの概要：コア科目（5領域、1年次土曜午後）",
+          "summary": "核心科目組織・人材領域（2026 年度シラバス掲載）。",
+          "summaryEn": "Core individuals/groups (organization & HR) area (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目"
+        },
+        {
+          "nameJa": "Controlling and Reporting",
+          "nameZh": "會計與控制",
+          "nameEn": "Controlling and Reporting",
+          "nameOriginal": "Controlling and Reporting",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "MBAプログラムの概要：コア科目（5領域、1年次土曜午後）",
+          "summary": "核心科目會計領域（2026 年度シラバス掲載）。",
+          "summaryEn": "Core accounting (controlling/reporting) area (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目"
+        },
+        {
+          "nameJa": "Strategy",
+          "nameZh": "策略",
+          "nameEn": "Strategy",
+          "nameOriginal": "Strategy",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "MBAプログラムの概要：コア科目（5領域、1年次土曜午後）",
+          "summary": "核心科目策略領域，學習全球 MBA 標準策略知識與技能。",
+          "summaryEn": "Core strategy area covering global-standard MBA strategy knowledge and skills.",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/about/outline/",
+            "locator": "コア科目（戦略系）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目"
+        },
+        {
+          "nameJa": "ケースプロジェクト研究",
+          "nameZh": "個案專案研究",
+          "nameEn": "Case Project Research",
+          "nameOriginal": "ケースプロジェクト研究",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "MBAプログラムの概要：プロジェクト科目",
+          "summary": "約 6 人指定團隊深入指定個案的必修專案科目（2026 年度シラバス掲載）。",
+          "summaryEn": "Required project subject where assigned teams of about six tackle a designated case (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "プロジェクト科目"
+        },
+        {
+          "nameJa": "テーマプロジェクト研究",
+          "nameZh": "主題專案研究",
+          "nameEn": "Theme Project Research",
+          "nameOriginal": "テーマプロジェクト研究",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "MBAプログラムの概要：プロジェクト科目",
+          "summary": "自行組隊自訂主題研究的必修專案科目（2026 年度シラバス掲載）。",
+          "summaryEn": "Required project subject where self-formed teams research a chosen theme (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "プロジェクト科目"
+        },
+        {
+          "nameJa": "現代経営学演習",
+          "nameZh": "現代經營學演習（碩士論文）",
+          "nameEn": "Seminar in Contemporary Management (Thesis)",
+          "nameOriginal": "現代経営学演習",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "MBAプログラムの概要：プロジェクト科目：修士論文プロジェクト",
+          "summary": "約 14 人ゼミ中完成專業學位論文的修士論文專案（2026 年度シラバス掲載）。",
+          "summaryEn": "Thesis project seminar of about 14 students producing the professional degree thesis (2026 syllabus).",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "プロジェクト科目"
+        },
+        {
+          "nameJa": "ファイナンス応用研究",
+          "nameZh": "財務應用研究",
+          "nameEn": "Applied Research in Finance",
+          "nameOriginal": "ファイナンス応用研究",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "MBAプログラムの概要：専門科目（選択必修科目群）",
+          "summary": "專門科目（2026 年度シラバス掲載），深化財務專題。",
+          "summaryEn": "Specialized subject (2026 syllabus) deepening finance topics.",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目"
+        },
+        {
+          "nameJa": "現代経営学応用研究（M&A戦略）",
+          "nameZh": "現代經營學應用研究（M&A 策略）",
+          "nameEn": "Applied Research in Contemporary Management (M&A Strategy)",
+          "nameOriginal": "現代経営学応用研究（M&A戦略）",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "MBAプログラムの概要：専門科目（選択必修科目群）",
+          "summary": "專門科目（2026 年度シラバス掲載），以 M&A 策略為主題。",
+          "summaryEn": "Specialized subject (2026 syllabus) on M&A strategy.",
+          "sourceRef": {
+            "url": "https://mba.kobe-u.ac.jp/students/syllabus_list/",
+            "locator": "2026年度シラバス",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目"
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://mba.kobe-u.ac.jp/kobemba_wp/wp-content/uploads/2022/03/4634d586c4ed15da28a84d81365cab4e.pdf"
+      ],
+      "curriculumUrl": "https://mba.kobe-u.ac.jp/about/outline/",
+      "completionRequirements": "必修プロジェクト科目（ケース・テーマ・現代経営学演習）＋選択必修コア・専門科目所定単位（詳細は学生便覧）",
+      "completionRequirementsEn": "Required project subjects (case, theme, seminar thesis) plus prescribed required-elective core/specialized credits (see student handbook)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "kyushu-qbs",
+      "status": "published",
+      "sourceUrl": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+      "sourceType": "curriculum_page",
+      "sourceYear": null,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "9ea41c097ab9418b526bbdaa5258d5232cc0f46a447e2b4f61097db1df1479dd",
+      "overview": "九州大學 QBS 以 MBA ベーシックス必修科目為土台，選擇科目分資源・組織、市場・戦略、金融・財務、アジア、MOT 五分野與特講・特論，2 年次以プロジェクト演習完成專案論文，強調亞洲與技術經營（MOT）及 DBEX 專修軌道。",
+      "overviewEn": "Kyushu QBS builds on required MBA Basics, with electives in Resources/Organization, Market/Strategy, Finance, Asia and MOT plus special lectures; a Year-2 project seminar produces a project thesis, with Asia/MOT emphasis and the DBEX track.",
+      "tracks": [
+        {
+          "nameOriginal": "MBAベーシックス科目群（必修）",
+          "nameZh": "MBA 基礎科目群（必修）",
+          "nameEn": "MBA Basics (Required)"
+        },
+        {
+          "nameOriginal": "選択科目・選択必修科目（5分野）",
+          "nameZh": "選修／選擇必修（5 分野）",
+          "nameEn": "Electives / Required Electives (5 fields)"
+        },
+        {
+          "nameOriginal": "プロジェクト演習",
+          "nameZh": "專案演習",
+          "nameEn": "Project Seminar"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "組織マネジメント",
+          "nameZh": "組織管理",
+          "nameEn": "Organization Management",
+          "nameOriginal": "組織マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群",
+          "summary": "分析組織編成原理與意思決定等內部流程。",
+          "summaryEn": "Analyzes organizational structure principles and internal decision processes.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "マーケティング戦略",
+          "nameZh": "行銷策略",
+          "nameEn": "Marketing Strategy",
+          "nameOriginal": "マーケティング戦略",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群",
+          "summary": "學習行銷基本原理並分析現代企業行銷策略展開。",
+          "summaryEn": "Covers marketing principles and analysis of modern corporate marketing strategy.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "アカウンティング",
+          "nameZh": "會計",
+          "nameEn": "Accounting",
+          "nameOriginal": "アカウンティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群",
+          "summary": "學習現金流量表、損益表與資產負債表相互關係。",
+          "summaryEn": "Covers relationships among cash-flow, income and balance-sheet statements.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "企業財務",
+          "nameZh": "企業財務",
+          "nameEn": "Corporate Finance",
+          "nameOriginal": "企業財務",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群",
+          "summary": "學習企業財務基本理念與實務適用課題。",
+          "summaryEn": "Covers corporate finance principles and practical application issues.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "企業倫理",
+          "nameZh": "企業倫理",
+          "nameEn": "Corporate Ethics",
+          "nameOriginal": "企業倫理",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群",
+          "summary": "透過企業倫理與 CSR 個案思考企業經營方式。",
+          "summaryEn": "Examines corporate management through ethics and CSR cases.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "英語によるビジネス・コミュニケーション",
+          "nameZh": "英語商業溝通",
+          "nameEn": "Business Communication in English",
+          "nameOriginal": "英語によるビジネス・コミュニケーション",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム概要表：必修科目 MBAベーシックス科目群（英語講義）",
+          "summary": "學習實務商業英語表達與談判意思表示。",
+          "summaryEn": "Practical business English expressions and negotiation communication.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "MBAベーシックス科目群（必修）"
+        },
+        {
+          "nameJa": "企業戦略",
+          "nameZh": "企業策略",
+          "nameEn": "Corporate Strategy",
+          "nameOriginal": "企業戦略",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "カリキュラム概要表：選択科目 市場・戦略分野",
+          "summary": "以個案從理論與實務深化現代企業策略理解。",
+          "summaryEn": "Deepens understanding of modern corporate strategy through cases, theory and practice.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表（市場・戦略分野）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "選択科目・選択必修科目（5分野）"
+        },
+        {
+          "nameJa": "イノベーション・マネジメント",
+          "nameZh": "創新管理",
+          "nameEn": "Innovation Management",
+          "nameOriginal": "イノベーション・マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "カリキュラム概要表：選択科目 MOT分野",
+          "summary": "解明創新發生機制並學習促進創新的策略架構。",
+          "summaryEn": "Explains innovation mechanisms and strategic frameworks to promote innovation.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表（MOT分野）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "選択科目・選択必修科目（5分野）"
+        },
+        {
+          "nameJa": "アジア・ビジネス戦略",
+          "nameZh": "亞洲商業策略",
+          "nameEn": "Asia Business Strategy",
+          "nameOriginal": "アジア・ビジネス戦略",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "カリキュラム概要表：アジア分野 ※英語講義の場合のみ選択必修（日本語講義は選択）",
+          "summary": "學習日系企業在亞洲的經營課題與商業策略。",
+          "summaryEn": "Covers management issues and business strategy of Japanese firms in Asia.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表（アジア分野）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "選択科目・選択必修科目（5分野）"
+        },
+        {
+          "nameJa": "プロジェクト演習",
+          "nameZh": "專案演習",
+          "nameEn": "Project Seminar",
+          "nameOriginal": "プロジェクト演習",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "カリキュラム概要表：特講・特論／プロジェクト演習（2年次通年）",
+          "summary": "2 年次在教員指導下調查研究並完成プロジェクト論文。",
+          "summaryEn": "Year-2 supervised research producing a project thesis.",
+          "sourceRef": {
+            "url": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+            "locator": "カリキュラム構成表（特講・特論）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "プロジェクト演習"
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://qbs.kyushu-u.ac.jp/documents/MBA_Program_2026-2027.pdf"
+      ],
+      "curriculumUrl": "https://qbs.kyushu-u.ac.jp/exam-candidate/curriculum",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "kitakyushu-k2bs",
+      "status": "published",
+      "sourceUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=7503",
+      "sourceType": "curriculum_page",
+      "sourceYear": null,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "d7f44f154122df6106310131b535e08f7c6be4dd524ae272bfb870486c5a6501",
+      "overview": "北九州市立大學 K²BS 採積み上げ型課程：ベーシック（必修 10 學分）、アドバンスト（12 學分以上）、エグゼクティブ（10 學分以上必修，含中華・國際、社會、公共等系）與プロジェクト研究，修滿 40 學分以上並通過研究報告書畢業。",
+      "overviewEn": "Kitakyushu K2BS uses a step-up curriculum: Basic (10 required credits), Advanced (12+ credits), Executive (10+ required credits across business/China-international/social/public fields) and Project Research; 40+ credits plus a research report to graduate.",
+      "tracks": [
+        {
+          "nameOriginal": "ベーシック科目",
+          "nameZh": "基礎科目",
+          "nameEn": "Basic Subjects"
+        },
+        {
+          "nameOriginal": "アドバンスト科目",
+          "nameZh": "進階科目",
+          "nameEn": "Advanced Subjects"
+        },
+        {
+          "nameOriginal": "エグゼクティブ科目",
+          "nameZh": "專門應用科目",
+          "nameEn": "Executive Subjects"
+        },
+        {
+          "nameOriginal": "プロジェクト研究科目",
+          "nameZh": "專案研究科目",
+          "nameEn": "Project Research"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "アカウンティング",
+          "nameZh": "會計",
+          "nameEn": "Accounting",
+          "nameOriginal": "アカウンティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "ベーシック科目：各科目2単位・10単位必修",
+          "summary": "習得財務報表功能與分析方法等會計基礎。",
+          "summaryEn": "Accounting fundamentals including financial statement functions and analysis.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=6168",
+            "locator": "ベーシック科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "ベーシック科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "ファイナンス",
+          "nameZh": "財務金融",
+          "nameEn": "Finance",
+          "nameOriginal": "ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "ベーシック科目：各科目2単位・10単位必修",
+          "summary": "培養把握企業財務問題與立案財務計畫能力。",
+          "summaryEn": "Builds ability to grasp corporate finance issues and draft financial plans.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=6168",
+            "locator": "ベーシック科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "ベーシック科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營策略",
+          "nameEn": "Management Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "ベーシック科目：各科目2単位・10単位必修",
+          "summary": "學習經營策略構成與主要領域實務主題。",
+          "summaryEn": "Covers management strategy structure and practical themes by area.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=6168",
+            "locator": "ベーシック科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "ベーシック科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "マーケティング",
+          "nameZh": "行銷",
+          "nameEn": "Marketing",
+          "nameOriginal": "マーケティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "ベーシック科目：各科目2単位・10単位必修",
+          "summary": "學習行銷分析工具，培養實務問題解決型行銷能力。",
+          "summaryEn": "Marketing analysis tools for practical problem-solving marketing.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=6168",
+            "locator": "ベーシック科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "ベーシック科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "経営組織",
+          "nameZh": "經營組織",
+          "nameEn": "Management Organization",
+          "nameOriginal": "経営組織",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "ベーシック科目：各科目2単位・10単位必修",
+          "summary": "學習經營組織設計・運營原理技法與組織論。",
+          "summaryEn": "Organization design/operation principles and organization theory.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=6168",
+            "locator": "ベーシック科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "ベーシック科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "財務諸表分析と企業価値評価",
+          "nameZh": "財務報表分析與企業價值評價",
+          "nameEn": "Financial Statement Analysis and Corporate Valuation",
+          "nameOriginal": "財務諸表分析と企業価値評価",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "アドバンスト科目：各科目2単位・12単位以上",
+          "summary": "以財務報表分析企業並學習企業價值評價方法。",
+          "summaryEn": "Analyzes firms from financial statements and teaches corporate valuation.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=8325",
+            "locator": "アドバンスト科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "アドバンスト科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "マーケティング戦略",
+          "nameZh": "行銷策略",
+          "nameEn": "Marketing Strategy",
+          "nameOriginal": "マーケティング戦略",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "アドバンスト科目：各科目2単位・12単位以上",
+          "summary": "以實務工具學習數據行銷與品牌構築。",
+          "summaryEn": "Data marketing and brand building with practical tools.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=8325",
+            "locator": "アドバンスト科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "アドバンスト科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "国際経営",
+          "nameZh": "國際經營",
+          "nameEn": "International Management",
+          "nameOriginal": "国際経営",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "アドバンスト科目：各科目2単位・12単位以上",
+          "summary": "習得因應經濟全球化的國際經營基礎知識。",
+          "summaryEn": "International management fundamentals for a globalized economy.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=8325",
+            "locator": "アドバンスト科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "アドバンスト科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "データサイエンス",
+          "nameZh": "數據科學",
+          "nameEn": "Data Science",
+          "nameOriginal": "データサイエンス",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "アドバンスト科目：各科目2単位・12単位以上",
+          "summary": "培養科學邏輯問題解決所需數據分析與決策能力。",
+          "summaryEn": "Data analysis and decision-making for scientific, logical problem solving.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=8325",
+            "locator": "アドバンスト科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "アドバンスト科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "ファミリービジネス",
+          "nameZh": "家族企業",
+          "nameEn": "Family Business",
+          "nameOriginal": "ファミリービジネス",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "エグゼクティブ科目：各科目2単位・10単位以上必修（ビジネス・マネジメント系）",
+          "summary": "以個案理解事業承繼、治理與策略轉換等同族經營課題。",
+          "summaryEn": "Cases on succession, governance and strategic change in family firms.",
+          "sourceRef": {
+            "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=8327",
+            "locator": "エグゼクティブ科目表（ビジネス・マネジメント系）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "エグゼクティブ科目",
+          "credits": 2
+        }
+      ],
+      "curriculumUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=7503",
+      "completionRequirements": "40 単位以上（ベーシック必修 10＋アドバンスト 12 以上＋エグゼクティブ 10 以上必修等）＋プロジェクト研究報告書",
+      "completionRequirementsEn": "40+ credits (Basic 10 required + Advanced 12+ + Executive 10+ required, etc.) plus project research report",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "meiji-mbs",
+      "status": "published",
+      "sourceUrl": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+      "sourceType": "curriculum_page",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "7a8af936cc2370505c157a9d75a4a6bb3cf5fb743c85d78aceb5fc1262d71cac",
+      "overview": "明治大學 MBS（グローバル・ビジネス研究科）課程由必修科目群 5 科、共通科目群、5 專門領域（マネジメント、マーケティング、アカウンティング、ファイナンス・リアルエステート、ビジネス・ロー）與論文演習構成，另設ファミリービジネス與スタートアップビジネス兩個跨領域 cluster。",
+      "overviewEn": "Meiji MBS curriculum comprises 5 required subjects, common subjects, five specialized areas (Management, Marketing, Accounting, Finance/Real Estate, Business Law) and thesis seminars, plus Family Business and Startup Business clusters.",
+      "tracks": [
+        {
+          "nameOriginal": "必修科目群",
+          "nameZh": "必修科目群",
+          "nameEn": "Required Subjects"
+        },
+        {
+          "nameOriginal": "共通科目群",
+          "nameZh": "共通科目群",
+          "nameEn": "Common Subjects"
+        },
+        {
+          "nameOriginal": "専門科目群（5領域）",
+          "nameZh": "專門科目群（5 領域）",
+          "nameEn": "Specialized Subjects (5 areas)"
+        },
+        {
+          "nameOriginal": "論文演習",
+          "nameZh": "論文演習",
+          "nameEn": "Thesis Seminar"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "ファイナンス基礎論",
+          "nameZh": "財務基礎論",
+          "nameEn": "Fundamentals of Finance",
+          "nameOriginal": "ファイナンス基礎論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム体系図（2026年4月現在）：必修科目群",
+          "summary": "必修科目，建立財務金融基礎。",
+          "summaryEn": "Required subject building finance fundamentals.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "必修科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "マネジメント基礎論",
+          "nameZh": "管理基礎論",
+          "nameEn": "Fundamentals of Management",
+          "nameOriginal": "マネジメント基礎論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム体系図（2026年4月現在）：必修科目群",
+          "summary": "必修科目，建立經營管理基礎。",
+          "summaryEn": "Required subject building management fundamentals.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "必修科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "アカウンティング基礎論",
+          "nameZh": "會計基礎論",
+          "nameEn": "Fundamentals of Accounting",
+          "nameOriginal": "アカウンティング基礎論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム体系図（2026年4月現在）：必修科目群",
+          "summary": "必修科目，建立會計基礎。",
+          "summaryEn": "Required subject building accounting fundamentals.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "必修科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "マーケティング基礎論",
+          "nameZh": "行銷基礎論",
+          "nameEn": "Fundamentals of Marketing",
+          "nameOriginal": "マーケティング基礎論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "カリキュラム体系図（2026年4月現在）：必修科目群",
+          "summary": "必修科目，建立行銷基礎。",
+          "summaryEn": "Required subject building marketing fundamentals.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "必修科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "Global Business Studies",
+          "nameZh": "全球商業研究",
+          "nameEn": "Global Business Studies",
+          "nameOriginal": "Global Business Studies",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "カリキュラム体系図（2026年4月現在）：必修科目群",
+          "summary": "必修科目，以英語學習全球商業課題。",
+          "summaryEn": "Required subject on global business topics in English.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "必修科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "ビジネス・データ解析",
+          "nameZh": "商業數據解析",
+          "nameEn": "Business Data Analysis",
+          "nameOriginal": "ビジネス・データ解析",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム体系図：共通科目群",
+          "summary": "共通科目，學習商業數據解析手法。",
+          "summaryEn": "Common subject on business data analysis methods.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "共通科目群",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "共通科目群",
+          "credits": 2
+        },
+        {
+          "nameJa": "コーポレート・ファイナンス",
+          "nameZh": "企業財務",
+          "nameEn": "Corporate Finance",
+          "nameOriginal": "コーポレート・ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム体系図：専門科目群 ファイナンス・リアルエステート領域",
+          "summary": "專門科目，深化企業財務與財務策略。",
+          "summaryEn": "Specialized subject deepening corporate finance and financial strategy.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "専門科目群（ファイナンス・リアルエステート領域）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目群（5領域）",
+          "credits": 2
+        },
+        {
+          "nameJa": "経営戦略論",
+          "nameZh": "經營策略論",
+          "nameEn": "Management Strategy",
+          "nameOriginal": "経営戦略論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム体系図：専門科目群 マネジメント領域",
+          "summary": "專門科目，探討經營策略理論與實務。",
+          "summaryEn": "Specialized subject on management strategy theory and practice.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "専門科目群（マネジメント領域）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目群（5領域）",
+          "credits": 2
+        },
+        {
+          "nameJa": "サービス・マーケティング",
+          "nameZh": "服務行銷",
+          "nameEn": "Service Marketing",
+          "nameOriginal": "サービス・マーケティング",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム体系図：専門科目群 マーケティング領域",
+          "summary": "專門科目，學習服務業行銷。",
+          "summaryEn": "Specialized subject on services marketing.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "専門科目群（マーケティング領域）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目群（5領域）",
+          "credits": 2
+        },
+        {
+          "nameJa": "論文演習Ⅰ",
+          "nameZh": "論文演習 I",
+          "nameEn": "Thesis Seminar I",
+          "nameOriginal": "論文演習Ⅰ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "カリキュラム体系図：論文演習（2年次履修）",
+          "summary": "2 年次在指導教員下撰寫專業成果報告書（碩士論文）。",
+          "summaryEn": "Year-2 supervised writing of the professional thesis/report.",
+          "sourceRef": {
+            "url": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+            "locator": "論文演習",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "論文演習",
+          "credits": 2
+        }
+      ],
+      "curriculumUrl": "https://www.meiji.ac.jp/mbs/curriculum/curriculum_chart_mbs.html",
+      "completionRequirements": "46 単位以上（必修 5 科目 10 単位含む）＋専門職成果報告書（修士論文）審査合格",
+      "completionRequirementsEn": "46+ credits including 5 required subjects (10 credits) plus an approved professional thesis/report",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "aoyama-abs",
+      "status": "published",
+      "sourceUrl": "https://www.aoyamabs.jp/curriculum/courses.html",
+      "sourceType": "curriculum_page",
+      "sourceYear": null,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "e1675bdff361fd9a9032fee9d3ef2e0d5dd9cfcf1e05bcd5db884a9f01d7f53c",
+      "overview": "青山學院 ABS 約 120 科，採必修 9 科（1 年次）→基本科目→専門科目（戦略・組織、マーケティング、ファイナンス＆アカウンティング、オペレーションズ＆情報システム）階梯，並以實務體驗型「青山アクション・ラーニング」取代碩士論文作總整，修滿 50 學分以上畢業。",
+      "overviewEn": "Aoyama ABS offers about 120 subjects in steps: 9 required subjects in Year 1, basic subjects, then specialized areas (Strategy/Organization, Marketing, Finance & Accounting, Operations & Information Systems), capped by experiential Aoyama Action Learning instead of a thesis; 50+ credits to graduate.",
+      "tracks": [
+        {
+          "nameOriginal": "必修科目",
+          "nameZh": "必修科目",
+          "nameEn": "Required Subjects"
+        },
+        {
+          "nameOriginal": "基本科目",
+          "nameZh": "基本科目",
+          "nameEn": "Basic Subjects"
+        },
+        {
+          "nameOriginal": "専門科目（4分野）",
+          "nameZh": "專門科目（4 分野）",
+          "nameEn": "Specialized Subjects (4 areas)"
+        },
+        {
+          "nameOriginal": "青山アクション・ラーニング科目",
+          "nameZh": "青山行動學習科目",
+          "nameEn": "Aoyama Action Learning"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "ビジネス倫理",
+          "nameZh": "商業倫理",
+          "nameEn": "Business Ethics",
+          "nameOriginal": "ビジネス倫理",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，學習商業倫理與社會責任基礎。",
+          "summaryEn": "Required subject on business ethics and social responsibility.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "組織行動とリーダーシップ",
+          "nameZh": "組織行為與領導力",
+          "nameEn": "Organizational Behavior and Leadership",
+          "nameOriginal": "組織行動とリーダーシップ",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，探討組織行為與領導力。",
+          "summaryEn": "Required subject on organizational behavior and leadership.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營策略",
+          "nameEn": "Management Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，建立經營策略基礎。",
+          "summaryEn": "Required subject building management strategy fundamentals.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "ファイナンス",
+          "nameZh": "財務金融",
+          "nameEn": "Finance",
+          "nameOriginal": "ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，建立財務金融基礎。",
+          "summaryEn": "Required subject building finance fundamentals.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "マーケティング",
+          "nameZh": "行銷",
+          "nameEn": "Marketing",
+          "nameOriginal": "マーケティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，建立行銷基礎。",
+          "summaryEn": "Required subject building marketing fundamentals.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "アカウンティング",
+          "nameZh": "會計",
+          "nameEn": "Accounting",
+          "nameOriginal": "アカウンティング",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，建立會計基礎。",
+          "summaryEn": "Required subject building accounting fundamentals.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "オペレーションズ・マネジメント",
+          "nameZh": "營運管理",
+          "nameEn": "Operations Management",
+          "nameOriginal": "オペレーションズ・マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，學習營運流程管理基礎。",
+          "summaryEn": "Required subject on operations management fundamentals.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "企業経営の経済学",
+          "nameZh": "企業經營經濟學",
+          "nameEn": "Economics of Business Management",
+          "nameOriginal": "企業経営の経済学",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，以經濟學分析企業經營。",
+          "summaryEn": "Required subject analyzing business management through economics.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "統計分析 I",
+          "nameZh": "統計分析 I",
+          "nameEn": "Statistical Analysis I",
+          "nameOriginal": "統計分析 I",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "授業科目一覧：必修科目（9科目、1年次配置）",
+          "summary": "必修科目，培養統計分析基礎能力。",
+          "summaryEn": "Required subject building statistical analysis skills.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "必修科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "必修科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "コーポレート・ファイナンス",
+          "nameZh": "企業財務",
+          "nameEn": "Corporate Finance",
+          "nameOriginal": "コーポレート・ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "授業科目一覧：ファイナンス&アカウンティング専門科目",
+          "summary": "專門科目，深化企業財務。",
+          "summaryEn": "Specialized subject deepening corporate finance.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "ファイナンス&アカウンティング専門科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目（4分野）",
+          "credits": 2
+        },
+        {
+          "nameJa": "マネジメント・ゲーム",
+          "nameZh": "經營模擬遊戲",
+          "nameEn": "Management Game",
+          "nameOriginal": "マネジメント・ゲーム",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "授業科目一覧：青山アクション・ラーニング科目",
+          "summary": "青山行動學習實務體驗科目，以模擬遊戲整合經營決策。",
+          "summaryEn": "Aoyama Action Learning experiential subject integrating management decisions via simulation.",
+          "sourceRef": {
+            "url": "https://www.aoyamabs.jp/curriculum/courses.html",
+            "locator": "青山アクション・ラーニング科目表",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "青山アクション・ラーニング科目"
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://www.aoyamabs.jp/about/files/abs_pamphlet2027.pdf"
+      ],
+      "curriculumUrl": "https://www.aoyamabs.jp/curriculum/courses.html",
+      "completionRequirements": "50 単位以上（必修 9 科目含む、外国語認定含む）＋青山アクション・ラーニング（修士論文なし）",
+      "completionRequirementsEn": "50+ credits including 9 required subjects and foreign-language certification, plus Aoyama Action Learning (no thesis)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "ritsumeikan-mot",
+      "status": "published",
+      "sourceUrl": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+      "sourceType": "curriculum_page",
+      "sourceYear": 2025,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "bf81bfba350b53f444ef3d9f16482aed7d45f691fa4a73da8cb90612bbc8bfb3",
+      "overview": "立命館 MOT 自 2025 年度以 Ritsumeikan Innovation School 新課程運作：基礎、コア（技術基盤企業經營管理）、展開（含未来先導系フューチャープレナーシップ）、プログラム（プラクティカム等）與研究指導科目，修滿 34 學分以上（含コア 6 學分與技術経営研究 I・II 4 學分）畢業。",
+      "overviewEn": "Ritsumeikan MOT launched a new curriculum in AY2025 as the Ritsumeikan Innovation School: Basic, Core (management for technology-based firms), Advanced (including Futurepreneurship), Program (practicum etc.) and research supervision subjects; 34+ credits including 6 core and 4 research credits.",
+      "tracks": [
+        {
+          "nameOriginal": "基礎科目",
+          "nameZh": "基礎科目",
+          "nameEn": "Basic Subjects"
+        },
+        {
+          "nameOriginal": "コア科目",
+          "nameZh": "核心科目",
+          "nameEn": "Core Subjects"
+        },
+        {
+          "nameOriginal": "展開科目",
+          "nameZh": "展開科目",
+          "nameEn": "Advanced Subjects"
+        },
+        {
+          "nameOriginal": "プログラム科目",
+          "nameZh": "課程科目",
+          "nameEn": "Program Subjects"
+        },
+        {
+          "nameOriginal": "研究指導科目",
+          "nameZh": "研究指導科目",
+          "nameEn": "Research Supervision"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "技術経営論Ⅰ",
+          "nameZh": "技術經營論 I",
+          "nameEn": "Technology Management I",
+          "nameOriginal": "技術経営論Ⅰ",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：基礎科目",
+          "summary": "把握技術經營全貌，透過集團演習學習產業課題與創新經營理論。",
+          "summaryEn": "Overview of technology management with group exercises on industry issues and innovation theory.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（基礎科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基礎科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営論Ⅱ",
+          "nameZh": "技術經營論 II",
+          "nameEn": "Technology Management II",
+          "nameOriginal": "技術経営論Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：基礎科目",
+          "summary": "以技術經營個案分析與解決案構想學習策略思考基礎。",
+          "summaryEn": "Case analysis and solution design building strategic thinking fundamentals.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（基礎科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基礎科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営基盤企業の経営戦略",
+          "nameZh": "技術基盤企業經營策略",
+          "nameEn": "Management Strategy for Technology-Based Firms",
+          "nameOriginal": "技術経営基盤企業の経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：コア科目",
+          "summary": "學習技術基盤企業所需策略經營基礎與分析架構。",
+          "summaryEn": "Strategic management fundamentals and analysis frameworks for technology-based firms.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（コア科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営基盤企業のマーケティング",
+          "nameZh": "技術基盤企業行銷",
+          "nameEn": "Marketing for Technology-Based Firms",
+          "nameOriginal": "技術経営基盤企業のマーケティング",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：コア科目",
+          "summary": "在行銷基礎上學習依市場需求設計產品・服務手法。",
+          "summaryEn": "Product/service design methods based on market needs, on marketing fundamentals.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（コア科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営基盤企業の財務会計",
+          "nameZh": "技術基盤企業財務會計",
+          "nameEn": "Financial Accounting for Technology-Based Firms",
+          "nameOriginal": "技術経営基盤企業の財務会計",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：コア科目",
+          "summary": "學習會計資訊角色、分析手法與簿記基礎技能。",
+          "summaryEn": "Role and analysis of accounting information plus bookkeeping basics.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（コア科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営基盤企業のファイナンス",
+          "nameZh": "技術基盤企業財務",
+          "nameEn": "Finance for Technology-Based Firms",
+          "nameOriginal": "技術経営基盤企業のファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "設置科目一覧：コア科目",
+          "summary": "學習企業財務計畫立案與運用要點，以財務觀點評價企業。",
+          "summaryEn": "Corporate financial planning and evaluating firms from a finance perspective.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（コア科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "コア科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "イノベーション戦略論",
+          "nameZh": "創新策略論",
+          "nameEn": "Innovation Strategy",
+          "nameOriginal": "イノベーション戦略論",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "設置科目一覧：展開科目（選択）",
+          "summary": "學習將創新連結企業成果的視點與分析手法。",
+          "summaryEn": "Perspectives and analysis methods linking innovation to corporate outcomes.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（展開科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "展開科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "知的財産戦略論",
+          "nameZh": "智慧財產策略論",
+          "nameEn": "Intellectual Property Strategy",
+          "nameOriginal": "知的財産戦略論",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "設置科目一覧：展開科目（選択）",
+          "summary": "以分析架構提案基於智財種子的商業模式。",
+          "summaryEn": "Proposes business models based on IP seeds using analysis frameworks.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（展開科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "展開科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "プラクティカムⅠ",
+          "nameZh": "企業實習 I",
+          "nameEn": "Practicum I",
+          "nameOriginal": "プラクティカムⅠ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "設置科目一覧：プログラム科目",
+          "summary": "在企業 MOT 相關部門長期實習（通常 3–6 個月）的課題解決型企業實習。",
+          "summaryEn": "Long-term problem-solving practicum in a company's MOT-related department (usually 3-6 months).",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（プログラム科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "プログラム科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "技術経営研究Ⅰ",
+          "nameZh": "技術經營研究 I",
+          "nameEn": "Technology Management Research I",
+          "nameOriginal": "技術経営研究Ⅰ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "設置科目一覧：研究指導科目（修了要件に含む）",
+          "summary": "2 回生研究指導科目，在指導教員下構思碩士論文。",
+          "summaryEn": "Second-year research supervision developing the master's thesis under an advisor.",
+          "sourceRef": {
+            "url": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+            "locator": "設置科目一覧（研究指導科目）",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "研究指導科目",
+          "credits": 2
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://www.ritsumei.ac.jp/mot/admission/request/file/2025examinationguide.pdf"
+      ],
+      "curriculumUrl": "https://www.ritsumei.ac.jp/mot/curriculum/master/",
+      "completionRequirements": "34 単位以上（コア科目 6 単位＋技術経営研究Ⅰ・Ⅱ 計 4 単位を含む）",
+      "completionRequirementsEn": "34+ credits including 6 core-subject credits and 4 credits from Technology Management Research I & II",
       "verifiedBy": "manual-audit-2026-12-14"
     }
   ]

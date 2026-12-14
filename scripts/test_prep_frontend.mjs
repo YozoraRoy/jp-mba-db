@@ -537,10 +537,12 @@ assert.ok(detailHtml().includes('創新管理'), 'yamaguchi-mot curriculum cours
 assert.ok(detailHtml().includes('イノベーション・マネジメント'), 'yamaguchi-mot original JP course name rendered');
 assert.ok(detailHtml().includes('必修'), 'yamaguchi-mot required category badge rendered');
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+assert.ok(detailHtml().includes('組織マネジメント'), 'kyushu-qbs curriculum course rendered (batch 2)');
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'chuo-cbs' }) });
 assert.ok(detailHtml().includes('課程內容整理中'), 'school without curriculum shows pending fallback');
 
 // ---- Issue #40：再點已選學校收起詳細內容 ----
-clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'chuo-cbs' }) });
 assert.equal(detailHtml(), '', 'detail collapses on second click of selected row');
 
 documentStub.getElementById('prof-match-topic').value = '供應鏈風險管理';
