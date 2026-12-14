@@ -1,0 +1,864 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-14T07:00:22Z",
+  "schools": [
+    {
+      "schoolId": "yamaguchi-mot",
+      "status": "published",
+      "sourceUrl": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+      "sourceType": "pamphlet_pdf",
+      "sourceYear": 2027,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "12a1e4ab7161d414eec4021409a7084f94b64ed3b11c2591b3d66ede6973d702",
+      "overview": "西日本唯一的國立 MOT 専門職大學院，採週六為主＋夏季集中講義開講，修業 2 年須修滿 40 學分（基盤必修 6 科 12 學分、展開／應用選擇必修 10 科以上 20 學分、特定課題研究Ⅰ・Ⅱ 必修 8 學分）。課程從技術經營基礎一路延伸至研發管理、智財法、綠色與數據科學等實務主題。",
+      "overviewEn": "The only national MOT professional graduate school in Western Japan, featuring Saturday classes plus summer intensives. Graduation requires 40 credits: 6 required Basic courses (12 credits), 10+ Required Elective Expanded/Applied courses (20 credits), and Required Capstone Research I & II (8 credits).",
+      "tracks": [
+        {
+          "nameOriginal": "基盤科目（必修）",
+          "nameZh": "基盤科目（必修）",
+          "nameEn": "Basic Subjects (Required)"
+        },
+        {
+          "nameOriginal": "展開科目（選択必修）",
+          "nameZh": "展開科目（選擇必修）",
+          "nameEn": "Expanded Subjects (Required Elective)"
+        },
+        {
+          "nameOriginal": "応用科目（選択必修）",
+          "nameZh": "應用科目（選擇必修）",
+          "nameEn": "Applied Subjects (Required Elective)"
+        },
+        {
+          "nameOriginal": "課題研究科目（必修）",
+          "nameZh": "特定課題研究（必修）",
+          "nameEn": "Capstone Research (Required)"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "イノベーション・マネジメント",
+          "nameZh": "創新管理",
+          "nameEn": "Innovation Management",
+          "nameOriginal": "イノベーション・マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "學習研發、架構與開放／封閉式創新的基礎理論，涵蓋技術商業化與價值獲取策略。",
+          "summaryEn": "Covers core innovation theories from R&D and open/closed innovation to commercialization and value capture.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "オペレーションズ・マネジメント特論",
+          "nameZh": "營運管理特論",
+          "nameEn": "Operations Management",
+          "nameOriginal": "オペレーションズ・マネジメント特論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "從產品開發、生產管理、供應鏈與專案管理觀點探討企業流程管理。",
+          "summaryEn": "Examines process management across product development, production, supply chains, and project management.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "MOTビジネス・ロー",
+          "nameZh": "MOT 商業法",
+          "nameEn": "MOT Business Law",
+          "nameOriginal": "MOTビジネス・ロー",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "解說 TRIPS 協定、專利法、不正競爭防止法、獨占禁止法與國際仲裁等智財法務基礎。",
+          "summaryEn": "Covers IP law frameworks including TRIPS, patent law, unfair competition, antitrust, and dispute resolution.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "会計・エコノミクス特論",
+          "nameZh": "會計與經濟學特論",
+          "nameEn": "Accounting & Economics",
+          "nameOriginal": "会計・エコノミクス特論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "針對非商管背景技術人才，建立財務會計、管理會計與個體經濟學的分析工具。",
+          "summaryEn": "Builds financial/managerial accounting and microeconomics fundamentals tailored for engineering-background students.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "テクノロジー・マーケティング特論",
+          "nameZh": "科技行銷特論",
+          "nameEn": "Technology Marketing",
+          "nameOriginal": "テクノロジー・マーケティング特論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "涵蓋顧客問題定義、概念設計與 QFD 等新產品開發行銷流程，並演練商品企劃書撰寫。",
+          "summaryEn": "Teaches new product development marketing processes such as concept design and QFD with hands-on product planning.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "企業戦略特論",
+          "nameZh": "企業策略特論",
+          "nameEn": "Corporate Strategy",
+          "nameOriginal": "企業戦略特論",
+          "nameOriginalLang": "ja",
+          "category": "required",
+          "categoryEvidence": "pamp2027.pdf p.5 基盤科目（必修）",
+          "summary": "建立技術經營所需的企業策略、經營分析手法與策略立案架構。",
+          "summaryEn": "Introduces strategic analysis frameworks and corporate strategy formulation essential for technology management.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目（必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "R&Dマネジメント特論",
+          "nameZh": "R&D 研發管理特論",
+          "nameEn": "R&D Management",
+          "nameOriginal": "R&Dマネジメント特論",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "pamp2027.pdf p.5-6 展開科目（選択必修）",
+          "summary": "從基礎研究到商品化流程切入，探討技術藍圖（Roadmapping）、研發組織與創造力培育。",
+          "summaryEn": "Explores R&D management from basic research to commercialization, including technology roadmapping and org design.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5-6",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "展開科目（選択必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "オープンイノベーション戦略特論",
+          "nameZh": "開放式創新策略特論",
+          "nameEn": "Open Innovation Strategy",
+          "nameOriginal": "オープンイノベーション戦略特論",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "pamp2027.pdf p.5-6 展開科目（選択必修）",
+          "summary": "比較開放式與傳統創新策略，透過小組實作規劃企業導入開放式創新與商業模式的路徑。",
+          "summaryEn": "Contrasts open vs. closed innovation and guides teams in designing open innovation adoption processes.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5-6",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "展開科目（選択必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "データサイエンスMOT特論",
+          "nameZh": "數據科學 MOT 特論",
+          "nameEn": "Data Science MOT",
+          "nameOriginal": "データサイエンスMOT特論",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "pamp2027.pdf p.5,7 応用科目（選択必修）",
+          "summary": "探討如何從大量數據萃取法則並應用於技術經營與實務決策（夏季集中講義）。",
+          "summaryEn": "Applies data science methods to extract insights for technology management and business decisions (summer intensive).",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5,7",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "応用科目（選択必修）",
+          "credits": 2
+        },
+        {
+          "nameJa": "特定課題研究Ⅰ・Ⅱ",
+          "nameZh": "特定課題研究Ⅰ・Ⅱ",
+          "nameEn": "Specific Subject Research I & II",
+          "nameOriginal": "特定課題研究Ⅰ・Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "pamp2027.pdf p.5,7 課題研究科目（必修 4+4 単位）",
+          "summary": "第 2 年次由主副指導教員指導，針對自訂實務／研究課題進行調查研究並完成三次發表。",
+          "summaryEn": "Year-2 capstone guided by primary and secondary faculty advisors with three formal presentations.",
+          "sourceRef": {
+            "url": "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf",
+            "locator": "p.5,7",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "課題研究科目（必修）",
+          "credits": 8
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://mot.yamaguchi-u.ac.jp/images/pamp2027.pdf"
+      ],
+      "curriculumUrl": "https://mot.yamaguchi-u.ac.jp/en_NEW/curriculum.html",
+      "completionRequirements": "合計 40 単位以上（基盤科目必修 6 科目 12 単位＋展開・応用科目選択必修 10 科目以上 20 単位＋特定課題研究Ⅰ・Ⅱ 必修 8 単位）",
+      "completionRequirementsEn": "40+ credits total (12 credits required Basic + 20+ credits required elective Expanded/Applied + 8 credits required Capstone Research I & II)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "tus-mot",
+      "status": "published",
+      "sourceUrl": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2025,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "5c7bf35413ca037e8c358ba252f62c9fa4d93298fa7e2a2c2bf518cf6d5a032b",
+      "overview": "東京理科大學經營學研究科技術經營專攻（MOT）採 40 學分制：須修畢必修演習科目 11 學分（ゼミナールエクササイズ與ゼミナール 1–4 依序修讀）及專門科目選修 20 學分以上，並輔以基盤科目與社會連攜科目。課程橫跨研發管理、DX、智財、標準化與創業實務。",
+      "overviewEn": "Tokyo University of Science MOT requires 40 credits total, including 11 required seminar credits (Seminar Exercise plus sequential Seminars 1–4) and at least 20 elective specialized credits, complemented by Foundational and Industry-Linked courses covering R&D, DX, IP, standards, and startups.",
+      "tracks": [
+        {
+          "nameOriginal": "基盤科目",
+          "nameZh": "基盤科目",
+          "nameEn": "Foundational Subjects"
+        },
+        {
+          "nameOriginal": "専門科目（選択20単位）",
+          "nameZh": "專門科目（選修 20 學分）",
+          "nameEn": "Specialized Subjects (Elective 20 Credits)"
+        },
+        {
+          "nameOriginal": "社会連携科目",
+          "nameZh": "社會連攜科目",
+          "nameEn": "Industry-Linked Subjects"
+        },
+        {
+          "nameOriginal": "演習科目（必修11単位）",
+          "nameZh": "演習科目（必修 11 學分）",
+          "nameEn": "Seminar Subjects (Required 11 Credits)"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "技術経営入門",
+          "nameZh": "技術經營入門",
+          "nameEn": "Introduction to Management of Technology",
+          "nameOriginal": "技術経営入門",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 基盤科目（非單科明載必修）",
+          "summary": "建立技術經營整體架構與基礎概念的入門課程。",
+          "summaryEn": "Foundational course introducing core frameworks and concepts of Management of Technology.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "ファイナンスと企業統治",
+          "nameZh": "財務與公司治理",
+          "nameEn": "Finance and Corporate Governance",
+          "nameOriginal": "ファイナンスと企業統治",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 基盤科目",
+          "summary": "涵蓋企業財務決策與公司治理機制之基礎科目。",
+          "summaryEn": "Foundational course covering corporate finance and corporate governance.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營策略",
+          "nameEn": "Corporate Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 基盤科目",
+          "summary": "技術與企業競爭策略之核心分析架構。",
+          "summaryEn": "Foundational course on competitive and corporate strategy frameworks.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "知的財産管理",
+          "nameZh": "智慧財產管理",
+          "nameEn": "Intellectual Property Management",
+          "nameOriginal": "知的財産管理",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 基盤科目",
+          "summary": "企業專利與智慧財產權管理實務基礎。",
+          "summaryEn": "Foundational course on corporate patent and intellectual property management.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "基盤科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "研究開発マネジメント",
+          "nameZh": "研發管理",
+          "nameEn": "R&D Management",
+          "nameOriginal": "研究開発マネジメント",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 専門科目（選択20単位）",
+          "summary": "探討企業研發策略規劃、專案推進與技術成果事業化。",
+          "summaryEn": "Specialized elective on R&D strategy, project execution, and commercialization.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目（選択20単位）",
+          "credits": 2
+        },
+        {
+          "nameJa": "情報通信技術とDX",
+          "nameZh": "資訊通訊技術與 DX",
+          "nameEn": "ICT and Digital Transformation (DX)",
+          "nameOriginal": "情報通信技術とDX",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 専門科目（選択20単位）",
+          "summary": "聚焦數位轉型（DX）與資訊通訊技術在企業經營的應用。",
+          "summaryEn": "Specialized elective examining ICT adoption and enterprise digital transformation.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目（選択20単位）",
+          "credits": 2
+        },
+        {
+          "nameJa": "ビジネスモデルイノベーション",
+          "nameZh": "商業模式創新",
+          "nameEn": "Business Model Innovation",
+          "nameOriginal": "ビジネスモデルイノベーション",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 専門科目（選択20単位）",
+          "summary": "剖析以技術為核心的新型態商業模式設計與變革。",
+          "summaryEn": "Specialized elective on designing and transforming technology-driven business models.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目（選択20単位）",
+          "credits": 2
+        },
+        {
+          "nameJa": "スタートアップサイエンス",
+          "nameZh": "新創科學",
+          "nameEn": "Startup Science",
+          "nameOriginal": "スタートアップサイエンス",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 専門科目（選択20単位）",
+          "summary": "以科學化方法論探討新創事業驗證、成長與創業管理。",
+          "summaryEn": "Specialized elective applying structured methodologies to startup validation and growth.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "専門科目（選択20単位）",
+          "credits": 2
+        },
+        {
+          "nameJa": "実践CXO・起業家ケーススタディ",
+          "nameZh": "實踐 CXO・創業家個案研究",
+          "nameEn": "Practical CXO & Entrepreneur Case Study",
+          "nameOriginal": "実践CXO・起業家ケーススタディ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 社会連携科目（表列未標必修／選修）",
+          "summary": "結合產業界 CXO 與創業家實務案例進行深度研討之社會連攜科目。",
+          "summaryEn": "Industry-linked course examining real-world cases with practicing CXOs and entrepreneurs.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "社会連携科目",
+          "credits": 2
+        },
+        {
+          "nameJa": "ゼミナール1〜4・ゼミナールエクササイズ",
+          "nameZh": "專題研討 1–4 與研討演練",
+          "nameEn": "Seminars 1–4 & Seminar Exercise",
+          "nameOriginal": "ゼミナール1〜4・ゼミナールエクササイズ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "keiei_mot_subject_2025.pdf p.1 演習科目（必修11単位）",
+          "summary": "貫穿 1–2 年級的必修演習（1+2×4 共 11 學分），須依序修畢 1 至 4 完成研究論文／專題。",
+          "summaryEn": "Required 11-credit seminar sequence across Years 1–2 (Exercise + Seminars 1–4 in order) guiding capstone research.",
+          "sourceRef": {
+            "url": "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf",
+            "locator": "p.1",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "演習科目（必修11単位）",
+          "credits": 11
+        }
+      ],
+      "pamphletPdfUrls": [
+        "https://www.tus.ac.jp/academics/subject_system/course_model/files/keiei_mot_subject_2025.pdf"
+      ],
+      "curriculumUrl": "https://dept.tus.ac.jp/mot/",
+      "completionRequirements": "合計 40 単位以上（演習科目必修 11 単位＋専門科目選択 20 単位以上；ゼミナール 1〜4 須依序修得）",
+      "completionRequirementsEn": "40+ credits total (11 required seminar credits + 20+ elective specialized credits; Seminars 1–4 taken in sequence)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "globis-english",
+      "status": "published",
+      "sourceUrl": "https://www.globis.ac.jp/curriculum/",
+      "sourceType": "curriculum_page",
+      "sourceYear": 2027,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "5c592c2a369efeb2f9d50fc61334f398a744cf4f5ecfee050e25646884e87542",
+      "overview": "GLOBIS 全英語 MBA 採 2027 新版課程架構，分為 Fundamental（基礎）、Applied（應用）與 Specialized（專精）三層，涵蓋商管核心與特色「Technovate（科技創新）」與「經營哲學（Kokorozashi）」領域，並結合實習（Integrated Learning Program）與新創專題（G-INCUBATE）。",
+      "overviewEn": "GLOBIS English MBA (2027 Curriculum Map) is organized into Fundamental, Applied, and Specialized tiers spanning core management, Technovate (technology & innovation), Management Philosophy, and hands-on capstone/internship tracks.",
+      "tracks": [
+        {
+          "nameOriginal": "Critical and Analytical Skills",
+          "nameZh": "批判與分析思維",
+          "nameEn": "Critical and Analytical Skills"
+        },
+        {
+          "nameOriginal": "Accounting and Finance",
+          "nameZh": "會計與財務",
+          "nameEn": "Accounting and Finance"
+        },
+        {
+          "nameOriginal": "Marketing and Strategy",
+          "nameZh": "行銷與策略",
+          "nameEn": "Marketing and Strategy"
+        },
+        {
+          "nameOriginal": "Technovate",
+          "nameZh": "科技創新（Technovate）",
+          "nameEn": "Technovate"
+        },
+        {
+          "nameOriginal": "Creation & Innovation",
+          "nameZh": "創業與創新",
+          "nameEn": "Creation & Innovation"
+        },
+        {
+          "nameOriginal": "Research and Startup Project",
+          "nameZh": "研究與新創專題",
+          "nameEn": "Research and Startup Project"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "Critical Thinking",
+          "nameZh": "批判性思考",
+          "nameEn": "Critical Thinking",
+          "nameOriginal": "Critical Thinking",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Curriculum Map 2027 Important Notes (Full-time MBA: required)",
+          "summary": "Full-time MBA 必修基礎課，訓練邏輯拆解商業問題與結構化論證能力。",
+          "summaryEn": "Required Full-time MBA fundamental course building structured problem-solving and logical reasoning skills.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map (from Academic Year 2027) & Important Notes",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Critical and Analytical Skills",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Business Analytics",
+          "nameZh": "商業分析",
+          "nameEn": "Business Analytics",
+          "nameOriginal": "Business Analytics",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "Curriculum Map 2027 Important Notes (Full-time MBA: required)",
+          "summary": "Full-time MBA 必修基礎課，培養量化數據解讀與商業決策分析能力。",
+          "summaryEn": "Required Full-time MBA fundamental course developing quantitative data analysis skills for management decisions.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map (from Academic Year 2027) & Important Notes",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Critical and Analytical Skills",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Design Thinking and User Experience",
+          "nameZh": "設計思考與使用者體驗",
+          "nameEn": "Design Thinking and User Experience",
+          "nameOriginal": "Design Thinking and User Experience",
+          "nameOriginalLang": "en",
+          "category": "required_elective",
+          "categoryEvidence": "Curriculum Map 2027 Important Notes (Full-time MBA: 1 of 2 required electives)",
+          "summary": "Full-time MBA 選擇必修（與 Technovate Thinking 二選一），聚焦以使用者為中心的產品與服務設計。",
+          "summaryEn": "Full-time MBA required elective (choose 1 of 2 with Technovate Thinking) focused on user-centered design.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map (from Academic Year 2027) & Important Notes",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Technovate",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Technovate Thinking",
+          "nameZh": "科技創新思維（Technovate Thinking）",
+          "nameEn": "Technovate Thinking",
+          "nameOriginal": "Technovate Thinking",
+          "nameOriginalLang": "en",
+          "category": "required_elective",
+          "categoryEvidence": "Curriculum Map 2027 Important Notes (Full-time MBA: 1 of 2 required electives)",
+          "summary": "Full-time MBA 選擇必修，從管理層視角理解數位科技如何重塑商業模式與競爭優勢。",
+          "summaryEn": "Full-time MBA required elective exploring how emerging technologies reshape business models and strategy.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map (from Academic Year 2027) & Important Notes",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Technovate",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Accounting I (Financial Accounting)",
+          "nameZh": "會計學 I（財務會計）",
+          "nameEn": "Accounting I (Financial Accounting)",
+          "nameOriginal": "Accounting I (Financial Accounting)",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "Curriculum Map 2027: Fundamental courses — Accounting and Finance",
+          "summary": "會計與財務領域基礎課，學習解讀財務報表並評估企業經營體質。",
+          "summaryEn": "Fundamental Accounting & Finance course on reading financial statements and assessing corporate performance.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Accounting and Finance",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Accounting and Finance",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Finance I (Corporate Finance)",
+          "nameZh": "財務學 I（企業財務）",
+          "nameEn": "Finance I (Corporate Finance)",
+          "nameOriginal": "Finance I (Corporate Finance)",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "Curriculum Map 2027: Fundamental courses — Accounting and Finance",
+          "summary": "建立資本成本、投資評估與企業價值創造的核心財務分析工具。",
+          "summaryEn": "Fundamental course covering cost of capital, investment appraisal, and corporate value creation.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Accounting and Finance",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Accounting and Finance",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Marketing",
+          "nameZh": "行銷管理",
+          "nameEn": "Marketing",
+          "nameOriginal": "Marketing",
+          "nameOriginalLang": "en",
+          "category": "core",
+          "categoryEvidence": "Curriculum Map 2027: Fundamental courses — Marketing and Strategy",
+          "summary": "行銷與策略基礎課，涵蓋市場區隔、定位與整合行銷策略。",
+          "summaryEn": "Fundamental Marketing & Strategy course covering segmentation, positioning, and marketing strategy.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Marketing and Strategy",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Marketing and Strategy",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "AI and Data Science",
+          "nameZh": "AI 與數據科學",
+          "nameEn": "AI and Data Science",
+          "nameOriginal": "AI and Data Science",
+          "nameOriginalLang": "en",
+          "category": "elective",
+          "categoryEvidence": "Curriculum Map 2027: Applied courses — Technovate",
+          "summary": "Technovate 應用課程，學習 AI 與數據科學在商業實務上的導入與管理。",
+          "summaryEn": "Applied Technovate course on applying AI and data science to business challenges.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Technovate",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Technovate",
+          "credits": 1.5
+        },
+        {
+          "nameJa": "Research and Startup Project (G-INCUBATE)",
+          "nameZh": "研究與新創專題（G-INCUBATE）",
+          "nameEn": "Research and Startup Project (G-INCUBATE)",
+          "nameOriginal": "Research and Startup Project (G-INCUBATE)",
+          "nameOriginalLang": "en",
+          "category": "seminar_project",
+          "categoryEvidence": "Curriculum Map 2027: Specialized courses — Research and Startup Project (3 credits)",
+          "summary": "3 學分專題課程，支援學生發展獨立研究或具體創業計畫。",
+          "summaryEn": "3-credit capstone project enabling students to develop an independent research thesis or startup venture.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Research and Startup Project",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Research and Startup Project",
+          "credits": 3
+        },
+        {
+          "nameJa": "Integrated Learning Program – Internship",
+          "nameZh": "整合學習實習計畫",
+          "nameEn": "Integrated Learning Program – Internship",
+          "nameOriginal": "Integrated Learning Program – Internship",
+          "nameOriginalLang": "en",
+          "category": "seminar_project",
+          "categoryEvidence": "Curriculum Map 2027: Full-time MBA only (3 credits)",
+          "summary": "Full-time MBA 專屬 3 學分企業實習課程，銜接日本企業實務與職涯發展。",
+          "summaryEn": "3-credit corporate internship program exclusively for Full-time MBA students.",
+          "sourceRef": {
+            "url": "https://www.globis.ac.jp/curriculum/",
+            "locator": "Curriculum Map: Sector Focus & Important Notes",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Research and Startup Project",
+          "credits": 3
+        }
+      ],
+      "curriculumUrl": "https://www.globis.ac.jp/curriculum/",
+      "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "keio-kbs",
+      "status": "published",
+      "sourceUrl": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+      "sourceType": "curriculum_page",
+      "sourceYear": null,
+      "lastVerified": "2026-12-14",
+      "sourceSha256": "01696791acd647c2c0e7610c072ed43409e4ae9de439c5767a483478dd179ae8",
+      "overview": "慶應義塾大學經營管理研究科（KBS）2 年全日制 MBA 以個案教學（Case Method）與碩士論文聞名。第 1 年全員必須修畢 8 門核心必修科目，建立全方位管理基礎；第 2 年從 60 門以上選修課自由深化專業，並加入教授ゼミ（Seminar）撰寫 MBA 碩士論文。",
+      "overviewEn": "Keio Business School (KBS) 2-year full-time MBA combines the case method with a master's thesis. Year 1 requires all students to complete 8 mandatory Core Courses; Year 2 features 60+ electives, optional international exchange, and faculty seminars leading to the MBA thesis.",
+      "tracks": [
+        {
+          "nameOriginal": "Core Courses (Required)",
+          "nameZh": "核心科目（第 1 年全員必修）",
+          "nameEn": "Core Courses (Year-1 Mandatory)"
+        },
+        {
+          "nameOriginal": "Elective Courses (60+)",
+          "nameZh": "選修科目（60 門以上）",
+          "nameEn": "Elective Courses (60+)"
+        },
+        {
+          "nameOriginal": "Seminar and Research Seminar",
+          "nameZh": "ゼミ演習與碩士論文",
+          "nameEn": "Seminar & Research Seminar"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "Accounting and Control",
+          "nameZh": "會計與管理控制",
+          "nameEn": "Accounting and Control",
+          "nameOriginal": "Accounting and Control",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (all students must take all 8 core courses in Year 1)",
+          "summary": "第 1 年全員必修核心 8 科之一，建立企業會計與管理控制基礎。",
+          "summaryEn": "One of 8 mandatory Year-1 Core Courses covering corporate accounting and management control.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Management Science",
+          "nameZh": "管理科學",
+          "nameEn": "Management Science",
+          "nameOriginal": "Management Science",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，運用量化分析與決策科學方法解決經營問題。",
+          "summaryEn": "Mandatory Year-1 Core Course applying quantitative modeling and analytical methods to business decisions.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Organization and Human Management",
+          "nameZh": "組織與人力資源管理",
+          "nameEn": "Organization and Human Management",
+          "nameOriginal": "Organization and Human Management",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，透過個案研討探討組織行為與人才管理。",
+          "summaryEn": "Mandatory Year-1 Core Course exploring organizational behavior and human resource management via case studies.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Marketing",
+          "nameZh": "行銷管理",
+          "nameEn": "Marketing",
+          "nameOriginal": "Marketing",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，培養市場分析、顧客價值與行銷策略制定能力。",
+          "summaryEn": "Mandatory Year-1 Core Course developing market analysis and marketing strategy capabilities.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Business, Economy and Society",
+          "nameZh": "企業、經濟與社會",
+          "nameEn": "Business, Economy and Society",
+          "nameOriginal": "Business, Economy and Society",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，從宏觀經濟與社會責任視角審視企業經營。",
+          "summaryEn": "Mandatory Year-1 Core Course examining corporate management within broader economic and societal contexts.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Financial Management",
+          "nameZh": "財務管理",
+          "nameEn": "Financial Management",
+          "nameOriginal": "Financial Management",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，涵蓋企業籌資、投資決策與資本結構分析。",
+          "summaryEn": "Mandatory Year-1 Core Course covering corporate financing, capital budgeting, and financial strategy.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Production Policy",
+          "nameZh": "生產政策與營運",
+          "nameEn": "Production Policy",
+          "nameOriginal": "Production Policy",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，探討製造與營運體系的策略規劃與優化。",
+          "summaryEn": "Mandatory Year-1 Core Course examining operations strategy and production management.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "General Management",
+          "nameZh": "綜合經營管理",
+          "nameEn": "General Management",
+          "nameOriginal": "General Management",
+          "nameOriginalLang": "en",
+          "category": "required",
+          "categoryEvidence": "KBS Curriculum: Core Courses (Year-1 mandatory)",
+          "summary": "第 1 年全員必修核心課，整合各職能領域培養高階經營者全方位決策視角。",
+          "summaryEn": "Mandatory Year-1 Core Course integrating functional disciplines from a general manager's perspective.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Core Courses",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Core Courses (Required)"
+        },
+        {
+          "nameJa": "Seminar and Research Seminar (MBA Thesis)",
+          "nameZh": "專題演習與碩士論文研究",
+          "nameEn": "Seminar and Research Seminar (MBA Thesis)",
+          "nameOriginal": "Seminar and Research Seminar (MBA Thesis)",
+          "nameOriginalLang": "en",
+          "category": "seminar_project",
+          "categoryEvidence": "KBS Curriculum: Seminar and Research Seminar (Year 2)",
+          "summary": "第 2 年加入小班制教授ゼミ，在緊密指導下撰寫並完成 MBA 碩士論文。",
+          "summaryEn": "Year-2 small-group faculty seminar where students conduct research and complete their MBA master's thesis.",
+          "sourceRef": {
+            "url": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+            "locator": "Seminar and Research Seminar",
+            "verifiedAt": "2026-12-14"
+          },
+          "track": "Seminar and Research Seminar"
+        }
+      ],
+      "curriculumUrl": "https://www.kbs.keio.ac.jp/en/graduate/mba/curriculum.html",
+      "completionRequirements": "第 1 年全員必修核心 8 科目＋第 2 年 60 門以上選修、ゼミ演習與碩士論文（主要以日語授課）",
+      "completionRequirementsEn": "8 mandatory Year-1 Core Courses + Year-2 electives (60+ courses), Seminar & Research Seminar, and MBA thesis (primarily Japanese-taught)",
+      "verifiedBy": "manual-audit-2026-12-14"
+    }
+  ]
+}
