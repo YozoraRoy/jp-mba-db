@@ -23,7 +23,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=2060654c" />
+<link rel="stylesheet" href="/assets/css/main.css?v=c7fb4b54" />
 </head>
 <body>
 <nav class="topbar" aria-label="Primary Navigation">
@@ -35,6 +35,7 @@
       <a href="/tools/hsp-calculator/">HSP Calculator</a>
       <a href="/about/">About</a>
       <a href="/prep/">Prep</a>
+      <a href="/updates/" data-updates-link data-latest-update="2026-12-14" data-new-label="new update">Updates<span class="updates-dot" data-updates-dot hidden aria-hidden="true"></span></a>
   </div>
   <div class="topbar-right">
     <nav class="lang-switch" aria-label="Language Switcher">
@@ -47,13 +48,15 @@
       <a id="header-manage-link" class="header-manage-link" href="/manage/" hidden>My subscription</a>
     </div>
   </div>
-</nav>
+</nav><script>
+(function(){var a=document.querySelector("[data-updates-link]");if(!a)return;var latest=a.getAttribute("data-latest-update");if(!latest)return;var KEY="updatesSeen";try{if(/\/updates\/$/.test(location.pathname)){sessionStorage.setItem(KEY,latest);return;}if(sessionStorage.getItem(KEY)===latest)return;}catch(e){}var p=latest.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=Math.round((today-then)/86400000);if(diff>=0&&diff<=7){var d=a.querySelector("[data-updates-dot]");if(d)d.hidden=false;a.setAttribute("aria-label",a.textContent.trim()+" ("+a.getAttribute("data-new-label")+")");}})();
+</script>
 <div class="container">
   <header>
     <h1>Updates &amp; New Features</h1>
     <p>What is new on this site: feature launches and data updates, newest first.</p>
     <div class="header-meta">
-      <span>Last Updated: 2026-12-11</span>
+      <span>Last Updated: 2026-12-14</span>
       <span>2027 Academic Year Reference</span>
     </div>
   </header>
@@ -67,6 +70,21 @@
 <a href="/prep/"><strong>Prep Workspace</strong><span>Material checklists, professor matching, and AI mock interviews.</span></a>
 </div>
 <h2>Update History</h2>
+<article class="update-card">
+<div class="update-meta"><span class="update-date">2026-12-14</span><span class="update-cat update-cat-feature">New Feature</span></div>
+<h3>Resume Import with AI Research-Topic Matching</h3>
+<p>Signed-in users can paste their experience or upload a resume (PDF/TXT, extracted in-browser and never stored) in /prep/; AI suggests research-topic directions grounded in the target school&#x27;s faculty papers and courses, ready to carry into mock-interview practice.</p>
+<p><a class="update-link" href="/prep/">Open feature →</a></p></article>
+<article class="update-card">
+<div class="update-meta"><span class="update-date">2026-12-14</span><span class="update-cat update-cat-data">Data Update</span></div>
+<h3>40 Programs Covered + Application-Opening Reminders</h3>
+<p>Coverage expanded to 40 programs, adding Doshisha Global MBA, Tokyo Metropolitan, Yokohama National, Kagawa, Hyogo, Shizenkan and more with deadlines, tuition, and COE status. Subscribers also get a new reminder 3 days before applications open, with application links.</p>
+<p><a class="update-link" href="/">Open feature →</a></p></article>
+<article class="update-card">
+<div class="update-meta"><span class="update-date">2026-12-14</span><span class="update-cat update-cat-feature">New Feature</span></div>
+<h3>COE Visa Guide &amp; Curriculum Maps</h3>
+<p>New bilingual guide to the COE student-visa process, plus curriculum maps for the first batch of schools on program pages and in /prep/, to compare research directions with actual coursework.</p>
+<p><a class="update-link" href="/guides/coe-student-visa/">Open feature →</a></p></article>
 <article class="update-card">
 <div class="update-meta"><span class="update-date">2026-12-11</span><span class="update-cat update-cat-feature">New Feature</span></div>
 <h3>AI Mock Interview &amp; Community Question Submissions</h3>
@@ -103,6 +121,6 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=2060654c"></script>
+<script src="/assets/js/subscription.js?v=c7fb4b54"></script>
 </body>
 </html>

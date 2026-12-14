@@ -2730,6 +2730,28 @@ PREP_PAGE_CSS = """
 """
 
 
+_LATEST_UPDATE_CACHE: str | None = None
+
+
+def _latest_update_date_from_file() -> str:
+    """更新小紅點：build 時讀 data/updates.json 最新 entry 日期（YYYY-MM-DD），缺失回空字串。"""
+    global _LATEST_UPDATE_CACHE
+    if _LATEST_UPDATE_CACHE is None:
+        _LATEST_UPDATE_CACHE = ""
+        try:
+            doc = json.loads(UPDATES_PATH.read_text(encoding="utf-8"))
+            dates = [
+                e["date"].strip() for e in doc.get("entries", [])
+                if isinstance(e, dict) and isinstance(e.get("date"), str)
+                and len(e["date"].strip()) == 10 and e["date"].strip()[4] == "-"
+            ]
+            if dates:
+                _LATEST_UPDATE_CACHE = max(dates)
+        except Exception:
+            pass
+    return _LATEST_UPDATE_CACHE
+
+
 def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     """Issue #31：全站共用 56px topbar（#28 設計）。首頁、文章頁、管理頁、/prep/
     共用同一結構、同一順序：選校比較／COE 指南／免筆試／HSP 試算／關於／準備工作台。
@@ -2746,6 +2768,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     hsp_href = prefix + "/tools/hsp-calculator/"
     about_href = prefix + "/about/"
     prep_href = prefix + "/prep/"
+    updates_href = prefix + "/updates/"
     if lang == "en":
         links = [
             ("home", home_href, "Compare schools"),
@@ -2754,6 +2777,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("hsp", hsp_href, "HSP Calculator"),
             ("about", about_href, "About"),
             ("prep", prep_href, "Prep"),
+            ("updates", updates_href, "Updates"),
         ]
     else:
         links = [
@@ -2763,11 +2787,23 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("hsp", hsp_href, "HSP 試算"),
             ("about", about_href, "關於"),
             ("prep", prep_href, "準備工作台"),
+            ("updates", updates_href, "更新"),
         ]
-    links_html = "\n".join(
-        f'      <a href="{href}"{" class=\"active\"" if key == active else ""}>{html.escape(label)}</a>'
-        for key, href, label in links
-    )
+    latest_update = _latest_update_date_from_file()
+    new_label = "new update" if lang == "en" else "有新更新"
+    def _link_html(key: str, href: str, label: str) -> str:
+        cls = ' class="active"' if key == active else ""
+        if key == "updates" and latest_update:
+            return (
+                f'      <a href="{href}"{cls} data-updates-link data-latest-update="{latest_update}" '
+                f'data-new-label="{new_label}">{html.escape(label)}'
+                f'<span class="updates-dot" data-updates-dot hidden aria-hidden="true"></span></a>'
+            )
+        return f'      <a href="{href}"{cls}>{html.escape(label)}</a>'
+    links_html = "\n".join(_link_html(key, href, label) for key, href, label in links)
+    updates_dot_script = r"""<script>
+(function(){var a=document.querySelector("[data-updates-link]");if(!a)return;var latest=a.getAttribute("data-latest-update");if(!latest)return;var KEY="updatesSeen";try{if(/\/updates\/$/.test(location.pathname)){sessionStorage.setItem(KEY,latest);return;}if(sessionStorage.getItem(KEY)===latest)return;}catch(e){}var p=latest.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=Math.round((today-then)/86400000);if(diff>=0&&diff<=7){var d=a.querySelector("[data-updates-dot]");if(d)d.hidden=false;a.setAttribute("aria-label",a.textContent.trim()+" ("+a.getAttribute("data-new-label")+")");}})();
+</script>""" if latest_update else ""
     return f"""<nav class="topbar" aria-label="Primary Navigation">
   <a class="topbar-brand" href="{home_href}">Japan MBA DB</a>
   <div class="topbar-links">
@@ -2784,7 +2820,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
       <a id="header-manage-link" class="header-manage-link" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
     </div>
   </div>
-</nav>"""
+</nav>{updates_dot_script}"""
 
 
 def render_prep_page(

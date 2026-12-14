@@ -387,6 +387,9 @@ footer.disclaimer a:hover { text-decoration: underline; }
 }
 .topbar-links a:hover { color: var(--primary); background: #f1f5f9; }
 .topbar-links a.active { color: var(--primary); }
+.topbar-links a[data-updates-link] { position: relative; }
+.updates-dot { display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: #dc2626; vertical-align: super; }
+.updates-dot[hidden] { display: none; }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .topbar .lang-switch { background: #f1f5f9; border-color: #e2e8f0; }
 .topbar .lang-btn { color: #64748b; }

@@ -23,7 +23,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=2060654c" />
+<link rel="stylesheet" href="/assets/css/main.css?v=c7fb4b54" />
 </head>
 <body>
 <nav class="topbar" aria-label="Primary Navigation">
@@ -35,6 +35,7 @@
       <a href="/zh-tw/tools/hsp-calculator/">HSP 試算</a>
       <a href="/zh-tw/about/">關於</a>
       <a href="/zh-tw/prep/">準備工作台</a>
+      <a href="/zh-tw/updates/" data-updates-link data-latest-update="2026-12-14" data-new-label="有新更新">更新<span class="updates-dot" data-updates-dot hidden aria-hidden="true"></span></a>
   </div>
   <div class="topbar-right">
     <nav class="lang-switch" aria-label="Language Switcher">
@@ -47,7 +48,9 @@
       <a id="header-manage-link" class="header-manage-link" href="/zh-tw/manage/" hidden>我的訂閱</a>
     </div>
   </div>
-</nav>
+</nav><script>
+(function(){var a=document.querySelector("[data-updates-link]");if(!a)return;var latest=a.getAttribute("data-latest-update");if(!latest)return;var KEY="updatesSeen";try{if(/\/updates\/$/.test(location.pathname)){sessionStorage.setItem(KEY,latest);return;}if(sessionStorage.getItem(KEY)===latest)return;}catch(e){}var p=latest.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=Math.round((today-then)/86400000);if(diff>=0&&diff<=7){var d=a.querySelector("[data-updates-dot]");if(d)d.hidden=false;a.setAttribute("aria-label",a.textContent.trim()+" ("+a.getAttribute("data-new-label")+")");}})();
+</script>
 <div class="container">
   <header>
     <h1>同志社大學 DBS（春期）</h1>
@@ -116,6 +119,6 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "zh-Hant", "strings": {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=2060654c"></script>
+<script src="/assets/js/subscription.js?v=c7fb4b54"></script>
 </body>
 </html>
