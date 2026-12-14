@@ -14,7 +14,7 @@
 
 import { GEMINI_MODEL, GEMINI_TIMEOUT_MS } from './core.js';
 
-export const DEEPSEEK_MODEL_DEFAULT = 'deepseek-chat';
+export const DEEPSEEK_MODEL_DEFAULT = 'deepseek-flash';
 export const DEEPSEEK_API_BASE_DEFAULT = 'https://api.deepseek.com/v1';
 
 async function callGeminiOnce(env, fetchImpl, prompt, { temperature, maxOutputTokens, onUsage }) {
