@@ -1405,6 +1405,125 @@ def build_hsp_calculator_page(
     )
 
 
+def _render_curriculum_section(
+    school: dict[str, Any],
+    curriculum_entry: dict[str, Any] | None,
+    lang: str,
+) -> str:
+    """Issue #75：各校專頁的課程與講義內容區塊（published／stale／in_preparation fallback）。"""
+    src_fallback = school.get("sourceUrl") or ""
+    if not curriculum_entry or curriculum_entry.get("status") == "in_preparation" or not curriculum_entry.get("courses"):
+        curr_url = (curriculum_entry or {}).get("curriculumUrl") or src_fallback
+        if lang == "en":
+            link_html = (
+                f' Please refer to the <a href="{html.escape(curr_url)}" target="_blank" rel="noopener noreferrer">official program page ↗</a>.'
+                if curr_url.startswith(("http://", "https://")) else ""
+            )
+            return f"""
+<h2>Curriculum &amp; Core Courses</h2>
+<p>Curriculum summary in preparation.{link_html}</p>
+"""
+        link_html = (
+            f' 請先參考<a href="{html.escape(curr_url)}" target="_blank" rel="noopener noreferrer">官方招生／課程頁 ↗</a>。'
+            if curr_url.startswith(("http://", "https://")) else ""
+        )
+        return f"""
+<h2>課程與講義內容（Curriculum）</h2>
+<p>課程內容整理中。{link_html}</p>
+"""
+
+    cat_labels = {
+        "required": ("Required", "必修", "b-blue"),
+        "required_elective": ("Required Elective", "選擇必修", "b-blue"),
+        "elective": ("Elective", "選修", "b-gray"),
+        "core": ("Core / Foundational", "核心／基盤", "b-green"),
+        "seminar_project": ("Seminar / Project", "演習／專題", "b-amber"),
+        "unspecified": ("Category unspecified", "分類未明載", "b-gray"),
+    }
+    overview = curriculum_entry.get("overviewEn") if lang == "en" else curriculum_entry.get("overview")
+    overview = overview or curriculum_entry.get("overview") or curriculum_entry.get("overviewEn") or ""
+    req = curriculum_entry.get("completionRequirementsEn") if lang == "en" else curriculum_entry.get("completionRequirements")
+    tracks = curriculum_entry.get("tracks") or []
+    track_badges = " ".join(
+        f'<span class="badge b-gray">{html.escape((t.get("nameEn") if lang == "en" else t.get("nameZh")) or t.get("nameOriginal") or "")}</span>'
+        for t in tracks if isinstance(t, dict)
+    )
+    stale_note = ""
+    if curriculum_entry.get("status") == "stale":
+        stale_note = (
+            '<p class="badge b-amber">Source year is older; update in progress.</p>'
+            if lang == "en"
+            else '<p class="badge b-amber">來源年度較舊，整理更新中。</p>'
+        )
+
+    items_html: list[str] = []
+    for c in curriculum_entry.get("courses") or []:
+        if not isinstance(c, dict):
+            continue
+        en_l, zh_l, b_cls = cat_labels.get(c.get("category") or "unspecified", cat_labels["unspecified"])
+        badge_txt = en_l if lang == "en" else zh_l
+        orig = c.get("nameOriginal") or c.get("nameJa") or c.get("nameEn") or ""
+        disp = (c.get("nameEn") if lang == "en" else c.get("nameZh")) or orig
+        title_html = f"<strong>{html.escape(disp)}</strong>"
+        if orig and orig.lower() != disp.lower():
+            title_html += f" <span>({html.escape(orig)})</span>"
+        credits_val = c.get("credits")
+        cr_txt = ""
+        if isinstance(credits_val, (int, float)) and credits_val > 0:
+            cr_txt = f" · {credits_val:g} cr" if lang == "en" else f" · {credits_val:g} 學分"
+        summ = (c.get("summaryEn") if lang == "en" else c.get("summary")) or c.get("summary") or c.get("summaryEn") or ""
+        items_html.append(
+            f'<li>{title_html} <span class="badge {b_cls}">{html.escape(badge_txt)}</span>{html.escape(cr_txt)}'
+            + (f"<br />{html.escape(summ)}" if summ else "")
+            + "</li>"
+        )
+
+    src_url = curriculum_entry.get("sourceUrl") or src_fallback
+    src_year = curriculum_entry.get("sourceYear")
+    lv = curriculum_entry.get("lastVerified") or ""
+    if lang == "en":
+        yr_txt = f"{src_year} " if src_year else ""
+        src_line = (
+            f'<p><small>Source: <a href="{html.escape(src_url)}" target="_blank" rel="noopener noreferrer">{yr_txt}official curriculum / pamphlet ↗</a>'
+            + (f" (verified {html.escape(lv)})" if lv else "")
+            + "</small></p>"
+            if src_url.startswith(("http://", "https://")) else ""
+        )
+        req_html = f"<p><strong>Graduation Requirements:</strong> {html.escape(req)}</p>" if req else ""
+        tracks_html = f"<p><strong>Core Areas:</strong> {track_badges}</p>" if track_badges else ""
+        return f"""
+<h2>Curriculum &amp; Core Courses</h2>
+{stale_note}
+<p>{html.escape(overview)}</p>
+{req_html}
+{tracks_html}
+<ul>
+{chr(10).join(items_html)}
+</ul>
+{src_line}
+"""
+    yr_txt = f"{src_year} 年度" if src_year else ""
+    src_line = (
+        f'<p><small>來源：<a href="{html.escape(src_url)}" target="_blank" rel="noopener noreferrer">{yr_txt}官方手冊／課程頁 ↗</a>'
+        + (f"（查證日 {html.escape(lv)}）" if lv else "")
+        + "</small></p>"
+        if src_url.startswith(("http://", "https://")) else ""
+    )
+    req_html = f"<p><strong>修課／畢業學分要件：</strong>{html.escape(req)}</p>" if req else ""
+    tracks_html = f"<p><strong>核心學習領域：</strong>{track_badges}</p>" if track_badges else ""
+    return f"""
+<h2>課程與講義內容（Curriculum）</h2>
+{stale_note}
+<p>{html.escape(overview)}</p>
+{req_html}
+{tracks_html}
+<ul>
+{chr(10).join(items_html)}
+</ul>
+{src_line}
+"""
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1414,6 +1533,7 @@ def build_program_page(
     topbar_html: str = "",
     auth_script: str = "",
     ui: dict[str, Any] | None = None,
+    curriculum_entry: dict[str, Any] | None = None,
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -1455,6 +1575,8 @@ def build_program_page(
         for o in others
     )
 
+    curriculum_html = _render_curriculum_section(school, curriculum_entry, lang)
+
     if lang == "en":
         track_desc = (
             "Working professionals only"
@@ -1464,7 +1586,7 @@ def build_program_page(
         body = f"""
 <h2>1. Program Overview</h2>
 <p><strong>{html.escape(name)}</strong> ({html.escape(meta)}). Core curriculum focus: {html.escape(focus)}.</p>
-
+{curriculum_html}
 <h2>2. Admission Requirements &amp; Applicant Tracks</h2>
 <p><strong>Eligible Tracks:</strong> {html.escape(track_desc)}. Estimated historical ratio: {html.escape(ratio)}.</p>
 
@@ -1525,7 +1647,7 @@ def build_program_page(
     body = f"""
 <h2>1. 學程總覽（Program Overview）</h2>
 <p><strong>{html.escape(name)}</strong>（{html.escape(meta)}）。核心課程方向：{html.escape(focus)}。</p>
-
+{curriculum_html}
 <h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
 <p><strong>適用身分：</strong>{html.escape(track_desc_zh)}。歷史／推估倍率：{html.escape(ratio)}。</p>
 

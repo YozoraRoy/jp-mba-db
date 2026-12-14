@@ -215,9 +215,22 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepMaterialsLabel": "Materials done",
         # Issue #40：學校選擇器＋單校分頁（方案 A）
         "prepTabMaterials": "Checklist",
+        "prepTabCurriculum": "Curriculum",
         "prepTabProfessors": "Professors",
         "prepTabTopics": "Essay topics",
         "prepTabInterview": "Interview",
+        # Issue #75：課程講義分頁
+        "prepCurrPending": "Curriculum summary in preparation — please refer to the official program page.",
+        "prepCurrStale": "Source year is older; update in progress.",
+        "prepCurrReqLabel": "Graduation requirements",
+        "prepCurrAreasLabel": "Core areas",
+        "prepCurrSourceLabel": "Official curriculum / pamphlet",
+        "prepCurrCatRequired": "Required",
+        "prepCurrCatReqElective": "Required Elective",
+        "prepCurrCatElective": "Elective",
+        "prepCurrCatCore": "Core / Foundational",
+        "prepCurrCatSeminar": "Seminar / Project",
+        "prepCurrCatUnspecified": "Category unspecified",
         "prepSelectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.",
         "prepInterviewGenericTitle": "General interview questions",
         "prepInterviewPending": "Interview questions being compiled — check back after the next update.",
@@ -517,9 +530,22 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepMaterialsLabel": "已完成材料",
         # Issue #40：學校選擇器＋單校分頁（方案 A）
         "prepTabMaterials": "待辦清單",
+        "prepTabCurriculum": "課程講義",
         "prepTabProfessors": "教授一覽",
         "prepTabTopics": "書類題目",
         "prepTabInterview": "面試",
+        # Issue #75：課程講義分頁
+        "prepCurrPending": "課程內容整理中，請先參考官方招生／課程頁。",
+        "prepCurrStale": "來源年度較舊，整理更新中。",
+        "prepCurrReqLabel": "修課／畢業要件",
+        "prepCurrAreasLabel": "核心學習領域",
+        "prepCurrSourceLabel": "官方手冊／課程頁",
+        "prepCurrCatRequired": "必修",
+        "prepCurrCatReqElective": "選擇必修",
+        "prepCurrCatElective": "選修",
+        "prepCurrCatCore": "核心／基盤",
+        "prepCurrCatSeminar": "演習／專題",
+        "prepCurrCatUnspecified": "分類未明載",
         "prepSelectHint": "點選下方一間學校，查看該校的待辦清單、教授、書類題目與面試題目。",
         "prepInterviewGenericTitle": "通用面試題目",
         "prepInterviewPending": "面試題目整理中，待下次更新後再回來看。",
@@ -865,9 +891,10 @@ PREP_JS = r"""
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
   var INTERVIEW_URL = "/data/interview.json";
+  var CURRICULUM_URL = "/data/curriculum.json";
   var STATUS_ORDER = ["todo", "doing", "done"];
-  // Issue #40 方案 A：單校分頁狀態（純記憶體變數）。
-  var TABS = ["materials", "professors", "topics", "interview"];
+  // Issue #40 方案 A + Issue #75：單校分頁狀態（純記憶體變數）。
+  var TABS = ["materials", "curriculum", "professors", "topics", "interview"];
   var selectedSchoolId = null;
   var activeTab = "materials";
 
@@ -955,6 +982,7 @@ PREP_JS = r"""
   // 抓取失敗時面試分頁顯示整理中、不擋整頁）。schools 仍空時以通用題目呈現。
   var interviewGeneric = [];
   var interviewBySchool = {};
+  var curriculumBySchool = {};
   // Issue #25 Phase 3：AI 模擬口試＋題目投稿（面試分頁內）。
   // 模擬會話與用量存於記憶體；進行中的會話另以 sessionStorage 暫存
   // （#19 前例：只用分頁暫存），重整頁面後可續答；結束或失效即清除。
@@ -1083,6 +1111,7 @@ PREP_JS = r"""
   }
 
   function renderTabBody(school) {
+    if (activeTab === "curriculum") return renderCurriculum(school);
     if (activeTab === "professors") {
       var profHtml = renderProfessors(school);
       return profHtml || '<p class="sub-desc">' + esc(STR.profPendingData) + "</p>";
@@ -1090,6 +1119,54 @@ PREP_JS = r"""
     if (activeTab === "topics") return renderSchoolTopics(school);
     if (activeTab === "interview") return renderInterview(school);
     return renderMaterials(school);
+  }
+
+  // Issue #75：單校課程講義分頁（直讀 /data/curriculum.json，缺資料採 graceful fallback）。
+  function curriculumCatInfo(cat) {
+    if (cat === "required") return { label: STR.currCatRequired, cls: "b-blue" };
+    if (cat === "required_elective") return { label: STR.currCatReqElective, cls: "b-blue" };
+    if (cat === "elective") return { label: STR.currCatElective, cls: "b-gray" };
+    if (cat === "core") return { label: STR.currCatCore, cls: "b-green" };
+    if (cat === "seminar_project") return { label: STR.currCatSeminar, cls: "b-amber" };
+    return { label: STR.currCatUnspecified, cls: "b-gray" };
+  }
+
+  function renderCurriculum(school) {
+    var entry = curriculumBySchool[school.id] || null;
+    if (!entry || entry.status === "in_preparation" || !entry.courses || entry.courses.length === 0) {
+      var fallbackUrl = (entry && entry.curriculumUrl) || school.sourceUrl || "";
+      var linkHtml = isSafeHttpUrl(fallbackUrl)
+        ? ' <a href="' + esc(fallbackUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.currSourceLabel) + " ↗</a>"
+        : "";
+      return '<p class="sub-desc">' + esc(STR.currPending) + linkHtml + "</p>";
+    }
+    var staleHtml = entry.status === "stale" ? '<p><span class="badge b-amber">' + esc(STR.currStale) + "</span></p>" : "";
+    var overview = pickLang(entry.overview, entry.overviewEn);
+    var req = pickLang(entry.completionRequirements, entry.completionRequirementsEn);
+    var tracks = (entry.tracks || []).map(function (t) {
+      var lbl = pickLang(t.nameZh || t.nameOriginal, t.nameEn || t.nameOriginal);
+      return '<span class="badge b-gray">' + esc(lbl) + "</span>";
+    }).join(" ");
+    var coursesHtml = (entry.courses || []).map(function (c) {
+      var orig = c.nameOriginal || c.nameJa || c.nameEn || "";
+      var disp = pickLang(c.nameZh || orig, c.nameEn || orig);
+      var title = "<strong>" + esc(disp) + "</strong>" + (orig && orig.toLowerCase() !== disp.toLowerCase() ? " <span>(" + esc(orig) + ")</span>" : "");
+      var ci = curriculumCatInfo(c.category);
+      var summ = pickLang(c.summary, c.summaryEn);
+      return '<li class="prep-topic"><div class="prep-topic-head">' + title
+        + ' <span class="badge ' + ci.cls + '">' + esc(ci.label) + "</span></div>"
+        + (summ ? '<div class="prep-item-notes">' + esc(summ) + "</div>" : "") + "</li>";
+    }).join("");
+    var srcHtml = isSafeHttpUrl(entry.sourceUrl)
+      ? '<p class="prep-item-notes"><a href="' + esc(entry.sourceUrl) + '" target="_blank" rel="noopener noreferrer">'
+        + esc(STR.currSourceLabel) + (entry.sourceYear ? " (" + esc(String(entry.sourceYear)) + ")" : "") + " ↗</a>"
+        + (entry.lastVerified ? " · " + esc(entry.lastVerified) : "") + "</p>"
+      : "";
+    return staleHtml
+      + (overview ? "<p>" + esc(overview) + "</p>" : "")
+      + (req ? '<p class="prep-item-notes"><strong>' + esc(STR.currReqLabel) + "：</strong>" + esc(req) + "</p>" : "")
+      + (tracks ? '<p class="prep-item-notes"><strong>' + esc(STR.currAreasLabel) + "：</strong>" + tracks + "</p>" : "")
+      + '<ul class="prep-topics">' + coursesHtml + "</ul>" + srcHtml;
   }
 
   // 單校待辦清單分頁：材料三態按鈕（PUT /api/prep/progress 持久化，行為不變）。
@@ -1951,17 +2028,21 @@ PREP_JS = r"""
         fetchJson(FACULTY_URL).catch(function () { return { schools: [] }; }),
         // Issue #40：面試題目靜態直讀（與 prep.json 同模式）；失敗時面試分頁
         // 顯示整理中、不擋整頁。
-        fetchJson(INTERVIEW_URL).catch(function () { return { genericQuestions: [], schools: [] }; })
+        fetchJson(INTERVIEW_URL).catch(function () { return { genericQuestions: [], schools: [] }; }),
+        // Issue #75：課程講義靜態直讀（失敗時分頁顯示整理中、不擋整頁）。
+        fetchJson(CURRICULUM_URL).catch(function () { return { schools: [] }; })
       ]).then(function (results) {
         var schoolsDoc = results[0] || { schools: [] };
         var prepDoc = results[1] || { schools: [] };
         var prog = results[2];
         var facultyDoc = results[3] || { schools: [] };
         var interviewDoc = results[4] || { genericQuestions: [], schools: [] };
+        var curriculumDoc = results[5] || { schools: [] };
         (facultyDoc.schools || []).forEach(function (entry) { facultyBySchool[entry.schoolId] = entry; });
         facultyDataAsOf = facultyDoc.dataAsOf || null;
         interviewGeneric = interviewDoc.genericQuestions || [];
         (interviewDoc.schools || []).forEach(function (entry) { interviewBySchool[entry.schoolId] = entry; });
+        (curriculumDoc.schools || []).forEach(function (entry) { curriculumBySchool[entry.schoolId] = entry; });
         var schools = schoolsDoc.schools || [];
         schools.forEach(function (s) { schoolsById[s.id] = s; });
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
@@ -2066,9 +2147,22 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "wordLimitTemplate": ui["prepWordLimit"](12345).replace("12345", "{n}"),
         # Issue #40：學校選擇器＋單校分頁
         "tabMaterials": ui["prepTabMaterials"],
+        "tabCurriculum": ui["prepTabCurriculum"],
         "tabProfessors": ui["prepTabProfessors"],
         "tabTopics": ui["prepTabTopics"],
         "tabInterview": ui["prepTabInterview"],
+        # Issue #75：課程講義分頁
+        "currPending": ui["prepCurrPending"],
+        "currStale": ui["prepCurrStale"],
+        "currReqLabel": ui["prepCurrReqLabel"],
+        "currAreasLabel": ui["prepCurrAreasLabel"],
+        "currSourceLabel": ui["prepCurrSourceLabel"],
+        "currCatRequired": ui["prepCurrCatRequired"],
+        "currCatReqElective": ui["prepCurrCatReqElective"],
+        "currCatElective": ui["prepCurrCatElective"],
+        "currCatCore": ui["prepCurrCatCore"],
+        "currCatSeminar": ui["prepCurrCatSeminar"],
+        "currCatUnspecified": ui["prepCurrCatUnspecified"],
         "selectHint": ui["prepSelectHint"],
         "interviewGenericTitle": ui["prepInterviewGenericTitle"],
         "interviewPending": ui["prepInterviewPending"],
@@ -3126,7 +3220,15 @@ def main() -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content, encoding="utf-8")
 
-    # Phase 4: 3 校一校一頁獨立專頁（嚴格檢查資料完整度）
+    # Phase 4 + Issue #75：各校獨立專頁（整合 data/curriculum.json，缺檔時安全降級）
+    curriculum_path = ROOT / "data" / "curriculum.json"
+    curriculum_by_school: dict[str, dict[str, Any]] = {}
+    if curriculum_path.exists():
+        curr_doc = json.loads(curriculum_path.read_text(encoding="utf-8"))
+        for entry in curr_doc.get("schools") or []:
+            if entry.get("schoolId"):
+                curriculum_by_school[entry["schoolId"]] = entry
+
     schools_list = schools_doc.get("schools", [])
     program_sitemap_entries: list[tuple[str, str]] = []
     for s in schools_list:
@@ -3141,7 +3243,8 @@ def main() -> None:
                 out_dir.write_text(build_program_page(s, schools_list, p_lang, assets_hash, disc,
                     topbar_html=render_topbar(p_lang, "home", f"/programs/{sid}/", f"/zh-tw/programs/{sid}/"),
                     auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash),
-                    ui=I18N_UI[p_lang]), encoding="utf-8")
+                    ui=I18N_UI[p_lang],
+                    curriculum_entry=curriculum_by_school.get(sid)), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
