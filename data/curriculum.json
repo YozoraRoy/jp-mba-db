@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T10:20:00Z",
+  "generatedAt": "2026-12-15T00:00:00Z",
   "schools": [
     {
       "schoolId": "yamaguchi-mot",
@@ -8059,6 +8059,926 @@
       ],
       "curriculumUrl": "https://gmba.doshisha.ac.jp/en/",
       "verifiedBy": "manual-audit-2026-12-14"
+    },
+    {
+      "schoolId": "utokyo-management",
+      "status": "published",
+      "sourceUrl": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2027,
+      "lastVerified": "2026-12-15",
+      "overview": "東京大學經濟學研究科マネジメント専攻經營學コース為研究型碩士，官方授業科目表（募集要項補足説明書別表1）列經營管理、經營戰略、經營史、雇用系統、消費者行動、經營科學、生產系統、國際經營、行銷、技術經營、財務會計、管理會計等科目，並有經營學／財務・會計ワークショップ、演習與修士論文指導。必修・選修區分未在別表1明示，故科目類別標示未指定。",
+      "overviewEn": "Research master's in the Management division; the official subject table (supplementary guidelines, Table 1) lists management, strategy, business history, employment systems, consumer behaviour, management science, production systems, international business, marketing, technology management, financial/management accounting, plus workshops, seminars and thesis supervision. Required/elective status is not stated in Table 1, so categories are unspecified.",
+      "tracks": [
+        {
+          "nameOriginal": "経営学",
+          "nameZh": "經營學",
+          "nameEn": "Management"
+        },
+        {
+          "nameOriginal": "財務・会計",
+          "nameZh": "財務・會計",
+          "nameEn": "Finance & Accounting"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "経営管理Ⅱ",
+          "nameZh": "經營管理Ⅱ",
+          "nameEn": "Management II",
+          "nameOriginal": "経営管理Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營管理Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "経営戦略Ⅱ",
+          "nameZh": "經營戰略Ⅱ",
+          "nameEn": "Business Strategy II",
+          "nameOriginal": "経営戦略Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營戰略Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Business Strategy II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "経営史Ⅱ",
+          "nameZh": "經營史Ⅱ",
+          "nameEn": "Business History II",
+          "nameOriginal": "経営史Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營史Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Business History II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "雇用システムⅡ",
+          "nameZh": "雇用系統Ⅱ",
+          "nameEn": "Employment Systems II",
+          "nameOriginal": "雇用システムⅡ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為雇用系統Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Employment Systems II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "消費者行動Ⅱ",
+          "nameZh": "消費者行動Ⅱ",
+          "nameEn": "Consumer Behaviour II",
+          "nameOriginal": "消費者行動Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為消費者行動Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Consumer Behaviour II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "経営科学Ⅱ",
+          "nameZh": "經營科學Ⅱ",
+          "nameEn": "Management Science II",
+          "nameOriginal": "経営科学Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營科學Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management Science II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "国際経営Ⅱ",
+          "nameZh": "國際經營Ⅱ",
+          "nameEn": "International Business II",
+          "nameOriginal": "国際経営Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為國際經營Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: International Business II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "マーケティングⅡ",
+          "nameZh": "行銷Ⅱ",
+          "nameEn": "Marketing II",
+          "nameOriginal": "マーケティングⅡ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為行銷Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Marketing II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "技術経営Ⅱ",
+          "nameZh": "技術經營Ⅱ",
+          "nameEn": "Technology Management II",
+          "nameOriginal": "技術経営Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為技術經營Ⅱ（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Technology Management II (経営学).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "財務会計Ⅱ",
+          "nameZh": "財務會計Ⅱ",
+          "nameEn": "Financial Accounting II",
+          "nameOriginal": "財務会計Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為財務會計Ⅱ（財務・会計）。",
+          "summaryEn": "Representative course listed in the official curriculum: Financial Accounting II (財務・会計).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "財務・会計"
+        },
+        {
+          "nameJa": "管理会計Ⅱ",
+          "nameZh": "管理會計Ⅱ",
+          "nameEn": "Management Accounting II",
+          "nameOriginal": "管理会計Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為管理會計Ⅱ（財務・会計）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management Accounting II (財務・会計).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "財務・会計"
+        },
+        {
+          "nameJa": "経営財務Ⅱ",
+          "nameZh": "經營財務Ⅱ",
+          "nameEn": "Corporate Finance II",
+          "nameOriginal": "経営財務Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "別表1授業科目表：マネジメント専攻・経営学欄（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營財務Ⅱ（財務・会計）。",
+          "summaryEn": "Representative course listed in the official curriculum: Corporate Finance II (財務・会計).",
+          "sourceRef": {
+            "url": "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf",
+            "locator": "別表1 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "財務・会計"
+        }
+      ],
+      "curriculumUrl": "https://www.e.u-tokyo.ac.jp/fservice/program/course05-e.html",
+      "verifiedBy": "manual-audit-2026-12-15"
+    },
+    {
+      "schoolId": "hokudai-mba",
+      "status": "published",
+      "sourceUrl": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2024,
+      "lastVerified": "2026-12-15",
+      "overview": "北海道大學經濟學院現代經濟經營専攻專修コース經營管理（MBA）コース官方カリキュラム・マップ（令和6年度以降入学者）：基礎經營學A/B/C、基礎ファイナンス、基礎會會計學等選擇必修，經營組織・戰略・行銷・國際經營・企業倫理・OR・公司財務・財務諸表・管理會計・監査等特論（科目區分A），加現代經濟經營演習與論文指導；官方明示非個案討論中心，演習與論文指導比重高，修了以研究成果報告書為主。",
+      "overviewEn": "Official curriculum map (entrants from AY2024) for the Business Management (MBA) course: required-elective foundations (Management A/B/C, Finance, Accounting), advanced subjects in organisation, strategy, marketing, international business, ethics, OR, corporate finance, financial statements, management accounting and auditing (Category A), plus seminars and thesis/report supervision. Officially not case-discussion centred; research report rather than a conventional thesis emphasis.",
+      "tracks": [
+        {
+          "nameOriginal": "選択必修科目",
+          "nameZh": "選擇必修科目",
+          "nameEn": "Required Electives"
+        },
+        {
+          "nameOriginal": "科目区分A",
+          "nameZh": "科目區分A",
+          "nameEn": "Category A Subjects"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "基礎経営学A",
+          "nameZh": "基礎經營學A",
+          "nameEn": "Foundations of Management A",
+          "nameOriginal": "基礎経営学A",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース選択必修科目欄",
+          "summary": "官方課程表列示的代表科目，主題為基礎經營學A（選択必修科目）。",
+          "summaryEn": "Representative course listed in the official curriculum: Foundations of Management A (選択必修科目).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "選択必修科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "選択必修科目"
+        },
+        {
+          "nameJa": "基礎ファイナンス",
+          "nameZh": "基礎財務",
+          "nameEn": "Foundations of Finance",
+          "nameOriginal": "基礎ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース選択必修科目欄",
+          "summary": "官方課程表列示的代表科目，主題為基礎財務（選択必修科目）。",
+          "summaryEn": "Representative course listed in the official curriculum: Foundations of Finance (選択必修科目).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "選択必修科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "選択必修科目"
+        },
+        {
+          "nameJa": "基礎会計学",
+          "nameZh": "基礎會計學",
+          "nameEn": "Foundations of Accounting",
+          "nameOriginal": "基礎会計学",
+          "nameOriginalLang": "ja",
+          "category": "required_elective",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース選択必修科目欄",
+          "summary": "官方課程表列示的代表科目，主題為基礎會計學（選択必修科目）。",
+          "summaryEn": "Representative course listed in the official curriculum: Foundations of Accounting (選択必修科目).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "選択必修科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "選択必修科目"
+        },
+        {
+          "nameJa": "経営組織論特論A",
+          "nameZh": "經營組織論特論A",
+          "nameEn": "Advanced Organizational Theory A",
+          "nameOriginal": "経営組織論特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營組織論特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Organizational Theory A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "経営戦略論特論A",
+          "nameZh": "經營戰略論特論A",
+          "nameEn": "Advanced Strategic Management A",
+          "nameOriginal": "経営戦略論特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營戰略論特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Strategic Management A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "マーケティング特論A",
+          "nameZh": "行銷特論A",
+          "nameEn": "Advanced Marketing A",
+          "nameOriginal": "マーケティング特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為行銷特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Marketing A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "国際経営論特論A",
+          "nameZh": "國際經營論特論A",
+          "nameEn": "Advanced International Business A",
+          "nameOriginal": "国際経営論特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為國際經營論特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced International Business A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "企業倫理特論A",
+          "nameZh": "企業倫理特論A",
+          "nameEn": "Advanced Business Ethics A",
+          "nameOriginal": "企業倫理特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為企業倫理特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Business Ethics A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "オペレーションズ・リサーチ特論A",
+          "nameZh": "作業研究特論A",
+          "nameEn": "Advanced Operations Research A",
+          "nameOriginal": "オペレーションズ・リサーチ特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為作業研究特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Operations Research A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "コーポレートファイナンス特論A",
+          "nameZh": "公司財務特論A",
+          "nameEn": "Advanced Corporate Finance A",
+          "nameOriginal": "コーポレートファイナンス特論A",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為公司財務特論A（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Advanced Corporate Finance A (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "財務諸表論Ⅰ",
+          "nameZh": "財務報表論Ⅰ",
+          "nameEn": "Financial Statements I",
+          "nameOriginal": "財務諸表論Ⅰ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為財務報表論Ⅰ（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Financial Statements I (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        },
+        {
+          "nameJa": "管理会計論Ⅱ",
+          "nameZh": "管理會計論Ⅱ",
+          "nameEn": "Management Accounting II",
+          "nameOriginal": "管理会計論Ⅱ",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "カリキュラム・マップ：経営管理(MBA)コース科目区分A（選択必修／選択の別は科目ごとに明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為管理會計論Ⅱ（科目区分A）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management Accounting II (科目区分A).",
+          "sourceRef": {
+            "url": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/cmap_mc2024.pdf",
+            "locator": "科目区分A",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "科目区分A"
+        }
+      ],
+      "curriculumUrl": "https://www.econ.hokudai.ac.jp/g_course/overview/",
+      "verifiedBy": "manual-audit-2026-12-15"
+    },
+    {
+      "schoolId": "tohoku-econ-mgmt",
+      "status": "published",
+      "sourceUrl": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2027,
+      "lastVerified": "2026-12-15",
+      "overview": "東北大學經濟學研究科經濟經營學専攻（博士前期）分現代經濟學、現代社會・經濟・企業、經營學、經濟史・經營史、數理・數據科學等分野，募集要項別紙3列専門科目與擔當教員；經營學分野含經營學原理、イノベーション論、經營戰略、非營利組織論、地域企業論、國際經營，另有經營統計學、ビジネスデータ科學、證券投資論等。必修・選修區分未在別紙3明示，故類別標示未指定。",
+      "overviewEn": "Economics and Management major (first-stage doctoral program) across modern economics, society/economy/firm, management, economic/business history, and mathematical/data science fields; guideline appendix 3 lists specialised subjects and faculty. Management includes principles of management, innovation, strategy, nonprofit organisations, regional firms and international business, plus management statistics, business data science and securities investment. Required/elective status is not stated in appendix 3, so categories are unspecified.",
+      "tracks": [
+        {
+          "nameOriginal": "経営学",
+          "nameZh": "經營學",
+          "nameEn": "Management"
+        },
+        {
+          "nameOriginal": "数理・データ科学",
+          "nameZh": "數理・數據科學",
+          "nameEn": "Mathematical & Data Science"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "経営学原理",
+          "nameZh": "經營學原理",
+          "nameEn": "Principles of Management",
+          "nameOriginal": "経営学原理",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營學原理（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Principles of Management (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "イノベーション論",
+          "nameZh": "創新論",
+          "nameEn": "Innovation Studies",
+          "nameOriginal": "イノベーション論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為創新論（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Innovation Studies (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營戰略",
+          "nameEn": "Business Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營戰略（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Business Strategy (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "非営利組織論",
+          "nameZh": "非營利組織論",
+          "nameEn": "Nonprofit Organization Studies",
+          "nameOriginal": "非営利組織論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為非營利組織論（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Nonprofit Organization Studies (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "地域企業論",
+          "nameZh": "地域企業論",
+          "nameEn": "Regional Firm Studies",
+          "nameOriginal": "地域企業論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為地域企業論（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Regional Firm Studies (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "国際経営",
+          "nameZh": "國際經營",
+          "nameEn": "International Business",
+          "nameOriginal": "国際経営",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経営学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為國際經營（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: International Business (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経営学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "グローバル経営史",
+          "nameZh": "全球經營史",
+          "nameEn": "Global Business History",
+          "nameOriginal": "グローバル経営史",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：経済史・経営史分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為全球經營史（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Global Business History (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 経済史・経営史",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "産業発展論",
+          "nameZh": "產業發展論",
+          "nameEn": "Industrial Development",
+          "nameOriginal": "産業発展論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：現代社会・経済・企業分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為產業發展論（経営学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Industrial Development (経営学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 現代社会・経済・企業",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "経営学"
+        },
+        {
+          "nameJa": "経営統計学",
+          "nameZh": "經營統計學",
+          "nameEn": "Management Statistics",
+          "nameOriginal": "経営統計学",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：数理・データ科学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營統計學（数理・データ科学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management Statistics (数理・データ科学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 数理・データ科学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "数理・データ科学"
+        },
+        {
+          "nameJa": "ビジネスデータ科学",
+          "nameZh": "商業數據科學",
+          "nameEn": "Business Data Science",
+          "nameOriginal": "ビジネスデータ科学",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：数理・データ科学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為商業數據科學（数理・データ科学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Business Data Science (数理・データ科学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 数理・データ科学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "数理・データ科学"
+        },
+        {
+          "nameJa": "意思決定論",
+          "nameZh": "決策論",
+          "nameEn": "Decision Theory",
+          "nameOriginal": "意思決定論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧：数理・データ科学分野（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為決策論（数理・データ科学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Decision Theory (数理・データ科学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3 数理・データ科学",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "数理・データ科学"
+        },
+        {
+          "nameJa": "証券投資論",
+          "nameZh": "證券投資論",
+          "nameEn": "Securities Investment",
+          "nameOriginal": "証券投資論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項別紙3専門科目一覧（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為證券投資論（数理・データ科学）。",
+          "summaryEn": "Representative course listed in the official curriculum: Securities Investment (数理・データ科学).",
+          "sourceRef": {
+            "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
+            "locator": "別紙3",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "数理・データ科学"
+        }
+      ],
+      "curriculumUrl": "https://www.econ.tohoku.ac.jp/",
+      "verifiedBy": "manual-audit-2026-12-15"
+    },
+    {
+      "schoolId": "hiroshima-econ-mgmt",
+      "status": "published",
+      "sourceUrl": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+      "sourceType": "subject_table_pdf",
+      "sourceYear": 2027,
+      "lastVerified": "2026-12-15",
+      "overview": "廣島大學經濟學・經營學プログラム經濟・マネジメントコース（2027/4統合新設）分マネジメント分野與ファイナンス分野，募集要項指導教員一覧列擔當授業科目：經營組織論、人的資源管理論、經營戰略論、イノベーション・マネジメント論、マーケティング論、管理會計論、財務會計論、理論／応用ファイナンス等，東千田キャンパス夜間開講中心。必修・選修區分未在指導教員一覧明示，故類別標示未指定；新コース履修基準表公開後應再核對。",
+      "overviewEn": "New Economics and Management Course (from April 2027 integration) with Management and Finance fields; the guideline faculty list gives taught subjects including organisational theory, HRM, strategy, innovation management, marketing, management/financial accounting, and theoretical/applied finance, mainly evening classes at Higashi-Senda. Required/elective status is not stated in the faculty list, so categories are unspecified; recheck once the new course study regulations are published.",
+      "tracks": [
+        {
+          "nameOriginal": "マネジメント分野",
+          "nameZh": "管理分野",
+          "nameEn": "Management Field"
+        },
+        {
+          "nameOriginal": "ファイナンス分野",
+          "nameZh": "財務分野",
+          "nameEn": "Finance Field"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "経営組織論",
+          "nameZh": "經營組織論",
+          "nameEn": "Organizational Theory",
+          "nameOriginal": "経営組織論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營組織論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Organizational Theory (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "人的資源管理論",
+          "nameZh": "人力資源管理論",
+          "nameEn": "Human Resource Management",
+          "nameOriginal": "人的資源管理論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為人力資源管理論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Human Resource Management (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "経営戦略論",
+          "nameZh": "經營戰略論",
+          "nameEn": "Strategic Management",
+          "nameOriginal": "経営戦略論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為經營戰略論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Strategic Management (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "イノベーション・マネジメント論",
+          "nameZh": "創新管理論",
+          "nameEn": "Innovation Management",
+          "nameOriginal": "イノベーション・マネジメント論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為創新管理論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Innovation Management (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "マーケティング論",
+          "nameZh": "行銷論",
+          "nameEn": "Marketing",
+          "nameOriginal": "マーケティング論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為行銷論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Marketing (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "国際マーケティング戦略論",
+          "nameZh": "國際行銷戰略論",
+          "nameEn": "International Marketing Strategy",
+          "nameOriginal": "国際マーケティング戦略論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為國際行銷戰略論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: International Marketing Strategy (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "管理会計論",
+          "nameZh": "管理會計論",
+          "nameEn": "Management Accounting",
+          "nameOriginal": "管理会計論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為管理會計論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Management Accounting (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "財務会計論",
+          "nameZh": "財務會計論",
+          "nameEn": "Financial Accounting",
+          "nameOriginal": "財務会計論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為財務會計論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Financial Accounting (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "CSR論",
+          "nameZh": "企業社會責任論",
+          "nameEn": "CSR Studies",
+          "nameOriginal": "CSR論",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：マネジメント分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為企業社會責任論（マネジメント分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: CSR Studies (マネジメント分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 マネジメント分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "マネジメント分野"
+        },
+        {
+          "nameJa": "理論ファイナンス",
+          "nameZh": "理論財務",
+          "nameEn": "Theoretical Finance",
+          "nameOriginal": "理論ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：ファイナンス分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為理論財務（ファイナンス分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Theoretical Finance (ファイナンス分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 ファイナンス分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ファイナンス分野"
+        },
+        {
+          "nameJa": "応用ファイナンス",
+          "nameZh": "應用財務",
+          "nameEn": "Applied Finance",
+          "nameOriginal": "応用ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：ファイナンス分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為應用財務（ファイナンス分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Applied Finance (ファイナンス分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 ファイナンス分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ファイナンス分野"
+        },
+        {
+          "nameJa": "金融資本市場分析",
+          "nameZh": "金融資本市場分析",
+          "nameEn": "Financial Capital Market Analysis",
+          "nameOriginal": "金融資本市場分析",
+          "nameOriginalLang": "ja",
+          "category": "unspecified",
+          "categoryEvidence": "募集要項指導教員一覧：ファイナンス分野担当授業科目（必修・選修明示なし）",
+          "summary": "官方課程表列示的代表科目，主題為金融資本市場分析（ファイナンス分野）。",
+          "summaryEn": "Representative course listed in the official curriculum: Financial Capital Market Analysis (ファイナンス分野).",
+          "sourceRef": {
+            "url": "https://www.hiroshima-u.ac.jp/system/files/292480/%EF%BC%88%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88P%EF%BC%89%E6%8E%B2%E8%BC%89%E7%94%A8_%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%99%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%20%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A6%E5%AD%A6%EF%BC%89.pdf",
+            "locator": "指導教員一覧 ファイナンス分野",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "ファイナンス分野"
+        }
+      ],
+      "curriculumUrl": "https://www.hiroshima-u.ac.jp/mgt/master04",
+      "verifiedBy": "manual-audit-2026-12-15"
     }
   ]
 }
