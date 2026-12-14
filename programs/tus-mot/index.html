@@ -23,7 +23,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=2060654c" />
+<link rel="stylesheet" href="/assets/css/main.css?v=c7fb4b54" />
 </head>
 <body>
 <nav class="topbar" aria-label="Primary Navigation">
@@ -35,6 +35,7 @@
       <a href="/tools/hsp-calculator/">HSP Calculator</a>
       <a href="/about/">About</a>
       <a href="/prep/">Prep</a>
+      <a href="/updates/" data-updates-link data-latest-update="2026-12-11" data-new-label="new update">Updates<span class="updates-dot" data-updates-dot hidden aria-hidden="true"></span></a>
   </div>
   <div class="topbar-right">
     <nav class="lang-switch" aria-label="Language Switcher">
@@ -47,7 +48,9 @@
       <a id="header-manage-link" class="header-manage-link" href="/manage/" hidden>My subscription</a>
     </div>
   </div>
-</nav>
+</nav><script>
+(function(){var a=document.querySelector("[data-updates-link]");if(!a)return;var latest=a.getAttribute("data-latest-update");if(!latest)return;var KEY="updatesSeen";try{if(/\/updates\/$/.test(location.pathname)){sessionStorage.setItem(KEY,latest);return;}if(sessionStorage.getItem(KEY)===latest)return;}catch(e){}var p=latest.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=Math.round((today-then)/86400000);if(diff>=0&&diff<=7){var d=a.querySelector("[data-updates-dot]");if(d)d.hidden=false;a.setAttribute("aria-label",a.textContent.trim()+" ("+a.getAttribute("data-new-label")+")");}})();
+</script>
 <div class="container">
   <header>
     <h1>Tokyo University of Science MOT (Management of Technology)</h1>
@@ -132,6 +135,6 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=2060654c"></script>
+<script src="/assets/js/subscription.js?v=c7fb4b54"></script>
 </body>
 </html>
