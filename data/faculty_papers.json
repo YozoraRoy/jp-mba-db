@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-11T04:16:42Z",
   "dataAsOf": "2026-12-11",
   "seededFromPoc": false,
-  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed.",
+  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed. Expansion 2026-12-14: audited-sample fallback restored PoC-confirmed CiNii sample works for 12 confirmed faculty emptied by the live affiliation filter (kitakyushu-k2bs 11->18 of 32 with works, 97->116 works); removed unconfirmed CiNii researcher IDs (kitakyushu-k2bs 王効平, kyushu-qbs 小城武彦, both not_confirmed, 0 works). Not a refetch; generatedAt/dataAsOf unchanged.",
   "schools": [
     {
       "schoolId": "tus-mot",
@@ -814,8 +814,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "3Dデジタルツインによる点群活用の最前線",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "機械設計 = Machine design",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520019756252216064",
+              "source": "cinii",
+              "sourceId": "1520019756252216064",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "「3Dデジタルツイン」による製造業DXの実現",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "型技術 = Die and mould technology : 金型の総合技術誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520855743840880896",
+              "source": "cinii",
+              "sourceId": "1520855743840880896",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "設計の3Dデジタルツインの概要とその製造業DXへの貢献",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "機械設計 = Machine design",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520854806031383296",
+              "source": "cinii",
+              "sourceId": "1520854806031383296",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "髙田修三",
@@ -871,8 +908,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "インタビュー 藤野英人・レオス・キャピタルワークス創業者 AI相場は今後10～20年続く 株価は年末7万5000円に",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "エコノミスト",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520591155531877376",
+              "source": "cinii",
+              "sourceId": "1520591155531877376",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ファンドマネジャーが提唱 「投資思考」の身に付け方 Interview 「しんどい行動」を選びつねにアップデートせよ",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "週刊東洋経済",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520026104509111808",
+              "source": "cinii",
+              "sourceId": "1520026104509111808",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "プロに聞く 藤野英人 レオス・キャピタルワークス社長 インフレ時代は株式投資が防衛術 コンテンツ・エンタメが主力産業に",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "エコノミスト",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520587506279232896",
+              "source": "cinii",
+              "sourceId": "1520587506279232896",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "藤本隆宏",
@@ -1154,8 +1228,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "Discussion 有力政治家・有識者・業界人が提起 日本の役割と解決すべき課題",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "エネルギーフォーラム",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520587351102444800",
+              "source": "cinii",
+              "sourceId": "1520587351102444800",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "The 21st Century Interview 一般財団法人 日本エネルギー経済研究所理事長 寺澤達也",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "産業新潮",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520023859259483520",
+              "source": "cinii",
+              "sourceId": "1520023859259483520",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "座談会 国民生活と経済成長を支えるエネルギー政策の確立",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "経団連 / 日本経済団体連合会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520866415310643456",
+              "source": "cinii",
+              "sourceId": "1520866415310643456",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "中島茂",
@@ -2215,8 +2326,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "『スマホ競争促進法指針』における知財権利行使の反競争性再論 : 独禁法第21条等解釈整合と法政策学的検証",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "パテント = patent / 日本弁理士会広報センター会誌編集部 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520589983910653312",
+              "source": "cinii",
+              "sourceId": "1520589983910653312",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "特集 従業員のエンゲージメントをいかに高めるか : 「ワーク・エンゲイジメント」把握の重要性と、ケース別の処方箋",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "労政時報 / 労務行政研究所 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520586753742629760",
+              "source": "cinii",
+              "sourceId": "1520586753742629760",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "モバイル・エコシステム競争評価立法の法政策学的検証 : 英国法政策示唆とTRIPS協定適合性",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "パテント = patent / 日本弁理士会広報センター会誌編集部 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520864479742991232",
+              "source": "cinii",
+              "sourceId": "1520864479742991232",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "大島直樹",
@@ -3327,8 +3475,33 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "未来戦略インタビュー リコー 社会課題解決に向け、事業モデル構築",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "日経ESG : 成長し続けるための経営誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520860232919462016",
+              "source": "cinii",
+              "sourceId": "1520860232919462016",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "蓄電付太陽光発電で自家消費の最適化を図る : 大谷清運が挑む脱炭素",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "Indust : journal of waste disposal and resource circulation = いんだすと : 産廃処理と資源循環の総合専門誌 / 「いんだすと」編集部 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1521417756212950656",
+              "source": "cinii",
+              "sourceId": "1521417756212950656",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
         },
         {
           "nameJa": "松永章吾",
@@ -3484,7 +3657,7 @@
           "notes": "經濟學博士；官網讀音 おう こうへい",
           "sourceUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=138",
           "openalexAuthorId": null,
-          "ciniiResearcherId": "1420564276163661440",
+          "ciniiResearcherId": null,
           "researchmapUrl": "https://researchmap.jp/read0021492",
           "papers": [],
           "paperCount5y": 0
@@ -3628,8 +3801,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "教育と研究科運営の連携に関する実践的検証--２年次科目「プロジェクト・ファシリテーション」とFD活動",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "北九州市立大学マネジメント論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1050026969442259200",
+              "source": "cinii",
+              "sourceId": "1050026969442259200",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "フィールドワークレポート2025--１年次科目「地域づくり戦略」",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "北九州市立大学マネジメント論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1050308444418969472",
+              "source": "cinii",
+              "sourceId": "1050308444418969472",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中心市街地活性化の実践に関する一考察--モノミナホテルを起点とするエリア再生の試み",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "北九州市立大学マネジメント論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1050308444418969856",
+              "source": "cinii",
+              "sourceId": "1050308444418969856",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "高橋秀直",
@@ -4035,8 +4245,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "九州の自動車産業におけるサプライチェーンの構造的変容と持続可能性 : 生産特化型拠点のジレンマと、省人化DXによる技術継承の道筋",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "商工金融",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520308508934155776",
+              "source": "cinii",
+              "sourceId": "1520308508934155776",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "九州における自動車産業集積の形成と変容 : 1970年代から現在まで",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "北九州市立大学マネジメント論集 = Kitakyushu management review / 北九州市立大学大学院マネジメント研究科 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520871315575826688",
+              "source": "cinii",
+              "sourceId": "1520871315575826688",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "女性から選ばれる企業を目指して",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "九州経済調査月報 = Monthly bulletin of Kyushu economic research / 九州経済調査協会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520576823324320896",
+              "source": "cinii",
+              "sourceId": "1520576823324320896",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "松田憲",
@@ -4538,8 +4785,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "スマート農業[農業の生産性の向上のためのスマート農業技術の活用の促進に関する法律](令和6年法律第63号)",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "農林水産法研究 = Review of agricultural law = Revue de droit agricole = Zeitschrift für Landwirtschaftsrecht",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520021072393179648",
+              "source": "cinii",
+              "sourceId": "1520021072393179648",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "農林水産物の輸出促進[農林水産物及び食品の輸出の促進に関する法律等の一部を改正する法律](令和4年法律第49号)",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "農林水産法研究 = Review of agricultural law = Revue de droit agricole = Zeitschrift für Landwirtschaftsrecht",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520860996842546176",
+              "source": "cinii",
+              "sourceId": "1520860996842546176",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "戦前の旧八幡市の都市計画における守田道隆の技師としての業績と役割",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "都市計画論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390289920606236544",
+              "source": "cinii",
+              "sourceId": "1390289920606236544",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "恩穗井達也",
@@ -4627,8 +4911,21 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "産業医の実践から視る「労働者の健康問題」と「健康経営」",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "九州経済調査月報 = Monthly bulletin of Kyushu economic research / 九州経済調査協会 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520293180225833344",
+              "source": "cinii",
+              "sourceId": "1520293180225833344",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
         },
         {
           "nameJa": "桑園英俊",
@@ -5148,8 +5445,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": "1420845751140519296",
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "単純重ね合わせ継手の疲労破壊早期検知に向けた異常検知モデルの適用",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "電気学会研究会資料. IS / 情報システム研究会 [編]",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520308043669305600",
+              "source": "cinii",
+              "sourceId": "1520308043669305600",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "デジタルものづくり教育へのシフト",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本高専学会誌 = Journal of the Japan Association for College of Technology",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520587903933242368",
+              "source": "cinii",
+              "sourceId": "1520587903933242368",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "企業との協働に基づくデジタルものづくり人材育成プログラムの持続化と展開",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "電気学会電子・情報・システム部門大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2050309359907397504",
+              "source": "cinii",
+              "sourceId": "2050309359907397504",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "籠田淳子",
@@ -5168,8 +5502,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "女性技術者の育成が創造する新しい建設業の未来",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "道路建設",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520302458999866368",
+              "source": "cinii",
+              "sourceId": "1520302458999866368",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "女性活躍とデジタルの力",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "電気学会電子・情報・システム部門大会論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2051714792023614976",
+              "source": "cinii",
+              "sourceId": "2051714792023614976",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "「けんちくけんせつ女学校」が実践する女性活躍の推進",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "建設マネジメント技術 = Public works management journal / 建設マネジメント技術編集委員会 編 ; 日本建設情報総合センター 監修",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520573331068867840",
+              "source": "cinii",
+              "sourceId": "1520573331068867840",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "多田盛弘",
@@ -5189,8 +5560,45 @@
           "openalexAuthorId": null,
           "ciniiResearcherId": null,
           "researchmapUrl": null,
-          "papers": [],
-          "paperCount5y": 0
+          "papers": [
+            {
+              "title": "外国人増加時代に、私たちができること : 「最初の一歩」の重要性",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "Région = れぢおん / あおもり創生パートナーズ株式会社 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520588832865746688",
+              "source": "cinii",
+              "sourceId": "1520588832865746688",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "共生の未来 心理的脅威の克服",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Région = れぢおん / あおもり創生パートナーズ株式会社 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520869390213516160",
+              "source": "cinii",
+              "sourceId": "1520869390213516160",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "岐路に立つ日本 : 世界の歴史から学ぶ共生社会への道のり",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "Région = れぢおん / あおもり創生パートナーズ株式会社 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520868206631749248",
+              "source": "cinii",
+              "sourceId": "1520868206631749248",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         },
         {
           "nameJa": "永田晃也",
@@ -5374,7 +5782,7 @@
           "notes": "經濟學研究院產業管理部門",
           "sourceUrl": "https://hyoka.ofc.kyushu-u.ac.jp/html/100017965_ja.html",
           "openalexAuthorId": null,
-          "ciniiResearcherId": "1420567172298867840",
+          "ciniiResearcherId": null,
           "researchmapUrl": null,
           "papers": [],
           "paperCount5y": 0
