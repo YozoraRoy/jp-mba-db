@@ -38,6 +38,7 @@ import {
   todayJst,
   verifySessionJwt,
 } from './core.js';
+import { callLlmJsonWithFallback } from './llm.js';
 
 /** 額度：每日 3 次 AND 每月 10 次（AND 解讀，同模擬口試）。 */
 export const RESEARCH_DAILY_LIMIT = 3;
@@ -526,47 +527,12 @@ export function groundResearchTopics(topics, context) {
  * opts.onUsage 收到 usageMetadata（token 上限計數＋control center 上報用）。
  */
 export async function callGeminiResearchTopics(env, fetchImpl, prompt, opts = {}) {
-  if (!env.GEMINI_API_KEY) throw new Error('gemini_api_key_not_configured');
-  const model = (typeof env.GEMINI_MODEL === 'string' && env.GEMINI_MODEL.trim())
-    ? env.GEMINI_MODEL.trim()
-    : GEMINI_MODEL;
-  const startedAt = Date.now();
-  const res = await fetchImpl(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: RESEARCH_TEMPERATURE,
-          maxOutputTokens: RESEARCH_MAX_OUTPUT_TOKENS,
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
-    },
-  );
-  if (!res.ok) throw new Error(`gemini_http_${res.status}`);
-  const data = await res.json().catch(() => null);
-  if (typeof opts.onUsage === 'function') {
-    const meta = data?.usageMetadata || {};
-    const promptTokens = Number(meta.promptTokenCount) || 0;
-    const completionTokens = Number(meta.candidatesTokenCount) || 0;
-    const totalTokens = Number(meta.totalTokenCount) || (promptTokens + completionTokens);
-    opts.onUsage({
-      model,
-      usedFallback: 0,
-      promptTokens,
-      completionTokens,
-      totalTokens,
-      executionMs: Date.now() - startedAt,
-    });
-  }
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-  const parsed = parseGeminiResearchResponse(text);
-  if (!parsed.ok) throw new Error(parsed.error);
+  const parsed = await callLlmJsonWithFallback(env, fetchImpl, prompt, {
+    temperature: RESEARCH_TEMPERATURE,
+    maxOutputTokens: RESEARCH_MAX_OUTPUT_TOKENS,
+    onUsage: opts.onUsage,
+    parse: (text) => parseGeminiResearchResponse(text),
+  });
   return parsed.topics;
 }
 
