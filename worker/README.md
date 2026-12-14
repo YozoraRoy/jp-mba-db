@@ -82,6 +82,9 @@ flowchart LR
 | `migrations/0005_interview_submissions.sql` | Issue #25 Phase 3B：`interview_submissions`（投稿：`google_sub`、school_id、year、round、category、question、question_en、status `pending`／`approved`／`rejected`）、`mock_interview_grants`（核准投稿獎勵：`google_sub + month_jst + submission_id`，每篇＋5 場每月額度，`CREATE TABLE IF NOT EXISTS`） |
 | `src/mock.js` | Issue #25 Phase 3A：`POST /api/prep/interview/mock`（start／answer）、`GET /api/prep/interview/usage`（會話制 quota：每日 1 場 AND 每月 3 場、每場 6 輪、Gemini 3.8 Flash＋thinkingBudget: 0、站內每日 token 上限 `MOCK_DAILY_TOKEN_CAP`） |
 | `src/submissions.js` | Issue #25 Phase 3B：面試投稿＋審核（`POST /api/prep/interview/submissions`、`GET` 公開已核准／`mine`、`POST /:id/review`，管理員 allowlist `ADMIN_GOOGLE_SUBS`，核准寫入獎勵列；`getMonthlyBonus` 供 mock.js 讀取當月獎勵場次） |
+| `migrations/0006_research_topics_usage.sql` | Issue #76：`research_topic_usage`（每日 3 次 AND 每月 10 次計次）、`research_topic_token_usage`（站內每日 token 計數器）；只存計數器，履歷原文絕不進 D1 |
+| `src/research.js` | Issue #76：`POST /api/prep/research-topics`（履歷／經歷文字 → 3–5 個研究主題方向；教授僅引用 `faculty_papers.json`、課程僅引用 `curriculum.json`，allowlist grounded 校驗；Gemini 3.8 Flash＋thinkingBudget: 0、站內每日 token 上限 `RESEARCH_DAILY_TOKEN_CAP`） |
+| `src/research.test.js` | Issue #76：研究主題方向測試（401／403／400／429 日／月／站內 token＋非阻塞告警／502 不計用量／捏造教授・論文・課程丟棄／履歷不進 D1） |
 | `src/mock.test.js` | Issue #25 Phase 3A：模擬口試測試（401／400／429 日／月／站內 token／6 輪上限／502 不計用量／金鑰走 header／thinkingBudget 0／獎勵計入每月額度） |
 | `src/submissions.test.js` | Issue #25 Phase 3B：投稿＋審核測試（401／400 驗證／consent 門檻／個資欄位拒絕／公開讀只見 approved／mine 只見自己的／審核 403／409 防重複發獎） |
 | `src/index.js` | 進入點：HTTP 路由、Google OAuth、訂閱 API、排程 `scheduled`、D1 / Resend I/O |
@@ -97,7 +100,7 @@ flowchart LR
 純 JavaScript，無 TypeScript、無外部 npm 套件，只用 Workers 標準 Web API
 （WebCrypto、fetch、`crypto.getRandomValues` / `randomUUID`）。
 
-## 資料庫 Schema（D1 / SQLite，`migrations/0001_init.sql`～`0005_interview_submissions.sql`）
+## 資料庫 Schema（D1 / SQLite，`migrations/0001_init.sql`～`0006_research_topics_usage.sql`）
 
 | 表 | 用途 |
 |---|---|
@@ -125,6 +128,7 @@ flowchart LR
 | `GET /api/prep/progress` | Issue #23 Phase 1：讀取自己的材料進度，`{ todayJst, items: [{ schoolId, itemId, status, updatedAt }] }`（todayJst 為 JST 今日，供前端算倒數） |
 | `PUT /api/prep/progress` | Issue #23 Phase 1：單項 upsert `{ schoolId, itemId, status }`；只做格式驗證（id 須合 `/^[a-z0-9][a-z0-9_-]{0,63}$/`、`status ∈ {todo, doing, done}`，不合法回 400），每帳號最多 500 筆（新增超過回 409 `prep_progress_limit`，更新既有項目不受限） |
 | `POST /api/prep/professors/match` | Issue #24 Phase 2：教授論文相關度配對，body `{ topic, schoolIds? }`（`topic` 必填、非空、上限 500 字；`schoolIds` 省略代表全部 4 校）。流程：驗 Session（未登入 401）→ 校驗 body（400）→ 查 D1 用量，達每日 5 次回 429（body 含 `remainingToday: 0`）→ Cache API 取 `faculty_papers.json`（10 分鐘快取）→ 呼叫 Gemini 3.8 Flash 做關鍵字轉換＋排序＋研究計畫切入角度（失敗回 502 且不計用量）→ grounded 驗證（LLM 回傳的教授與論文必須能在 `faculty_papers.json` 找到，捏造者與實務家一律丟棄）→ 回傳 `{ matches: [{ schoolId, nameJa, nameEn, title, field, relevance, angle, papers: [{ title, year, doi, url, source }] }], remainingToday, disclaimer }`；`disclaimer` 依訂閱者語系取繁中或英文固定文字 |
+| `POST /api/prep/research-topics` | Issue #76：履歷／經歷 → AI 研究主題方向，body `{ resumeText, schoolId?, keywords?, locale? }`（`resumeText` 必填、20–5,000 字；PDF／TXT 抽字在瀏覽器端完成，伺服器只收編輯確認後的純文字，原文不落盤、不進 D1）。流程：驗 Origin＋Session（403／401）→ 校驗 body（400，未知 `schoolId` 亦 400）→ 日 3 次／月 10 次額度與站內 token 上限（429，token 告警非阻塞）→ 抓 `schools.json`＋`faculty_papers.json`＋`curriculum.json`（Cache API 10 分鐘，失敗降級）→ Gemini 3.8 Flash＋thinkingBudget: 0 產出 3–5 主題（失敗／格式不符回 502 且不計用量）→ 結構校驗＋allowlist grounded（捏造教授／論文／課程丟棄）→ 成功才計次，回傳 `{ topics: [{ title, background, researchQuestion, professors, courses, interviewFollowUps }], remainingToday, remainingMonth, disclaimer }`；用量上報 agent `research-topics` |
 | `POST /api/prep/interview/mock` | Issue #25 Phase 3A：AI 模擬口試。`{ action:'start', schoolId, researchTopic? }` 開場（第一題取自 `interview.json` 題庫：該校 `schoolQuestions` 有題先用，否則通用題；開場即消耗 1 場額度）→ 回 `{ sessionId, question, round:1, maxRounds:6, remainingToday, remainingMonth }`；`{ action:'answer', sessionId, answer }` 續輪（伺服器端以會話列強制上限 6 輪，超了回 400；每輪 Gemini 依學校面試形式＋研究主題＋最近 3 輪歷程生成一道追問＋簡短回饋，第 6 輪給總結）→ 回 `{ question\|null, feedback, round, maxRounds, done, summary? }`。額度每日 1 場 AND 每月 3 場同時成立（每月上限另加核准投稿獎勵，每篇＋5 場），超了回 429；站內每日 token 超 `MOCK_DAILY_TOKEN_CAP`（預設 200,000）回 429；Gemini 失敗回 502 且不扣輪次、不計用量；模型 gemini-3.8-flash＋thinkingBudget: 0；用量經 `reportUsageToControlCenter` 上報（agent `mock-interview`） |
 | `GET /api/prep/interview/usage` | Issue #25 Phase 3A：讀取模擬口試剩餘額度 `{ remainingToday, remainingMonth, bonusMonth, dailyLimit:1, monthlyLimit:3 }`（未登入 401） |
 | `POST /api/prep/interview/submissions` | Issue #25 Phase 3B：匿名面試投稿（需 Google 登入；未登入 401）。body `{ schoolId, year, round, category, question, questionEn?, consent }`（category 為 `general`／`school`／`followup`；question 1–500 字；`consent` 必須為 `true`，代表同意 CC BY-NC 站內非商業展示）；姓名／公司等個資欄位傳入即整筆回 400，不寫入 D1；成功回 201，status 一律 `pending` |
@@ -189,7 +193,7 @@ wrangler secret put GEMINI_API_KEY   # Issue #24 Phase 2：教授配對端點用
 wrangler deploy
 ```
 
-`wrangler d1 migrations apply mba-db --remote` 會依序套用 `0001`–`0005`；
+`wrangler d1 migrations apply mba-db --remote` 會依序套用 `0001`–`0006`；
 `0003_professor_match_usage.sql` 為 Issue #24 Phase 2 新增，套用前配對端點
 查用量會失敗（D1 缺表）；`0004_mock_interview.sql` 與
 `0005_interview_submissions.sql` 為 Issue #25 Phase 3 新增，套用前模擬口試與

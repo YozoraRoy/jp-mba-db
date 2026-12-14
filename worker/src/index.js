@@ -60,6 +60,7 @@ import {
   verifySessionJwt,
 } from './core.js';
 import { handleMockInterview, handleMockInterviewUsage } from './mock.js';
+import { handleResearchTopics } from './research.js';
 import {
   handleCreateInterviewSubmission,
   handleListApprovedSubmissions,
@@ -1053,6 +1054,14 @@ export default {
         response = await handlePutPrepProgress(env, request);
       } else if (request.method === 'POST' && url.pathname === '/api/prep/professors/match') {
         response = await handleProfessorMatch(env, request, { ctx });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/research-topics') {
+        // Issue #76：履歷／經歷 → AI 研究主題方向（見 worker/src/research.js）。
+        // 履歷原文不落盤、不進 D1；sendAlert／reportUsage 注入同 mock 模式。
+        response = await handleResearchTopics(env, request, {
+          ctx,
+          reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
+          sendAlert,
+        });
       } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/mock') {
         // Issue #25 Phase 3A：AI 模擬口試（見 worker/src/mock.js）。
         // sendAlert 注入 mock.js 供站內 token 上限告警用（與 reportUsage 同一注入模式，
