@@ -38,6 +38,7 @@ PAGE_PAIRS = [
     ("guides/coe-student-visa/index.html", "zh-tw/guides/coe-student-visa/index.html", "/guides/coe-student-visa/", "/zh-tw/guides/coe-student-visa/"),
     ("guides/mot-vs-mba-japan/index.html", "zh-tw/guides/mot-vs-mba-japan/index.html", "/guides/mot-vs-mba-japan/", "/zh-tw/guides/mot-vs-mba-japan/"),
     ("guides/japan-mba-hsp-points/index.html", "zh-tw/guides/japan-mba-hsp-points/index.html", "/guides/japan-mba-hsp-points/", "/zh-tw/guides/japan-mba-hsp-points/"),
+    ("guides/tokyo-mba-japan/index.html", "zh-tw/guides/tokyo-mba-japan/index.html", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

@@ -2056,3 +2056,176 @@ def build_hsp_points_guide(
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
         assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
     )
+
+
+def build_tokyo_mba_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """東京圈 MBA／MOT 比較（/guides/tokyo-mba-japan/，內容第七篇）。
+
+    分類口徑透明化：meta 欄位「｜」前段（類型・地點）含「東京」者為東京、
+    含「神奈川」者為神奈川（橫濱・日吉），兩者合稱東京圈；其餘為非東京圈。
+    筆數、學費中位數／區間、授課語言、COE、筆試與開放狀態統計全由
+    schools.json 於 build 時生成，不硬編碼、不捏造。
+    """
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    schools = [s for s in schools_doc.get("schools", []) if isinstance(s, dict)]
+
+    def location(s: dict[str, Any]) -> str:
+        return str(s.get("meta") or "").split("｜")[0]
+
+    tokyo = [s for s in schools if "東京" in location(s)]
+    kanagawa = [s for s in schools if "神奈川" in location(s)]
+    metro = tokyo + kanagawa
+    rest = [s for s in schools if s not in metro]
+    nat_pub = [s for s in metro if str(s.get("meta") or "").startswith(("國立", "公立"))]
+    private = [s for s in metro if str(s.get("meta") or "").startswith("私立")]
+    missing = "Being compiled" if is_en else "資料整理中"
+
+    def field(s: dict[str, Any], key: str) -> str:
+        v = (s.get("en") or {}).get(key) or s.get(key) if is_en else s.get(key)
+        return html.escape(str(v)) if v else missing
+
+    def fmt_total(n: float) -> str:
+        if is_en:
+            return "¥" + f"{n / 100:.3f}".rstrip("0").rstrip(".") + "M"
+        return f"¥{n:g} 萬"
+
+    def stats(group: list[dict[str, Any]]) -> dict[str, Any]:
+        nums = sorted(float(s["tuitionNum"]) for s in group
+                      if isinstance(s.get("tuitionNum"), (int, float)) and s["tuitionNum"] > 0)
+        median = (nums[len(nums) // 2] if len(nums) % 2
+                  else (nums[len(nums) // 2 - 1] + nums[len(nums) // 2]) / 2) if nums else None
+        return {
+            "count": len(group),
+            "median": fmt_total(median) if median else missing,
+            "range": f"{fmt_total(nums[0])}–{fmt_total(nums[-1])}" if nums else missing,
+            "nat_pub": sum(1 for s in group
+                           if str(s.get("meta") or "").startswith(("國立", "公立"))),
+            "private": sum(1 for s in group if str(s.get("meta") or "").startswith("私立")),
+            "japanese": sum(1 for s in group if s.get("lang") == "日語"),
+            "english": sum(1 for s in group if s.get("lang") == "全英語"),
+            "coe_confirmed": sum(1 for s in group if s.get("coe") == "confirmed"),
+            "no_exam": sum(1 for s in group if s.get("exam") == "no"),
+            "open": sum(1 for s in group if str(s.get("status") or "").startswith("open")),
+        }
+
+    ms, rs = stats(metro), stats(rest)
+    ns, ps = stats(nat_pub), stats(private)
+
+    rows = []
+    for s in sorted(metro, key=lambda x: (x.get("tuitionNum") or 10**9, str(x.get("id") or ""))):
+        sid = str(s.get("id") or "")
+        name = field(s, "name")
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
+        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
+        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        coe_html = (("Confirmed" if s.get("coe") == "confirmed" else "Check with school") if is_en
+                    else ("可辦（confirmed）" if s.get("coe") == "confirmed" else "需向校方確認"))
+        exam = str(s.get("exam") or "")
+        if is_en:
+            exam_html = {"no": "No", "yes": "Yes"}.get(exam, "Check guidelines")
+        else:
+            exam_html = {"no": "免", "yes": "需"}.get(exam, "請查要項")
+        rows.append(
+            f"<tr><td>{name}</td><td>{field(s, 'meta')}</td><td>{field(s, 'tuitionText')}</td>"
+            f"<td>{dates_html}</td><td>{coe_html}</td><td>{exam_html}</td>"
+            f"<td>{field(s, 'focus')}</td></tr>"
+        )
+    rows_html = "\n".join(rows)
+
+    if is_en:
+        head = ("<tr><th>Program</th><th>Type / Location</th><th>Tuition</th><th>Deadlines</th>"
+                "<th>Student visa (COE)</th><th>Written exam</th><th>Focus</th></tr>")
+        summary = (
+            "<table class=\"pro-table\"><thead><tr><th></th><th>Greater Tokyo</th>"
+            "<th>Rest of database</th></tr></thead><tbody>"
+            f"<tr><td>Programs listed</td><td>{ms['count']}</td><td>{rs['count']}</td></tr>"
+            f"<tr><td>National/public / private</td><td>{ms['nat_pub']} / {ms['private']}</td>"
+            f"<td>{rs['nat_pub']} / {rs['private']}</td></tr>"
+            f"<tr><td>Median recorded total tuition</td><td>{ms['median']}</td><td>{rs['median']}</td></tr>"
+            f"<tr><td>Tuition range</td><td>{ms['range']}</td><td>{rs['range']}</td></tr>"
+            f"<tr><td>Japanese-taught / English-taught</td><td>{ms['japanese']} / {ms['english']}</td>"
+            f"<td>{rs['japanese']} / {rs['english']}</td></tr>"
+            f"<tr><td>COE sponsorship confirmed</td><td>{ms['coe_confirmed']} of {ms['count']}</td>"
+            f"<td>{rs['coe_confirmed']} of {rs['count']}</td></tr>"
+            f"<tr><td>No on-site written exam</td><td>{ms['no_exam']} of {ms['count']}</td>"
+            f"<td>{rs['no_exam']} of {rs['count']}</td></tr>"
+            f"<tr><td>Currently open (spring/fall intake)</td><td>{ms['open']}</td><td>{rs['open']}</td></tr>"
+            "</tbody></table>"
+        )
+        body = f"""<p>“Which MBA in Tokyo?” is the most common starting point we hear — so here is every Greater Tokyo program in our database in one table. Of the {len(schools)} programs listed (data as of {html.escape(updated)}), {len(tokyo)} are recorded in Tokyo and {len(kanagawa)} in Kanagawa (Yokohama / Hiyoshi), {ms['count']} in total. Every number below is generated from the database at build time; confirm details against each school's official guidelines before applying.</p>
+<h2>Greater Tokyo vs the rest, in numbers</h2>
+{summary}
+<p>Three patterns matter for shortlisting. First, budget splits by sector, not by postcode: within Greater Tokyo the {ns['count']} national/public programs record a median total of {ns['median']} ({ns['range']}), while the {ps['count']} private programs record {ps['median']} ({ps['range']}) — compare the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> before assuming Tokyo means expensive. Second, visa sponsorship needs checking here more than elsewhere: only {ms['coe_confirmed']} of {ms['count']} Greater Tokyo programs are confirmed COE sponsors, so read the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees. Third, language and exam format still filter hard: {ms['english']} of the {ms['count']} are English-taught (see the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>) and {ms['no_exam']} need no on-site written exam (see <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>).</p>
+<h2>All {ms['count']} Greater Tokyo programs, by recorded tuition</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>How to shortlist</h2>
+<p>Filter in this order. (1) Sector and budget: national/public vs private is the single biggest tuition divide in the table above. (2) Language: Japanese-taught programs dominate the list, so be honest about your Japanese level before falling for a curriculum. (3) COE and exam format: a program you cannot get a student visa for, or cannot sit the exam for, is not really an option — cross-check both columns, then the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a> for deadlines. (4) Focus: general MBA vs MOT-leaning curricula differ more than campus location does; if that is your fork, read <a href="{prefix}/guides/mot-vs-mba-japan/">MOT vs MBA in Japan</a>. Finally, open the individual program pages linked above for curriculum, faculty and exam details — location should be the last filter, not the first.</p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">Tuition ranking →</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
+"""
+        return render_article_shell(
+            lang="en", en_path="/guides/tokyo-mba-japan/",
+            zh_path="/zh-tw/guides/tokyo-mba-japan/",
+            title=f"MBA in Tokyo: {ms['count']} Greater Tokyo Programs Compared (Tuition, COE, Exams)",
+            description="Every Greater Tokyo MBA/MOT program in our database compared: national/public vs private tuition, language, COE sponsorship, written exams and deadlines.",
+            h1="MBA in Tokyo — Greater Tokyo Programs Compared",
+            subtitle=f"{len(tokyo)} programs in Tokyo + {len(kanagawa)} in Kanagawa: tuition, language, COE and exam format in one table.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    head = ("<tr><th>學校與專攻</th><th>類型／地點</th><th>學費</th><th>出願截止</th>"
+            "<th>留學簽證（COE）</th><th>現場筆試</th><th>特色</th></tr>")
+    summary = (
+        "<table class=\"pro-table\"><thead><tr><th></th><th>東京圈</th>"
+        "<th>非東京圈（其餘收錄）</th></tr></thead><tbody>"
+        f"<tr><td>收錄課程數</td><td>{ms['count']}</td><td>{rs['count']}</td></tr>"
+        f"<tr><td>國公立／私立</td><td>{ms['nat_pub']}／{ms['private']}</td>"
+        f"<td>{rs['nat_pub']}／{rs['private']}</td></tr>"
+        f"<tr><td>收錄總學費中位數</td><td>{ms['median']}</td><td>{rs['median']}</td></tr>"
+        f"<tr><td>學費區間</td><td>{ms['range']}</td><td>{rs['range']}</td></tr>"
+        f"<tr><td>日語授課／全英語授課</td><td>{ms['japanese']}／{ms['english']}</td>"
+        f"<td>{rs['japanese']}／{rs['english']}</td></tr>"
+        f"<tr><td>COE 代辦已確認</td><td>{ms['coe_confirmed']}／{ms['count']}</td>"
+        f"<td>{rs['coe_confirmed']}／{rs['count']}</td></tr>"
+        f"<tr><td>免現場筆試</td><td>{ms['no_exam']}／{ms['count']}</td>"
+        f"<td>{rs['no_exam']}／{rs['count']}</td></tr>"
+        f"<tr><td>目前開放申請（春／秋入學）</td><td>{ms['open']}</td><td>{rs['open']}</td></tr>"
+        "</tbody></table>"
+    )
+    body = f"""<p>「東京有哪些 MBA 可以讀？」是最常見的起點——這篇把本站收錄的東京圈課程全部放在同一張表。本站收錄 {len(schools)} 個課程（資料基準日 {html.escape(updated)}），其中地點記錄為東京者 {len(tokyo)} 個、神奈川（橫濱・日吉）{len(kanagawa)} 個，東京圈合計 {ms['count']} 個。以下所有數字皆於 build 時由資料庫生成；正式出願前請以各校官方募集要項為準。</p>
+<h2>東京圈 vs 非東京圈：數字先說話</h2>
+{summary}
+<p>三個模式最影響短名單。第一，預算分水嶺是國公立／私立，不是地點：東京圈內 {ns['count']} 個國公立課程收錄總學費中位數 {ns['median']}（{ns['range']}），{ps['count']} 個私立課程則為 {ps['median']}（{ps['range']}）——先看完整<a href="{prefix}/guides/tuition-ranking/">學費排行</a>，不要先入為主覺得東京一定貴。第二，簽證代辦在東京圈更需要逐校確認：{ms['count']} 個課程中僅 {ms['coe_confirmed']} 個已確認可辦 COE，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。第三，語言與選考方式仍是硬篩選：{ms['count']} 個中全英語授課 {ms['english']} 個（見<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>）、免現場筆試 {ms['no_exam']} 個（見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。</p>
+<h2>東京圈 {ms['count']} 個課程一覽（依收錄學費排序）</h2>
+<table class="pro-table"><thead>{head}</thead><tbody>
+{rows_html}
+</tbody></table>
+<h2>怎麼縮小短名單</h2>
+<p>建議依序篩選。（1）國公立／私立與預算：這是上表最大的學費分水嶺。（2）授課語言：清單以日語授課為主，先誠實評估自己的日語程度，再談課程吸引力。（3）COE 與選考方式：辦不了留學簽證、或無法應試的課程就不是選項——對照上表兩欄，再用<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>確認截止日。（4）課程方向：綜合 MBA 與 MOT 導向的差別比校區地點更大；若卡在這個分岔，先讀<a href="{prefix}/guides/mot-vs-mba-japan/">MOT vs MBA 怎麼選</a>。最後點開上表連結的各校專頁看課程、師資與選考細節——地點應該是最後一個篩選條件，不是第一個。</p>
+<p><a class="update-link" href="{prefix}/guides/tuition-ranking/">學費排行 →</a></p>
+<p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
+<p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
+"""
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/tokyo-mba-japan/",
+        zh_path="/zh-tw/guides/tokyo-mba-japan/",
+        title=f"東京 MBA 怎麼選：東京圈 {ms['count']} 個課程學費・COE・筆試比較",
+        description="本站收錄的東京圈 MBA／MOT 課程一表比較：國公立與私立學費中位數、授課語言、COE 代辦、現場筆試與出願截止，數字由資料庫生成。",
+        h1="東京 MBA 怎麼選：東京圈課程比較",
+        subtitle=f"東京 {len(tokyo)} 個＋神奈川 {len(kanagawa)} 個課程：學費、語言、COE 與選考方式一次看完。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )

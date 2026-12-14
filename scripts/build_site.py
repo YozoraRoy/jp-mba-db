@@ -36,6 +36,7 @@ from content_pages import (
     build_program_page,
     build_pro_page,
     build_timeline_guide,
+    build_tokyo_mba_guide,
     build_tuition_ranking_guide,
     build_updates_page,
     is_program_complete,
@@ -3478,6 +3479,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/mot-vs-mba-japan/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-hsp-points/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/japan-mba-hsp-points/", lastmod),
+        (f"{BASE_URL}/guides/tokyo-mba-japan/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/tokyo-mba-japan/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3640,6 +3643,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "japan-mba-hsp-points" / "index.html", build_hsp_points_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/japan-mba-hsp-points/", "/zh-tw/guides/japan-mba-hsp-points/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # 內容第七篇：東京圈 MBA／MOT 比較（地點分類與統計 build 時由 schools.json 生成）。
+        (ROOT / "guides" / "tokyo-mba-japan" / "index.html", build_tokyo_mba_guide(
+            "en", schools_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "tokyo-mba-japan" / "index.html", build_tokyo_mba_guide(
+            "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
