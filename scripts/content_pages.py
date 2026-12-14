@@ -1200,6 +1200,11 @@ PROGRAM_PAGE_IDS = (
     "doshisha-gmba",
     "osaka-mba",
     "shizenkan-mba",
+    # 2026-12-14 擴校：國立研究型 4 校（東大/北大/東北/廣島，COE confirmed 全量）。
+    "utokyo-management",
+    "hokudai-mba",
+    "tohoku-econ-mgmt",
+    "hiroshima-econ-mgmt",
 )
 
 
