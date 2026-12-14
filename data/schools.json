@@ -971,7 +971,12 @@
       "deadlineDates": [
         "2027-01-18",
         "2027-02-22"
-      ]
+      ],
+      "applicationStartDates": [
+        "2026-12-15",
+        "2027-01-22"
+      ],
+      "applicationUrl": "https://dept.tus.ac.jp/mot/entranceexamination/"
     },
     {
       "id": "tsukuba-mba-ib",
@@ -1252,7 +1257,13 @@
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
         "focus": "Regional leaders bridging business and the public sector; intake 30, MBA (professional), 2 years"
-      }
+      },
+      "applicationStartDates": [
+        "2026-06-15",
+        "2026-09-11",
+        "2027-01-08"
+      ],
+      "applicationUrl": "https://www.kagawa-u.ac.jp/admission/transfer-graduate/graduate_school/"
     },
     {
       "id": "nagano-si",
@@ -1544,7 +1555,8 @@
         "hspDetail": "45 pts (Professional 25 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
         "focus": "Full-time English-taught MBA (Global Business and Management Studies); intake 45, 2 years, 46 credits + thesis or research report, September entry; sustainability and global management"
-      }
+      },
+      "applicationUrl": "https://gmba.doshisha.ac.jp/gmba/en/admissions_and_scholarships/how-to-apply.html"
     },
     {
       "id": "osaka-mba",

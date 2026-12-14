@@ -455,3 +455,63 @@ test('Digest 筆試摘要截斷在詞界並加省略號（2026-12-13 Keio 半詞
   assert.ok(!mail.html.includes('genera</'), 'no mid-word cut');
   assert.ok(!/genera(?!l)/.test(mail.html.replace('general', '')), 'no partial word genera');
 });
+
+// ---------------------------------------------------------------------------
+// Issue #73：OPEN_T3 出願開始前 3 天提醒
+// ---------------------------------------------------------------------------
+
+test('OPEN_T3：開始前 3 天觸發，2/4 天不觸發；多輪次各自 target_date', () => {
+  const s = school({ id: 'tus-mot', deadlineDates: ['2027-01-18', '2027-02-22'],
+    applicationStartDates: ['2026-12-15', '2027-01-25'] });
+  const snap = new Map([['tus-mot', { deadline_dates: ['2027-01-18', '2027-02-22'], status: 'open_spring' }]]);
+  const run = (today) => buildEvents({ schools: [s], lastUpdated: '2026-12-14',
+    subscriptions: [sub()], snapshots: snap, today }).perSubscription[0].events
+    .filter((e) => e.eventType === 'OPEN_T3');
+  assert.deepEqual(run('2026-12-12').map((e) => [e.eventType, e.targetDate, e.daysLeft]),
+    [['OPEN_T3', '2026-12-15', 3]]);
+  assert.deepEqual(run('2026-12-13'), []);
+  assert.deepEqual(run('2026-12-11'), []);
+  assert.deepEqual(run('2027-01-22').map((e) => e.targetDate), ['2027-01-25']);
+});
+
+test('OPEN_T3：listed/closed 抑制；舊訂閱無 openT3 鍵預設開啟，關閉後不發', () => {
+  const base = { deadlineDates: ['2027-01-18'], applicationStartDates: ['2026-12-15'] };
+  for (const status of ['listed', 'closed']) {
+    const r = buildEvents({ schools: [school({ id: 'x', status, ...base })],
+      lastUpdated: '2026-12-14', subscriptions: [sub()],
+      snapshots: new Map([['x', { deadline_dates: ['2027-01-18'], status }]]), today: '2026-12-12' });
+    assert.deepEqual(r.perSubscription[0].events, [], status);
+  }
+  const legacy = sub({ filters: { ...defaultFilters(), notifyEvents: { deadlineT30: true } } });
+  const r2 = buildEvents({ schools: [school({ id: 'x', ...base })], lastUpdated: '2026-12-14',
+    subscriptions: [legacy], snapshots: new Map([['x', { deadline_dates: ['2027-01-18'], status: 'open_spring' }]]),
+    today: '2026-12-12' });
+  assert.equal(r2.perSubscription[0].events.filter((e) => e.eventType === 'OPEN_T3').length, 1);
+  const off = sub({ filters: { ...defaultFilters(), notifyEvents: { ...defaultFilters().notifyEvents, openT3: false } } });
+  const r3 = buildEvents({ schools: [school({ id: 'x', ...base })], lastUpdated: '2026-12-14',
+    subscriptions: [off], snapshots: new Map([['x', { deadline_dates: ['2027-01-18'], status: 'open_spring' }]]),
+    today: '2026-12-12' });
+  assert.deepEqual(r3.perSubscription[0].events.filter((e) => e.eventType === 'OPEN_T3'), []);
+  assert.equal(validateFilters({ notifyEvents: { openT3: 'yes' } }).ok, false);
+  assert.equal(validateFilters({ notifyEvents: { openT3: false } }).filters.notifyEvents.openT3, false);
+});
+
+test('OPEN_T3 digest：雙語標籤＋出願連結；惡意 applicationUrl 被白名單攔截', () => {
+  const s = school({ id: 'tus-mot', applicationStartDates: ['2026-12-15'],
+    applicationUrl: 'https://example.ac.jp/apply' });
+  const ev = [{ schoolId: 'tus-mot', eventType: 'OPEN_T3', targetDate: '2026-12-15' }];
+  const zh = buildDigestEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: ev, schoolsById: new Map([['tus-mot', s]]) });
+  assert.ok(zh.html.includes('出願將於 3 天後開始'));
+  assert.ok(zh.html.includes('https://example.ac.jp/apply'));
+  assert.ok(zh.text.includes('出願網址: https://example.ac.jp/apply'));
+  const en = buildDigestEmail({ subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: ev, schoolsById: new Map([['tus-mot', s]]) });
+  assert.ok(en.html.includes('Application opens in 3 days'));
+  const evil = school({ id: 'tus-mot', applicationUrl: 'javascript:alert(1)' });
+  const bad = buildDigestEmail({ subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: ev, schoolsById: new Map([['tus-mot', evil]]) });
+  assert.ok(!bad.html.includes('javascript:'));
+  assert.ok(!bad.text.includes('javascript:'));
+  assert.equal(eventLabel('OPEN_T3', 'zh-Hant'), '出願將於 3 天後開始');
+});
