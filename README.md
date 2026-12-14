@@ -217,6 +217,34 @@ jp-mba-db/
 
 ---
 
+## Data Flow & Schedule
+
+| Stage | Where | Cadence | Output |
+|---|---|---|---|
+| Scan official admission PDFs | Private crawler repo `jp-mba-crawler` (scheduled job) | Weekly, Monday 10:00 JST | Archived PDFs + change manifest (SHA-256) |
+| Parse changed PDFs with Gemini; filter non-COE programs | Private crawler repo | Weekly, after scan | Structured bilingual JSON (`schools.json` etc.) |
+| Human review gate | Pull Request in the private crawler repo | Every update | Reviewed, merged data only |
+| Sync & rebuild | Sync workflow → this repo | On merge to crawler `main` (data paths) | Data JSON synced, `scripts/build_site.py` rebuilds static pages |
+| Publish | GitHub Pages (custom domain via `CNAME`) | On push to this repo's `main` | https://mba.vestential.com (EN + `/zh-tw/`) |
+| Deadline digest | Cloudflare Worker `worker/` (Cron) | Daily 08:30 / 12:30 JST | One digest email per subscriber per day |
+
+The private crawler repository is the data engine; this repository is the public presentation layer. Nothing reaches this repo without passing the human review gate in the crawler repo. [實查 2026-12-14]
+
+## Data Definitions
+
+- **Coverage**: 40 programs in `data/schools.json` as of 2026-12-14. [實查]
+- **`coe: "confirmed"`** (29 programs): official sources confirm the program can sponsor a Student Visa COE. **`coe: "check"`** (11 programs): COE sponsorship is not explicitly confirmed in the guideline — applicants must confirm with the university in advance; the site labels these distinctly and never presents them as confirmed. [實查]
+- **`lastVerified`**: date the program's data was last checked against the official source; **`sourceUrl`** links to that official source. Always re-check the official guideline before applying.
+- Programs that do not sponsor a COE (pure online / non-COE evening-weekend tracks) are excluded and listed in `data/excluded_schools.json`.
+
+## Environment Variables (names only)
+
+Static site: none. Worker (`worker/wrangler.toml` vars + Wrangler secrets; values are never committed):
+
+`SITE_ORIGIN`, `API_ORIGIN`, `SCHOOLS_JSON_URL`, `FACULTY_PAPERS_JSON_URL`, `INTERVIEW_JSON_URL`, `CURRICULUM_JSON_URL`, `RESEARCH_DAILY_TOKEN_CAP`, `MOCK_DAILY_TOKEN_CAP`, `AI_CONTROL_USAGE_URL`, `MAIL_FROM`, `MAIL_REPLY_TO`, `ALERT_TO` (vars); `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `SESSION_SECRET_PREV`, `GEMINI_API_KEY`, `ADMIN_GOOGLE_SUBS`, `AI_CONTROL_INTERNAL_API_KEY` (secrets).
+
+---
+
 ## Development
 
 Prerequisites: Python 3 and Node.js. No package installation is required for the

@@ -205,6 +205,34 @@ jp-mba-db/
 
 ---
 
+## 資料流與排程
+
+| 階段 | 位置 | 頻率 | 產出 |
+|---|---|---|---|
+| 掃描各校官方招生簡章 PDF | 私有爬蟲 repo `jp-mba-crawler`（排程工作） | 每週一 10:00 JST | PDF 歸檔＋SHA-256 變更清單 |
+| Gemini 解析有變動的 PDF、過濾不核發 COE 的課程 | 私有爬蟲 repo | 每週，掃描後 | 中英雙語結構化 JSON（`schools.json` 等） |
+| 人工審核 gate | 私有爬蟲 repo 的 Pull Request | 每次更新 | 經審核合併的資料 |
+| 同步與重建 | 同步 workflow → 本 repo | 爬蟲 `main` 資料路徑合併時 | 資料 JSON 同步、`scripts/build_site.py` 重建靜態頁 |
+| 發布 | GitHub Pages（`CNAME` 綁定自訂網域） | 本 repo `main` 有 push 時 | https://mba.vestential.com（英文＋`/zh-tw/`） |
+| 截止提醒摘要 | Cloudflare Worker `worker/`（Cron） | 每日 08:30 / 12:30 JST | 每位訂閱者每日一封摘要信 |
+
+私有爬蟲 repo 是資料引擎，本 repo 是公開呈現層；未經爬蟲 repo 人工審核 gate 的資料不會進到本 repo。[實查 2026-12-14]
+
+## 資料口徑
+
+- **收錄範圍**：`data/schools.json` 共 40 個課程（2026-12-14）。[實查]
+- **`coe: "confirmed"`**（29 個）：官方來源確認可代理申請留學 COE。**`coe: "check"`**（11 個）：簡章未明確確認 COE 代理，申請前須先向校方確認；站上明確區分標示，絕不冒充已確認。[實查]
+- **`lastVerified`**：該課程資料最後對照官方來源查證的日期；**`sourceUrl`** 為官方來源連結。申請前請務必再核對最新簡章。
+- 不核發 COE 的課程（純線上／夜間週末專班）不收錄，列於 `data/excluded_schools.json`。
+
+## 環境變數清單（只列名稱）
+
+靜態站：無。Worker（`worker/wrangler.toml` vars＋Wrangler secrets，值絕不進 repo）：
+
+`SITE_ORIGIN`、`API_ORIGIN`、`SCHOOLS_JSON_URL`、`FACULTY_PAPERS_JSON_URL`、`INTERVIEW_JSON_URL`、`CURRICULUM_JSON_URL`、`RESEARCH_DAILY_TOKEN_CAP`、`MOCK_DAILY_TOKEN_CAP`、`AI_CONTROL_USAGE_URL`、`MAIL_FROM`、`MAIL_REPLY_TO`、`ALERT_TO`（vars）；`RESEND_API_KEY`、`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`SESSION_SECRET`、`SESSION_SECRET_PREV`、`GEMINI_API_KEY`、`ADMIN_GOOGLE_SUBS`、`AI_CONTROL_INTERNAL_API_KEY`（secrets）。
+
+---
+
 ## 開發
 
 前置需求：Python 3 與 Node.js。SSG 與測試皆不需安裝套件。
