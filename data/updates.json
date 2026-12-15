@@ -3,6 +3,17 @@
     {
       "category": "data",
       "date": "2026-12-15",
+      "hrefEn": "/",
+      "hrefZh": "/zh-tw/",
+      "id": "2026-12-15-faculty-24-schools",
+      "summary": "教授論文資料新增法政大學與小樽商科大學，擴充至 24 校（504 位教授、1030 篇經稽核論文）；課程地圖維持 44 校全覆蓋（483 門課）。",
+      "summaryEn": "Audited faculty-paper data now covers 24 schools (504 professors, 1,030 papers) with the addition of Hosei University and Otaru University of Commerce. Curriculum maps remain at full coverage of 44 schools (483 courses).",
+      "title": "教授論文資料擴充至 24 校",
+      "titleEn": "Faculty-Paper Data Expanded to 24 Schools"
+    },
+    {
+      "category": "data",
+      "date": "2026-12-15",
       "hrefEn": "/programs/kyoto-gsm/",
       "hrefZh": "/zh-tw/programs/kyoto-gsm/",
       "id": "2026-12-15-kyoto-curriculum",
