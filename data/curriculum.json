@@ -9468,6 +9468,244 @@
       ],
       "curriculumUrl": "https://www.hiroshima-u.ac.jp/mgt/master04",
       "verifiedBy": "manual-audit-2026-12-15"
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "status": "published",
+      "sourceUrl": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+      "sourceType": "syllabus",
+      "sourceYear": 2026,
+      "lastVerified": "2026-12-15",
+      "overview": "京都大學經營管理大學院（GSM）日本語プログラム為全日制專業職學位課程（週一至週六日間開講，無修士論文），入學時選一領域：ビジネスリーダーシップ、サービス・観光・アート、プロジェクト・オペレーションズマネジメント、ファイナンス・会計。修了須 42 學分以上：基礎科目 16 學分以上（其中領域指定科目 10 學分以上）、専門科目 14 學分以上（指定 8 以上）、実務科目 8 學分以上（指定 4 以上）、発展科目ワークショップⅠ・Ⅱ 4 學分以上。以下代表科目取自京都大學教務情報系統官方シラバス一覧（経営管理大学院，2026 年度）的日文科目名清單；該清單未按プログラム區分，故僅選日文科目名並依官方分類（基礎／専門／実務）標示。",
+      "overviewEn": "Kyoto University GSM's Japanese program is a full-time professional degree (daytime classes Mon-Sat, no master's thesis). Students choose one of four fields on entry: Business Leadership; Service, Tourism and Art; Project Operations Management; or Finance and Accounting. Completion requires 42+ credits: 16+ in Basic Subjects (10+ from field-designated subjects), 14+ in Specialized Subjects (8+ designated), 8+ in Business Practice Subjects (4+ designated), and 4+ in Advanced Subjects (Workshops I and II). Representative courses below are the Japanese-named subjects in Kyoto University's official syllabus list for the Graduate School of Management (AY2026), shown under their official Basic/Specialized/Business Practice categories; the list does not split subjects by program, so only Japanese-named subjects are included.",
+      "tracks": [
+        {
+          "nameOriginal": "ビジネスリーダーシップ領域",
+          "nameZh": "商業領導領域",
+          "nameEn": "Business Leadership"
+        },
+        {
+          "nameOriginal": "サービス・観光・アート領域",
+          "nameZh": "服務・觀光・藝術領域",
+          "nameEn": "Service, Tourism and Art"
+        },
+        {
+          "nameOriginal": "プロジェクト・オペレーションズマネジメント領域",
+          "nameZh": "專案・營運管理領域",
+          "nameEn": "Project Operations Management"
+        },
+        {
+          "nameOriginal": "ファイナンス・会計領域",
+          "nameZh": "財務・會計領域",
+          "nameEn": "Finance and Accounting"
+        }
+      ],
+      "courses": [
+        {
+          "nameJa": "ミクロ経済",
+          "nameZh": "個體經濟學",
+          "nameEn": "Microeconomics",
+          "nameOriginal": "ミクロ経済",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為個體經濟學。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Microeconomics.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "組織行動",
+          "nameZh": "組織行為",
+          "nameEn": "Organizational Behavior",
+          "nameOriginal": "組織行動",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為組織行為。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Organizational Behavior.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "経営戦略",
+          "nameZh": "經營策略",
+          "nameEn": "Business Strategy",
+          "nameOriginal": "経営戦略",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為經營策略。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Business Strategy.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "マーケティング",
+          "nameZh": "行銷",
+          "nameEn": "Marketing",
+          "nameOriginal": "マーケティング",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為行銷。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Marketing.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "会計学",
+          "nameZh": "會計學",
+          "nameEn": "Accounting",
+          "nameOriginal": "会計学",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為會計學。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Accounting.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "ファイナンス",
+          "nameZh": "財務金融",
+          "nameEn": "Finance",
+          "nameOriginal": "ファイナンス",
+          "nameOriginalLang": "ja",
+          "category": "core",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）基礎科目",
+          "summary": "官方 2026 年度シラバス一覧列示的基礎科目代表科目，主題為財務金融。",
+          "summaryEn": "Representative 基礎科目 course in the official AY2026 syllabus list: Finance.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 基礎科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "基礎科目"
+        },
+        {
+          "nameJa": "人的資源管理",
+          "nameZh": "人力資源管理",
+          "nameEn": "Human Resource Management",
+          "nameOriginal": "人的資源管理",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）専門科目",
+          "summary": "官方 2026 年度シラバス一覧列示的専門科目代表科目，主題為人力資源管理。",
+          "summaryEn": "Representative 専門科目 course in the official AY2026 syllabus list: Human Resource Management.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 専門科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "専門科目"
+        },
+        {
+          "nameJa": "サービスマーケティング",
+          "nameZh": "服務行銷",
+          "nameEn": "Service Marketing",
+          "nameOriginal": "サービスマーケティング",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）専門科目",
+          "summary": "官方 2026 年度シラバス一覧列示的専門科目代表科目，主題為服務行銷。",
+          "summaryEn": "Representative 専門科目 course in the official AY2026 syllabus list: Service Marketing.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 専門科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "専門科目"
+        },
+        {
+          "nameJa": "観光・サービス経営",
+          "nameZh": "觀光與服務經營",
+          "nameEn": "Tourism and Service Management",
+          "nameOriginal": "観光・サービス経営",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）専門科目",
+          "summary": "官方 2026 年度シラバス一覧列示的専門科目代表科目，主題為觀光與服務經營。",
+          "summaryEn": "Representative 専門科目 course in the official AY2026 syllabus list: Tourism and Service Management.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 専門科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "専門科目"
+        },
+        {
+          "nameJa": "技術経営",
+          "nameZh": "技術經營",
+          "nameEn": "Management of Technology",
+          "nameOriginal": "技術経営",
+          "nameOriginalLang": "ja",
+          "category": "elective",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）専門科目",
+          "summary": "官方 2026 年度シラバス一覧列示的専門科目代表科目，主題為技術經營。",
+          "summaryEn": "Representative 専門科目 course in the official AY2026 syllabus list: Management of Technology.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 専門科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "専門科目"
+        },
+        {
+          "nameJa": "ケーススタディ",
+          "nameZh": "個案研究",
+          "nameEn": "Case Study",
+          "nameOriginal": "ケーススタディ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）実務科目",
+          "summary": "官方 2026 年度シラバス一覧列示的実務科目代表科目，主題為個案研究。",
+          "summaryEn": "Representative 実務科目 course in the official AY2026 syllabus list: Case Study.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 実務科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "実務科目"
+        },
+        {
+          "nameJa": "ワークショップ",
+          "nameZh": "工作坊",
+          "nameEn": "Workshop",
+          "nameOriginal": "ワークショップ",
+          "nameOriginalLang": "ja",
+          "category": "seminar_project",
+          "categoryEvidence": "京都大学教務情報システム シラバス一覧（経営管理大学院・2026年度）実務科目",
+          "summary": "官方 2026 年度シラバス一覧列示的実務科目代表科目，主題為工作坊。",
+          "summaryEn": "Representative 実務科目 course in the official AY2026 syllabus list: Workshop.",
+          "sourceRef": {
+            "url": "https://www.k.kyoto-u.ac.jp/external/open_syllabus/all",
+            "locator": "経営管理大学院 実務科目",
+            "verifiedAt": "2026-12-15"
+          },
+          "track": "実務科目"
+        }
+      ]
     }
   ]
 }
