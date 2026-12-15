@@ -12,7 +12,7 @@ A public, bilingual (English / Traditional Chinese), responsive database of
 tools and deadline-reminder subscriptions on top.
 
 **Snapshot (2026-12-15):** 44 programs listed · application-prep data for 38 schools ·
-interview data for 39 schools · curriculum data for 43 schools (471 courses) ·
+interview data for 39 schools · curriculum data for 44 schools (483 courses) ·
 faculty-paper data for 22 schools (477 professors, 985 audited papers). Counts grow as data is verified; a school without complete data is
 shown as "data being compiled" rather than filled with guesses (unknown ≠ no).
 
@@ -178,7 +178,7 @@ private pipeline after review:
 | `data/schools.json` | Core program database: deadlines, application windows, tuition, exam format, COE status, HSP points, official links | 44 programs |
 | `data/prep.json` | Application-prep data: material checklists and essay/statement topics per school | 38 schools |
 | `data/interview.json` | Interview format, school-specific and generic interview questions | 39 schools |
-| `data/curriculum.json` | Verified curriculum / course data | 43 schools |
+| `data/curriculum.json` | Verified curriculum / course data | 44 schools |
 | `data/faculty_papers.json` | Faculty rosters and representative publications (audited matches only) | 22 schools |
 | `data/excluded_schools.json` | Programs excluded under the COE rule, with reasons | 12 programs |
 | `data/updates.json` | `/updates/` entries and homepage announcement highlight | — |

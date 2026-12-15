@@ -11,7 +11,7 @@
 並在此之上提供申請準備工具與截止提醒訂閱。
 
 **現況快照（2026-12-15）**：收錄 44 個課程 · 申請準備資料 38 校 ·
-面試資料 39 校 · 課程（curriculum）資料 43 校（471 門課）·
+面試資料 39 校 · 課程（curriculum）資料 44 校（483 門課）·
 教授論文資料 22 校（477 位教授、985 篇經稽核論文）。
 數字隨資料查證逐步增加；資料未齊的學校會標示「資料整理中」，
 不會用推測填補（unknown ≠ no）。
@@ -167,7 +167,7 @@ flowchart TD
 | `data/schools.json` | 核心課程資料庫：截止日、出願期間、學費、考試形式、COE 狀態、HSP 積分、官方連結 | 44 個課程 |
 | `data/prep.json` | 申請準備資料：逐校材料清單與書類題目 | 38 校 |
 | `data/interview.json` | 面試形式、校屬面試題與通用題目 | 39 校 |
-| `data/curriculum.json` | 已查證的課程／課表資料 | 43 校 |
+| `data/curriculum.json` | 已查證的課程／課表資料 | 44 校 |
 | `data/faculty_papers.json` | 教員名冊與代表作品（僅計入經稽核確認的配對） | 22 校 |
 | `data/excluded_schools.json` | 依 COE 規則排除的課程與原因 | 12 個課程 |
 | `data/updates.json` | `/updates/` 條目與首頁公告 highlight | — |
