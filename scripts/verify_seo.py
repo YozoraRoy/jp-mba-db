@@ -39,6 +39,8 @@ PAGE_PAIRS = [
     ("guides/mot-vs-mba-japan/index.html", "zh-tw/guides/mot-vs-mba-japan/index.html", "/guides/mot-vs-mba-japan/", "/zh-tw/guides/mot-vs-mba-japan/"),
     ("guides/japan-mba-hsp-points/index.html", "zh-tw/guides/japan-mba-hsp-points/index.html", "/guides/japan-mba-hsp-points/", "/zh-tw/guides/japan-mba-hsp-points/"),
     ("guides/tokyo-mba-japan/index.html", "zh-tw/guides/tokyo-mba-japan/index.html", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
+    # Issue #100：範例圖文介紹頁（公開頁數 116 → 118）。
+    ("guides/example-journey/index.html", "zh-tw/guides/example-journey/index.html", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

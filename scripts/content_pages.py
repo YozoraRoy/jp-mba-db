@@ -2229,3 +2229,442 @@ def build_tokyo_mba_guide(
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
         assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
     )
+
+
+# ---------------------------------------------------------------------------
+# Issue #100：範例圖文介紹頁（/guides/example-journey/）
+# 三個人物分頁：範例履歷 → 選三校 → 評估分析結果。
+# 人物履歷／研究主題示範／定性契合度與缺口文案為靜態示範（虛構人物）；
+# 學校學費／截止日／COE／狀態／代表課程原名／教授與論文／書類件數
+# 全由四份 JSON 於 build 時注入，不硬編碼數字，避免與主站漂移。
+# ---------------------------------------------------------------------------
+
+_EXAMPLE_PERSONAS: list[dict[str, Any]] = [
+    {
+        "key": "a",
+        "tab": {"zh": "A 工程師轉 PM", "en": "A · Engineer to PM"},
+        "title": {"zh": "人物 A：半導體設備工程師，想轉 PM／事業開發",
+                  "en": "Persona A: Semiconductor equipment engineer aiming for PM / business development"},
+        "resume": {
+            "zh": [("背景", "32 歲，台灣半導體設備業製程／設備工程師 7 年，帶過跨國裝機與良率改善專案"),
+                   ("技能", "Python 數據分析、專案管理、供應商協調、技術文件撰寫"),
+                   ("代表成就", "主導產線設備升級，良率提升；跨部門專案準時交付；培訓新人工程師"),
+                   ("語言", "英文 TOEIC 850、日文 N2 學習中"),
+                   ("申請動機", "從技術執行走向產品與事業決策，理解技術如何變成生意")],
+            "en": [("Background", "32, process/equipment engineer in Taiwan's semiconductor equipment industry for 7 years; led cross-border installation and yield-improvement projects"),
+                   ("Skills", "Python data analysis, project management, supplier coordination, technical writing"),
+                   ("Highlights", "Led a production-line equipment upgrade that lifted yield; delivered cross-functional projects on time; mentored junior engineers"),
+                   ("Languages", "English TOEIC 850; Japanese JLPT N2 in progress"),
+                   ("Motivation", "Move from technical execution to product and business decisions — how technology becomes a business")],
+        },
+        "schools": [
+            {"id": "tus-mot",
+             "why": {"zh": "私立 MOT，直接承接設備工程背景：科技與經營融合、創新事業創出。",
+                     "en": "Private MOT that builds directly on an equipment-engineering background: technology–business integration and corporate venturing."},
+             "topics": {"zh": ["設備廠商的服務化轉型：從賣機台到賣稼動率保證",
+                               "半導體供應鏈的技術路線圖與事業開發決策"],
+                        "en": ["Servitization at equipment makers: from selling machines to selling uptime",
+                               "Technology roadmaps and business-development decisions in the semiconductor supply chain"]},
+             "fit": {"zh": "履歷的專案管理與良率改善經驗，對應 MOT 的技術經營與研發管理課程；教授群的實務背景與他的產業現場距離最近。",
+                     "en": "Project management and yield-improvement experience maps onto MOT courses in technology management and R&D management; the practitioner-heavy faculty is closest to his industry floor."},
+             "gaps": {"zh": "日文 N2 需再強化到能應付日語授課與面試；研究計畫書要把技術經驗轉成經營課題。",
+                      "en": "Japanese needs to go beyond N2 for Japanese-taught classes and interviews; the research plan must reframe technical experience as a management question."}},
+            {"id": "kyushu-qbs",
+             "why": {"zh": "國立低學費＋亞洲商業視角，預算友善的對照組；海外線上口試對在職申請者友善。",
+                     "en": "National-university tuition with an Asia-business lens — the budget-friendly contrast; online interviews from overseas suit working applicants."},
+             "topics": {"zh": ["台灣半導體供應鏈企業的亞洲布局與組織變革",
+                               "製造業 DX 導入的現場阻力與變革管理"],
+                        "en": ["Asia expansion and organizational change at Taiwanese semiconductor supply-chain firms",
+                               "Shop-floor resistance and change management in manufacturing DX adoption"]},
+             "fit": {"zh": "亞洲商業與企業變革方向接得住他跨國專案經驗；國立學費讓自費留學的財務壓力最低。",
+                     "en": "Asia business and corporate-transformation themes connect with his cross-border project experience; national tuition keeps self-funding pressure lowest."},
+             "gaps": {"zh": "日語授課，N1 程度是實質門檻；福岡生活圈與東京就業市場的距離要先想清楚。",
+                      "en": "Japanese-taught, so near-N1 ability is the real bar; weigh Fukuoka life against distance from Tokyo's job market."}},
+            {"id": "doshisha-gmba",
+             "why": {"zh": "全英語選項：英文已達標、日文還在路上時，不必等 N1 就能先出發。",
+                     "en": "The English-taught option: with English ready and Japanese still in progress, no need to wait for N1 to start."},
+             "topics": {"zh": ["全球半導體設備市場的永續經營與公司治理",
+                               "跨國專案團隊的領導與組織行為"],
+                        "en": ["Sustainability and governance in the global semiconductor equipment market",
+                               "Leadership and organizational behavior in cross-border project teams"]},
+             "fit": {"zh": "全英語環境放大他的英文優勢，全球經營課程補上 PM 需要的商業全貌；京都生活成本低於東京。",
+                     "en": "The English-taught setting plays to his English strength, and global-management courses fill the business picture a PM needs; Kyoto living costs beat Tokyo."},
+             "gaps": {"zh": "畢業後想在日本就業，日文仍要補；GMAT／英文書類與推薦信需提早準備。",
+                      "en": "Japanese still matters for post-graduation jobs in Japan; GMAT, English documents and recommendations need early preparation."}},
+        ],
+    },
+    {
+        "key": "b",
+        "tab": {"zh": "B 金融業國際化", "en": "B · Finance, going global"},
+        "title": {"zh": "人物 B：銀行企金 RM，比較全英語與日語名校兩條路",
+                  "en": "Persona B: Corporate banking RM weighing English-taught vs Japanese-taught routes"},
+        "resume": {
+            "zh": [("背景", "28 歲，銀行企業金融 RM 5 年，服務中大型企業客戶授信與財務規劃"),
+                   ("技能", "財務分析、授信評估、客戶關係管理、產業研究"),
+                   ("代表成就", "維護企業客戶組合、主導聯貸案件協調、開發新戶"),
+                   ("語言", "英文流利、日文 N3 學習中"),
+                   ("申請動機", "進跨國企業或外商金融，補上經營全貌與國際視野")],
+            "en": [("Background", "28, corporate banking relationship manager for 5 years; credit and financial planning for mid-to-large corporate clients"),
+                   ("Skills", "Financial analysis, credit assessment, client relationship management, industry research"),
+                   ("Highlights", "Managed a corporate client portfolio; coordinated syndicated-loan cases; developed new accounts"),
+                   ("Languages", "Fluent English; Japanese JLPT N3 in progress"),
+                   ("Motivation", "Move into a multinational or foreign financial firm with a full management picture and global perspective")],
+        },
+        "schools": [
+            {"id": "doshisha-gmba",
+             "why": {"zh": "全英語路線：英文流利是最大資產，先用英文讀完 MBA，日文邊讀邊補。",
+                     "en": "The English-taught route: fluent English is her biggest asset — finish the MBA in English while building Japanese alongside."},
+             "topics": {"zh": ["ESG 與永續金融在亞洲企業融資中的角色",
+                               "跨國企業的公司治理與利害關係人管理"],
+                        "en": ["ESG and sustainable finance in Asian corporate lending",
+                               "Corporate governance and stakeholder management in multinationals"]},
+             "fit": {"zh": "永續與全球經營方向接得住企金實務；全英語授課讓她能立刻把 RM 經驗帶進課堂討論。",
+                     "en": "Sustainability and global-management themes connect with corporate-banking practice; English-taught classes let her bring RM experience into discussion immediately."},
+             "gaps": {"zh": "GMAT 與英文研究計畫書是主戰場；想留日本金融業，日文要同步衝刺。",
+                      "en": "GMAT and the English research plan are the main battlefield; Japanese must advance in parallel for Japan finance jobs."}},
+            {"id": "keio-kbs",
+             "why": {"zh": "日語名校路線：個案教學法＋全日制綜合管理，品牌與校友網絡最強。",
+                     "en": "The Japanese-taught prestige route: case-method, full-time general management, strongest brand and alumni network."},
+             "topics": {"zh": ["日本企業的資本政策與股東價值創造",
+                               "金融機構的數位轉型與組織變革個案"],
+                        "en": ["Capital policy and shareholder value creation at Japanese firms",
+                               "Digital transformation and organizational change cases in financial institutions"]},
+             "fit": {"zh": "個案討論能放大她的產業判斷力；全日制投入換取最完整的轉職跳板。",
+                     "en": "Case discussions amplify her industry judgment; full-time immersion buys the most complete career-switch springboard."},
+             "gaps": {"zh": "日語授課＋現場筆試，N3 到能應試的距離最大；學費三校最高，需財務規劃。",
+                      "en": "Japanese-taught with an on-site written exam — the longest road from N3; highest tuition of the three, so financing needs planning."}},
+            {"id": "chuo-cbs",
+             "why": {"zh": "財務・會計專長對口：把 RM 的財務底子深化成專業定位。",
+                     "en": "Finance and accounting depth: turn an RM's financial base into a specialist positioning."},
+             "topics": {"zh": ["企業價值評估與融資決策的實務整合",
+                               "經營法務視角下的授信風險管理"],
+                        "en": ["Integrating corporate valuation with financing decisions in practice",
+                               "Credit risk management through a business-law lens"]},
+             "fit": {"zh": "戰略、財務金融、經營法務的課程組合，與企金工作內容高度重疊，學以致用最直接。",
+                     "en": "The strategy, finance and business-law course mix overlaps most directly with corporate-banking work — the most immediately applicable option."},
+             "gaps": {"zh": "COE 代辦狀態需向校方確認（見下方徽章）；日語授課同樣需要語言衝刺。",
+                      "en": "COE sponsorship needs confirmation with the school (see badge below); Japanese-taught classes likewise require a language sprint."}},
+        ],
+    },
+    {
+        "key": "c",
+        "tab": {"zh": "C 服務業創業接班", "en": "C · Hospitality founder / successor"},
+        "title": {"zh": "人物 C：家族旅館二代＋民宿創業者，邊工作邊讀",
+                  "en": "Persona C: Family inn successor and guesthouse founder, studying while working"},
+        "resume": {
+            "zh": [("背景", "35 歲，家族溫泉旅館二代，自己創辦民宿品牌，負責營運與行銷"),
+                   ("技能", "服務營運、品牌行銷、人員管理、地方合作夥伴開發"),
+                   ("代表成就", "民宿品牌從零做到穩定住房率；與地方農家、餐廳合作推出體驗行程"),
+                   ("語言", "日文 N2、英文可溝通"),
+                   ("申請動機", "把經驗變成可複製的經營方法，帶動家業與地方觀光升級")],
+            "en": [("Background", "35, second-generation family hot-spring inn operator who also founded her own guesthouse brand; runs operations and marketing"),
+                   ("Skills", "Service operations, brand marketing, people management, local partnership development"),
+                   ("Highlights", "Built a guesthouse brand from zero to stable occupancy; co-created experience tours with local farms and restaurants"),
+                   ("Languages", "Japanese JLPT N2; conversational English"),
+                   ("Motivation", "Turn experience into a replicable management method and upgrade both the family business and local tourism")],
+        },
+        "schools": [
+            {"id": "otaru-obs",
+             "why": {"zh": "創業專攻對口：新事業創出與中小企業經營，正是接班者的課題。",
+                     "en": "Entrepreneurship focus: new-business creation and SME management are exactly a successor's agenda."},
+             "topics": {"zh": ["家族企業接班與組織革新：旅館業的案例研究",
+                               "地方觀光事業的社會企業模式"],
+                        "en": ["Family-business succession and organizational renewal: an inn-industry case study",
+                               "Social-enterprise models for local tourism businesses"]},
+             "fit": {"zh": "創業與中小企業經營的教授群，與她的現場課題距離最近；國立學費負擔低。",
+                     "en": "Faculty in entrepreneurship and SME management sit closest to her on-the-ground questions; national tuition keeps the burden low."},
+             "gaps": {"zh": "COE 代辦狀態需向校方確認（見下方徽章）；北海道與家業據點的往返安排要先規劃。",
+                      "en": "COE sponsorship needs confirmation with the school (see badge below); travel between Hokkaido and the family business needs planning."}},
+            {"id": "kagawa-gsm",
+             "why": {"zh": "地域管理專攻＋平日夜間週六上課，邊工作邊讀的設計最明確。",
+                     "en": "Regional management with weekday-evening and Saturday classes — the clearest study-while-working design."},
+             "topics": {"zh": ["地域公共振興與觀光事業的公私協力",
+                               "地方中小企業的品牌與通路策略"],
+                        "en": ["Public–private collaboration in regional revitalization and tourism",
+                               "Brand and channel strategy for local SMEs"]},
+             "fit": {"zh": "地域振興視角直接對應她與地方夥伴的合作經驗；夜間週六制不中斷家業營運。",
+                     "en": "The regional-revitalization lens maps directly onto her local-partnership experience; evening/Saturday format keeps the family business running."},
+             "gaps": {"zh": "現場筆試需準備；研究計畫書要把地方實務寫成可驗證的課題。",
+                      "en": "An on-site written exam to prepare for; the research plan must turn local practice into a testable question."}},
+            {"id": "rikkyo-mba",
+             "why": {"zh": "商業設計視角：把服務體驗當產品設計，東京據點方便通勤與人脈。",
+                     "en": "Business-design lens: treat the service experience as product design, with a Tokyo base for commuting and networks."},
+             "topics": {"zh": ["旅館服務體驗的商業設計與顧客旅程重構",
+                               "組織策略視角下的家業品牌再造"],
+                        "en": ["Business design of inn service experiences and customer-journey redesign",
+                               "Rebuilding a family-business brand through organizational strategy"]},
+             "fit": {"zh": "商業設計與組織策略課程，能把她的民宿品牌經驗系統化；免現場筆試降低在職準備負擔。",
+                     "en": "Business-design and organizational-strategy courses systematize her guesthouse-brand experience; no on-site written exam lightens working-applicant prep."},
+             "gaps": {"zh": "COE 代辦狀態需向校方確認（見下方徽章）；私立學費高於國立兩校，需預算取捨。",
+                      "en": "COE sponsorship needs confirmation with the school (see badge below); private tuition exceeds the two national options, so budget trade-offs apply."}},
+        ],
+    },
+]
+
+
+def build_example_journey_guide(
+    lang: str,
+    schools_doc: dict[str, Any],
+    prep_doc: dict[str, Any] | None,
+    curriculum_doc: dict[str, Any] | None,
+    faculty_doc: dict[str, Any] | None,
+    assets_hash: str,
+    disclaimer_html: str,
+    updated: str,
+    topbar_html: str = "",
+    auth_script: str = "",
+) -> str:
+    """範例圖文介紹頁（/guides/example-journey/，Issue #100）。
+
+    三個人物分頁各走「範例履歷 → 選三校 → 評估分析結果」。
+    靜態示範：人物履歷、研究主題方向、定性契合度與準備缺口（虛構人物、
+    無配對分數）。build 時動態注入：學費、截止日、COE 與狀態徽章、
+    代表課程原名、教授與代表論文、書類清單件數——全來自四份 JSON，
+    資料更新後本頁自動跟上，不會與主站漂移。
+    """
+    is_en = lang == "en"
+    lk = "en" if is_en else "zh"
+    prefix = "" if is_en else "/zh-tw"
+    schools = {s.get("id"): s for s in schools_doc.get("schools", []) if isinstance(s, dict)}
+    prep = {e.get("schoolId"): e for e in (prep_doc or {}).get("schools", []) if isinstance(e, dict)}
+    curr = {e.get("schoolId"): e for e in (curriculum_doc or {}).get("schools", []) if isinstance(e, dict)}
+    fac = {e.get("schoolId"): e for e in (faculty_doc or {}).get("schools", []) if isinstance(e, dict)}
+    missing = "Being compiled" if is_en else "資料整理中"
+    esc = html.escape
+
+    def sfield(s: dict[str, Any], key: str) -> str:
+        v = (s.get("en") or {}).get(key) or s.get(key) if is_en else s.get(key)
+        return esc(str(v)) if v else missing
+
+    def coe_badge(s: dict[str, Any]) -> str:
+        if s.get("coe") == "confirmed":
+            return f'<span class="badge b-green">{"COE confirmed" if is_en else "COE 可辦（confirmed）"}</span>'
+        return f'<span class="badge b-amber">{"COE: check with school" if is_en else "COE 需向校方確認"}</span>'
+
+    def status_badge(s: dict[str, Any]) -> str:
+        label = sfield(s, "statusLabel")
+        cls = "b-blue" if str(s.get("status") or "").startswith("open") else "b-gray"
+        return f'<span class="badge {cls}">{label}</span>'
+
+    def deadlines(s: dict[str, Any]) -> str:
+        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
+        return "<br>".join(esc(d) for d in dates) if dates else missing
+
+    def course_items(sid: str) -> str:
+        courses = (curr.get(sid) or {}).get("courses") or []
+        items = []
+        for c in courses[:3]:
+            orig = c.get("nameOriginal") or c.get("nameJa") or ""
+            trans = c.get("nameEn") if is_en else c.get("nameZh")
+            label = esc(str(orig)) + (f"（{esc(str(trans))}）" if trans and trans != orig else "")
+            items.append(f"<li>{label}</li>")
+        return "".join(items) or f"<li>{missing}</li>"
+
+    def faculty_items(sid: str) -> str:
+        profs = [p for p in ((fac.get(sid) or {}).get("faculty") or []) if p.get("papers")]
+        profs.sort(key=lambda p: (-len(p.get("papers") or []), str(p.get("nameJa") or "")))
+        items = []
+        for p in profs[:2]:
+            name = (p.get("nameEn") or p.get("nameJa")) if is_en else (p.get("nameJa") or p.get("nameEn"))
+            field = p.get("field") or ""
+            paper = (p.get("papers") or [{}])[0]
+            ptitle = paper.get("titleEn") or paper.get("title") or ""
+            year = paper.get("year") or ""
+            url = paper.get("url") or ""
+            plink = (f'<a href="{esc(str(url))}" target="_blank" rel="noopener noreferrer">{esc(str(ptitle))}</a>'
+                     if url else esc(str(ptitle)))
+            items.append(
+                f"<li><strong>{esc(str(name or ''))}</strong>"
+                + (f"（{esc(str(field))}）" if field and not is_en else "")
+                + f"<br>{plink}" + (f"（{esc(str(year))}）" if year else "") + "</li>"
+            )
+        return "".join(items) or f"<li>{missing}</li>"
+
+    def prep_count(sid: str) -> str:
+        n = len((prep.get(sid) or {}).get("materials") or [])
+        if not n:
+            return missing
+        return f"{n} items on the document checklist" if is_en else f"書類清單 {n} 項"
+
+    L = {
+        "demo_note": ("Fictional example personas for illustration only — no real user data. "
+                      "Fit assessments are qualitative demos, not match scores. School tuition, deadlines, "
+                      "COE/status badges, courses, faculty and papers below are generated from our database at build time."
+                      if is_en else
+                      "以下人物皆為虛構範例，僅供示範，不含任何真實使用者資料；契合度為定性示範，不是配對分數。"
+                      "各校學費、截止日、COE／狀態徽章、課程、教授與論文皆於 build 時由本站資料庫生成，與主站同步。"),
+        "steps": (["1 · Resume, de-identified", "2 · Compare 3 schools", "3 · Faculty & course match", "4 · Mock interview / alerts"]
+                  if is_en else ["1 · 履歷去個資", "2 · 三校對照", "3 · 教授／課程配對", "4 · 模擬口試／訂閱提醒"]),
+        "resume_h": "Step 1 · Sample resume" if is_en else "步驟 1 · 範例履歷",
+        "resume_note": ("In the real workspace you paste text or upload a PDF/TXT; text is extracted in your browser and the original is never stored."
+                        if is_en else "實際使用時在工作台貼上文字或上傳 PDF／TXT，瀏覽器端抽字、原文不儲存。"),
+        "pick_h": "Step 2 · Three schools picked" if is_en else "步驟 2 · 選出的三校",
+        "eval_h": "Step 3 · Evaluation" if is_en else "步驟 3 · 評估分析結果",
+        "why": "Why this school" if is_en else "挑選理由",
+        "topics": "Suggested research directions (demo)" if is_en else "AI 研究主題配對示範方向",
+        "fit": "Qualitative fit (demo)" if is_en else "契合度說明（定性示範）",
+        "gaps": "Preparation gaps" if is_en else "準備缺口",
+        "courses": "Representative courses (official names)" if is_en else "代表課程（官方原名）",
+        "faculty": "Related faculty & papers (audited data)" if is_en else "相關教授與代表論文（經稽核資料）",
+        "tuition": "Tuition" if is_en else "學費",
+        "deadline": "Application deadlines" if is_en else "出願截止日",
+        "prep": "Documents" if is_en else "書類準備",
+        "school": "School" if is_en else "學校",
+        "meta": "Type / language" if is_en else "類型／語言",
+        "coe": "Student visa (COE)" if is_en else "留學簽證（COE）",
+        "status": "Status" if is_en else "當期狀態",
+        "cta_h": "Step 4 · Your turn" if is_en else "步驟 4 · 換你上船",
+        "cta": ("Bring your own resume to the prep workspace for research-topic matching and a mock interview, "
+                "and subscribe to deadline alerts (T-30 / T-7 / T-1) so no round slips by."
+                if is_en else
+                "把你的履歷帶進申請準備工作台，做研究主題配對與模擬口試，並訂閱截止提醒（T-30／T-7／T-1），不再錯過任何一輪。"),
+        "cta_prep": "Open the prep workspace →" if is_en else "開啟申請準備工作台 →",
+        "cta_alerts": "Subscribe to free deadline alerts →" if is_en else "訂閱免費截止提醒 →",
+        "cta_schools": "Compare all programs →" if is_en else "比較全部課程 →",
+    }
+
+    step_icons = [
+        '<circle cx="20" cy="14" r="7"/><path d="M6 36c2-8 8-12 14-12s12 4 14 12"/>',
+        '<rect x="6" y="8" width="8" height="28" rx="2"/><rect x="16" y="8" width="8" height="28" rx="2"/><rect x="26" y="8" width="8" height="28" rx="2"/>',
+        '<circle cx="16" cy="16" r="9"/><path d="M23 23l10 10"/>',
+        '<path d="M8 14h24v14H18l-7 6v-6H8z"/><path d="M14 20h12M14 25h8"/>',
+    ]
+    steps_html = "".join(
+        f'<div class="ej-step"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" '
+        f'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" '
+        f'aria-hidden="true">{icon}</svg><span>{esc(label)}</span></div>'
+        + ('<div class="ej-arrow" aria-hidden="true">→</div>' if i < 3 else "")
+        for i, (icon, label) in enumerate(zip(step_icons, L["steps"]))
+    )
+
+    tabs_html = "".join(
+        f'<button type="button" class="ej-tab" data-persona="{p["key"]}" '
+        f'aria-pressed="{"true" if i == 0 else "false"}">{esc(p["tab"][lk])}</button>'
+        for i, p in enumerate(_EXAMPLE_PERSONAS)
+    )
+
+    sections = []
+    for idx, p in enumerate(_EXAMPLE_PERSONAS):
+        resume_rows = "".join(
+            f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in p["resume"][lk]
+        )
+        compare_rows = []
+        cards = []
+        for entry in p["schools"]:
+            sid = entry["id"]
+            s = schools.get(sid) or {}
+            name = sfield(s, "name")
+            if sid in PROGRAM_PAGE_IDS:
+                name = f'<a href="{prefix}/programs/{esc(sid)}/">{name}</a>'
+            compare_rows.append(
+                f"<tr><td><strong>{name}</strong></td><td>{sfield(s, 'meta')}</td>"
+                f"<td>{sfield(s, 'tuitionText')}</td><td>{deadlines(s)}</td>"
+                f"<td>{coe_badge(s)}</td><td>{status_badge(s)}</td></tr>"
+            )
+            topics = "".join(f"<li>{esc(t)}</li>" for t in entry["topics"][lk])
+            cards.append(f"""
+<div class="ej-card">
+<h3>{name}</h3>
+<p>{coe_badge(s)} {status_badge(s)}</p>
+<p><strong>{L['why']}：</strong>{esc(entry['why'][lk])}</p>
+<p><strong>{L['topics']}：</strong></p>
+<ul>{topics}</ul>
+<p><strong>{L['fit']}：</strong>{esc(entry['fit'][lk])}</p>
+<p><strong>{L['gaps']}：</strong>{esc(entry['gaps'][lk])}</p>
+<p><strong>{L['courses']}：</strong></p>
+<ul>{course_items(sid)}</ul>
+<p><strong>{L['faculty']}：</strong></p>
+<ul>{faculty_items(sid)}</ul>
+<p><strong>{L['tuition']}：</strong>{sfield(s, 'tuitionText')}<br>
+<strong>{L['deadline']}：</strong>{deadlines(s)}<br>
+<strong>{L['prep']}：</strong>{prep_count(sid)}</p>
+</div>""")
+        hidden = "" if idx == 0 else " hidden"
+        sections.append(f"""
+<section class="ej-persona" id="persona-{p['key']}" data-persona="{p['key']}"{hidden}>
+<h2>{esc(p['title'][lk])}</h2>
+<h3>{L['resume_h']}</h3>
+<div class="table-wrap article-table"><table class="pro-table"><tbody>{resume_rows}</tbody></table></div>
+<p>{L['resume_note']}</p>
+<h3>{L['pick_h']}</h3>
+<div class="table-wrap article-table"><table class="pro-table">
+<thead><tr><th>{L['school']}</th><th>{L['meta']}</th><th>{L['tuition']}</th><th>{L['deadline']}</th><th>{L['coe']}</th><th>{L['status']}</th></tr></thead>
+<tbody>{''.join(compare_rows)}</tbody></table></div>
+<h3>{L['eval_h']}</h3>
+{''.join(cards)}
+</section>""")
+
+    body = f"""
+<style>
+.ej-steps {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 18px; color:var(--primary); }}
+.ej-step {{ display:flex; flex-direction:column; align-items:center; gap:4px; flex:1 1 120px; text-align:center;
+  border:1px solid var(--border); border-radius:10px; padding:12px 8px; background:var(--primary-light); }}
+.ej-step span {{ color:var(--text); font-size:0.85rem; font-weight:700; }}
+.ej-arrow {{ color:var(--muted); font-weight:700; }}
+.ej-tabs {{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }}
+.ej-tab {{ border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px;
+  padding:10px 16px; font-size:0.92rem; font-weight:700; cursor:pointer; min-height:44px; }}
+.ej-tab[aria-pressed="true"] {{ background:var(--primary); border-color:var(--primary); color:#fff; }}
+.ej-card {{ border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; background:var(--card); }}
+.ej-card h3 {{ margin-bottom:8px; }}
+.ej-note {{ background:var(--amber-bg); color:var(--amber-text); border-radius:10px; padding:12px 14px; font-size:0.9rem; }}
+@media (max-width: 560px) {{ .ej-arrow {{ display:none; }} .ej-step {{ flex-basis:42%; }} }}
+</style>
+<p class="ej-note">{esc(L['demo_note'])}</p>
+<div class="ej-steps">{steps_html}</div>
+<div class="ej-tabs" role="group" aria-label="{'Example personas' if is_en else '範例人物'}">{tabs_html}</div>
+{''.join(sections)}
+<h2>{L['cta_h']}</h2>
+<p>{esc(L['cta'])}</p>
+<p><a class="update-link" href="{prefix}/prep/">{L['cta_prep']}</a></p>
+<p><a class="update-link" href="{prefix}/manage/">{L['cta_alerts']}</a></p>
+<p><a class="update-link" href="{prefix}/">{L['cta_schools']}</a></p>
+<script>
+(function () {{
+  var KEY = "mba_example_persona_v1";
+  var tabs = document.querySelectorAll(".ej-tab");
+  var sections = document.querySelectorAll(".ej-persona");
+  function show(key) {{
+    var found = false;
+    sections.forEach(function (sec) {{
+      var on = sec.getAttribute("data-persona") === key;
+      sec.hidden = !on;
+      if (on) found = true;
+    }});
+    if (!found) return;
+    tabs.forEach(function (tab) {{
+      tab.setAttribute("aria-pressed", tab.getAttribute("data-persona") === key ? "true" : "false");
+    }});
+    try {{ sessionStorage.setItem(KEY, key); }} catch (e) {{}}
+  }}
+  tabs.forEach(function (tab) {{
+    tab.addEventListener("click", function () {{ show(tab.getAttribute("data-persona")); }});
+  }});
+  var initial = null;
+  if (window.location.hash.indexOf("#persona-") === 0) initial = window.location.hash.slice(9);
+  if (!initial) {{ try {{ initial = sessionStorage.getItem(KEY); }} catch (e) {{}} }}
+  if (initial) show(initial);
+}})();
+</script>
+"""
+    if is_en:
+        return render_article_shell(
+            lang="en", en_path="/guides/example-journey/",
+            zh_path="/zh-tw/guides/example-journey/",
+            title="Example Journey: Sample Resume → 3 Schools → Evaluation | Japan MBA DB",
+            description="Three fictional applicants walk through resume import, picking three Japanese MBA/MOT programs, and reading the evaluation — with live tuition, deadlines, COE status, courses and faculty data.",
+            h1="Example Journey: From Resume to Shortlist in One Minute",
+            subtitle="Three fictional personas — engineer to PM, finance going global, hospitality successor — each picks three programs and reads the evaluation.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+            assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+        )
+    return render_article_shell(
+        lang="zh-Hant", en_path="/guides/example-journey/",
+        zh_path="/zh-tw/guides/example-journey/",
+        title="範例旅程：範例履歷 → 選三校 → 評估分析結果 | Japan MBA DB",
+        description="三位虛構申請者示範履歷匯入、挑選三間日本 MBA／MOT、閱讀評估結果的完整流程，學費、截止日、COE 狀態、課程與教授資料皆與主站同步。",
+        h1="範例旅程：1 分鐘看懂從履歷到短名單",
+        subtitle="工程師轉 PM、金融業國際化、服務業創業接班三位虛構人物，各選三校並讀評估結果。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html,
+        assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
+    )
