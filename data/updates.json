@@ -1,6 +1,28 @@
 {
   "entries": [
     {
+      "category": "data",
+      "date": "2026-12-15",
+      "hrefEn": "/",
+      "hrefZh": "/zh-tw/",
+      "id": "2026-12-15-44-schools",
+      "summary": "收錄擴充至 44 校，新增東京大學、北海道大學、東北大學、廣島大學的截止日、學費、COE 狀態與準備資料；課程地圖擴充至 43 校（471 門課，京都大學維持整理中），教授論文資料擴充至 22 校（477 位教授、985 篇經稽核論文）。",
+      "summaryEn": "Coverage expanded to 44 programs with the University of Tokyo, Hokkaido University, Tohoku University, and Hiroshima University, including deadlines, tuition, COE status, and prep data. Curriculum maps now cover 43 schools (471 courses; Kyoto still being compiled), and audited faculty-paper data covers 22 schools (477 professors, 985 papers).",
+      "title": "收錄擴充至 44 校＋課程地圖 43 校",
+      "titleEn": "44 Programs Covered + Curriculum Maps for 43 Schools"
+    },
+    {
+      "category": "feature",
+      "date": "2026-12-15",
+      "hrefEn": "/guides/tokyo-mba-japan/",
+      "hrefZh": "/zh-tw/guides/tokyo-mba-japan/",
+      "id": "2026-12-15-tokyo-guide",
+      "summary": "新增東京圈 MBA／MOT 指南（雙語），一表對照東京圈 20 校的截止日、學費、筆試與 COE 狀態，方便依通勤與生活圈選校。",
+      "summaryEn": "New bilingual guide to MBA/MOT programs in the Tokyo area, comparing 20 schools by deadline, tuition, entrance exam, and COE status in one table.",
+      "title": "東京圈 MBA 指南上線",
+      "titleEn": "Tokyo-Area MBA Guide"
+    },
+    {
       "category": "feature",
       "date": "2026-12-14",
       "hrefEn": "/prep/",
