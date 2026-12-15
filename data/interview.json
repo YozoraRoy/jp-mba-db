@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T06:25:57Z",
+  "generatedAt": "2026-12-15T00:00:00Z",
   "genericQuestions": [
     {
       "id": "general_motivation",
@@ -723,6 +723,70 @@
         "language": "日本語または英語（志望クラス言語）",
         "notes": "一次書類審査通過者に対し、Zoomによるオンライン面接（所要時間約1時間）を実施。面接日程はアドミッションズオフィスから候補日時がメールで提示される。志望クラスの言語が母語でない場合は面接内で語学力も評価される。",
         "notesEn": "Conducted online via Zoom (approx. 1 hour) for applicants who pass the initial document screening, by a panel of faculty members and Admissions Office staff. Proposed dates are emailed by the Admissions Office. Language proficiency is also assessed during the interview if the chosen track language is not the applicant's native language."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "utokyo-management",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "online",
+        "language": null,
+        "notes": "口述試験はZoomオンライン方式。筆記試験（経営学コースは問題群Ⅱ：経営・財務会計から2問選択）・提出書類審査で選抜された者のみ対象で、主として研究計画書に基づき行う（参考業績・職務内容説明書も選考対象となる場合あり）。経営学コース志望者は口述の志望分野（1.経営／2.会計）を1つ選択。2027/4入試は2026-09-15〜16実施。",
+        "notesEn": "Oral exam online via Zoom, only for candidates selected by the written exam (Management: choose 2 from question set II, Management/Finance-Accounting) and document screening; based mainly on the research plan (reference works/job statement may also be considered). Management applicants choose one oral field: 1. Management or 2. Accounting. AY2027 exam held Sep 15-16, 2026."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "hokudai-mba",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接（口述試験）は北海道大学大学院経済学院（札幌）で対面実施、提出した研究計画書に基づき研究テーマの妥当性・学習意欲・目的意識等を問う。一般入試は学科試験（出題科目一覧から1科目選択）＋面接＋成績証明書＋外国語能力書類の総合判定、社会人入試は学科試験なしで面接等総合判定。出願前に指導希望教員の事前内諾必須。",
+        "notesEn": "In-person interview (oral exam) at the Graduate School of Economics and Business, Sapporo, based on the research plan (theme validity, motivation, purpose). General admission combines a written subject exam (1 subject chosen) with interview/transcript/language documents; working-professional admission has no written exam. Prior supervisor consent is mandatory."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "tohoku-econ-mgmt",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "口述試験は東北大学川内南キャンパス経済学研究科で対面実施。リサーチコース一般選抜では永住許可のない外国人のみ筆答試験後に日本語能力判定として実施し、社会人特別選抜は志望専門科目と今後の研究計画等に関して行う。GPEMは全受験者対象で使用言語は英語、志望専門科目とプロジェクト計画等に関して行う。実施時間は後日通知、開始15分前までに大学院教務係窓口へ。",
+        "notesEn": "Oral exam in person at Kawauchi-Minami Campus. Research Course general selection: only foreign applicants without permanent residency take it (Japanese proficiency) after the written exam; working-professional selection covers the chosen field and research plan. GPEM: all candidates, in English, on chosen field and project plan. Time notified later; report 15 minutes early."
+      },
+      "keyPoints": null,
+      "keyPointsEn": null,
+      "schoolQuestions": []
+    },
+    {
+      "schoolId": "hiroshima-econ-mgmt",
+      "format": {
+        "status": "verified",
+        "durationMinutes": null,
+        "participants": null,
+        "participantsEn": null,
+        "mode": "onsite",
+        "language": null,
+        "notes": "面接は広島大学東千田キャンパス未来創生センターで対面実施し、志望動機及び研究計画を中心に問題意識の深さと勉学意欲を重視。一般選抜（マネジメント分野）・社会人特別選抜（ファイナンス分野）は論文試験（現代常識・文章力、専門知識ではない）＋面接。マネジメント分野一般選抜は論文・面接・研究計画書を各A〜D評価し全てA/Bで合格。",
+        "notesEn": "In-person interview at Higashi-Senda Campus (Mirai Sosei Center), centred on motivation and research plan, emphasising depth of problem awareness and study motivation. General (Management) and working-professional (Finance) selections combine an essay exam (general knowledge/writing, not specialist knowledge) with the interview. Management general: essay, interview and research plan each graded A-D; all A/B to pass."
       },
       "keyPoints": null,
       "keyPointsEn": null,
