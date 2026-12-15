@@ -29,6 +29,7 @@ from content_pages import (
     build_coe_guide,
     build_coe_student_visa_guide,
     build_english_mba_guide,
+    build_example_journey_guide,
     build_hsp_calculator_page,
     build_hsp_points_guide,
     build_mot_vs_mba_guide,
@@ -73,6 +74,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "desc": "Compare {total} programs — COE sponsorship officially confirmed for {coe_confirmed}, the rest flagged for advance confirmation — set deadline alerts, and calculate HSP points in one place.",
         "heroCtaMain": "Start comparing schools \u2193",
         "heroSubscribe": "Get free deadline alerts",
+        "exampleJourneyCta": "See a 1-minute example journey",
+        "prepExampleJourney": "Not ready to sign in? See the 1-minute example journey first \u2192",
         "heroBadgeUpdated": "Last updated",
         "trustBar": "{total} programs \u00b7 COE confirmed for {coe_confirmed} \u00b7 {open_noexam} no written exam \u00b7 {desig} designated schools \u00b7 HSP up to 45 pts",
         "hspSummary": "HSP academic points & PR rules",
@@ -426,6 +429,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "desc": "從 {total} 所官方簡章選校（{coe_confirmed} 校 COE 代辦已確認，其餘逐校標示需事前確認）、免費截止提醒到 HSP 積分試算，一站完成赴日商學院申請。",
         "heroCtaMain": "開始篩選學校 ↓",
         "heroSubscribe": "免費開啟截止提醒",
+        "exampleJourneyCta": "先看 1 分鐘範例旅程",
+        "prepExampleJourney": "不想先登入？先看 1 分鐘完整範例旅程 \u2192",
         "heroBadgeUpdated": "最後更新",
         "trustBar": "{total} 個課程 · {coe_confirmed} 校 COE 代辦已確認 · {open_noexam} 所免筆試 · {desig} 所指定校 · HSP 最高 45 分",
         "hspSummary": "HSP 學歷加分與永住規則說明",
@@ -2878,9 +2883,11 @@ def render_prep_page(
   <main class="sub-manage-box prep-box">
     <div id="prep-msg" class="sub-msg" role="status" aria-live="polite"></div>
     <p id="prep-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
+    <p class="sub-desc"><a href="{('/guides/example-journey/' if lang == 'en' else '/zh-tw/guides/example-journey/')}">{html.escape(ui['prepExampleJourney'])}</a></p>
     <div id="prep-login-box" hidden>
       <p>{html.escape(ui['prepNotLoggedIn'])} {html.escape(ui['prepLoginPrompt'])}</p>
       <button type="button" class="btn-primary" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
+      <p class="sub-desc"><a href="{('/guides/example-journey/' if lang == 'en' else '/zh-tw/guides/example-journey/')}">{html.escape(ui['prepExampleJourney'])}</a></p>
     </div>
     <div id="prep-wrap" hidden>
       <div id="prep-empty-guide" class="prep-guide" hidden>
@@ -3314,6 +3321,7 @@ def render_page(
       <a class="btn-primary hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
       <button type="button" class="btn-secondary hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSubscribe'])}</button>
       <a class="btn-secondary hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
+      <a class="btn-secondary hero-cta-sub" href="{('/guides/example-journey/' if lang == 'en' else '/zh-tw/guides/example-journey/')}">{html.escape(ui['exampleJourneyCta'])}</a>
     </div>
     <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), coe_confirmed=coe_confirmed, open_noexam=open_noexam, desig=desig_count))}</div>
   </header>
@@ -3481,6 +3489,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/japan-mba-hsp-points/", lastmod),
         (f"{BASE_URL}/guides/tokyo-mba-japan/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/tokyo-mba-japan/", lastmod),
+        (f"{BASE_URL}/guides/example-journey/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/example-journey/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3536,6 +3546,15 @@ def main() -> None:
 
     # Issue #49：/updates/ 最後更新日取最新一筆合法 entry 日期（無 entries 時退回資料基準日）。
     updates_updated = _latest_update_date(updates_doc, updated_str)
+
+    # Issue #100：範例頁注入用文件（缺檔時安全降級為 None，頁面顯示整理中）。
+    def _load_doc(name: str) -> dict[str, Any] | None:
+        path = DATA_DIR / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    prep_doc = _load_doc("prep.json")
+    curriculum_doc = _load_doc("curriculum.json")
+    faculty_doc = _load_doc("faculty_papers.json")
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
@@ -3652,6 +3671,15 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "tokyo-mba-japan" / "index.html", build_tokyo_mba_guide(
             "zh-Hant", schools_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # Issue #100：範例圖文介紹頁（三人物分頁，學校數據 build 時由四份 JSON 注入）。
+        (ROOT / "guides" / "example-journey" / "index.html", build_example_journey_guide(
+            "en", schools_doc, prep_doc, curriculum_doc, faculty_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "example-journey" / "index.html", build_example_journey_guide(
+            "zh-Hant", schools_doc, prep_doc, curriculum_doc, faculty_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
