@@ -11,9 +11,9 @@ A public, bilingual (English / Traditional Chinese), responsive database of
 (Certificate of Eligibility / COE) sponsorship eligibility**, with application-prep
 tools and deadline-reminder subscriptions on top.
 
-**Snapshot (2026-12-14):** 44 programs listed · application-prep data for 34 schools ·
-interview data for 35 schools · curriculum data for 37 schools · faculty-paper data
-for 14 schools. Counts grow as data is verified; a school without complete data is
+**Snapshot (2026-12-15):** 44 programs listed · application-prep data for 38 schools ·
+interview data for 39 schools · curriculum data for 43 schools (471 courses) ·
+faculty-paper data for 22 schools (477 professors, 985 audited papers). Counts grow as data is verified; a school without complete data is
 shown as "data being compiled" rather than filled with guesses (unknown ≠ no).
 
 ---
@@ -54,6 +54,7 @@ COE sponsorship is the single inclusion threshold:
   - [Japan MBA & MOT without on-site written exam](https://mba.vestential.com/guides/japan-mba-no-written-exam/)
   - [English-taught MBA in Japan compared](https://mba.vestential.com/guides/english-mba-japan/)
   - [Japan MBA/MOT tuition ranking](https://mba.vestential.com/guides/tuition-ranking/)
+  - [Tokyo-area MBA/MOT programs compared](https://mba.vestential.com/guides/tokyo-mba-japan/)
 - **Updates page** ([`/updates/`](https://mba.vestential.com/updates/)) listing new
   features and data additions, driven by [`data/updates.json`](./data/updates.json).
 
@@ -172,13 +173,13 @@ How it works, in plain terms:
 All public data lives in [`data/`](./data/) as bilingual JSON, synced from the
 private pipeline after review:
 
-| File | Contents | Coverage (2026-12-14) |
+| File | Contents | Coverage (2026-12-15) |
 |---|---|---|
 | `data/schools.json` | Core program database: deadlines, application windows, tuition, exam format, COE status, HSP points, official links | 44 programs |
-| `data/prep.json` | Application-prep data: material checklists and essay/statement topics per school | 34 schools |
-| `data/interview.json` | Interview format, school-specific and generic interview questions | 35 schools |
-| `data/curriculum.json` | Verified curriculum / course data | 37 schools |
-| `data/faculty_papers.json` | Faculty rosters and representative publications (audited matches only) | 14 schools |
+| `data/prep.json` | Application-prep data: material checklists and essay/statement topics per school | 38 schools |
+| `data/interview.json` | Interview format, school-specific and generic interview questions | 39 schools |
+| `data/curriculum.json` | Verified curriculum / course data | 43 schools |
+| `data/faculty_papers.json` | Faculty rosters and representative publications (audited matches only) | 22 schools |
 | `data/excluded_schools.json` | Programs excluded under the COE rule, with reasons | 12 programs |
 | `data/updates.json` | `/updates/` entries and homepage announcement highlight | — |
 
@@ -232,7 +233,7 @@ The private crawler repository is the data engine; this repository is the public
 
 ## Data Definitions
 
-- **Coverage**: 44 programs in `data/schools.json` as of 2026-12-14. [實查]
+- **Coverage**: 44 programs in `data/schools.json` as of 2026-12-15. [實查]
 - **`coe: "confirmed"`** (33 programs): official sources confirm the program can sponsor a Student Visa COE. **`coe: "check"`** (11 programs): COE sponsorship is not explicitly confirmed in the guideline — applicants must confirm with the university in advance; the site labels these distinctly and never presents them as confirmed. [實查]
 - **`lastVerified`**: date the program's data was last checked against the official source; **`sourceUrl`** links to that official source. Always re-check the official guideline before applying.
 - Programs that do not sponsor a COE (pure online / non-COE evening-weekend tracks) are excluded and listed in `data/excluded_schools.json`.

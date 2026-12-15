@@ -10,8 +10,9 @@
 以「**能否合法申請日本留學簽證（在留資格認定證明書 COE）**」為收錄紅線，
 並在此之上提供申請準備工具與截止提醒訂閱。
 
-**現況快照（2026-12-14）**：收錄 44 個課程 · 申請準備資料 34 校 ·
-面試資料 35 校 · 課程（curriculum）資料 37 校 · 教授論文資料 14 校。
+**現況快照（2026-12-15）**：收錄 44 個課程 · 申請準備資料 38 校 ·
+面試資料 39 校 · 課程（curriculum）資料 43 校（471 門課）·
+教授論文資料 22 校（477 位教授、985 篇經稽核論文）。
 數字隨資料查證逐步增加；資料未齊的學校會標示「資料整理中」，
 不會用推測填補（unknown ≠ no）。
 
@@ -51,6 +52,7 @@
   - [日本 MBA／MOT 免現場筆試比較](https://mba.vestential.com/zh-tw/guides/japan-mba-no-written-exam/)
   - [日本英語授課 MBA 比較](https://mba.vestential.com/zh-tw/guides/english-mba-japan/)
   - [日本 MBA／MOT 學費排行](https://mba.vestential.com/zh-tw/guides/tuition-ranking/)
+  - [東京圈 MBA／MOT 比較](https://mba.vestential.com/zh-tw/guides/tokyo-mba-japan/)
 - **更新日誌頁**（[`/zh-tw/updates/`](https://mba.vestential.com/zh-tw/updates/)）：
   新功能與資料新增紀錄，內容來自 [`data/updates.json`](./data/updates.json)。
 
@@ -160,13 +162,13 @@ flowchart TD
 公開資料皆位於 [`data/`](./data/)，為中英雙語 JSON，
 經審核後自私有管線同步：
 
-| 檔案 | 內容 | 覆蓋（2026-12-14） |
+| 檔案 | 內容 | 覆蓋（2026-12-15） |
 |---|---|---|
 | `data/schools.json` | 核心課程資料庫：截止日、出願期間、學費、考試形式、COE 狀態、HSP 積分、官方連結 | 44 個課程 |
-| `data/prep.json` | 申請準備資料：逐校材料清單與書類題目 | 34 校 |
-| `data/interview.json` | 面試形式、校屬面試題與通用題目 | 35 校 |
-| `data/curriculum.json` | 已查證的課程／課表資料 | 37 校 |
-| `data/faculty_papers.json` | 教員名冊與代表作品（僅計入經稽核確認的配對） | 14 校 |
+| `data/prep.json` | 申請準備資料：逐校材料清單與書類題目 | 38 校 |
+| `data/interview.json` | 面試形式、校屬面試題與通用題目 | 39 校 |
+| `data/curriculum.json` | 已查證的課程／課表資料 | 43 校 |
+| `data/faculty_papers.json` | 教員名冊與代表作品（僅計入經稽核確認的配對） | 22 校 |
 | `data/excluded_schools.json` | 依 COE 規則排除的課程與原因 | 12 個課程 |
 | `data/updates.json` | `/updates/` 條目與首頁公告 highlight | — |
 
@@ -220,7 +222,7 @@ jp-mba-db/
 
 ## 資料口徑
 
-- **收錄範圍**：`data/schools.json` 共 44 個課程（2026-12-14）。[實查]
+- **收錄範圍**：`data/schools.json` 共 44 個課程（2026-12-15）。[實查]
 - **`coe: "confirmed"`**（33 個）：官方來源確認可代理申請留學 COE。**`coe: "check"`**（11 個）：簡章未明確確認 COE 代理，申請前須先向校方確認；站上明確區分標示，絕不冒充已確認。[實查]
 - **`lastVerified`**：該課程資料最後對照官方來源查證的日期；**`sourceUrl`** 為官方來源連結。申請前請務必再核對最新簡章。
 - 不核發 COE 的課程（純線上／夜間週末專班）不收錄，列於 `data/excluded_schools.json`。
