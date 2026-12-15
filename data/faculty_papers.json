@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-14T08:36:10Z",
   "dataAsOf": "2026-12-14",
   "seededFromPoc": false,
-  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed. Expansion 2026-12-14: audited-sample fallback restored PoC-confirmed CiNii sample works for 12 confirmed faculty emptied by the live affiliation filter (kitakyushu-k2bs 11->18 of 32 with works, 97->116 works); removed unconfirmed CiNii researcher IDs (kitakyushu-k2bs 王効平, kyushu-qbs 小城武彦, both not_confirmed, 0 works). Not a refetch; generatedAt/dataAsOf unchanged. Expansion 2026-12-14 (batch 2): added waseda-wbs (28/42 confirmed, 65 sample works), hitotsubashi-sba (44/74, 111), kyoto-gsm (16/27, 42) from CiNii-audited roster sample titles only; existing 4 schools unchanged, not a refetch. OpenAlex bindings for batch 2 are intentionally empty (no-key budget exhausted during audit); the keyed weekly fetch fills them via the topic-coherence gate. Expansion 2026-12-14 (batch 3): added keio-kbs (20/26 confirmed, 49 sample works), chuo-cbs (11/16, 32), doshisha-dbs (6/9, 16), doshisha-gmba (6/8, 15), rikkyo-mba (10/21, 26), tmu-mba (10/20, 22), kagawa-gsm (9/15, 21) from CiNii-audited roster sample titles only; existing 7 schools unchanged, not a refetch. OpenAlex bindings for batch 3 are intentionally empty (no-key budget exhausted during audit, 429 hard stop); the keyed weekly fetch fills them via the topic-coherence gate. Expansion 2026-12-15 (batch 4): added ritsumeikan-rbs (5/16 confirmed, 11 sample works), ritsumeikan-mot (7/12 confirmed, 21 sample works), hyogo-mba (7/18 confirmed, 12 sample works), tuat-mot (5/13 confirmed, 15 sample works) from CiNii-audited roster sample titles only; existing 14 schools unchanged, not a refetch. OpenAlex bindings for batch 4 are intentionally empty (no binding guessed without a keyed audit); the keyed weekly fetch fills them via the topic-coherence gate.",
+  "seedNote": "Live weekly fetch (OpenAlex + CiNii, topic-coherence gate v2, CiNii affiliation cross-check). CiNii items are CiNii-indexed works (journals, bulletins, columns, interviews), not strictly peer-reviewed papers. Correction 2026-12-14: removed 42 same-name CiNii works and the CiNii researcher ID wrongly attached to 林裕子 (yamaguchi-mot, roster cinii_verdict=not_confirmed; works belonged to a same-name nursing/medicine researcher). CiNii fetch is now gated on the audited roster verdict=confirmed. Expansion 2026-12-14: audited-sample fallback restored PoC-confirmed CiNii sample works for 12 confirmed faculty emptied by the live affiliation filter (kitakyushu-k2bs 11->18 of 32 with works, 97->116 works); removed unconfirmed CiNii researcher IDs (kitakyushu-k2bs 王効平, kyushu-qbs 小城武彦, both not_confirmed, 0 works). Not a refetch; generatedAt/dataAsOf unchanged. Expansion 2026-12-14 (batch 2): added waseda-wbs (28/42 confirmed, 65 sample works), hitotsubashi-sba (44/74, 111), kyoto-gsm (16/27, 42) from CiNii-audited roster sample titles only; existing 4 schools unchanged, not a refetch. OpenAlex bindings for batch 2 are intentionally empty (no-key budget exhausted during audit); the keyed weekly fetch fills them via the topic-coherence gate. Expansion 2026-12-14 (batch 3): added keio-kbs (20/26 confirmed, 49 sample works), chuo-cbs (11/16, 32), doshisha-dbs (6/9, 16), doshisha-gmba (6/8, 15), rikkyo-mba (10/21, 26), tmu-mba (10/20, 22), kagawa-gsm (9/15, 21) from CiNii-audited roster sample titles only; existing 7 schools unchanged, not a refetch. OpenAlex bindings for batch 3 are intentionally empty (no-key budget exhausted during audit, 429 hard stop); the keyed weekly fetch fills them via the topic-coherence gate. Expansion 2026-12-15 (batch 4): added ritsumeikan-rbs (5/16 confirmed, 11 sample works), ritsumeikan-mot (7/12 confirmed, 21 sample works), hyogo-mba (7/18 confirmed, 12 sample works), tuat-mot (5/13 confirmed, 15 sample works) from CiNii-audited roster sample titles only; existing 14 schools unchanged, not a refetch. OpenAlex bindings for batch 4 are intentionally empty (no binding guessed without a keyed audit); the keyed weekly fetch fills them via the topic-coherence gate. Expansion 2026-12-15 (batch 5): added hosei-im (12/14 confirmed, 29 sample works), otaru-obs (7/13 confirmed, 16 sample works) from CiNii-audited roster sample titles only; existing 22 schools unchanged, not a refetch. OpenAlex bindings for batch 5 are intentionally empty (no binding guessed without a keyed audit); the keyed weekly fetch fills them via the topic-coherence gate.",
   "schools": [
     {
       "schoolId": "tus-mot",
@@ -21805,6 +21805,1102 @@
           "researchmapUrl": null,
           "papers": [],
           "paperCount5y": 0
+        }
+      ]
+    },
+    {
+      "schoolId": "hosei-im",
+      "faculty": [
+        {
+          "nameJa": "玄場公規",
+          "nameEn": "Kiminori Gemba",
+          "title": "教授",
+          "field": "經營戰略、創新管理、技術政策",
+          "fieldTags": [
+            "經營戰略",
+            "創新管理",
+            "技術政策"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/genba/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326213662464",
+          "researchmapUrl": "https://researchmap.jp/read0135122",
+          "papers": [
+            {
+              "title": "ビジネスモデル・イノベーションの重要性",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "BMAジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390300689213059968",
+              "source": "cinii",
+              "sourceId": "1390300689213059968",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "我が国主要製造業の研究開発の多角化と外部連携の分析",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "日本経営システム学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010865643929740929",
+              "source": "cinii",
+              "sourceId": "1010865643929740929",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "ヘルスケア・イノベーション -ヘルスケア産業における新規事業成功要因の分析-",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "山野研究紀要",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390010457713256448",
+              "source": "cinii",
+              "sourceId": "1390010457713256448",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "石島隆",
+          "nameEn": "Takashi Ishijima",
+          "title": "教授",
+          "field": "內部控制、風險管理、會計、資訊系統管理",
+          "fieldTags": [
+            "內部控制",
+            "風險管理",
+            "會計",
+            "資訊系統管理"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/ishijima/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276185027840",
+          "researchmapUrl": "https://researchmap.jp/read0147351",
+          "papers": [
+            {
+              "title": "【2022年度第1回近畿地区システム監査研究会講演録】「システム監査基準」及び「システム管理基準」の課題と改訂に向けた方向性",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "システム監査",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390299086443684096",
+              "source": "cinii",
+              "sourceId": "1390299086443684096",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "サプライチェーンのリスクに対応したサイバーフィジカルシステムの情報品質の確保策",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "情報経営",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390290006531076864",
+              "source": "cinii",
+              "sourceId": "1390290006531076864",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "「システム監査基準」及び「システム管理基準」の改訂の意義と今後のシステム監査における課題",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "日本経営システム学会全国大会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520860222058342528",
+              "source": "cinii",
+              "sourceId": "1520860222058342528",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "岩瀬敦智",
+          "nameEn": "Atsutomo Iwase",
+          "title": "准教授",
+          "field": "行銷、地域營造",
+          "fieldTags": [
+            "行銷",
+            "地域營造"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/iwase/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "優良農業経営者に至る心理的要因の研究",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "地域活性研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390588667314012544",
+              "source": "cinii",
+              "sourceId": "1390588667314012544",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "大塚有希子",
+          "nameEn": "Yukiko Otsuka",
+          "title": "准教授",
+          "field": "專案管理、經營戰略、資訊系統管理",
+          "fieldTags": [
+            "專案管理",
+            "經營戰略",
+            "資訊系統管理"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/otsukayukiko/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "別領域との組合せを促すアイデア発想手法「AYモデル」の実践検証",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本創造学会論文誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390587970421716608",
+              "source": "cinii",
+              "sourceId": "1390587970421716608",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中小製造業におけるデジタル化推進のための合意形成に有効なアクションの分析",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "経営情報学会　全国研究発表大会要旨集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390861936166389120",
+              "source": "cinii",
+              "sourceId": "1390861936166389120",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "坂本和子",
+          "nameEn": "Kazuko Sakamoto",
+          "title": "教授",
+          "field": "行銷、設計思考、消費者行為",
+          "fieldTags": [
+            "行銷",
+            "設計思考",
+            "消費者行為"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/sakamotokazuko/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276163938432",
+          "researchmapUrl": "https://researchmap.jp/0453040831",
+          "papers": [
+            {
+              "title": "サービスデザインの類似はどこで問題化するのか",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "日本デザイン学会研究発表大会概要集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591222713439360",
+              "source": "cinii",
+              "sourceId": "1390591222713439360",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "インクルーシブ・デザイン視点によるソーシャル・イノベーション創出プロセスの研究と実践",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本デザイン学会研究発表大会概要集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390024478602645504",
+              "source": "cinii",
+              "sourceId": "1390024478602645504",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "デザインの類似判断に関する消費者の知覚傾向",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本デザイン学会研究発表大会概要集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390305953579345792",
+              "source": "cinii",
+              "sourceId": "1390305953579345792",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "高田朝子",
+          "nameEn": "Asako Takada",
+          "title": "教授",
+          "field": "組織行為論、領導力、家族企業",
+          "fieldTags": [
+            "組織行為論",
+            "領導力",
+            "家族企業"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/takada/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751136164992",
+          "researchmapUrl": "https://researchmap.jp/read0139354",
+          "papers": [
+            {
+              "title": "女性管理職育成のために必要な三つの「脱出」",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "ウェブ労政時報",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730168733696",
+              "source": "cinii",
+              "sourceId": "1010306730168733696",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "マネージャーの仕事再考～配ること、決めること、繋ぐことのために",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日経研月報",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730168733697",
+              "source": "cinii",
+              "sourceId": "1010306730168733697",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "女性後継者の後継プロセス",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "経営行動科学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390010292791986432",
+              "source": "cinii",
+              "sourceId": "1390010292791986432",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "丹下英明",
+          "nameEn": "Hideaki Tange",
+          "title": "教授",
+          "field": "中小企業經營、創業家精神、國際經營",
+          "fieldTags": [
+            "中小企業經營",
+            "創業家精神",
+            "國際經營"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/tange/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751162308352",
+          "researchmapUrl": "https://researchmap.jp/hideaki.tange-jfc",
+          "papers": [
+            {
+              "title": "中小企業のマルチプルM&Aを通じた競争優位構築プロセス",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "日本ベンチャー学会誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390304936060584320",
+              "source": "cinii",
+              "sourceId": "1390304936060584320",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "日本中小企業の国際化に関する研究の現状と課題",
+              "titleEn": null,
+              "year": 2023,
+              "venue": "イノベーション・マネジメント",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390858553269199744",
+              "source": "cinii",
+              "sourceId": "1390858553269199744",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中小企業の「サステナビリティ経営」",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "イノベーション・マネジメント",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390291767797092480",
+              "source": "cinii",
+              "sourceId": "1390291767797092480",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "都丸孝之",
+          "nameEn": "Takayuki Tomaru",
+          "title": "教授",
+          "field": "社會創新、新事業、商品開發",
+          "fieldTags": [
+            "社會創新",
+            "新事業",
+            "商品開發"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/%e9%83%bd%e4%b8%b8-%e5%ad%9d%e4%b9%8b/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "消費者の想いを可視化した共創型クラフトの商品開発",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "生産システム部門講演会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390310366489639552",
+              "source": "cinii",
+              "sourceId": "1390310366489639552",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "みかん畑の耕作放棄地を活用した高齢農家の収益性改善の提案",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "地域活性研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390023328278784512",
+              "source": "cinii",
+              "sourceId": "1390023328278784512",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "生産リードタイム短縮のための設備投資の効果検証ツール開発",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "生産システム部門講演会講演論文集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390024246558236032",
+              "source": "cinii",
+              "sourceId": "1390024246558236032",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "豊田裕貴",
+          "nameEn": "Yuki Toyoda",
+          "title": "教授",
+          "field": "行銷、數據科學",
+          "fieldTags": [
+            "行銷",
+            "數據科學"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/toyoda/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751161817856",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "移動距離によるアニメ聖地巡礼者の行動特徴",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390019391150893696",
+              "source": "cinii",
+              "sourceId": "1390019391150893696",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "デジタルトランスフォーメーション(DX)実現の課題 : 「DX」を考える経営学的視点",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "電機連合navi : 労働組合活動を支援する政策・研究情報誌 / 電機連合総合研究企画室 編",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1522543655900976384",
+              "source": "cinii",
+              "sourceId": "1522543655900976384",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "並木雄二",
+          "nameEn": "Yuji Namiki",
+          "title": "教授",
+          "field": "行銷、中小企業經營",
+          "fieldTags": [
+            "行銷",
+            "中小企業經營"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/namiki/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420001326215240448",
+          "researchmapUrl": "https://researchmap.jp/read0156618",
+          "papers": [
+            {
+              "title": "起業ジャーニーマップによる伴走支援―女性起業家のためのエンパワーメント型コンサルティングメソッドの開発―",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "日本経営診断学会論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390865574478614272",
+              "source": "cinii",
+              "sourceId": "1390865574478614272",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "中小企業のサービス化診断メソッドの開発―サブスクリプションによる収益モデルのアセスメント―",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "日本経営診断学会論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390852735461698304",
+              "source": "cinii",
+              "sourceId": "1390852735461698304",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "松本敦則",
+          "nameEn": "Atsunori Matsumoto",
+          "title": "教授",
+          "field": "中小企業經營、地域經濟",
+          "fieldTags": [
+            "中小企業經營",
+            "地域經濟"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/matsumotoatsunori/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751137444352",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "地域キャラクターの活用による地域活性化モデルの検討 : 三鷹市の事例から",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "地域イノベーション",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390028040330848128",
+              "source": "cinii",
+              "sourceId": "1390028040330848128",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Special interview 松本敦則・法政大学地域研究センター長に聞く : \"地方創生\"は地域に誇りを持つことから 郵便局が参加する「地域商社」に注目",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "逓信耀",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1520573825977735552",
+              "source": "cinii",
+              "sourceId": "1520573825977735552",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "山﨑泰明",
+          "nameEn": "Yasuaki Yamasaki",
+          "title": "教授",
+          "field": "企業財務、家族企業、創業家精神",
+          "fieldTags": [
+            "企業財務",
+            "家族企業",
+            "創業家精神"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/yamasaki/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "山田久",
+          "nameEn": "Hisashi Yamada",
+          "title": "教授",
+          "field": "勞動經濟學、人力資源管理論",
+          "fieldTags": [
+            "勞動經濟學",
+            "人力資源管理論"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "わが国賃金長期低迷の原因と今後の展望",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "フィナンシャル・レビュー",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390025639961606400",
+              "source": "cinii",
+              "sourceId": "1390025639961606400",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "わが国の職業キャリア形成を巡る環境変化と求められる対応",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "連合総研レポートDIO",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390862545804265216",
+              "source": "cinii",
+              "sourceId": "1390862545804265216",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "ペクター・ケネス",
+          "nameEn": "Kenneth Pechter",
+          "title": "教授",
+          "field": "創新管理、創意產業、國際經營",
+          "fieldTags": [
+            "創新管理",
+            "創意產業",
+            "國際經營"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/im/professor/kenneth-pechter/",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        }
+      ]
+    },
+    {
+      "schoolId": "otaru-obs",
+      "faculty": [
+        {
+          "nameJa": "泉貴嗣",
+          "nameEn": "Yoshitsugu Izumi",
+          "title": "准教授",
+          "field": "社會企業、中小企業經營、公司治理、企業倫理",
+          "fieldTags": [
+            "社會企業",
+            "中小企業經營",
+            "公司治理",
+            "企業倫理"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.f0ddede2d77f5298.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "猪口純路",
+          "nameEn": "Junji Inoguchi",
+          "title": "副学長",
+          "field": "產業集積、中小企業經營、行銷",
+          "fieldTags": [
+            "產業集積",
+            "中小企業經營",
+            "行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.d31d8851a43acebb.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420282801186217344",
+          "researchmapUrl": "https://researchmap.jp/inojun-obs-ouc",
+          "papers": [
+            {
+              "title": "The Effect of Market Orientation on Retailer Outcomes and the Moderating Effect of Knowledge Sharing with Proactive Suppliers",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "2025 Global Marketing Conference abstract",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010306730168756225",
+              "source": "cinii",
+              "sourceId": "1010306730168756225",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "コロナ禍において新規市場開拓を考える : 市場志向と地域ブランディングを通じて",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "マンスリー信金",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010009142280494976",
+              "source": "cinii",
+              "sourceId": "1010009142280494976",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "Moderating Effects of Relationship Quality on the relation between Types of Market Orientation and Knowledge Sharing",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "IMP Conference 2021 Proceedings",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010294643581227906",
+              "source": "cinii",
+              "sourceId": "1010294643581227906",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "内田純一",
+          "nameEn": "Junichi Uchida",
+          "title": "教授",
+          "field": "服務管理、觀光、地域營造、經營戰略",
+          "fieldTags": [
+            "服務管理",
+            "觀光",
+            "地域營造",
+            "經營戰略"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.fbb74418d593c2d7.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "小林敏彦",
+          "nameEn": "Toshihiko Kobayashi",
+          "title": "教授",
+          "field": "外語教育",
+          "fieldTags": [
+            "外語教育"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.5e6c061df6ba81a2.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "堺昌彦",
+          "nameEn": "Masahiko Sakai",
+          "title": "教授",
+          "field": "管理會計、會計",
+          "fieldTags": [
+            "管理會計",
+            "會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.66e3cea2d3636782.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "関隆教",
+          "nameEn": "Takanori Seki",
+          "title": "准教授",
+          "field": "行銷、數位行銷",
+          "fieldTags": [
+            "行銷",
+            "數位行銷"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.932ef459170cc3f1.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420564276168984064",
+          "researchmapUrl": "https://researchmap.jp/tmj",
+          "papers": [
+            {
+              "title": "デジタル化に伴う小売店舗販売員の接客形態の類型化",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "商学討究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390591376682072832",
+              "source": "cinii",
+              "sourceId": "1390591376682072832",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "サービス組織の現場従業員のクリエイティビティが顧客満足に与える負の影響の検討",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "マーケティングジャーナル",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390009173192163072",
+              "source": "cinii",
+              "sourceId": "1390009173192163072",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "玉井健一",
+          "nameEn": "Kenichi Tamai",
+          "title": "副学長",
+          "field": "經濟政策、地域經濟",
+          "fieldTags": [
+            "經濟政策",
+            "地域經濟"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.89cbfce5be38a315.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "手島直樹",
+          "nameEn": "Naoki Tejima",
+          "title": "教授",
+          "field": "企業財務、公司治理",
+          "fieldTags": [
+            "企業財務",
+            "公司治理"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.66745b4cf5c41d8e.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": null,
+          "researchmapUrl": null,
+          "papers": [],
+          "paperCount5y": 0
+        },
+        {
+          "nameJa": "戸宸",
+          "nameEn": "Chen Hu",
+          "title": "准教授",
+          "field": "會計、事業戰略",
+          "fieldTags": [
+            "會計",
+            "事業戰略"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.0556f84526a378d9.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420026415208018176",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "利益ベンチマーク達成に関する利益調整の代替的関係",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "商学討究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390871315607759488",
+              "source": "cinii",
+              "sourceId": "1390871315607759488",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "経営者予想の連続達成に関する利益調整行動の代替的関係",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "關西大學商學論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390021171698802176",
+              "source": "cinii",
+              "sourceId": "1390021171698802176",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "四半期利益ベンチマークに関する実証分析  : 累計データと３ヵ月データを用いた損失回避と減益回避",
+              "titleEn": null,
+              "year": 2024,
+              "venue": "關西大學商學論集",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390019158921554560",
+              "source": "cinii",
+              "sourceId": "1390019158921554560",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
+        },
+        {
+          "nameJa": "西村友幸",
+          "nameEn": "Tomoyuki Nishimura",
+          "title": "教授",
+          "field": "組織理論",
+          "fieldTags": [
+            "組織理論"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.ae8b398003ec3e9a.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751138333440",
+          "researchmapUrl": "https://researchmap.jp/read0063357",
+          "papers": [
+            {
+              "title": "共力的経営の原理",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "生産管理",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390310521451939840",
+              "source": "cinii",
+              "sourceId": "1390310521451939840",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 1
+        },
+        {
+          "nameJa": "筈井俊輔",
+          "nameEn": "Shunsuke Hazui",
+          "title": "教授",
+          "field": "組織理論、人才培育",
+          "fieldTags": [
+            "組織理論",
+            "人才培育"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.d468b4dac22b8d71.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751149060736",
+          "researchmapUrl": "https://researchmap.jp/hazuishunsuke",
+          "papers": [
+            {
+              "title": "学びはなぜ成果に至らないのか",
+              "titleEn": null,
+              "year": 2026,
+              "venue": null,
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/2070590922944962688",
+              "source": "cinii",
+              "sourceId": "2070590922944962688",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "組織開発としての現地化プロセス：タイ味の素社における「iCHANGE」の事例分析",
+              "titleEn": null,
+              "year": 2022,
+              "venue": "金沢学院大学紀要",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1010576118600670464",
+              "source": "cinii",
+              "sourceId": "1010576118600670464",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "籏本智之",
+          "nameEn": "Satoshi Hatamoto",
+          "title": "教授",
+          "field": "管理會計、會計",
+          "fieldTags": [
+            "管理會計",
+            "會計"
+          ],
+          "subjects": [],
+          "practitioner": false,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.32be04cee37d2ea5.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751159319936",
+          "researchmapUrl": "https://researchmap.jp/read0053884",
+          "papers": [
+            {
+              "title": "行列積による会計記録を用いる教育方法の研究",
+              "titleEn": null,
+              "year": 2026,
+              "venue": "会計教育研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390027509399320576",
+              "source": "cinii",
+              "sourceId": "1390027509399320576",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "相互配賦法の学習困難性",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "原価計算研究",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390586499659668608",
+              "source": "cinii",
+              "sourceId": "1390586499659668608",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 2
+        },
+        {
+          "nameJa": "藤原健祐",
+          "nameEn": "Kensuke Fujiwara",
+          "title": "教授",
+          "field": "醫療管理、醫療經濟學、公共政策",
+          "fieldTags": [
+            "醫療管理",
+            "醫療經濟學",
+            "公共政策"
+          ],
+          "subjects": [],
+          "practitioner": true,
+          "notes": null,
+          "sourceUrl": "https://researcher.otaru-uc.ac.jp/profile/ja.4fb26bf9d0c75539.html",
+          "openalexAuthorId": null,
+          "ciniiResearcherId": "1420845751156782080",
+          "researchmapUrl": null,
+          "papers": [
+            {
+              "title": "少子化社会における周産期医療体制の検討：北海道三次医療圏別のNICU病床需給比推移",
+              "titleEn": null,
+              "year": 2025,
+              "venue": "医療情報学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390309138523797760",
+              "source": "cinii",
+              "sourceId": "1390309138523797760",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "大学におけるヘルスケア関連リカレント教育の展開",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "産学連携学",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390007593520730496",
+              "source": "cinii",
+              "sourceId": "1390007593520730496",
+              "abstract": null,
+              "keywords": []
+            },
+            {
+              "title": "診療放射線技師の地理的分布均一性の維持に向けた学生への就職選好調査",
+              "titleEn": null,
+              "year": 2021,
+              "venue": "日本放射線技術学会雑誌",
+              "doi": null,
+              "url": "https://cir.nii.ac.jp/crid/1390006275935679616",
+              "source": "cinii",
+              "sourceId": "1390006275935679616",
+              "abstract": null,
+              "keywords": []
+            }
+          ],
+          "paperCount5y": 3
         }
       ]
     }
