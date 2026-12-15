@@ -199,7 +199,10 @@ async function fetchStub(url, opts = {}) {
   if (String(url).includes('/data/prep.json')) return ok(prepDoc);
   if (String(url).includes('/data/faculty_papers.json')) return ok(facultyDoc);
   if (String(url).includes('/data/interview.json')) return ok(interviewTestDoc);
-  if (String(url).includes('/data/curriculum.json')) return ok(curriculumDoc);
+  if (String(url).includes('/data/curriculum.json')) {
+    // 44/44 全覆蓋後仍需測缺資料 fallback：以合成 fixture 省略 fukui-gcm，不綁死真實缺校。
+    return ok({ ...curriculumDoc, schools: curriculumDoc.schools.filter((s) => s.schoolId !== 'fukui-gcm') });
+  }
   if (String(url).includes('/api/prep/progress')) return ok({ todayJst: '2026-12-11', items: [] });
   throw new Error(`unexpected fetch ${url}`);
 }
@@ -539,10 +542,12 @@ assert.ok(detailHtml().includes('必修'), 'yamaguchi-mot required category badg
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyushu-qbs' }) });
 assert.ok(detailHtml().includes('組織マネジメント'), 'kyushu-qbs curriculum course rendered (batch 2)');
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyoto-gsm' }) });
+assert.ok(detailHtml().includes('ミクロ経済'), 'kyoto-gsm curriculum course rendered (44/44 full coverage)');
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'fukui-gcm' }) });
 assert.ok(detailHtml().includes('課程內容整理中'), 'school without curriculum shows pending fallback');
 
 // ---- Issue #40：再點已選學校收起詳細內容 ----
-clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'kyoto-gsm' }) });
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': 'fukui-gcm' }) });
 assert.equal(detailHtml(), '', 'detail collapses on second click of selected row');
 
 documentStub.getElementById('prof-match-topic').value = '供應鏈風險管理';
