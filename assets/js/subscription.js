@@ -275,7 +275,7 @@
       apiMe().then(function (me) {
         if (!me.loggedIn) {
           try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ filters: homeFilters(), locale: PAGE_LANG })); } catch (e) {}
-          window.location.href = authStartUrl(window.location.pathname || "/");
+          window.location.href = authStartUrl((window.location.pathname || "/") + (window.location.search || ""));
           return;
         }
         currentUser = me.data.user || null;
@@ -389,13 +389,13 @@
   var loginBtn = $("sub-login-btn");
   if (loginBtn) {
     loginBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
+      window.location.href = authStartUrl((window.location.pathname || "/") + (window.location.search || ""));
     });
   }
   var headerLoginBtn = $("header-login-btn");
   if (headerLoginBtn) {
     headerLoginBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
+      window.location.href = authStartUrl((window.location.pathname || "/") + (window.location.search || ""));
     });
   }
   // Hero 副 CTA「免費開啟截止提醒」：與訂閱按鈕同一流程（未登入先暫存篩選再登入，
@@ -410,7 +410,7 @@
   var registerSigninBtn = $("register-signin-btn");
   if (registerSigninBtn) {
     registerSigninBtn.addEventListener("click", function () {
-      window.location.href = authStartUrl(window.location.pathname || "/");
+      window.location.href = authStartUrl((window.location.pathname || "/") + (window.location.search || ""));
     });
   }
   var logoutBtn = $("sub-logout-btn");

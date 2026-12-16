@@ -39,6 +39,7 @@ import {
   verifySessionJwt,
 } from './core.js';
 import { callLlmJsonWithFallback } from './llm.js';
+import { createAiReport } from './reports.js';
 
 /** 額度：每日 3 次 AND 每月 10 次（AND 解讀，同模擬口試）。 */
 export const RESEARCH_DAILY_LIMIT = 3;
@@ -710,7 +711,22 @@ export async function handleResearchTopics(env, request, opts = {}) {
     return jsonResponse({ error: 'research_service_unavailable' }, 502);
   }
   await incrementUsage(env.DB, googleSub, today, month);
+  // Issue #103：保存 research_topics 報告供站內回看（不自動寄信）。
+  // payload 只含 AI 產出主題，履歷原文絕不入庫；存報告失敗不擋回傳。
+  const reportId = await createAiReport(env.DB, {
+    googleSub,
+    type: 'research_topics',
+    schoolId: schoolId || null,
+    locale,
+    payload: {
+      topics,
+      schoolId,
+      disclaimer: locale === 'en' ? RESEARCH_DISCLAIMER_EN : RESEARCH_DISCLAIMER_ZH,
+    },
+    now: opts.now || new Date(),
+  });
   return jsonResponse({
+    ...(reportId ? { reportId } : {}),
     topics,
     schoolId,
     remainingToday: Math.max(0, RESEARCH_DAILY_LIMIT - dailyUsed - 1),

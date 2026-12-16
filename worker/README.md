@@ -84,6 +84,7 @@ flowchart LR
 | `src/submissions.js` | Issue #25 Phase 3B：面試投稿＋審核（`POST /api/prep/interview/submissions`、`GET` 公開已核准／`mine`、`POST /:id/review`，管理員 allowlist `ADMIN_GOOGLE_SUBS`，核准寫入獎勵列；`getMonthlyBonus` 供 mock.js 讀取當月獎勵場次） |
 | `migrations/0006_research_topics_usage.sql` | Issue #76：`research_topic_usage`（每日 3 次 AND 每月 10 次計次）、`research_topic_token_usage`（站內每日 token 計數器）；只存計數器，履歷原文絕不進 D1 |
 | `src/research.js` | Issue #76：`POST /api/prep/research-topics`（履歷／經歷文字 → 3–5 個研究主題方向；教授僅引用 `faculty_papers.json`、課程僅引用 `curriculum.json`，allowlist grounded 校驗；Gemini 3.8 Flash＋thinkingBudget: 0、站內每日 token 上限 `RESEARCH_DAILY_TOKEN_CAP`） |
+| `src/reports.js` | Issue #103：AI 報告保存＋完成寄信（`ai_reports` 表，3 種報告皆存、自動寄信只開 mock_summary、90 天保留＋手動刪除；`GET/DELETE /api/prep/reports[/:id]`，他人報告一律 404） |
 | `src/research.test.js` | Issue #76：研究主題方向測試（401／403／400／429 日／月／站內 token＋非阻塞告警／502 不計用量／捏造教授・論文・課程丟棄／履歷不進 D1） |
 | `src/mock.test.js` | Issue #25 Phase 3A：模擬口試測試（401／400／429 日／月／站內 token／6 輪上限／502 不計用量／金鑰走 header／thinkingBudget 0／獎勵計入每月額度） |
 | `src/submissions.test.js` | Issue #25 Phase 3B：投稿＋審核測試（401／400 驗證／consent 門檻／個資欄位拒絕／公開讀只見 approved／mine 只見自己的／審核 403／409 防重複發獎） |

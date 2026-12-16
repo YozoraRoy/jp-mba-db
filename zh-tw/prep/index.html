@@ -21,7 +21,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=c7fb4b54" />
+<link rel="stylesheet" href="/assets/css/main.css?v=bf886cbb" />
 
 <style>
 .prep-box { max-width: 860px; }
@@ -193,6 +193,12 @@
           <a class="btn-secondary" href="/zh-tw/manage/">管理我的訂閱</a>
         </div>
       </div>
+      <section id="prep-reports-section">
+        <h2 class="prep-section-title">我的 AI 報告</h2>
+        <p class="sub-desc">AI 模擬口試總結、研究主題方向與教授配對結果會保存在這裡 90 天，可隨時回看。</p>
+        <div id="prep-report-detail" hidden></div>
+        <div id="prep-reports-list"></div>
+      </section>
       <div id="prep-dashboard" hidden>
         <section>
           <h2 class="prep-section-title">總覽</h2>
@@ -276,14 +282,14 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "zh-Hant", "strings": {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=c7fb4b54"></script>
+<script src="/assets/js/subscription.js?v=bf886cbb"></script>
 <script>
 
 (function () {
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "zh-Hant";
-  var STR = {"error": "發生錯誤，請再試一次。", "saveFailed": "儲存失敗，已恢復原狀態，請再試一次。", "status_todo": "未開始", "status_doing": "進行中", "status_done": "已完成", "nextTodo": "下一件待辦", "required": "必要", "optional": "選備", "original": "需正本", "translation": "需翻譯", "pendingData": "資料整理中，待下次爬蟲更新後再回來看。", "noTopics": "此篩選條件下尚無題目。", "noDeadlines": "目標學校目前沒有即將到來的截止日。", "closed": "本期已截止", "all": "全部", "pausedBadge": "已暫停", "catStatement": "志望理由書", "catResearch": "研究計畫書", "catEssay": "小論文", "catOther": "其他", "daysLeftToday": "今天截止", "daysLeftTemplate": "剩 {d} 天", "progressTemplate": "已完成 {d}/{t}", "overallLabel": "整體完成率", "nextDeadlineLabel": "下一截止日", "materialsLabel": "已完成材料", "targetSchoolsLabel": "目標學校", "copiesTemplate": "{n} 份", "wordLimitTemplate": "字數上限 {n}", "tabMaterials": "待辦清單", "tabCurriculum": "課程講義", "tabProfessors": "教授一覽", "tabTopics": "書類題目", "tabInterview": "面試", "currPending": "課程內容整理中，請先參考官方招生／課程頁。", "currStale": "來源年度較舊，整理更新中。", "currReqLabel": "修課／畢業要件", "currAreasLabel": "核心學習領域", "currSourceLabel": "官方手冊／課程頁", "currCatRequired": "必修", "currCatReqElective": "選擇必修", "currCatElective": "選修", "currCatCore": "核心／基盤", "currCatSeminar": "演習／專題", "currCatUnspecified": "分類未明載", "selectHint": "點選下方一間學校，查看該校的待辦清單、教授、書類題目與面試題目。", "interviewGenericTitle": "通用面試題目", "interviewPending": "面試題目整理中，待下次更新後再回來看。", "interviewFollowUps": "追問", "interviewFormat": "面試形式", "interviewMode": "形式", "interviewModeOnsite": "到校", "interviewModeOnline": "線上", "interviewModeBoth": "線上或到校", "interviewDuration": "面試時間", "interviewDurationTemplate": "{d} 分鐘", "interviewLanguage": "語言", "interviewParticipants": "面試官", "interviewKeyPoints": "考點摘要", "mockTitle": "AI 模擬口試", "mockDesc": "與 AI 進行模擬口試練習：每場 6 輪，每日 1 場、每月最多 3 場。每篇核准投稿加贈每月 5 場。", "mockNoData": "該校尚無面試資料，模擬口試暫不支援。", "mockLogin": "登入後即可使用 AI 模擬口試。", "mockQuotaTemplate": "今日剩餘 {t} 場 · 本月剩餘 {m} 場", "mockBonusTemplate": "含核准投稿加贈的 {n} 場。", "mockTopicLabel": "研究主題（可選）", "mockTopicPlaceholder": "例如：半導體產業的供應鏈風險管理（500 字以內）", "mockStart": "開始模擬口試", "mockStarting": "開始中…", "mockRoundTemplate": "第 {n}／{m} 輪", "mockQuestionLabel": "提問", "mockAnswerLabel": "你的回答", "mockAnswerPlaceholder": "請輸入你的回答…", "mockSend": "送出回答", "mockSending": "送出中…", "mockFeedbackLabel": "回饋", "mockSummaryTitle": "總結建議", "mockDone": "模擬口試已完成。", "mockNew": "開始新的一場", "mockSpeak": "朗讀提問", "mockVoice": "語音回答", "mockVoiceListening": "聆聽中…", "mockEmptyAnswer": "請先輸入你的回答。", "mockLimit": "模擬口試額度已用完。每日額度明日恢復，每月額度下月恢復。", "mockServiceError": "模擬口試暫時無法使用，請稍後再試。", "mockSessionExpired": "登入已過期，請重新登入。", "mockSessionInvalid": "這場模擬口試已失效，請重新開始。", "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。", "subTitle": "分享面試題目", "subDesc": "分享你實際被問到的面試題目，審核通過後才會公開；不收集任何個人資料。", "subLogin": "登入後即可分享面試題目。", "subSchoolLabel": "學校", "subYearLabel": "年度", "subRoundLabel": "輪次", "subRoundPlaceholder": "例如：第 1 回", "subCategoryLabel": "分類", "subCatGeneral": "一般", "subCatSchool": "學校相關", "subCatFollowup": "追問", "subQuestionLabel": "題目", "subQuestionEnLabel": "題目英文（可選）", "subConsent": "我同意以 CC BY-NC 授權分享此題目，並確認內容不含個人資料。", "subConsentRequired": "送出前請先勾選同意以 CC BY-NC 授權分享。", "subSubmit": "送出審核", "subSubmitting": "送出中…", "subPending": "謝謝分享！投稿待審核中，通過後才會公開顯示。", "mockSubError": "投稿失敗，請再試一次。", "subQuestionTooLong": "題目超過 500 字，請縮短後再送出。", "subMissing": "請填寫年度、輪次、分類與題目。", "subCommunityTitle": "社群投稿題目", "subCommunityBadge": "社群投稿", "subMineTitle": "我的投稿", "subStatusPending": "待審核", "subStatusApproved": "已核准", "subStatusRejected": "未通過", "profTitle": "教授一覽", "researchLabel": "研究型教員", "practitionerLabel": "實務家教員", "papersLabel": "近 5 年代表作品", "ciniiLabel": "CiNii 收錄作品", "noPapers": "近 5 年尚無收錄作品。", "profPendingData": "教員資料整理中，待下次爬蟲更新後再回來看。", "subjectsLabel": "擔任科目", "dataAsOfTemplate": "教員資料基準日 {d}", "disclaimer": "教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。", "researchmapLabel": "researchmap 個人頁", "matchBtn": "開始配對", "matchRunning": "配對中…", "matchLogin": "登入後即可使用研究主題配對。", "matchNoResult": "此主題沒有找到相符的教授，請試試更寬泛的關鍵字。", "matchServiceError": "配對服務暫時無法使用，請稍後再試。", "matchLimit": "今日 5 次配對已用完，請明天再試。", "matchAngle": "研究計畫切入角度", "relevanceHigh": "高度相關", "relevanceMedium": "中度相關", "relevanceLow": "低度相關", "remainingTemplate": "今日剩餘 {n} 次（每日 5 次）", "researchSchoolCross": "不指定學校（跨校方向）", "researchBtn": "產生研究主題方向", "researchRunning": "思考中…", "researchRemainingTemplate": "今日剩餘 {t} 次 · 本月剩餘 {m} 次（每日 3 次、每月 10 次）", "researchLimit": "研究主題方向建議額度已用完。每日額度明日恢復，每月額度下月恢復。", "researchTooShort": "請至少輸入 20 字的經歷摘要。", "researchTooLong": "文字超過 5,000 字，請縮短後再試一次。", "researchServiceError": "研究主題方向建議暫時無法使用，請稍後再試。", "researchSessionExpired": "登入已過期，請重新登入。", "researchExtracting": "正在瀏覽器端抽取文字…", "researchExtractedTemplate": "已抽取 {n} 字。送出前請檢查並刪去個人資料。", "researchExtractTruncated": "抽取文字已截斷為 5,000 字。送出前請檢查並刪去個人資料。", "researchFileError": "無法讀取此檔案。請上傳含文字層的 PDF 或 TXT，或改為直接貼上摘要。", "researchFileTooLarge": "檔案超過 5 MB，請上傳較小的檔案或改為直接貼上摘要。", "researchCharCountTemplate": "{n} / 5,000 字", "researchBackground": "與你的經歷連結", "researchQuestionLabel": "研究問題", "researchProfessors": "可對接的教授", "researchCourses": "相關課程", "researchFollowUps": "面試可能追問", "researchPractitioner": "實務家教員", "researchBringMock": "帶入模擬口試練習", "researchBrought": "已帶入下方模擬口試的研究主題欄位。", "researchDisclaimer": "AI 產生的研究方向僅供構思參考，請以個人真實經歷與各校最新招生簡章為準；教授與課程引用以本站資料為準，申請前請再向學校官方頁面確認。"};
+  var STR = {"error": "發生錯誤，請再試一次。", "saveFailed": "儲存失敗，已恢復原狀態，請再試一次。", "status_todo": "未開始", "status_doing": "進行中", "status_done": "已完成", "nextTodo": "下一件待辦", "required": "必要", "optional": "選備", "original": "需正本", "translation": "需翻譯", "pendingData": "資料整理中，待下次爬蟲更新後再回來看。", "noTopics": "此篩選條件下尚無題目。", "noDeadlines": "目標學校目前沒有即將到來的截止日。", "closed": "本期已截止", "all": "全部", "pausedBadge": "已暫停", "catStatement": "志望理由書", "catResearch": "研究計畫書", "catEssay": "小論文", "catOther": "其他", "daysLeftToday": "今天截止", "daysLeftTemplate": "剩 {d} 天", "progressTemplate": "已完成 {d}/{t}", "overallLabel": "整體完成率", "nextDeadlineLabel": "下一截止日", "materialsLabel": "已完成材料", "targetSchoolsLabel": "目標學校", "copiesTemplate": "{n} 份", "wordLimitTemplate": "字數上限 {n}", "tabMaterials": "待辦清單", "tabCurriculum": "課程講義", "tabProfessors": "教授一覽", "tabTopics": "書類題目", "tabInterview": "面試", "currPending": "課程內容整理中，請先參考官方招生／課程頁。", "currStale": "來源年度較舊，整理更新中。", "currReqLabel": "修課／畢業要件", "currAreasLabel": "核心學習領域", "currSourceLabel": "官方手冊／課程頁", "currCatRequired": "必修", "currCatReqElective": "選擇必修", "currCatElective": "選修", "currCatCore": "核心／基盤", "currCatSeminar": "演習／專題", "currCatUnspecified": "分類未明載", "selectHint": "點選下方一間學校，查看該校的待辦清單、教授、書類題目與面試題目。", "interviewGenericTitle": "通用面試題目", "interviewPending": "面試題目整理中，待下次更新後再回來看。", "interviewFollowUps": "追問", "interviewFormat": "面試形式", "interviewMode": "形式", "interviewModeOnsite": "到校", "interviewModeOnline": "線上", "interviewModeBoth": "線上或到校", "interviewDuration": "面試時間", "interviewDurationTemplate": "{d} 分鐘", "interviewLanguage": "語言", "interviewParticipants": "面試官", "interviewKeyPoints": "考點摘要", "mockTitle": "AI 模擬口試", "mockDesc": "與 AI 進行模擬口試練習：每場 6 輪，每日 1 場、每月最多 3 場。每篇核准投稿加贈每月 5 場。", "mockNoData": "該校尚無面試資料，模擬口試暫不支援。", "mockLogin": "登入後即可使用 AI 模擬口試。", "mockQuotaTemplate": "今日剩餘 {t} 場 · 本月剩餘 {m} 場", "mockBonusTemplate": "含核准投稿加贈的 {n} 場。", "mockTopicLabel": "研究主題（可選）", "mockTopicPlaceholder": "例如：半導體產業的供應鏈風險管理（500 字以內）", "mockStart": "開始模擬口試", "mockStarting": "開始中…", "mockRoundTemplate": "第 {n}／{m} 輪", "mockQuestionLabel": "提問", "mockAnswerLabel": "你的回答", "mockAnswerPlaceholder": "請輸入你的回答…", "mockSend": "送出回答", "mockSending": "送出中…", "mockFeedbackLabel": "回饋", "mockSummaryTitle": "總結建議", "mockDone": "模擬口試已完成。", "mockNew": "開始新的一場", "mockSpeak": "朗讀提問", "mockVoice": "語音回答", "mockVoiceListening": "聆聽中…", "mockEmptyAnswer": "請先輸入你的回答。", "mockLimit": "模擬口試額度已用完。每日額度明日恢復，每月額度下月恢復。", "mockServiceError": "模擬口試暫時無法使用，請稍後再試。", "mockSessionExpired": "登入已過期，請重新登入。", "mockSessionInvalid": "這場模擬口試已失效，請重新開始。", "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。", "mockEmailReport": "完成後寄送報告連結到信箱", "reportsTitle": "我的 AI 報告", "reportsDesc": "AI 模擬口試總結、研究主題方向與教授配對結果會保存在這裡 90 天，可隨時回看。", "reportsEmpty": "尚無保存的報告。完成一場模擬口試、研究主題發想或教授配對後，報告會出現在這裡。", "reportsLoading": "報告載入中…", "reportsError": "報告載入失敗，請稍後再試。", "reportTypeMock": "模擬口試", "reportTypeResearch": "研究主題方向", "reportTypeProfessor": "教授配對", "reportView": "查看", "reportDelete": "刪除", "reportDeleting": "刪除中…", "reportDeleted": "報告已刪除。", "reportNotFound": "找不到這份報告，可能已到期或已被刪除。", "reportBack": "回到我的報告", "subTitle": "分享面試題目", "subDesc": "分享你實際被問到的面試題目，審核通過後才會公開；不收集任何個人資料。", "subLogin": "登入後即可分享面試題目。", "subSchoolLabel": "學校", "subYearLabel": "年度", "subRoundLabel": "輪次", "subRoundPlaceholder": "例如：第 1 回", "subCategoryLabel": "分類", "subCatGeneral": "一般", "subCatSchool": "學校相關", "subCatFollowup": "追問", "subQuestionLabel": "題目", "subQuestionEnLabel": "題目英文（可選）", "subConsent": "我同意以 CC BY-NC 授權分享此題目，並確認內容不含個人資料。", "subConsentRequired": "送出前請先勾選同意以 CC BY-NC 授權分享。", "subSubmit": "送出審核", "subSubmitting": "送出中…", "subPending": "謝謝分享！投稿待審核中，通過後才會公開顯示。", "mockSubError": "投稿失敗，請再試一次。", "subQuestionTooLong": "題目超過 500 字，請縮短後再送出。", "subMissing": "請填寫年度、輪次、分類與題目。", "subCommunityTitle": "社群投稿題目", "subCommunityBadge": "社群投稿", "subMineTitle": "我的投稿", "subStatusPending": "待審核", "subStatusApproved": "已核准", "subStatusRejected": "未通過", "profTitle": "教授一覽", "researchLabel": "研究型教員", "practitionerLabel": "實務家教員", "papersLabel": "近 5 年代表作品", "ciniiLabel": "CiNii 收錄作品", "noPapers": "近 5 年尚無收錄作品。", "profPendingData": "教員資料整理中，待下次爬蟲更新後再回來看。", "subjectsLabel": "擔任科目", "dataAsOfTemplate": "教員資料基準日 {d}", "disclaimer": "教員名單與研究方向依資料基準日整理，報名前請務必確認該教授當年度是否招收指導生（留意退官／異動）。", "researchmapLabel": "researchmap 個人頁", "matchBtn": "開始配對", "matchRunning": "配對中…", "matchLogin": "登入後即可使用研究主題配對。", "matchNoResult": "此主題沒有找到相符的教授，請試試更寬泛的關鍵字。", "matchServiceError": "配對服務暫時無法使用，請稍後再試。", "matchLimit": "今日 5 次配對已用完，請明天再試。", "matchAngle": "研究計畫切入角度", "relevanceHigh": "高度相關", "relevanceMedium": "中度相關", "relevanceLow": "低度相關", "remainingTemplate": "今日剩餘 {n} 次（每日 5 次）", "researchSchoolCross": "不指定學校（跨校方向）", "researchBtn": "產生研究主題方向", "researchRunning": "思考中…", "researchRemainingTemplate": "今日剩餘 {t} 次 · 本月剩餘 {m} 次（每日 3 次、每月 10 次）", "researchLimit": "研究主題方向建議額度已用完。每日額度明日恢復，每月額度下月恢復。", "researchTooShort": "請至少輸入 20 字的經歷摘要。", "researchTooLong": "文字超過 5,000 字，請縮短後再試一次。", "researchServiceError": "研究主題方向建議暫時無法使用，請稍後再試。", "researchSessionExpired": "登入已過期，請重新登入。", "researchExtracting": "正在瀏覽器端抽取文字…", "researchExtractedTemplate": "已抽取 {n} 字。送出前請檢查並刪去個人資料。", "researchExtractTruncated": "抽取文字已截斷為 5,000 字。送出前請檢查並刪去個人資料。", "researchFileError": "無法讀取此檔案。請上傳含文字層的 PDF 或 TXT，或改為直接貼上摘要。", "researchFileTooLarge": "檔案超過 5 MB，請上傳較小的檔案或改為直接貼上摘要。", "researchCharCountTemplate": "{n} / 5,000 字", "researchBackground": "與你的經歷連結", "researchQuestionLabel": "研究問題", "researchProfessors": "可對接的教授", "researchCourses": "相關課程", "researchFollowUps": "面試可能追問", "researchPractitioner": "實務家教員", "researchBringMock": "帶入模擬口試練習", "researchBrought": "已帶入下方模擬口試的研究主題欄位。", "researchDisclaimer": "AI 產生的研究方向僅供構思參考，請以個人真實經歷與各校最新招生簡章為準；教授與課程引用以本站資料為準，申請前請再向學校官方頁面確認。"};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -750,6 +756,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
         + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
+        + '<label class="prep-mock-email"><input type="checkbox" id="mock-email-report" checked> ' + esc(STR.mockEmailReport) + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
     }
@@ -834,6 +841,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
       setMockMsg("", false);
       var body = { action: "start", schoolId: schoolId };
       if (topic) body.researchTopic = topic;
+      var emailEl = $("mock-email-report");
+      var emailReport = !emailEl || emailEl.checked;
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -858,7 +867,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         mockSession = {
           sessionId: json.sessionId, schoolId: schoolId,
           round: json.round || 1, maxRounds: json.maxRounds || 6,
-          currentQuestion: json.question || "", history: [], done: false, summary: null
+          currentQuestion: json.question || "", history: [], done: false, summary: null,
+          emailReport: emailReport
         };
         if (mockUsage) {
           if (typeof json.remainingToday === "number") mockUsage.remainingToday = json.remainingToday;
@@ -885,7 +895,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer })
+        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer, emailReport: mockSession.emailReport !== false })
       }).then(function (res) {
         if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
         if (res.status === 400 || res.status === 404) {
@@ -925,6 +935,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         saveMockSession();
         setMockMsg("", false);
         renderDetail();
+        if (json.done) loadReports();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:400") === 0) return;
         // 其他錯誤（5xx／網路）：不重繪，保留會話進度與已輸入回答，只提示並恢復按鈕。
@@ -1391,6 +1402,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
       return res.json();
     }).then(function (json) {
       renderMatchResults(json);
+      loadReports();
       setMatchRemaining(json.remainingToday);
       setMatchMsg("", false);
     }).catch(function (e) {
@@ -1614,6 +1626,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
       });
     }).then(function (json) {
       renderResearchResults(json);
+      loadReports();
       setResearchRemaining(json.remainingToday, json.remainingMonth);
       setResearchMsg("", false);
     }).catch(function () {
@@ -1622,6 +1635,162 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
       btn.disabled = false;
       btn.textContent = STR.researchBtn;
     });
+  }
+
+  // Issue #103：我的 AI 報告（列表／?report=<id> 單筆檢視／手動刪除）。
+  var myReports = null;
+  function reportTypeLabel(type) {
+    if (type === "mock_summary") return STR.reportTypeMock;
+    if (type === "research_topics") return STR.reportTypeResearch;
+    if (type === "professor_match") return STR.reportTypeProfessor;
+    return type || "";
+  }
+  function reportSchoolLabel(r) {
+    var school = r.schoolId ? schoolsById[r.schoolId] : null;
+    return school ? schoolName(school) : (r.schoolId || "");
+  }
+  function renderReports() {
+    var host = $("prep-reports-list");
+    if (!host) return;
+    if (!myReports) { host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsLoading) + "</p>"; return; }
+    if (myReports.length === 0) {
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsEmpty) + "</p>";
+      return;
+    }
+    host.innerHTML = '<ul class="prep-topics">' + myReports.map(function (r) {
+      var date = String(r.createdAt || "").slice(0, 10);
+      var school = reportSchoolLabel(r);
+      return '<li class="prep-topic"><div class="prep-topic-head"><strong>'
+        + esc(reportTypeLabel(r.type)) + "</strong>"
+        + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</div>"
+        + '<div class="prep-match-controls">'
+        + '<button type="button" class="btn-secondary" data-report-view="' + esc(r.id) + '">' + esc(STR.reportView) + "</button>"
+        + '<button type="button" class="btn-secondary" data-report-delete="' + esc(r.id) + '">' + esc(STR.reportDelete) + "</button>"
+        + "</div></li>";
+    }).join("") + "</ul>";
+  }
+  function reportPayloadHtml(report) {
+    var p = report.payload || {};
+    var html = "";
+    if (report.type === "mock_summary") {
+      if (p.summary) html += '<h4 class="prep-prof-group">' + esc(STR.mockSummaryTitle) + '</h4><p class="sub-desc">' + esc(p.summary) + "</p>";
+      (p.history || []).forEach(function (h) {
+        html += '<div class="prep-mock-turn"><div class="prep-mock-q"><strong>' + esc(STR.mockQuestionLabel) + "：</strong>" + esc(h.q || "") + "</div>"
+          + (h.a ? '<div class="prep-mock-a"><strong>' + esc(STR.mockAnswerLabel) + "：</strong>" + esc(h.a) + "</div>" : "")
+          + (h.f ? '<div class="prep-mock-feedback"><strong>' + esc(STR.mockFeedbackLabel) + "：</strong>" + esc(h.f) + "</div>" : "")
+          + "</div>";
+      });
+    } else if (report.type === "research_topics") {
+      html += (p.topics || []).map(function (t) {
+        var profs = (t.professors || []).map(function (prof) {
+          var school = schoolsById[prof.schoolId] || { name: prof.schoolId };
+          var papers = (prof.papers || []).map(function (paper) {
+            return "<li>" + paperLink(paper) + "</li>";
+          }).join("");
+          return '<div class="prep-research-prof"><span class="prep-prof-name">' + professorName(prof) + "</span>"
+            + ' <span class="prep-prof-title-text">' + esc(schoolName(school))
+            + (prof.title ? " · " + esc(prof.title) : "") + "</span>"
+            + (prof.practitioner ? ' <span class="badge b-gray">' + esc(STR.researchPractitioner) + "</span>" : "")
+            + (prof.reason ? '<div class="prep-item-notes">' + esc(prof.reason) + "</div>" : "")
+            + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+            + "</div>";
+        }).join("");
+        var courses = (t.courses || []).map(function (c) {
+          var disp = pickLang(c.nameZh || c.name, c.nameEn || c.name);
+          var label = disp + (c.name && c.name !== disp ? " (" + c.name + ")" : "");
+          return '<span class="badge b-blue">' + esc(label) + "</span>";
+        }).join(" ");
+        var followUps = (t.interviewFollowUps || []).map(function (q) {
+          return "<li>" + esc(q) + "</li>";
+        }).join("");
+        return '<div class="prep-research-result">'
+          + '<div class="prep-prof-name">' + esc(t.title || t.topic || t.name || "") + "</div>"
+          + (t.background ? "<p><strong>" + esc(STR.researchBackground) + "：</strong>" + esc(t.background) + "</p>" : "")
+          + (t.researchQuestion ? "<p><strong>" + esc(STR.researchQuestionLabel) + "：</strong>" + esc(t.researchQuestion) + "</p>" : "")
+          + (profs ? '<h4 class="prep-prof-group">' + esc(STR.researchProfessors) + "</h4>" + profs : "")
+          + (courses ? '<h4 class="prep-prof-group">' + esc(STR.researchCourses) + "</h4><p>" + courses + "</p>" : "")
+          + (followUps ? '<h4 class="prep-prof-group">' + esc(STR.researchFollowUps) + '</h4><ul class="prep-research-followups">' + followUps + "</ul>" : "")
+          + "</div>";
+      }).join("");
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    } else if (report.type === "professor_match") {
+      if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
+      html += (p.matches || []).map(function (m) {
+        var school = schoolsById[m.schoolId] || { name: m.schoolId };
+        var papers = (m.papers || []).map(function (paper) {
+          return "<li>" + paperLink(paper) + "</li>";
+        }).join("");
+        return '<div class="prep-match-result">'
+          + '<div class="prep-prof-name">' + professorName(m) + "</div>"
+          + '<div class="prep-prof-title-text">' + esc(schoolName(school))
+          + (m.title ? " · " + esc(m.title) : "") + "</div>"
+          + (isSafeHttpUrl(m.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(m.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "")
+          + (m.relevance ? '<p><span class="badge b-blue">' + esc(relevanceLabel(m.relevance)) + "</span></p>" : "")
+          + (m.angle ? '<p><strong>' + esc(STR.matchAngle) + "：</strong>" + esc(m.angle) + "</p>" : "")
+          + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+          + "</div>";
+      }).join("");
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    }
+    return html;
+  }
+  function renderReportDetail(report) {
+    var host = $("prep-report-detail");
+    if (!host) return;
+    var date = String(report.createdAt || "").slice(0, 10);
+    var school = reportSchoolLabel(report);
+    host.innerHTML = '<div class="prep-detail"><h3 class="prep-detail-title">'
+      + esc(reportTypeLabel(report.type)) + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</h3>"
+      + reportPayloadHtml(report)
+      + '<div class="prep-match-controls"><button type="button" class="btn-secondary" data-report-back="1">'
+      + esc(STR.reportBack) + "</button></div></div>";
+    host.hidden = false;
+    if (host.scrollIntoView) host.scrollIntoView();
+  }
+  function loadReports() {
+    if (!loggedIn) return;
+    fetch(API_BASE + "/api/prep/reports", { credentials: "include" })
+      .then(function (res) { if (!res.ok) throw new Error("reports:" + res.status); return res.json(); })
+      .then(function (json) { myReports = json.reports || []; renderReports(); })
+      .catch(function () {
+        var host = $("prep-reports-list");
+        if (host) host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsError) + "</p>";
+      });
+  }
+  function viewReport(id) {
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 404) { setMsg(STR.reportNotFound, true); throw new Error("report:404"); }
+        if (!res.ok) throw new Error("report:" + res.status);
+        return res.json();
+      })
+      .then(function (json) { if (json.report) renderReportDetail(json.report); })
+      .catch(function (e) {
+        if (String(e.message).indexOf("report:404") !== 0) setMsg(STR.reportsError, true);
+      });
+  }
+  function deleteReport(id, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = STR.reportDeleting; }
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), {
+      method: "DELETE", credentials: "include"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("report-delete:" + res.status);
+      myReports = (myReports || []).filter(function (r) { return r.id !== id; });
+      renderReports();
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+      setMsg(STR.reportDeleted, false);
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = STR.reportDelete; }
+      setMsg(STR.reportsError, true);
+    });
+  }
+  function initReportsFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var reportId = params.get("report");
+      if (reportId) viewReport(reportId);
+    } catch (e) { /* query 解析失敗不擋整頁 */ }
   }
 
   function fetchJson(url) {
@@ -1698,6 +1867,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
           var guide = $("prep-empty-guide");
           if (guide) guide.hidden = false;
           wrap.hidden = false;
+          loadReports();
+          initReportsFromQuery();
           return;
         }
         // 題目庫：只收目標學校的題目（歷年題目皆保留，由 prep.json upsert 保證）。
@@ -1722,6 +1893,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
         var dashboard = $("prep-dashboard");
         if (dashboard) dashboard.hidden = false;
         wrap.hidden = false;
+        loadReports();
+        initReportsFromQuery();
       });
     }).catch(function () {
       var loadingEl2 = $("prep-loading");
@@ -1734,6 +1907,20 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "z
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  var reportsHost = $("prep-reports-section");
+  if (reportsHost) reportsHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var viewBtn = t.closest("[data-report-view]");
+    if (viewBtn) { viewReport(viewBtn.getAttribute("data-report-view")); return; }
+    var delBtn = t.closest("[data-report-delete]");
+    if (delBtn) { deleteReport(delBtn.getAttribute("data-report-delete"), delBtn); return; }
+    var backBtn = t.closest("[data-report-back]");
+    if (backBtn) {
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+    }
+  });
   var matchBtn = $("prof-match-btn");
   if (matchBtn) matchBtn.addEventListener("click", runProfessorMatch);
   // Issue #76：研究主題方向（產生按鈕、檔案抽字、字數計數、帶入模擬口試）。

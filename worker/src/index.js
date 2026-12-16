@@ -60,6 +60,14 @@ import {
   verifySessionJwt,
 } from './core.js';
 import { handleMockInterview, handleMockInterviewUsage } from './mock.js';
+import {
+  cleanupExpiredAiReports,
+  countTodayReportEmails,
+  createAiReport,
+  handleDeleteAiReport,
+  handleGetAiReport,
+  handleListAiReports,
+} from './reports.js';
 import { handleResearchTopics } from './research.js';
 import { callLlmJsonWithFallback } from './llm.js';
 import {
@@ -99,7 +107,7 @@ function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Credentials': 'true',
-    'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     Vary: 'Origin',
   };
@@ -307,7 +315,10 @@ async function countTodaySent(db, today) {
   const row = await db.prepare(
     "SELECT COUNT(DISTINCT provider_msg_id) AS n FROM notification_logs WHERE status = 'sent' AND provider_msg_id IS NOT NULL AND date(sent_at, '+9 hours') = ?",
   ).bind(today).first();
-  return row ? Number(row.n) : 0;
+  const digest = row ? Number(row.n) : 0;
+  // Issue #103：報告通知信與 digest 共用 Resend 每日額度，一併計入
+  // （ai_reports.emailed_at 今日寄出數；表未建時 countTodayReportEmails 回 0）。
+  return digest + await countTodayReportEmails(db, today);
 }
 
 async function insertLog(db, { id, subscriptionId, schoolId, eventType, targetDate, status, providerMsgId, errorMessage, sentAt }) {
@@ -345,6 +356,9 @@ export async function runScheduled(env, opts = {}) {
   const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
   const schoolsUrl = envOr(env, 'SCHOOLS_JSON_URL', SCHOOLS_JSON_URL_DEFAULT);
   const today = todayJst(now);
+
+  // Issue #103：順手清除到期 AI 報告（90 天保留；表未建時靜默跳過，不擋 digest）。
+  await cleanupExpiredAiReports(env.DB, now);
 
   // 1. 抓取與重試；仍失敗或筆數 < 15 則寄系統告警並中止，交由備援班重跑。
   let data;
@@ -963,7 +977,20 @@ async function handleProfessorMatch(env, request, opts = {}) {
   await incrementProfessorMatchUsage(env.DB, session.payload.sub, today);
   const remainingToday = Math.max(0, PROFESSOR_MATCH_DAILY_LIMIT - used - 1);
   const locale = session.row.locale === 'en' ? 'en' : 'zh-Hant';
+  // Issue #103：保存 professor_match 報告供站內回看（不自動寄信，跨校 school_id 為 NULL）。
+  const reportId = await createAiReport(env.DB, {
+    googleSub: session.payload.sub,
+    type: 'professor_match',
+    schoolId: null,
+    locale,
+    payload: {
+      topic,
+      matches,
+      disclaimer: locale === 'en' ? PROFESSOR_DISCLAIMER_EN : PROFESSOR_DISCLAIMER_ZH,
+    },
+  });
   return jsonResponse({
+    ...(reportId ? { reportId } : {}),
     matches,
     remainingToday,
     disclaimer: locale === 'en' ? PROFESSOR_DISCLAIMER_EN : PROFESSOR_DISCLAIMER_ZH,
@@ -1034,7 +1061,30 @@ export default {
           ctx,
           reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
           sendAlert,
+          // Issue #103：模擬口試完成報告通知信（背景寄送，見 reports.js）。
+          sendEmail: (e, f, mail) => sendResend(e, f, mail),
         });
+      } else if (request.method === 'GET' && url.pathname === '/api/prep/reports') {
+        // Issue #103：我的 AI 報告列表／單筆／刪除（見 worker/src/reports.js）。
+        response = await handleListAiReports(env, request);
+      } else if ((request.method === 'GET' || request.method === 'DELETE')
+        && url.pathname.startsWith('/api/prep/reports/')) {
+        const parts = url.pathname.split('/');
+        if (parts.length === 5 && parts[4].length > 0) {
+          let reportId;
+          try {
+            reportId = decodeURIComponent(parts[4]);
+          } catch {
+            response = jsonResponse({ error: 'invalid_report_id' }, 400);
+          }
+          if (response === undefined) {
+            response = request.method === 'GET'
+              ? await handleGetAiReport(env, request, reportId)
+              : await handleDeleteAiReport(env, request, reportId);
+          }
+        } else {
+          response = jsonResponse({ error: 'not_found' }, 404);
+        }
       } else if (request.method === 'GET' && url.pathname === '/api/prep/interview/usage') {
         response = await handleMockInterviewUsage(env, request, { ctx });
       } else if (request.method === 'POST' && url.pathname === '/api/prep/interview/submissions') {

@@ -34,6 +34,7 @@ import {
 } from './core.js';
 import { callLlmJsonWithFallback } from './llm.js';
 import { getMonthlyBonus } from './submissions.js';
+import { createAiReport, scheduleMockReportEmail } from './reports.js';
 
 /** 會話制 quota：每日 1 場 AND 每月 3 場（AND 解讀，待 Roy 複核）。 */
 export const MOCK_DAILY_LIMIT = 1;
@@ -195,7 +196,14 @@ export function validateMockAnswerRequest(input) {
   }
   const answer = input.answer.trim();
   if (answer.length > MOCK_MAX_ANSWER_LEN) return { ok: false, error: 'answer_too_long' };
-  return { ok: true, value: { sessionId: input.sessionId, answer } };
+  // Issue #103：完成後寄送報告連結（前端 checkbox 預設勾選）；缺省視為 true
+  // （舊版前端未送此欄位時維持預設寄信），有送必須是布林。
+  let emailReport = true;
+  if (input.emailReport !== undefined && input.emailReport !== null) {
+    if (typeof input.emailReport !== 'boolean') return { ok: false, error: 'invalid_email_report' };
+    emailReport = input.emailReport;
+  }
+  return { ok: true, value: { sessionId: input.sessionId, answer, emailReport } };
 }
 
 // ---------------------------------------------------------------------------
@@ -529,7 +537,7 @@ export async function handleMockInterview(env, request, opts = {}) {
   // action === 'answer'
   const validated = validateMockAnswerRequest(body);
   if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
-  const { sessionId, answer } = validated.value;
+  const { sessionId, answer, emailReport } = validated.value;
 
   const row = await env.DB.prepare(
     'SELECT * FROM mock_interview_sessions WHERE id = ?',
@@ -654,7 +662,34 @@ export async function handleMockInterview(env, request, opts = {}) {
     maxRounds: MOCK_MAX_ROUNDS,
     done: isFinal,
   };
-  if (isFinal) response.summary = result.summary;
+  if (isFinal) {
+    response.summary = result.summary;
+    // Issue #103：保存 mock_summary 報告供站內回看；勾選寄信時背景寄通知信
+    // （ctx.waitUntil，失敗只 log 不影響回傳）。存報告失敗不擋總結回傳。
+    const locale = session.row.locale === 'en' ? 'en' : 'zh-Hant';
+    const reportId = await createAiReport(env.DB, {
+      googleSub,
+      type: 'mock_summary',
+      schoolId: row.school_id,
+      locale,
+      payload: {
+        summary: result.summary,
+        feedback: result.feedback,
+        topic: row.topic || '',
+        history: history.map((h) => ({ q: h.q, a: h.a, f: h.f })),
+      },
+      now,
+    });
+    if (reportId) response.reportId = reportId;
+    if (reportId && emailReport) {
+      scheduleMockReportEmail(env, { ...opts, fetchImpl, now }, {
+        reportId,
+        to: session.row.email,
+        summary: result.summary,
+        locale,
+      });
+    }
+  }
   return jsonResponse(response);
 }
 
