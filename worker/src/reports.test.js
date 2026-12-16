@@ -296,3 +296,13 @@ test('buildMockReportEmail：英文版走 /prep/ 路徑，摘要 HTML 跳脫', (
   assert.ok(!mail.html.includes('<script>'));
   assert.ok(mail.html.includes('&lt;script&gt;'));
 });
+
+test('buildMockReportEmail：摘要不足 160 字不加刪節號，超過才加', () => {
+  const short = buildMockReportEmail({ reportId: 'abc', summary: '短摘要', locale: 'zh-Hant' });
+  assert.ok(short.text.includes('短摘要'));
+  assert.ok(!short.text.includes('短摘要…'));
+  assert.ok(!short.html.includes('短摘要…'));
+  const long = buildMockReportEmail({ reportId: 'abc', summary: 'あ'.repeat(200), locale: 'zh-Hant' });
+  assert.ok(long.text.includes('あ'.repeat(160) + '…'));
+  assert.ok(!long.text.includes('あ'.repeat(161)));
+});

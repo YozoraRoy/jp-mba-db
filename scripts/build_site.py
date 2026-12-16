@@ -2109,6 +2109,7 @@ PREP_JS = r"""
       return res.json();
     }).then(function (json) {
       renderMatchResults(json);
+      loadReports();
       setMatchRemaining(json.remainingToday);
       setMatchMsg("", false);
     }).catch(function (e) {
@@ -2332,6 +2333,7 @@ PREP_JS = r"""
       });
     }).then(function (json) {
       renderResearchResults(json);
+      loadReports();
       setResearchRemaining(json.remainingToday, json.remainingMonth);
       setResearchMsg("", false);
     }).catch(function () {
@@ -2386,21 +2388,55 @@ PREP_JS = r"""
           + "</div>";
       });
     } else if (report.type === "research_topics") {
-      html += '<ul class="prep-topics">' + (p.topics || []).map(function (t) {
-        var title = t.title || t.topic || t.name || "";
-        var desc = [t.background, t.researchQuestion].filter(Boolean).join(" ");
-        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(title) + "</strong></div>"
-          + (desc ? '<div class="prep-item-notes">' + esc(desc) + "</div>" : "") + "</li>";
-      }).join("") + "</ul>";
+      html += (p.topics || []).map(function (t) {
+        var profs = (t.professors || []).map(function (prof) {
+          var school = schoolsById[prof.schoolId] || { name: prof.schoolId };
+          var papers = (prof.papers || []).map(function (paper) {
+            return "<li>" + paperLink(paper) + "</li>";
+          }).join("");
+          return '<div class="prep-research-prof"><span class="prep-prof-name">' + professorName(prof) + "</span>"
+            + ' <span class="prep-prof-title-text">' + esc(schoolName(school))
+            + (prof.title ? " · " + esc(prof.title) : "") + "</span>"
+            + (prof.practitioner ? ' <span class="badge b-gray">' + esc(STR.researchPractitioner) + "</span>" : "")
+            + (prof.reason ? '<div class="prep-item-notes">' + esc(prof.reason) + "</div>" : "")
+            + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+            + "</div>";
+        }).join("");
+        var courses = (t.courses || []).map(function (c) {
+          var disp = pickLang(c.nameZh || c.name, c.nameEn || c.name);
+          var label = disp + (c.name && c.name !== disp ? " (" + c.name + ")" : "");
+          return '<span class="badge b-blue">' + esc(label) + "</span>";
+        }).join(" ");
+        var followUps = (t.interviewFollowUps || []).map(function (q) {
+          return "<li>" + esc(q) + "</li>";
+        }).join("");
+        return '<div class="prep-research-result">'
+          + '<div class="prep-prof-name">' + esc(t.title || t.topic || t.name || "") + "</div>"
+          + (t.background ? "<p><strong>" + esc(STR.researchBackground) + "：</strong>" + esc(t.background) + "</p>" : "")
+          + (t.researchQuestion ? "<p><strong>" + esc(STR.researchQuestionLabel) + "：</strong>" + esc(t.researchQuestion) + "</p>" : "")
+          + (profs ? '<h4 class="prep-prof-group">' + esc(STR.researchProfessors) + "</h4>" + profs : "")
+          + (courses ? '<h4 class="prep-prof-group">' + esc(STR.researchCourses) + "</h4><p>" + courses + "</p>" : "")
+          + (followUps ? '<h4 class="prep-prof-group">' + esc(STR.researchFollowUps) + '</h4><ul class="prep-research-followups">' + followUps + "</ul>" : "")
+          + "</div>";
+      }).join("");
       if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
     } else if (report.type === "professor_match") {
       if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
-      html += '<ul class="prep-topics">' + (p.matches || []).map(function (m) {
-        var name = m.nameJa || m.name || m.professorName || "";
-        var angle = m.angle || m.researchAngle || m.reason || "";
-        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(name) + "</strong></div>"
-          + (angle ? '<div class="prep-item-notes">' + esc(angle) + "</div>" : "") + "</li>";
-      }).join("") + "</ul>";
+      html += (p.matches || []).map(function (m) {
+        var school = schoolsById[m.schoolId] || { name: m.schoolId };
+        var papers = (m.papers || []).map(function (paper) {
+          return "<li>" + paperLink(paper) + "</li>";
+        }).join("");
+        return '<div class="prep-match-result">'
+          + '<div class="prep-prof-name">' + professorName(m) + "</div>"
+          + '<div class="prep-prof-title-text">' + esc(schoolName(school))
+          + (m.title ? " · " + esc(m.title) : "") + "</div>"
+          + (isSafeHttpUrl(m.researchmapUrl) ? '<div class="prep-prof-notes"><a href="' + esc(m.researchmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.researchmapLabel) + "</a></div>" : "")
+          + (m.relevance ? '<p><span class="badge b-blue">' + esc(relevanceLabel(m.relevance)) + "</span></p>" : "")
+          + (m.angle ? '<p><strong>' + esc(STR.matchAngle) + "：</strong>" + esc(m.angle) + "</p>" : "")
+          + (papers ? '<ul class="prep-prof-papers">' + papers + "</ul>" : "")
+          + "</div>";
+      }).join("");
       if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
     }
     return html;

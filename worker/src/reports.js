@@ -240,13 +240,14 @@ export function buildMockReportEmail({ reportId, summary, locale = 'zh-Hant', si
   const t = REPORT_EMAIL_I18N[loc];
   const path = loc === 'en' ? '/prep/' : '/zh-tw/prep/';
   const reportUrl = `${siteOrigin}${path}?report=${encodeURIComponent(reportId)}`;
-  const excerpt = String(summary || '').trim().slice(0, 160);
+  const summaryText = String(summary || '').trim();
+  const excerpt = summaryText.slice(0, 160) + (summaryText.length > 160 ? '…' : '');
   const html = `<p>${t.greeting}</p><p>${t.intro}</p>`
-    + (excerpt ? `<p style="color:#444;">${escapeHtml(excerpt)}…</p>` : '')
+    + (excerpt ? `<p style="color:#444;">${escapeHtml(excerpt)}</p>` : '')
     + `<p><a href="${reportUrl}">${t.button}</a></p>`
     + `<p style="color:#888;font-size:12px;">${t.footer}</p>`;
   const text = `${t.greeting}\n\n${t.intro}\n`
-    + (excerpt ? `\n${excerpt}…\n` : '')
+    + (excerpt ? `\n${excerpt}\n` : '')
     + `\n${t.button}: ${reportUrl}\n\n${t.footer}`;
   return { subject: t.subject, html, text, headers: {} };
 }
