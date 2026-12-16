@@ -55,6 +55,7 @@ COE sponsorship is the single inclusion threshold:
   - [English-taught MBA in Japan compared](https://mba.vestential.com/guides/english-mba-japan/)
   - [Japan MBA/MOT tuition ranking](https://mba.vestential.com/guides/tuition-ranking/)
   - [Tokyo-area MBA/MOT programs compared](https://mba.vestential.com/guides/tokyo-mba-japan/)
+  - [Example journey: three personas comparing nine schools](https://mba.vestential.com/guides/example-journey/)
 - **Updates page** ([`/updates/`](https://mba.vestential.com/updates/)) listing new
   features and data additions, driven by [`data/updates.json`](./data/updates.json).
 

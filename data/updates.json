@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "category": "feature",
+      "date": "2026-12-15",
+      "hrefEn": "/guides/example-journey/",
+      "hrefZh": "/zh-tw/guides/example-journey/",
+      "id": "2026-12-15-example-journey",
+      "summary": "不用登入就能看完整流程：三位範例人物（工程師轉 PM、金融業國際化、服務業創業接班）各選三校，從範例履歷、學校對照到教授論文配對與準備缺口，數字皆由站上資料即時生成。",
+      "summaryEn": "See the full flow without logging in: three example personas (engineer-to-PM, finance professional going global, service-industry founder/successor) each compare three schools, from a sample resume to faculty-paper matches and preparation gaps, with figures generated from live site data.",
+      "title": "新增範例旅程頁：三種背景、九所學校的完整示範",
+      "titleEn": "New Example Journey Page: Three Backgrounds, Nine Schools"
+    },
+    {
       "category": "data",
       "date": "2026-12-15",
       "hrefEn": "/",

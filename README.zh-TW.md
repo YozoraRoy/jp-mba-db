@@ -53,6 +53,7 @@
   - [日本英語授課 MBA 比較](https://mba.vestential.com/zh-tw/guides/english-mba-japan/)
   - [日本 MBA／MOT 學費排行](https://mba.vestential.com/zh-tw/guides/tuition-ranking/)
   - [東京圈 MBA／MOT 比較](https://mba.vestential.com/zh-tw/guides/tokyo-mba-japan/)
+  - [範例旅程：三種背景、九所學校完整示範](https://mba.vestential.com/zh-tw/guides/example-journey/)
 - **更新日誌頁**（[`/zh-tw/updates/`](https://mba.vestential.com/zh-tw/updates/)）：
   新功能與資料新增紀錄，內容來自 [`data/updates.json`](./data/updates.json)。
 
