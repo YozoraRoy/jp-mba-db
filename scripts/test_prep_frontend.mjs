@@ -204,6 +204,10 @@ async function fetchStub(url, opts = {}) {
     return ok({ ...curriculumDoc, schools: curriculumDoc.schools.filter((s) => s.schoolId !== 'fukui-gcm') });
   }
   if (String(url).includes('/api/prep/progress')) return ok({ todayJst: '2026-12-11', items: [] });
+  // Issue #103：我的 AI 報告列表 stub。
+  if (String(url).includes('/api/prep/reports')) {
+    return ok({ reports: [{ id: 'report-1', type: 'mock_summary', schoolId: 'kyushu-qbs', locale: 'zh-Hant', createdAt: '2026-12-11T02:00:00Z', expiresAt: '2027-03-11T02:00:00Z', emailedAt: null }] });
+  }
   throw new Error(`unexpected fetch ${url}`);
 }
 const sandbox = {
@@ -445,7 +449,7 @@ documentStub.getElementById('mock-answer').value = '我的回答測試';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
 await new Promise((r) => setTimeout(r, 50));
 assert.equal(mockPosts().length, 2, 'mock answer POST issued');
-assert.deepEqual(mockPosts()[1].body, { action: 'answer', sessionId: 'mock-1', answer: '我的回答測試' }, 'mock answer POST body');
+assert.deepEqual(mockPosts()[1].body, { action: 'answer', sessionId: 'mock-1', answer: '我的回答測試', emailReport: true }, 'mock answer POST body（#103 預設勾選寄信）');
 assert.ok(detailHtml().includes('回饋：回答具體。'), 'round feedback shown');
 assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'round 2 question shown');
 assert.ok(detailHtml().includes('第 2／6 輪'), 'round indicator 2/6 shown');
@@ -646,5 +650,11 @@ researchClick();
 await new Promise((r) => setTimeout(r, 50));
 assert.ok(els['research-msg'].textContent.includes('額度已用完'), 'research 429 limit message shown');
 assert.ok(els['research-remaining'].textContent.includes('今日剩餘 0 次'), 'research quota zero after 429');
+
+// Issue #103：我的 AI 報告列表已載入渲染；mock 開始表單含預設勾選寄信 checkbox。
+assert.ok(fetchCalls.some((u) => u.includes('/api/prep/reports')), 'reports list fetched');
+assert.ok(els['prep-reports-list'].innerHTML.includes('模擬口試'), 'report type label shown');
+assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-view="report-1"'), 'report view button shown');
+assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-delete="report-1"'), 'report delete button shown');
 
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);

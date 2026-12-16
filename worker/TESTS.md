@@ -16,7 +16,7 @@ Go 門檻 40%，合併覆蓋率 55.6%）。
 ```bash
 cd worker
 node --check src/index.js src/core.js src/research.js src/api.test.js src/auth.test.js src/core.test.js src/scheduled.test.js src/prep.test.js src/professors.test.js src/mock.test.js src/submissions.test.js src/research.test.js
-node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js src/professors.test.js src/mock.test.js src/submissions.test.js src/research.test.js
+node --test src/core.test.js src/auth.test.js src/scheduled.test.js src/api.test.js src/prep.test.js src/professors.test.js src/mock.test.js src/submissions.test.js src/research.test.js src/reports.test.js
 ```
 
 ### 爬蟲端注入（私有 jp-mba-crawler，`scripts/analyze_with_llm.py`）
@@ -50,6 +50,7 @@ python3 scripts/build_site.py && python3 scripts/verify_seo.py
 | `worker/src/mock.test.js` | Issue #25 Phase 3A：POST `/api/prep/interview/mock`（start／answer）與 GET `/api/prep/interview/usage`（請求校驗 400、未登入／撤銷後 401、缺 Origin 403、每日 1 場與每月 3 場超限 429、站內每日 token 上限 429、完整 6 輪流程與第 7 次回答 400、Gemini 失敗回 502 且不扣輪次／不計用量、第一題取自題庫、金鑰走 x-goog-api-key header、payload 含 thinkingBudget: 0、核准投稿獎勵計入每月額度、control center 上報 agent 為 mock-interview） |
 | `worker/src/submissions.test.js` | Issue #25 Phase 3B：面試投稿＋審核（未登入 401、欄位驗證 400、consent 缺失 400、個資欄位傳入即整筆拒絕、公開讀只見 approved 且不含投稿者識別、mine 只見自己的、審核非管理員 403、未設 `ADMIN_GOOGLE_SUBS` 時拒絕、已審核再審 409 防重複發獎、核准寫入獎勵列） |
 | `worker/src/research.test.js` | Issue #76：POST `/api/prep/research-topics`（請求校驗 400、未登入／撤銷後 401、缺 Origin 403、每日 3／每月 10 超限 429 且不呼叫 Gemini、站內 token 上限 429＋ctx.waitUntil 非阻塞告警、Gemini 失敗／壞 JSON／主題不足回 502 且不計用量、grounded allowlist 丟棄捏造教授／論文／課程、實務家保留無論文、成功計次、履歷原文不進 D1、control center 上報 agent 為 research-topics） |
+| `worker/src/reports.test.js` | Issue #103：AI 報告（列表只回自己未到期、單筆他人／不存在／到期一律 404、未登入 401、DELETE 缺 Origin 403 與本人刪除、expires_at +90 天、寄信成功寫 emailed_at／失敗不拋錯維持 NULL、今日 digest＋報告信達 95 上限跳過寄信、到期清除、信件回站連結與 HTML 跳脫） |
 
 ### 爬蟲端測試（私有 jp-mba-crawler）
 

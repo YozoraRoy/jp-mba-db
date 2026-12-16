@@ -193,6 +193,12 @@
           <a class="btn-secondary" href="/manage/">Manage my subscription</a>
         </div>
       </div>
+      <section id="prep-reports-section">
+        <h2 class="prep-section-title">My AI reports</h2>
+        <p class="sub-desc">AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.</p>
+        <div id="prep-report-detail" hidden></div>
+        <div id="prep-reports-list"></div>
+      </section>
       <div id="prep-dashboard" hidden>
         <section>
           <h2 class="prep-section-title">Overview</h2>
@@ -283,7 +289,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
+  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -750,6 +756,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
         + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
+        + '<label class="prep-mock-email"><input type="checkbox" id="mock-email-report" checked> ' + esc(STR.mockEmailReport) + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
     }
@@ -834,6 +841,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       setMockMsg("", false);
       var body = { action: "start", schoolId: schoolId };
       if (topic) body.researchTopic = topic;
+      var emailEl = $("mock-email-report");
+      var emailReport = !emailEl || emailEl.checked;
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -858,7 +867,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         mockSession = {
           sessionId: json.sessionId, schoolId: schoolId,
           round: json.round || 1, maxRounds: json.maxRounds || 6,
-          currentQuestion: json.question || "", history: [], done: false, summary: null
+          currentQuestion: json.question || "", history: [], done: false, summary: null,
+          emailReport: emailReport
         };
         if (mockUsage) {
           if (typeof json.remainingToday === "number") mockUsage.remainingToday = json.remainingToday;
@@ -885,7 +895,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer })
+        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer, emailReport: mockSession.emailReport !== false })
       }).then(function (res) {
         if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
         if (res.status === 400 || res.status === 404) {
@@ -925,6 +935,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         saveMockSession();
         setMockMsg("", false);
         renderDetail();
+        if (json.done) loadReports();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:400") === 0) return;
         // 其他錯誤（5xx／網路）：不重繪，保留會話進度與已輸入回答，只提示並恢復按鈕。
@@ -1624,6 +1635,128 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     });
   }
 
+  // Issue #103：我的 AI 報告（列表／?report=<id> 單筆檢視／手動刪除）。
+  var myReports = null;
+  function reportTypeLabel(type) {
+    if (type === "mock_summary") return STR.reportTypeMock;
+    if (type === "research_topics") return STR.reportTypeResearch;
+    if (type === "professor_match") return STR.reportTypeProfessor;
+    return type || "";
+  }
+  function reportSchoolLabel(r) {
+    var school = r.schoolId ? schoolsById[r.schoolId] : null;
+    return school ? schoolName(school) : (r.schoolId || "");
+  }
+  function renderReports() {
+    var host = $("prep-reports-list");
+    if (!host) return;
+    if (!myReports) { host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsLoading) + "</p>"; return; }
+    if (myReports.length === 0) {
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsEmpty) + "</p>";
+      return;
+    }
+    host.innerHTML = '<ul class="prep-topics">' + myReports.map(function (r) {
+      var date = String(r.createdAt || "").slice(0, 10);
+      var school = reportSchoolLabel(r);
+      return '<li class="prep-topic"><div class="prep-topic-head"><strong>'
+        + esc(reportTypeLabel(r.type)) + "</strong>"
+        + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</div>"
+        + '<div class="prep-match-controls">'
+        + '<button type="button" class="btn-secondary" data-report-view="' + esc(r.id) + '">' + esc(STR.reportView) + "</button>"
+        + '<button type="button" class="btn-secondary" data-report-delete="' + esc(r.id) + '">' + esc(STR.reportDelete) + "</button>"
+        + "</div></li>";
+    }).join("") + "</ul>";
+  }
+  function reportPayloadHtml(report) {
+    var p = report.payload || {};
+    var html = "";
+    if (report.type === "mock_summary") {
+      if (p.summary) html += '<h4 class="prep-prof-group">' + esc(STR.mockSummaryTitle) + '</h4><p class="sub-desc">' + esc(p.summary) + "</p>";
+      (p.history || []).forEach(function (h) {
+        html += '<div class="prep-mock-turn"><div class="prep-mock-q"><strong>' + esc(STR.mockQuestionLabel) + "：</strong>" + esc(h.q || "") + "</div>"
+          + (h.a ? '<div class="prep-mock-a"><strong>' + esc(STR.mockAnswerLabel) + "：</strong>" + esc(h.a) + "</div>" : "")
+          + (h.f ? '<div class="prep-mock-feedback"><strong>' + esc(STR.mockFeedbackLabel) + "：</strong>" + esc(h.f) + "</div>" : "")
+          + "</div>";
+      });
+    } else if (report.type === "research_topics") {
+      html += '<ul class="prep-topics">' + (p.topics || []).map(function (t) {
+        var title = t.title || t.topic || t.name || "";
+        var desc = [t.background, t.researchQuestion].filter(Boolean).join(" ");
+        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(title) + "</strong></div>"
+          + (desc ? '<div class="prep-item-notes">' + esc(desc) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    } else if (report.type === "professor_match") {
+      if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
+      html += '<ul class="prep-topics">' + (p.matches || []).map(function (m) {
+        var name = m.nameJa || m.name || m.professorName || "";
+        var angle = m.angle || m.researchAngle || m.reason || "";
+        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(name) + "</strong></div>"
+          + (angle ? '<div class="prep-item-notes">' + esc(angle) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    }
+    return html;
+  }
+  function renderReportDetail(report) {
+    var host = $("prep-report-detail");
+    if (!host) return;
+    var date = String(report.createdAt || "").slice(0, 10);
+    var school = reportSchoolLabel(report);
+    host.innerHTML = '<div class="prep-detail"><h3 class="prep-detail-title">'
+      + esc(reportTypeLabel(report.type)) + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</h3>"
+      + reportPayloadHtml(report)
+      + '<div class="prep-match-controls"><button type="button" class="btn-secondary" data-report-back="1">'
+      + esc(STR.reportBack) + "</button></div></div>";
+    host.hidden = false;
+    if (host.scrollIntoView) host.scrollIntoView();
+  }
+  function loadReports() {
+    if (!loggedIn) return;
+    fetch(API_BASE + "/api/prep/reports", { credentials: "include" })
+      .then(function (res) { if (!res.ok) throw new Error("reports:" + res.status); return res.json(); })
+      .then(function (json) { myReports = json.reports || []; renderReports(); })
+      .catch(function () {
+        var host = $("prep-reports-list");
+        if (host) host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsError) + "</p>";
+      });
+  }
+  function viewReport(id) {
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 404) { setMsg(STR.reportNotFound, true); throw new Error("report:404"); }
+        if (!res.ok) throw new Error("report:" + res.status);
+        return res.json();
+      })
+      .then(function (json) { if (json.report) renderReportDetail(json.report); })
+      .catch(function (e) {
+        if (String(e.message).indexOf("report:404") !== 0) setMsg(STR.reportsError, true);
+      });
+  }
+  function deleteReport(id, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = STR.reportDeleting; }
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), {
+      method: "DELETE", credentials: "include"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("report-delete:" + res.status);
+      myReports = (myReports || []).filter(function (r) { return r.id !== id; });
+      renderReports();
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+      setMsg(STR.reportDeleted, false);
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = STR.reportDelete; }
+      setMsg(STR.reportsError, true);
+    });
+  }
+  function initReportsFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var reportId = params.get("report");
+      if (reportId) viewReport(reportId);
+    } catch (e) { /* query 解析失敗不擋整頁 */ }
+  }
+
   function fetchJson(url) {
     return fetch(url, { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("fetch:" + res.status);
@@ -1698,6 +1831,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
           var guide = $("prep-empty-guide");
           if (guide) guide.hidden = false;
           wrap.hidden = false;
+          loadReports();
+          initReportsFromQuery();
           return;
         }
         // 題目庫：只收目標學校的題目（歷年題目皆保留，由 prep.json upsert 保證）。
@@ -1722,6 +1857,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         var dashboard = $("prep-dashboard");
         if (dashboard) dashboard.hidden = false;
         wrap.hidden = false;
+        loadReports();
+        initReportsFromQuery();
       });
     }).catch(function () {
       var loadingEl2 = $("prep-loading");
@@ -1734,6 +1871,20 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  var reportsHost = $("prep-reports-section");
+  if (reportsHost) reportsHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var viewBtn = t.closest("[data-report-view]");
+    if (viewBtn) { viewReport(viewBtn.getAttribute("data-report-view")); return; }
+    var delBtn = t.closest("[data-report-delete]");
+    if (delBtn) { deleteReport(delBtn.getAttribute("data-report-delete"), delBtn); return; }
+    var backBtn = t.closest("[data-report-back]");
+    if (backBtn) {
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+    }
+  });
   var matchBtn = $("prof-match-btn");
   if (matchBtn) matchBtn.addEventListener("click", runProfessorMatch);
   // Issue #76：研究主題方向（產生按鈕、檔案抽字、字數計數、帶入模擬口試）。

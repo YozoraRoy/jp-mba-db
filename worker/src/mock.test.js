@@ -345,7 +345,7 @@ test('validateMockStartRequest／validateMockAnswerRequest：合法與非法輸�
 
   assert.deepEqual(
     validateMockAnswerRequest({ sessionId: 's-1', answer: '  我的回答  ' }).value,
-    { sessionId: 's-1', answer: '我的回答' },
+    { sessionId: 's-1', answer: '我的回答', emailReport: true },
   );
   assert.equal(validateMockAnswerRequest({ sessionId: '', answer: 'x' }).error, 'invalid_session_id');
   assert.equal(validateMockAnswerRequest({ sessionId: 's-1', answer: '   ' }).error, 'invalid_answer');

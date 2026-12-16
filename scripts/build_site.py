@@ -282,6 +282,22 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockSessionExpired": "Your session has expired. Please sign in again.",
         "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.",
         "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.",
+        # Issue #103: AI report saving + completion email
+        "mockEmailReport": "Email me the report link when finished",
+        "reportsTitle": "My AI reports",
+        "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.",
+        "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.",
+        "reportsLoading": "Loading reports…",
+        "reportsError": "Could not load reports. Please try again later.",
+        "reportTypeMock": "Mock interview",
+        "reportTypeResearch": "Research topics",
+        "reportTypeProfessor": "Professor match",
+        "reportView": "View",
+        "reportDelete": "Delete",
+        "reportDeleting": "Deleting…",
+        "reportDeleted": "Report deleted.",
+        "reportNotFound": "This report was not found. It may have expired or been deleted.",
+        "reportBack": "Back to my reports",
         "subTitle": "Share an interview question",
         "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.",
         "subLogin": "Sign in to share an interview question.",
@@ -634,6 +650,22 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockSessionExpired": "登入已過期，請重新登入。",
         "mockSessionInvalid": "這場模擬口試已失效，請重新開始。",
         "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。",
+        # Issue #103：AI 報告保存＋完成寄信
+        "mockEmailReport": "完成後寄送報告連結到信箱",
+        "reportsTitle": "我的 AI 報告",
+        "reportsDesc": "AI 模擬口試總結、研究主題方向與教授配對結果會保存在這裡 90 天，可隨時回看。",
+        "reportsEmpty": "尚無保存的報告。完成一場模擬口試、研究主題發想或教授配對後，報告會出現在這裡。",
+        "reportsLoading": "報告載入中…",
+        "reportsError": "報告載入失敗，請稍後再試。",
+        "reportTypeMock": "模擬口試",
+        "reportTypeResearch": "研究主題方向",
+        "reportTypeProfessor": "教授配對",
+        "reportView": "查看",
+        "reportDelete": "刪除",
+        "reportDeleting": "刪除中…",
+        "reportDeleted": "報告已刪除。",
+        "reportNotFound": "找不到這份報告，可能已到期或已被刪除。",
+        "reportBack": "回到我的報告",
         "subTitle": "分享面試題目",
         "subDesc": "分享你實際被問到的面試題目，審核通過後才會公開；不收集任何個人資料。",
         "subLogin": "登入後即可分享面試題目。",
@@ -1431,6 +1463,7 @@ PREP_JS = r"""
         ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
         + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
+        + '<label class="prep-mock-email"><input type="checkbox" id="mock-email-report" checked> ' + esc(STR.mockEmailReport) + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
     }
@@ -1515,6 +1548,8 @@ PREP_JS = r"""
       setMockMsg("", false);
       var body = { action: "start", schoolId: schoolId };
       if (topic) body.researchTopic = topic;
+      var emailEl = $("mock-email-report");
+      var emailReport = !emailEl || emailEl.checked;
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -1539,7 +1574,8 @@ PREP_JS = r"""
         mockSession = {
           sessionId: json.sessionId, schoolId: schoolId,
           round: json.round || 1, maxRounds: json.maxRounds || 6,
-          currentQuestion: json.question || "", history: [], done: false, summary: null
+          currentQuestion: json.question || "", history: [], done: false, summary: null,
+          emailReport: emailReport
         };
         if (mockUsage) {
           if (typeof json.remainingToday === "number") mockUsage.remainingToday = json.remainingToday;
@@ -1566,7 +1602,7 @@ PREP_JS = r"""
       fetch(API_BASE + "/api/prep/interview/mock", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer })
+        body: JSON.stringify({ action: "answer", sessionId: mockSession.sessionId, answer: answer, emailReport: mockSession.emailReport !== false })
       }).then(function (res) {
         if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.mockSend; } setMockMsg(STR.mockSessionExpired, true); throw new Error("mock:401"); }
         if (res.status === 400 || res.status === 404) {
@@ -1606,6 +1642,7 @@ PREP_JS = r"""
         saveMockSession();
         setMockMsg("", false);
         renderDetail();
+        if (json.done) loadReports();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:400") === 0) return;
         // 其他錯誤（5xx／網路）：不重繪，保留會話進度與已輸入回答，只提示並恢復按鈕。
@@ -2305,6 +2342,128 @@ PREP_JS = r"""
     });
   }
 
+  // Issue #103：我的 AI 報告（列表／?report=<id> 單筆檢視／手動刪除）。
+  var myReports = null;
+  function reportTypeLabel(type) {
+    if (type === "mock_summary") return STR.reportTypeMock;
+    if (type === "research_topics") return STR.reportTypeResearch;
+    if (type === "professor_match") return STR.reportTypeProfessor;
+    return type || "";
+  }
+  function reportSchoolLabel(r) {
+    var school = r.schoolId ? schoolsById[r.schoolId] : null;
+    return school ? schoolName(school) : (r.schoolId || "");
+  }
+  function renderReports() {
+    var host = $("prep-reports-list");
+    if (!host) return;
+    if (!myReports) { host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsLoading) + "</p>"; return; }
+    if (myReports.length === 0) {
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsEmpty) + "</p>";
+      return;
+    }
+    host.innerHTML = '<ul class="prep-topics">' + myReports.map(function (r) {
+      var date = String(r.createdAt || "").slice(0, 10);
+      var school = reportSchoolLabel(r);
+      return '<li class="prep-topic"><div class="prep-topic-head"><strong>'
+        + esc(reportTypeLabel(r.type)) + "</strong>"
+        + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</div>"
+        + '<div class="prep-match-controls">'
+        + '<button type="button" class="btn-secondary" data-report-view="' + esc(r.id) + '">' + esc(STR.reportView) + "</button>"
+        + '<button type="button" class="btn-secondary" data-report-delete="' + esc(r.id) + '">' + esc(STR.reportDelete) + "</button>"
+        + "</div></li>";
+    }).join("") + "</ul>";
+  }
+  function reportPayloadHtml(report) {
+    var p = report.payload || {};
+    var html = "";
+    if (report.type === "mock_summary") {
+      if (p.summary) html += '<h4 class="prep-prof-group">' + esc(STR.mockSummaryTitle) + '</h4><p class="sub-desc">' + esc(p.summary) + "</p>";
+      (p.history || []).forEach(function (h) {
+        html += '<div class="prep-mock-turn"><div class="prep-mock-q"><strong>' + esc(STR.mockQuestionLabel) + "：</strong>" + esc(h.q || "") + "</div>"
+          + (h.a ? '<div class="prep-mock-a"><strong>' + esc(STR.mockAnswerLabel) + "：</strong>" + esc(h.a) + "</div>" : "")
+          + (h.f ? '<div class="prep-mock-feedback"><strong>' + esc(STR.mockFeedbackLabel) + "：</strong>" + esc(h.f) + "</div>" : "")
+          + "</div>";
+      });
+    } else if (report.type === "research_topics") {
+      html += '<ul class="prep-topics">' + (p.topics || []).map(function (t) {
+        var title = t.title || t.topic || t.name || "";
+        var desc = [t.background, t.researchQuestion].filter(Boolean).join(" ");
+        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(title) + "</strong></div>"
+          + (desc ? '<div class="prep-item-notes">' + esc(desc) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    } else if (report.type === "professor_match") {
+      if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
+      html += '<ul class="prep-topics">' + (p.matches || []).map(function (m) {
+        var name = m.nameJa || m.name || m.professorName || "";
+        var angle = m.angle || m.researchAngle || m.reason || "";
+        return '<li class="prep-topic"><div class="prep-topic-head"><strong>' + esc(name) + "</strong></div>"
+          + (angle ? '<div class="prep-item-notes">' + esc(angle) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    }
+    return html;
+  }
+  function renderReportDetail(report) {
+    var host = $("prep-report-detail");
+    if (!host) return;
+    var date = String(report.createdAt || "").slice(0, 10);
+    var school = reportSchoolLabel(report);
+    host.innerHTML = '<div class="prep-detail"><h3 class="prep-detail-title">'
+      + esc(reportTypeLabel(report.type)) + (school ? " · " + esc(school) : "") + " · " + esc(date) + "</h3>"
+      + reportPayloadHtml(report)
+      + '<div class="prep-match-controls"><button type="button" class="btn-secondary" data-report-back="1">'
+      + esc(STR.reportBack) + "</button></div></div>";
+    host.hidden = false;
+    if (host.scrollIntoView) host.scrollIntoView();
+  }
+  function loadReports() {
+    if (!loggedIn) return;
+    fetch(API_BASE + "/api/prep/reports", { credentials: "include" })
+      .then(function (res) { if (!res.ok) throw new Error("reports:" + res.status); return res.json(); })
+      .then(function (json) { myReports = json.reports || []; renderReports(); })
+      .catch(function () {
+        var host = $("prep-reports-list");
+        if (host) host.innerHTML = '<p class="sub-desc">' + esc(STR.reportsError) + "</p>";
+      });
+  }
+  function viewReport(id) {
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), { credentials: "include" })
+      .then(function (res) {
+        if (res.status === 404) { setMsg(STR.reportNotFound, true); throw new Error("report:404"); }
+        if (!res.ok) throw new Error("report:" + res.status);
+        return res.json();
+      })
+      .then(function (json) { if (json.report) renderReportDetail(json.report); })
+      .catch(function (e) {
+        if (String(e.message).indexOf("report:404") !== 0) setMsg(STR.reportsError, true);
+      });
+  }
+  function deleteReport(id, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = STR.reportDeleting; }
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), {
+      method: "DELETE", credentials: "include"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("report-delete:" + res.status);
+      myReports = (myReports || []).filter(function (r) { return r.id !== id; });
+      renderReports();
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+      setMsg(STR.reportDeleted, false);
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = STR.reportDelete; }
+      setMsg(STR.reportsError, true);
+    });
+  }
+  function initReportsFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var reportId = params.get("report");
+      if (reportId) viewReport(reportId);
+    } catch (e) { /* query 解析失敗不擋整頁 */ }
+  }
+
   function fetchJson(url) {
     return fetch(url, { credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("fetch:" + res.status);
@@ -2379,6 +2538,8 @@ PREP_JS = r"""
           var guide = $("prep-empty-guide");
           if (guide) guide.hidden = false;
           wrap.hidden = false;
+          loadReports();
+          initReportsFromQuery();
           return;
         }
         // 題目庫：只收目標學校的題目（歷年題目皆保留，由 prep.json upsert 保證）。
@@ -2403,6 +2564,8 @@ PREP_JS = r"""
         var dashboard = $("prep-dashboard");
         if (dashboard) dashboard.hidden = false;
         wrap.hidden = false;
+        loadReports();
+        initReportsFromQuery();
       });
     }).catch(function () {
       var loadingEl2 = $("prep-loading");
@@ -2415,6 +2578,20 @@ PREP_JS = r"""
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  var reportsHost = $("prep-reports-section");
+  if (reportsHost) reportsHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var viewBtn = t.closest("[data-report-view]");
+    if (viewBtn) { viewReport(viewBtn.getAttribute("data-report-view")); return; }
+    var delBtn = t.closest("[data-report-delete]");
+    if (delBtn) { deleteReport(delBtn.getAttribute("data-report-delete"), delBtn); return; }
+    var backBtn = t.closest("[data-report-back]");
+    if (backBtn) {
+      var detail = $("prep-report-detail");
+      if (detail) { detail.hidden = true; detail.innerHTML = ""; }
+    }
+  });
   var matchBtn = $("prof-match-btn");
   if (matchBtn) matchBtn.addEventListener("click", runProfessorMatch);
   // Issue #76：研究主題方向（產生按鈕、檔案抽字、字數計數、帶入模擬口試）。
@@ -2534,6 +2711,22 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "mockSessionExpired": ui["mockSessionExpired"],
         "mockSessionInvalid": ui["mockSessionInvalid"],
         "mockAnswerTooLong": ui["mockAnswerTooLong"],
+        # Issue #103：AI 報告保存＋完成寄信
+        "mockEmailReport": ui["mockEmailReport"],
+        "reportsTitle": ui["reportsTitle"],
+        "reportsDesc": ui["reportsDesc"],
+        "reportsEmpty": ui["reportsEmpty"],
+        "reportsLoading": ui["reportsLoading"],
+        "reportsError": ui["reportsError"],
+        "reportTypeMock": ui["reportTypeMock"],
+        "reportTypeResearch": ui["reportTypeResearch"],
+        "reportTypeProfessor": ui["reportTypeProfessor"],
+        "reportView": ui["reportView"],
+        "reportDelete": ui["reportDelete"],
+        "reportDeleting": ui["reportDeleting"],
+        "reportDeleted": ui["reportDeleted"],
+        "reportNotFound": ui["reportNotFound"],
+        "reportBack": ui["reportBack"],
         "subTitle": ui["subTitle"],
         "subDesc": ui["subDesc"],
         "subLogin": ui["subLogin"],
@@ -2898,6 +3091,12 @@ def render_prep_page(
           <a class="btn-secondary" href="{manage_href}">{html.escape(ui['manageLink'])}</a>
         </div>
       </div>
+      <section id="prep-reports-section">
+        <h2 class="prep-section-title">{html.escape(ui['reportsTitle'])}</h2>
+        <p class="sub-desc">{html.escape(ui['reportsDesc'])}</p>
+        <div id="prep-report-detail" hidden></div>
+        <div id="prep-reports-list"></div>
+      </section>
       <div id="prep-dashboard" hidden>
         <section>
           <h2 class="prep-section-title">{html.escape(ui['prepOverviewTitle'])}</h2>
