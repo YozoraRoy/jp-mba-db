@@ -3112,7 +3112,6 @@ def render_prep_page(
   <main class="sub-manage-box prep-box">
     <div id="prep-msg" class="sub-msg" role="status" aria-live="polite"></div>
     <p id="prep-loading" class="sub-desc">{html.escape(ui['subLoading'])}</p>
-    <p class="sub-desc"><a href="{('/guides/example-journey/' if lang == 'en' else '/zh-tw/guides/example-journey/')}">{html.escape(ui['prepExampleJourney'])}</a></p>
     <div id="prep-login-box" hidden>
       <p>{html.escape(ui['prepNotLoggedIn'])} {html.escape(ui['prepLoginPrompt'])}</p>
       <button type="button" class="btn-primary" id="sub-login-btn">{html.escape(ui['subLoginBtn'])}</button>
