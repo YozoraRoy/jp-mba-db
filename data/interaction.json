@@ -1,0 +1,408 @@
+{
+  "lastUpdated": "2026-12-19",
+  "issue": "jp-mba-db#113",
+  "rules": {
+    "high": "官方明載討論/個案法為課程主軸，或發言參與計入評量",
+    "medium": "講義與討論/演習/工作坊混合",
+    "low": "官方明載以講義形式為中心",
+    "unknown": "尚未查證，不推測"
+  },
+  "schools": [
+    {
+      "schoolId": "waseda-wbs",
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方教學獎報導：必修核心科目「総合経営」為討論中心，事前課題→小組討論→全班討論，初期含基本講義；非全課程皆然。",
+      "basisEn": "Official teaching-award report: core course is discussion-centered (pre-task, group, class discussion) with basic lectures early on; not all courses.",
+      "sourceUrl": "https://www.waseda.jp/inst/ches/news/2022/10/05/4417/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "kyushu-qbs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "aoyama-abs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "meiji-mbs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "doshisha-dbs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "chuo-cbs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kitakyushu-k2bs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "yamaguchi-mot",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hosei-im",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "rikkyo-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "otaru-obs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "ritsumeikan-rbs",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "ritsumeikan-mot",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy_page",
+      "basis": "官方課程政策：基礎知識階段以講義形式為中心，應用/實務階段以少數人演習與工作坊為中心，評量含集體討論參與。",
+      "basisEn": "Official policy: lecture-centered for foundations, small-group seminars/workshops for applied stages; assessment includes group-discussion participation.",
+      "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/about/outline/policy/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "kobe-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "tsukuba-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hitotsubashi-ics",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "iuj-gsim",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "nucb-english",
+      "interactionLevel": "high",
+      "evidenceType": "official_program_page",
+      "basis": "官方明載ケースメソッド三步驟：事前準備→小組討論→全班討論，全班討論由教員引導並評量。",
+      "basisEn": "Official page: three-step case method — preparation, group discussion, class discussion facilitated and evaluated by the instructor.",
+      "sourceUrl": "https://mba.nucba.ac.jp/en/program/leadership/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "globis-english",
+      "interactionLevel": "high",
+      "evidenceType": "official_policy_page",
+      "basis": "官方課程政策明載：課程以討論為基礎、採個案法；宣傳冊稱無單向講義、全員參與個案討論。",
+      "basisEn": "Official curriculum policy: classes are discussion-based using the case method; brochure states there are no one-way lectures.",
+      "sourceUrl": "https://www.globis.ac.jp/about/organization-and-policies/full-time-mba-policies/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "keio-kbs",
+      "interactionLevel": "high",
+      "evidenceType": "official_program_page",
+      "basis": "官方明載以慶應型ケースメソッド討論形式課程為柱：事前個人研究→小組討論→全班討論；研究科委員長致詞指發言點左右成績。",
+      "basisEn": "Official page: Keio-style case-method discussion classes are the pillar (individual prep, group, then class discussion); speaking points affect grades.",
+      "sourceUrl": "https://www.kbs.keio.ac.jp/kbsabout/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "isct-mot",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kwansei-iba-imc",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "tus-mot",
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方公開授業頁明載：講義全時間由教員引導進行討論形式，前半依學生事前疑問メモ議論、後半個案研討。",
+      "basisEn": "Official open-class page states the entire session is faculty-facilitated discussion: pre-submitted question memos first, then case discussion.",
+      "sourceUrl": "https://dept.tus.ac.jp/mot/topics/public-teaching/951/",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "schoolId": "tsukuba-mba-ib",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kyoto-imba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "waseda-imba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hitotsubashi-sba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "tuat-mot",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "fukui-gcm",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kagawa-gsm",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "nagano-si",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "kaishi-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "apu-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "tmu-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "ynu-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hyogo-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "doshisha-gmba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "osaka-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "utokyo-management",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hokudai-mba",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "tohoku-econ-mgmt",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    {
+      "schoolId": "hiroshima-econ-mgmt",
+      "interactionLevel": "unknown",
+      "evidenceType": null,
+      "basis": null,
+      "basisEn": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    }
+  ]
+}

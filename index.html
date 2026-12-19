@@ -34,7 +34,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=bf886cbb" />
+<link rel="stylesheet" href="/assets/css/main.css?v=f7046d60" />
 </head>
 <body>
 <nav class="topbar" aria-label="Primary Navigation">
@@ -137,6 +137,16 @@
       </select>
     </div>
     <div class="control-group">
+      <label for="interaction">Class Interaction</label>
+      <select id="interaction">
+        <option value="all">All</option>
+        <option value="high">High (discussion/case)</option>
+        <option value="medium">Medium (mixed)</option>
+        <option value="low">Low (lecture)</option>
+        <option value="unknown">Not checked yet</option>
+      </select>
+    </div>
+    <div class="control-group">
       <label for="sort">Sort By</label>
       <select id="sort">
         <option value="default">Default Order</option>
@@ -174,7 +184,7 @@
         </tr>
       </thead>
       <tbody id="tableBody">
-        <tr data-school-id="waseda-wbs">
+        <tr data-school-id="waseda-wbs" data-interaction="medium">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/waseda-wbs/" style="color:inherit;text-decoration:none;">Waseda University WBS (1-Year Full-Time MBA)</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -187,10 +197,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-blue">Designated +10</span><div style="margin-top:4px;font-size:0.8rem;">45 pts (Professional 25 + JP Grad 10 + Designated 10)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: Approx. 3.8x (2026 actual: 3.84x)</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">General management, corporate strategy, finance, leadership (intensive 1-yr)</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">General management, corporate strategy, finance, leadership (intensive 1-yr)</div><div style="margin-top:4px;"><span class="badge b-blue">Interaction: Medium</span></div>
           </td>
         </tr>
-        <tr data-school-id="kyushu-qbs">
+        <tr data-school-id="kyushu-qbs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kyushu-qbs/" style="color:inherit;text-decoration:none;">Kyushu University QBS (Special Selection)</a></div>
             <div class="school-meta">National · Fukuoka | Japanese-taught</div>
@@ -206,7 +216,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT), Asian business, corporate transformation, and new venture creation</div>
           </td>
         </tr>
-        <tr data-school-id="aoyama-abs">
+        <tr data-school-id="aoyama-abs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/aoyama-abs/" style="color:inherit;text-decoration:none;">Aoyama Gakuin University ABS (Daytime Full-Time)</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -222,7 +232,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Global strategy, marketing innovation, financial analysis &amp; change management</div>
           </td>
         </tr>
-        <tr data-school-id="meiji-mbs">
+        <tr data-school-id="meiji-mbs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/meiji-mbs/" style="color:inherit;text-decoration:none;">Meiji University MBS (Round II)</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -238,7 +248,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Practical management, digital &amp; organizational innovation, finance &amp; leadership</div>
           </td>
         </tr>
-        <tr data-school-id="doshisha-dbs">
+        <tr data-school-id="doshisha-dbs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/doshisha-dbs/" style="color:inherit;text-decoration:none;">Doshisha University DBS (Spring Round)</a></div>
             <div class="school-meta">Private · Kyoto | Japanese-taught</div>
@@ -254,7 +264,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Corporate strategy, innovation management, marketing, finance &amp; leadership</div>
           </td>
         </tr>
-        <tr data-school-id="chuo-cbs">
+        <tr data-school-id="chuo-cbs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/chuo-cbs/" style="color:inherit;text-decoration:none;">Chuo University CBS</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -270,7 +280,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Strategic management, accounting &amp; finance, marketing, HR &amp; organization</div>
           </td>
         </tr>
-        <tr data-school-id="kitakyushu-k2bs">
+        <tr data-school-id="kitakyushu-k2bs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kitakyushu-k2bs/" style="color:inherit;text-decoration:none;">University of Kitakyushu K²BS (Winter Round)</a></div>
             <div class="school-meta">Public · Fukuoka | Japanese-taught</div>
@@ -286,7 +296,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Innovative business creation, organizational change, regional revitalization, SME management, and public/non-profit management (K²BS Professional MBA)</div>
           </td>
         </tr>
-        <tr data-school-id="yamaguchi-mot">
+        <tr data-school-id="yamaguchi-mot" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/yamaguchi-mot/" style="color:inherit;text-decoration:none;">Yamaguchi University MOT</a></div>
             <div class="school-meta">National · Yamaguchi / Fukuoka &amp; Hiroshima | Japanese-taught</div>
@@ -302,7 +312,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">MOT: R&amp;D management, IP strategy, open innovation, tech marketing &amp; TRIZ</div>
           </td>
         </tr>
-        <tr data-school-id="hosei-im">
+        <tr data-school-id="hosei-im" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hosei-im/" style="color:inherit;text-decoration:none;">Hosei University IM (1-Yr / 2-Yr)</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -318,7 +328,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Innovation management, practical strategy &amp; SME consultant training (1-yr &amp; 2-yr tracks)</div>
           </td>
         </tr>
-        <tr data-school-id="rikkyo-mba">
+        <tr data-school-id="rikkyo-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/rikkyo-mba/" style="color:inherit;text-decoration:none;">Rikkyo University MBA (Graduate School of Business Design)</a></div>
             <div class="school-meta">Private · Tokyo | Japanese-taught</div>
@@ -334,7 +344,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Business design, organizational strategy &amp; practical corporate management</div>
           </td>
         </tr>
-        <tr data-school-id="otaru-obs">
+        <tr data-school-id="otaru-obs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/otaru-obs/" style="color:inherit;text-decoration:none;">Otaru University of Commerce OBS (Entrepreneurship)</a></div>
             <div class="school-meta">National · Hokkaido (Sapporo / Otaru) | Japanese-taught</div>
@@ -350,7 +360,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Entrepreneurship, new venture creation, organizational renewal &amp; regional revitalization</div>
           </td>
         </tr>
-        <tr data-school-id="ritsumeikan-rbs">
+        <tr data-school-id="ritsumeikan-rbs" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/ritsumeikan-rbs/" style="color:inherit;text-decoration:none;">Ritsumeikan University RBS (MBA · International RJ Track)</a></div>
             <div class="school-meta">Private · Osaka Umeda | Japanese-taught</div>
@@ -366,7 +376,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Practical management, financial analysis, innovation, business succession &amp; strategy</div>
           </td>
         </tr>
-        <tr data-school-id="ritsumeikan-mot">
+        <tr data-school-id="ritsumeikan-mot" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/ritsumeikan-mot/" style="color:inherit;text-decoration:none;">Ritsumeikan University MOT (International RJ Track)</a></div>
             <div class="school-meta">Private · Osaka Ibaraki | Japanese-taught</div>
@@ -382,7 +392,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT): R&amp;D strategy, technology commercialization, AI &amp; DX innovation implementation, and tech venture management.</div>
           </td>
         </tr>
-        <tr data-school-id="kyoto-gsm">
+        <tr data-school-id="kyoto-gsm" data-interaction="medium">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kyoto-gsm/" style="color:inherit;text-decoration:none;">Kyoto University GSM (MBA)</a></div>
             <div class="school-meta">National · Kyoto | Japanese-taught</div>
@@ -395,10 +405,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-blue">Designated +10</span><div style="margin-top:4px;font-size:0.8rem;">45 pts (Professional 25 + JP Grad 10 + Designated 10)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: High (Top-tier)</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Corporate management, finance, project management &amp; global business</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Corporate management, finance, project management &amp; global business</div><div style="margin-top:4px;"><span class="badge b-blue">Interaction: Medium</span></div>
           </td>
         </tr>
-        <tr data-school-id="kobe-mba">
+        <tr data-school-id="kobe-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kobe-mba/" style="color:inherit;text-decoration:none;">Kobe University MBA</a></div>
             <div class="school-meta">National · Hyogo Kobe | Japanese-taught</div>
@@ -414,7 +424,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Project-based research, corporate strategy &amp; organizational management</div>
           </td>
         </tr>
-        <tr data-school-id="tsukuba-mba">
+        <tr data-school-id="tsukuba-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tsukuba-mba/" style="color:inherit;text-decoration:none;">University of Tsukuba MBA (Tokyo Campus)</a></div>
             <div class="school-meta">National · Tokyo | Japanese-taught</div>
@@ -430,7 +440,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Strategy, organization &amp; Business Project (ICP, BPD, IRR, OI/JI internships)</div>
           </td>
         </tr>
-        <tr data-school-id="hitotsubashi-ics">
+        <tr data-school-id="hitotsubashi-ics" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hitotsubashi-ics/" style="color:inherit;text-decoration:none;">Hitotsubashi ICS (1-Yr / 2-Yr MBA)</a></div>
             <div class="school-meta">National · Tokyo | English-taught</div>
@@ -446,7 +456,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">International corporate strategy, global leadership &amp; Japanese business models</div>
           </td>
         </tr>
-        <tr data-school-id="iuj-gsim">
+        <tr data-school-id="iuj-gsim" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/iuj-gsim/" style="color:inherit;text-decoration:none;">International University of Japan (IUJ GSIM)</a></div>
             <div class="school-meta">Private · Niigata | English-taught</div>
@@ -462,7 +472,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">100% English instruction, global management, leadership, multinational business &amp; digital transformation (DX)</div>
           </td>
         </tr>
-        <tr data-school-id="nucb-english">
+        <tr data-school-id="nucb-english" data-interaction="high">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/nucb-english/" style="color:inherit;text-decoration:none;">NUCB Business School (English Full-Time Only)</a></div>
             <div class="school-meta">Private · Nagoya | English-taught</div>
@@ -475,10 +485,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-gray">Non-designated</span><div style="margin-top:4px;font-size:0.8rem;">30–35 pts (Non-designated; confirm if Immigration counts degree as 20 or 25 pts)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: Approx. 1.3x (ref.)</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">100% Harvard Case Method, global strategy &amp; leadership</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">100% Harvard Case Method, global strategy &amp; leadership</div><div style="margin-top:4px;"><span class="badge b-amber">Interaction: High</span></div>
           </td>
         </tr>
-        <tr data-school-id="globis-english">
+        <tr data-school-id="globis-english" data-interaction="high">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/globis-english/" style="color:inherit;text-decoration:none;">GLOBIS University (English 1-Yr Full-Time Only)</a></div>
             <div class="school-meta">Private · Tokyo | English-taught</div>
@@ -491,10 +501,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-gray">Non-designated</span><div style="margin-top:4px;font-size:0.8rem;">35 pts (Professional 25 + JP Grad 10 + Non-designated 0)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: Reviewed per round</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Practical management, Technovate (Tech + Innovation) &amp; leadership</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Practical management, Technovate (Tech + Innovation) &amp; leadership</div><div style="margin-top:4px;"><span class="badge b-amber">Interaction: High</span></div>
           </td>
         </tr>
-        <tr data-school-id="keio-kbs">
+        <tr data-school-id="keio-kbs" data-interaction="high">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/keio-kbs/" style="color:inherit;text-decoration:none;">Keio University KBS (2-Year Full-Time MBA)</a></div>
             <div class="school-meta">Private · Kanagawa (Hiyoshi) | Japanese-taught</div>
@@ -507,10 +517,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-blue">Designated +10</span><div style="margin-top:4px;font-size:0.8rem;">45 pts (Professional 25 + JP Grad 10 + Designated 10)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: Approx. 3.0–4.0x (ref.)</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Full-time Case Method education, general management leadership, international exchange, and corporate strategy</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Full-time Case Method education, general management leadership, international exchange, and corporate strategy</div><div style="margin-top:4px;"><span class="badge b-amber">Interaction: High</span></div>
           </td>
         </tr>
-        <tr data-school-id="isct-mot">
+        <tr data-school-id="isct-mot" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/isct-mot/" style="color:inherit;text-decoration:none;">Institute of Science Tokyo (ex-Tokyo Tech) MOT</a></div>
             <div class="school-meta">National · Tokyo (Tamachi) | Japanese-taught</div>
@@ -526,7 +536,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT): R&amp;D commercialization, IP &amp; tech innovation</div>
           </td>
         </tr>
-        <tr data-school-id="kwansei-iba-imc">
+        <tr data-school-id="kwansei-iba-imc" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kwansei-iba-imc/" style="color:inherit;text-decoration:none;">Kwansei Gakuin University IBA (International Management IMC)</a></div>
             <div class="school-meta">Private · Hyogo / Osaka | English-taught</div>
@@ -542,7 +552,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">All-English professional MBA program designed to develop global business leaders equipped with scientific management acumen and strong ethical values.</div>
           </td>
         </tr>
-        <tr data-school-id="tus-mot">
+        <tr data-school-id="tus-mot" data-interaction="high">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tus-mot/" style="color:inherit;text-decoration:none;">Tokyo University of Science MOT (Management of Technology)</a></div>
             <div class="school-meta">Private · Tokyo (Kagurazaka) | Japanese-taught</div>
@@ -555,10 +565,10 @@
           <td data-label="HSP Academic Pts"><span class="badge b-blue">Designated +10</span><div style="margin-top:4px;font-size:0.8rem;">45 pts (Professional 25 + JP Grad 10 + Designated 10)</div></td>
           <td data-label="Competition &amp; Core Focus">
             <div style="font-weight:600;color:#334155;">Ratio: Approx. 1.5–2.0x (ref.)</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT): Tech-business integration, corporate venturing, IP &amp; R&amp;D management, DX &amp; industrial policy</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT): Tech-business integration, corporate venturing, IP &amp; R&amp;D management, DX &amp; industrial policy</div><div style="margin-top:4px;"><span class="badge b-amber">Interaction: High</span></div>
           </td>
         </tr>
-        <tr data-school-id="tsukuba-mba-ib">
+        <tr data-school-id="tsukuba-mba-ib" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tsukuba-mba-ib/" style="color:inherit;text-decoration:none;">University of Tsukuba MBA-IB (International Business)</a></div>
             <div class="school-meta">National · Tokyo | English-taught</div>
@@ -574,7 +584,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">English-taught global business management, multinational corporate strategy, and Japanese business practices; capstone includes ICP, BPD, IRR, or internships (Professional Degree)</div>
           </td>
         </tr>
-        <tr data-school-id="kyoto-imba">
+        <tr data-school-id="kyoto-imba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kyoto-imba/" style="color:inherit;text-decoration:none;">Kyoto University GSM i-MBA (International MBA)</a></div>
             <div class="school-meta">National · Kyoto | English-taught</div>
@@ -590,7 +600,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Business Leadership, Service &amp; Hospitality Management, Finance &amp; Accounting, Sustainability.</div>
           </td>
         </tr>
-        <tr data-school-id="waseda-imba">
+        <tr data-school-id="waseda-imba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/waseda-imba/" style="color:inherit;text-decoration:none;">Waseda University WBS (2-Year International MBA)</a></div>
             <div class="school-meta">Private · Tokyo | English-taught</div>
@@ -606,7 +616,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">2-year English global management, Asia-Pacific strategy &amp; cross-cultural leadership</div>
           </td>
         </tr>
-        <tr data-school-id="hitotsubashi-sba">
+        <tr data-school-id="hitotsubashi-sba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hitotsubashi-sba/" style="color:inherit;text-decoration:none;">Hitotsubashi SBA Business Analysis (Japanese Full-Time)</a></div>
             <div class="school-meta">National · Tokyo (Kunitachi) | Japanese-taught</div>
@@ -622,7 +632,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Business analysis and empirical management research; intake 40, MBA, 2 years</div>
           </td>
         </tr>
-        <tr data-school-id="tuat-mot">
+        <tr data-school-id="tuat-mot" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tuat-mot/" style="color:inherit;text-decoration:none;">Tokyo University of Agriculture and Technology MOT</a></div>
             <div class="school-meta">National · Tokyo (Koganei) | Japanese-taught</div>
@@ -638,7 +648,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management of Technology (MOT): Integrating cutting-edge science and engineering fields (Life Science, Chemistry, Mechanics, and Information Science) with management strategy to develop innovative leaders, researchers, and project managers (STEM-oriented, lab-based system).</div>
           </td>
         </tr>
-        <tr data-school-id="fukui-gcm">
+        <tr data-school-id="fukui-gcm" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/fukui-gcm/" style="color:inherit;text-decoration:none;">University of Fukui GCM (Global &amp; Community Management)</a></div>
             <div class="school-meta">National · Fukui | Japanese-taught (weekday evenings + Sat)</div>
@@ -654,7 +664,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Management leaders tackling globalization challenges for regional firms and municipalities; intake 7, Master of Global and Community Management (professional), 2 years</div>
           </td>
         </tr>
-        <tr data-school-id="kagawa-gsm">
+        <tr data-school-id="kagawa-gsm" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kagawa-gsm/" style="color:inherit;text-decoration:none;">Kagawa University Regional Management (MBA)</a></div>
             <div class="school-meta">National · Kagawa (Takamatsu) | Japanese-taught (weekday evenings + Sat)</div>
@@ -670,7 +680,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Developing regional business leaders and public sector innovators; total enrollment 30, Master of Business Administration (Professional), 2 years</div>
           </td>
         </tr>
-        <tr data-school-id="nagano-si">
+        <tr data-school-id="nagano-si" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/nagano-si/" style="color:inherit;text-decoration:none;">University of Nagano SI (Social Innovation MBA)</a></div>
             <div class="school-meta">Public · Nagano | Japanese-taught (weekday evenings online + Sat)</div>
@@ -686,7 +696,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Social innovation through collaboration across business, government, and NPOs; intake 10, MBA (professional), 2 years</div>
           </td>
         </tr>
-        <tr data-school-id="kaishi-mba">
+        <tr data-school-id="kaishi-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/kaishi-mba/" style="color:inherit;text-decoration:none;">Kaishi Sozo University MBA (Project Design)</a></div>
             <div class="school-meta">Private · Niigata | Japanese-taught</div>
@@ -702,7 +712,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Entrepreneurship and new-business creation (formerly Graduate Institute for Entrepreneurial Studies; many international students); intake 90, MBA (professional), 2 years, April/October intakes</div>
           </td>
         </tr>
-        <tr data-school-id="apu-mba">
+        <tr data-school-id="apu-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/apu-mba/" style="color:inherit;text-decoration:none;">Ritsumeikan Asia Pacific University (APU) MBA</a></div>
             <div class="school-meta">Private · Oita (Beppu) | English-taught</div>
@@ -718,7 +728,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">AACSB + AMBA accredited, Asia-Pacific multicultural campus; intake 40/yr, MBA, 2 years (1.5-year accelerated possible), April/September intakes; specializations: Japanese Management, Accounting &amp; Finance, Marketing &amp; Management, Entrepreneurship, Innovation &amp; Operations</div>
           </td>
         </tr>
-        <tr data-school-id="tmu-mba">
+        <tr data-school-id="tmu-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tmu-mba/" style="color:inherit;text-decoration:none;">Tokyo Metropolitan University MBA (Business Administration)</a></div>
             <div class="school-meta">Public · Tokyo (Marunouchi) | Japanese-taught (weekday evenings + Sat)</div>
@@ -734,7 +744,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Working-professional MBA at Marunouchi satellite campus; intake ~30, Master of Business Administration, 2 years, thesis (30 credits) or project paper (36 credits)</div>
           </td>
         </tr>
-        <tr data-school-id="ynu-mba">
+        <tr data-school-id="ynu-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/ynu-mba/" style="color:inherit;text-decoration:none;">Yokohama National University, Business Administration (Research Master&#x27;s)</a></div>
             <div class="school-meta">National · Kanagawa (Yokohama) | Japanese-taught (weekday daytime)</div>
@@ -750,7 +760,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Research-oriented Master of Business Administration, not a working-professional MBA; intake 30 (round 1), 2 years, master&#x27;s thesis. Note: the YBS working-professional course cannot sponsor a student visa and is not listed</div>
           </td>
         </tr>
-        <tr data-school-id="hyogo-mba">
+        <tr data-school-id="hyogo-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hyogo-mba/" style="color:inherit;text-decoration:none;">University of Hyogo, Professional Business Administration</a></div>
             <div class="school-meta">Public · Hyogo (Kobe) | Japanese-taught (Saturdays)</div>
@@ -766,7 +776,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Regional innovation / healthcare / nursing-care management; intake 45, Master of Business Administration (professional), 1.5 years, Saturday classes</div>
           </td>
         </tr>
-        <tr data-school-id="doshisha-gmba">
+        <tr data-school-id="doshisha-gmba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/doshisha-gmba/" style="color:inherit;text-decoration:none;">Doshisha University Global MBA (GBMS, English-taught)</a></div>
             <div class="school-meta">Private · Kyoto | English-taught (full-time)</div>
@@ -782,7 +792,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Full-time English-taught MBA (Global Business and Management Studies); intake 45, 2 years, 46 credits + thesis or research report, September entry; sustainability and global management</div>
           </td>
         </tr>
-        <tr data-school-id="osaka-mba">
+        <tr data-school-id="osaka-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/osaka-mba/" style="color:inherit;text-decoration:none;">University of Osaka, Business Administration (Research Master&#x27;s)</a></div>
             <div class="school-meta">National · Osaka (Toyonaka) | Japanese-taught (weekday daytime)</div>
@@ -798,7 +808,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Academic research master&#x27;s program in Management / Business Administration (Business Research and Business tracks; total quota 28), 2-year full-time requiring master&#x27;s thesis.</div>
           </td>
         </tr>
-        <tr data-school-id="shizenkan-mba">
+        <tr data-school-id="shizenkan-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/shizenkan-mba/" style="color:inherit;text-decoration:none;">Shizenkan University MBA (Leadership &amp; Innovation)</a></div>
             <div class="school-meta">Private · Tokyo (Nihonbashi) | Japanese/English tracks (part-time, while working)</div>
@@ -814,7 +824,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Leadership &amp; innovation MBA (Japanese or English track, Nihonbashi Tokyo, 2-yr professional degree)</div>
           </td>
         </tr>
-        <tr data-school-id="utokyo-management">
+        <tr data-school-id="utokyo-management" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/utokyo-management/" style="color:inherit;text-decoration:none;">University of Tokyo, Graduate School of Economics — Management (Research Master&#x27;s)</a></div>
             <div class="school-meta">National · Tokyo (Hongo) | Japanese-taught (weekday daytime)</div>
@@ -830,7 +840,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Research-oriented Master of Business Administration degree (MBA program explicitly not offered); strategy, organization, HR, marketing, technology management, finance/accounting, business history; 2-year full-time with master&#x27;s thesis. Management division (Management + Quantitative Finance) intake approx. 50 for AY2027</div>
           </td>
         </tr>
-        <tr data-school-id="hokudai-mba">
+        <tr data-school-id="hokudai-mba" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hokudai-mba/" style="color:inherit;text-decoration:none;">Hokkaido University, Graduate School of Economics and Business — Business Management (MBA) Course</a></div>
             <div class="school-meta">National · Hokkaido (Sapporo) | Japanese-taught (weekday daytime)</div>
@@ -846,7 +856,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Business Management (MBA) course within the professional track of Modern Economics and Business; research, seminars and thesis supervision carry significant weight — officially noted as not a Western-style case-discussion curriculum; 2-year full-time with master&#x27;s thesis. Professional track intake approx. 30 (including Economic Policy course)</div>
           </td>
         </tr>
-        <tr data-school-id="tohoku-econ-mgmt">
+        <tr data-school-id="tohoku-econ-mgmt" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/tohoku-econ-mgmt/" style="color:inherit;text-decoration:none;">Tohoku University, Graduate School of Economics and Management — Economics and Management (Research Master&#x27;s)</a></div>
             <div class="school-meta">National · Miyagi (Sendai) | Japanese-taught (weekday daytime; English-taught GPEM also available)</div>
@@ -862,7 +872,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">Research-oriented master&#x27;s in economics and management (2-year first-stage doctoral program) with Research course and English-taught GPEM in parallel; 2-year full-time with master&#x27;s thesis. Roughly the top third of international entrants by entrance-exam results receive a scholarship equivalent to full or half tuition (per official guidelines)</div>
           </td>
         </tr>
-        <tr data-school-id="hiroshima-econ-mgmt">
+        <tr data-school-id="hiroshima-econ-mgmt" data-interaction="unknown">
           <td data-label="University &amp; Program">
             <div class="school-name"><a href="/programs/hiroshima-econ-mgmt/" style="color:inherit;text-decoration:none;">Hiroshima University, Economics and Management Program — Economics and Management Course</a></div>
             <div class="school-meta">National · Hiroshima (Higashi-Senda) | Japanese-taught (mainly evening classes)</div>
@@ -901,7 +911,7 @@
     <strong>[Data Baseline &amp; Disclaimer]</strong><br />1. <strong>Data Freshness</strong>: Admission guidelines, deadlines, exam formats, tuition estimates, and MOJ designated university listings are compiled as of <strong>2026-12-14</strong>. Universities and the Immigration Services Agency of Japan (ISA) may revise policies at any time; always verify with the latest official guidelines before applying.<br />2. <strong>Competition &amp; Unconfirmed Fields</strong>: Competition ratios marked as estimates are for reference only. Any unverified or unavailable field is explicitly displayed as "Not confirmed" and never assumed to mean "No" or "Ineligible".<br />3. <strong>Visa &amp; Legal Compliance</strong>: HSP academic point caps (max 45 pts) and PR guidelines (revised Oct 1, 2026) follow current ISA public rules; final assessment rests solely with the Immigration Services Agency of Japan. This site is a third-party aggregation and does not constitute legal advice. Consult a licensed Japanese <strong>Gyoseishoshi (Administrative Scrivener)</strong> for individual visa filings.<br />4. <strong>Feedback &amp; Contact</strong>: If you have any questions, corrections, or suggestions, please email <a href="mailto:mba@vestential.com">mba@vestential.com</a>. This site uses Google Analytics for anonymous traffic statistics only.<br />5. <strong>What's New</strong>: See <a href="/updates/">Updates &amp; New Features</a> for the latest feature launches and data changes.
   </footer>
 </div>
-<script src="/assets/js/main.js?v=bf886cbb" defer></script>
+<script src="/assets/js/main.js?v=f7046d60" defer></script>
 <div id="sub-modal" class="sub-modal" hidden>
   <div class="sub-modal-card" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
     <h2 id="sub-modal-title">Deadline alert subscription</h2>
@@ -1028,6 +1038,6 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=bf886cbb"></script>
+<script src="/assets/js/subscription.js?v=f7046d60"></script>
 </body>
 </html>

@@ -1531,6 +1531,28 @@ def _render_curriculum_section(
 """
 
 
+def _render_interaction_section(entry: dict[str, Any] | None, lang: str) -> str:
+    """Issue #113：課堂互動強度區塊。unknown 明示尚未查證，不推測。"""
+    level = (entry or {}).get("interactionLevel") or "unknown"
+    labels = {
+        "en": {"high": "High (discussion / case method)", "medium": "Medium (mixed lecture + discussion)", "low": "Low (lecture-centered)", "unknown": "Not checked yet"},
+        "zh-Hant": {"high": "高（討論／個案法為主）", "medium": "中（講義與討論混合）", "low": "低（講義制為主）", "unknown": "尚未查證"},
+    }[lang]
+    title = "Class Interaction Intensity" if lang == "en" else "課堂互動強度（發言壓力）"
+    if level == "unknown" or not entry:
+        note = ("We have not verified this program's class format from official sources yet; do not assume it is lecture-based." if lang == "en"
+                else "尚未以官方來源查證本學程上課形式，請勿推測為講義制。")
+        return f"<h2>{title}</h2>\n<p><strong>{html.escape(labels['unknown'])}</strong> — {html.escape(note)}</p>"
+    basis = entry.get("basisEn") if lang == "en" else entry.get("basis")
+    src = entry.get("sourceUrl") or ""
+    checked = entry.get("checkedAt") or ""
+    src_html = f' <a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a>' if src else ""
+    checked_label = "Checked" if lang == "en" else "查證日"
+    return (f"<h2>{title}</h2>\n<p><strong>{html.escape(labels[level])}</strong></p>"
+            f"<p>{html.escape(basis or '')}</p>"
+            f"<p>{checked_label}: {html.escape(checked)}{src_html}</p>")
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1541,6 +1563,7 @@ def build_program_page(
     auth_script: str = "",
     ui: dict[str, Any] | None = None,
     curriculum_entry: dict[str, Any] | None = None,
+    interaction_entry: dict[str, Any] | None = None,
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -1583,6 +1606,7 @@ def build_program_page(
     )
 
     curriculum_html = _render_curriculum_section(school, curriculum_entry, lang)
+    interaction_html = _render_interaction_section(interaction_entry, lang)
 
     if lang == "en":
         track_desc = (
@@ -1594,6 +1618,7 @@ def build_program_page(
 <h2>1. Program Overview</h2>
 <p><strong>{html.escape(name)}</strong> ({html.escape(meta)}). Core curriculum focus: {html.escape(focus)}.</p>
 {curriculum_html}
+{interaction_html}
 <h2>2. Admission Requirements &amp; Applicant Tracks</h2>
 <p><strong>Eligible Tracks:</strong> {html.escape(track_desc)}. Estimated historical ratio: {html.escape(ratio)}.</p>
 
@@ -1655,6 +1680,7 @@ def build_program_page(
 <h2>1. 學程總覽（Program Overview）</h2>
 <p><strong>{html.escape(name)}</strong>（{html.escape(meta)}）。核心課程方向：{html.escape(focus)}。</p>
 {curriculum_html}
+{interaction_html}
 <h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
 <p><strong>適用身分：</strong>{html.escape(track_desc_zh)}。歷史／推估倍率：{html.escape(ratio)}。</p>
 
