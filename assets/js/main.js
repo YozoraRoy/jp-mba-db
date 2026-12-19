@@ -32,6 +32,9 @@
       dlTuition: "Est. Total Tuition",
       dlHsp: "HSP Academic Pts",
       dlFocus: "Competition & Core Focus",
+      badgeInteractionHigh: "Interaction: High",
+      badgeInteractionMedium: "Interaction: Medium",
+      badgeInteractionLow: "Interaction: Low",
     },
     "zh-Hant": {
       unknown: "未確認",
@@ -63,10 +66,14 @@
       dlTuition: "預估總學費",
       dlHsp: "HSP 學歷分 (含指定校)",
       dlFocus: "估計倍率與核心課程",
+      badgeInteractionHigh: "互動：高",
+      badgeInteractionMedium: "互動：中",
+      badgeInteractionLow: "互動：低",
     },
   }[pageLang];
 
   let schools = [];
+  let interactionById = new Map();
 
   // 專頁連結以 SSG 預渲染列為準：PROGRAM_PAGE_IDS 的單一來源在 Python 端
   // （scripts/content_pages.py），JS 重渲染時沿用 SSR 的 href，
@@ -158,6 +165,8 @@
     const exam = document.getElementById("exam").value;
     const designated = document.getElementById("designated").value;
     const coe = document.getElementById("coe").value;
+    const interactionEl = document.getElementById("interaction");
+    const interaction = interactionEl ? interactionEl.value : "all";
     const sort = document.getElementById("sort").value;
 
     let filtered = schools.filter((s) => {
@@ -175,6 +184,7 @@
       }
       if (designated !== "all" && s.designated !== designated) return false;
       if (coe !== "all" && s.coe !== coe) return false;
+      if (interaction !== "all" && ((interactionById.get(s.id) || {}).interactionLevel || "unknown") !== interaction) return false;
       if (q) {
         const en = s.en || {};
         const hay = [
@@ -231,6 +241,11 @@
         s.coe === "check" ? `<span class="badge b-amber">${LABELS.badgeCoeCheck}</span>` :
         `<span class="badge b-gray">${LABELS.badgeCoeUnknown}</span>`;
 
+      const intLevel = (interactionById.get(s.id) || {}).interactionLevel || "unknown";
+      const intBadge = intLevel === "high" ? `<div style="margin-top:4px;"><span class="badge b-amber">${LABELS.badgeInteractionHigh}</span></div>`
+        : intLevel === "medium" ? `<div style="margin-top:4px;"><span class="badge b-blue">${LABELS.badgeInteractionMedium}</span></div>`
+        : intLevel === "low" ? `<div style="margin-top:4px;"><span class="badge b-green">${LABELS.badgeInteractionLow}</span></div>` : "";
+
       const desigBadge =
         s.designated === "yes" ? `<span class="badge b-blue">${LABELS.badgeDesigYes}</span>` :
         s.designated === "no" ? `<span class="badge b-gray">${LABELS.badgeDesigNo}</span>` :
@@ -260,7 +275,7 @@
           <td data-label="${escapeHtml(LABELS.dlHsp)}">${desigBadge}<div style="margin-top:4px;font-size:0.8rem;">${escapeHtml(getField(s, "hspDetail"))}</div></td>
           <td data-label="${escapeHtml(LABELS.dlFocus)}">
             <div style="font-weight:600;color:#334155;">${LABELS.ratioPrefix}${escapeHtml(getField(s, "ratio"))}</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(getField(s, "focus"))}</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(getField(s, "focus"))}</div>${intBadge}
           </td>
         </tr>
       `;
@@ -277,7 +292,7 @@
     }
   });
 
-  ["search", "lang", "status", "track", "exam", "designated", "coe", "sort"].forEach((id) => {
+  ["search", "lang", "status", "track", "exam", "designated", "coe", "interaction", "sort"].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", renderTable);
@@ -286,7 +301,7 @@
 
   document.getElementById("resetBtn").addEventListener("click", () => {
     document.getElementById("search").value = "";
-    ["lang", "status", "track", "exam", "designated", "coe", "sort"].forEach((id) => {
+    ["lang", "status", "track", "exam", "designated", "coe", "interaction", "sort"].forEach((id) => {
       document.getElementById(id).value = id === "sort" ? "default" : "all";
     });
     renderTable();
@@ -299,6 +314,13 @@
       if (!res.ok) return;
       const payload = await res.json();
       schools = Array.isArray(payload.schools) ? payload.schools : [];
+      try {
+        const ires = await fetch(`/data/interaction.json?v=${encodeURIComponent(dataVersion)}`);
+        if (ires.ok) {
+          const idoc = await ires.json();
+          (idoc.schools || []).forEach((e) => { if (e.schoolId) interactionById.set(e.schoolId, e); });
+        }
+      } catch {}
       // 保留 SSG 預先渲染的表格（零閃爍），僅更新即時倒數天數徽章
       refreshLiveUrgencyBadges();
     } catch (err) {

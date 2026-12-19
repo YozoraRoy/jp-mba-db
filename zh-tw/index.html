@@ -23,7 +23,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=bf886cbb" />
+<link rel="stylesheet" href="/assets/css/main.css?v=f7046d60" />
 </head>
 <body>
 <nav class="topbar" aria-label="Primary Navigation">
@@ -126,6 +126,16 @@
       </select>
     </div>
     <div class="control-group">
+      <label for="interaction">課堂互動強度</label>
+      <select id="interaction">
+        <option value="all">全部</option>
+        <option value="high">高（討論/個案）</option>
+        <option value="medium">中（混合）</option>
+        <option value="low">低（講義）</option>
+        <option value="unknown">尚未查證</option>
+      </select>
+    </div>
+    <div class="control-group">
       <label for="sort">排序方式</label>
       <select id="sort">
         <option value="default">預設分類排序</option>
@@ -163,7 +173,7 @@
         </tr>
       </thead>
       <tbody id="tableBody">
-        <tr data-school-id="waseda-wbs">
+        <tr data-school-id="waseda-wbs" data-interaction="medium">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/waseda-wbs/" style="color:inherit;text-decoration:none;">早稻田大學 WBS（1 年全日制）</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -176,10 +186,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-blue">指定校 +10</span><div style="margin-top:4px;font-size:0.8rem;">45 分（專門職 25+日 10+指定 10）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：約 3.8 倍（2026 實測 3.84 倍）</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">綜合企業經營、策略管理、財務金融、組織領導（1 年高密度）</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">綜合企業經營、策略管理、財務金融、組織領導（1 年高密度）</div><div style="margin-top:4px;"><span class="badge b-blue">互動：中</span></div>
           </td>
         </tr>
-        <tr data-school-id="kyushu-qbs">
+        <tr data-school-id="kyushu-qbs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kyushu-qbs/" style="color:inherit;text-decoration:none;">九州大學 QBS（特別選拔）</a></div>
             <div class="school-meta">國立・福岡｜日語授課</div>
@@ -195,7 +205,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）、亞洲商業、企業變革與新事業價值創造</div>
           </td>
         </tr>
-        <tr data-school-id="aoyama-abs">
+        <tr data-school-id="aoyama-abs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/aoyama-abs/" style="color:inherit;text-decoration:none;">青山學院大學 ABS（日間全日制）</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -211,7 +221,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">國際經營、社會責任與創造性領導力、企業戰略、行銷與財務創新</div>
           </td>
         </tr>
-        <tr data-school-id="meiji-mbs">
+        <tr data-school-id="meiji-mbs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/meiji-mbs/" style="color:inherit;text-decoration:none;">明治大學 MBS（Ⅱ 期）</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -227,7 +237,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">企業與組織管理、家族企業傳承、新創與第二創業、實務商管策略與領導力</div>
           </td>
         </tr>
-        <tr data-school-id="doshisha-dbs">
+        <tr data-school-id="doshisha-dbs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/doshisha-dbs/" style="color:inherit;text-decoration:none;">同志社大學 DBS（春期）</a></div>
             <div class="school-meta">私立・京都｜日語授課</div>
@@ -243,7 +253,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">企業策略、創新管理、行銷、財務會計與組織領導</div>
           </td>
         </tr>
-        <tr data-school-id="chuo-cbs">
+        <tr data-school-id="chuo-cbs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/chuo-cbs/" style="color:inherit;text-decoration:none;">中央大學 CBS</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -259,7 +269,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">戰略、行銷、人力資源管理、財務金融、經營法務</div>
           </td>
         </tr>
-        <tr data-school-id="kitakyushu-k2bs">
+        <tr data-school-id="kitakyushu-k2bs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kitakyushu-k2bs/" style="color:inherit;text-decoration:none;">北九州市立大學 K²BS（冬期）</a></div>
             <div class="school-meta">公立・福岡｜日語授課</div>
@@ -275,7 +285,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">革新事業創造、組織變革、區域產業振興、中小企業經營與公共／非營利管理（K²BS 專門職 MBA）</div>
           </td>
         </tr>
-        <tr data-school-id="yamaguchi-mot">
+        <tr data-school-id="yamaguchi-mot" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/yamaguchi-mot/" style="color:inherit;text-decoration:none;">山口大學 MOT（技術經營研究科）</a></div>
             <div class="school-meta">國立・山口／福岡・廣島教室｜日語授課</div>
@@ -291,7 +301,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：研發（R&amp;D）管理、智財戰略、開放式創新、技術行銷、TRIZ 解決方案</div>
           </td>
         </tr>
-        <tr data-school-id="hosei-im">
+        <tr data-school-id="hosei-im" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hosei-im/" style="color:inherit;text-decoration:none;">法政大學 IM（1 年／2 年制）</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -307,7 +317,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">創新管理、企業實務與策略分析（設有 1 年制與 2 年制 MBA、中小企業診斷士養成課程）</div>
           </td>
         </tr>
-        <tr data-school-id="rikkyo-mba">
+        <tr data-school-id="rikkyo-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/rikkyo-mba/" style="color:inherit;text-decoration:none;">立教大學 MBA（ビジネスデザイン研究科）</a></div>
             <div class="school-meta">私立・東京｜日語授課</div>
@@ -323,7 +333,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">商業設計、組織策略與企業實務經營</div>
           </td>
         </tr>
-        <tr data-school-id="otaru-obs">
+        <tr data-school-id="otaru-obs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/otaru-obs/" style="color:inherit;text-decoration:none;">小樽商科大學 OBS（創業專攻）</a></div>
             <div class="school-meta">國立・北海道（札幌／小樽）｜日語授課</div>
@@ -339,7 +349,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">創業新事業創出、組織革新、中小企業經營與地方創生實務</div>
           </td>
         </tr>
-        <tr data-school-id="ritsumeikan-rbs">
+        <tr data-school-id="ritsumeikan-rbs" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/ritsumeikan-rbs/" style="color:inherit;text-decoration:none;">立命館大學 RBS（MBA・外國留學生 RJ 方式）</a></div>
             <div class="school-meta">私立・大阪梅田｜日語授課</div>
@@ -355,7 +365,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">實務商管、財務分析、組織創新、事業承繼與策略規劃</div>
           </td>
         </tr>
-        <tr data-school-id="ritsumeikan-mot">
+        <tr data-school-id="ritsumeikan-mot" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/ritsumeikan-mot/" style="color:inherit;text-decoration:none;">立命館大學 MOT（技術經營・外國留學生 RJ 方式）</a></div>
             <div class="school-meta">私立・大阪茨木｜日語授課</div>
@@ -371,7 +381,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：研發管理與技術策略、AI 與數位轉型創新落地、技術商品化、新創事業與專案管理</div>
           </td>
         </tr>
-        <tr data-school-id="kyoto-gsm">
+        <tr data-school-id="kyoto-gsm" data-interaction="medium">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kyoto-gsm/" style="color:inherit;text-decoration:none;">京都大學 MBA（經營管理大學院）</a></div>
             <div class="school-meta">國立・京都｜日語授課</div>
@@ -384,10 +394,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-blue">指定校 +10</span><div style="margin-top:4px;font-size:0.8rem;">45 分（專門職 25+日 10+指定 10）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：高（一線名校）</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">商業領導力、服務・觀光・藝術、專案與營運管理、金融與會計</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">商業領導力、服務・觀光・藝術、專案與營運管理、金融與會計</div><div style="margin-top:4px;"><span class="badge b-blue">互動：中</span></div>
           </td>
         </tr>
-        <tr data-school-id="kobe-mba">
+        <tr data-school-id="kobe-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kobe-mba/" style="color:inherit;text-decoration:none;">神戶大學 MBA</a></div>
             <div class="school-meta">國立・兵庫神戶｜日語授課</div>
@@ -403,7 +413,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">實踐型專案研究、企業策略與組織管理</div>
           </td>
         </tr>
-        <tr data-school-id="tsukuba-mba">
+        <tr data-school-id="tsukuba-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tsukuba-mba/" style="color:inherit;text-decoration:none;">筑波大學 經營學（博士前期課程）</a></div>
             <div class="school-meta">國立・東京校區｜日語授課</div>
@@ -419,7 +429,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">經營策略、組織管理，核心涵蓋 Business Project（企業專案 ICP、創業計畫 BPD、學術論文 IRR、海外/境內實習 OI/JI）</div>
           </td>
         </tr>
-        <tr data-school-id="hitotsubashi-ics">
+        <tr data-school-id="hitotsubashi-ics" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hitotsubashi-ics/" style="color:inherit;text-decoration:none;">一橋大學 Hitotsubashi ICS（1 年／2 年制）</a></div>
             <div class="school-meta">國立・東京｜全英語授課</div>
@@ -435,7 +445,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">國際企業策略、全球領導力與日本商業模式</div>
           </td>
         </tr>
-        <tr data-school-id="iuj-gsim">
+        <tr data-school-id="iuj-gsim" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/iuj-gsim/" style="color:inherit;text-decoration:none;">國際大學 IUJ GSIM</a></div>
             <div class="school-meta">私立・新潟｜全英語授課</div>
@@ -451,7 +461,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">全英語授課、全球經營管理、領導力培育、跨國企業策略與數位轉型（DX）</div>
           </td>
         </tr>
-        <tr data-school-id="nucb-english">
+        <tr data-school-id="nucb-english" data-interaction="high">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/nucb-english/" style="color:inherit;text-decoration:none;">名古屋商科大學 NUCB（僅限全英語全日制）</a></div>
             <div class="school-meta">私立・名古屋｜全英語授課</div>
@@ -464,10 +474,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-gray">無指定校</span><div style="margin-top:4px;font-size:0.8rem;">30–35 分（無指定校；學位名「修士（経営学）」須留意入管認列 20 或 25 分）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：約 1.3 倍（參考）</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">100% 哈佛式個案教學（Case Method）、全球策略與領導力</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">100% 哈佛式個案教學（Case Method）、全球策略與領導力</div><div style="margin-top:4px;"><span class="badge b-amber">互動：高</span></div>
           </td>
         </tr>
-        <tr data-school-id="globis-english">
+        <tr data-school-id="globis-english" data-interaction="high">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/globis-english/" style="color:inherit;text-decoration:none;">GLOBIS 經營大學院（僅限全英語 1 年全日制）</a></div>
             <div class="school-meta">私立・東京｜全英語授課</div>
@@ -480,10 +490,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-gray">無指定校</span><div style="margin-top:4px;font-size:0.8rem;">35 分（專門職 25+日 10+無指定 0）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：依各輪次審查</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">1年全日制實務商管、科技變革（Technovate）、志向領導力（Kokorozashi）與企業實習（ILP）</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">1年全日制實務商管、科技變革（Technovate）、志向領導力（Kokorozashi）與企業實習（ILP）</div><div style="margin-top:4px;"><span class="badge b-amber">互動：高</span></div>
           </td>
         </tr>
-        <tr data-school-id="keio-kbs">
+        <tr data-school-id="keio-kbs" data-interaction="high">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/keio-kbs/" style="color:inherit;text-decoration:none;">慶應義塾大學 KBS（全日制 2 年 MBA）</a></div>
             <div class="school-meta">私立・神奈川日吉｜日語授課</div>
@@ -496,10 +506,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-blue">指定校 +10</span><div style="margin-top:4px;font-size:0.8rem;">45 分（專門職 25+日 10+指定 10）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：2026年度：出願 193 名、合格 73 名（倍率約 2.64 倍）；2025年度：出願 182 名、合格 73 名（約 2.49 倍）</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">個案教學法（Case Method）、全日制綜合管理領導力、全球交換留學與企業實務</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">個案教學法（Case Method）、全日制綜合管理領導力、全球交換留學與企業實務</div><div style="margin-top:4px;"><span class="badge b-amber">互動：高</span></div>
           </td>
         </tr>
-        <tr data-school-id="isct-mot">
+        <tr data-school-id="isct-mot" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/isct-mot/" style="color:inherit;text-decoration:none;">東京科學大學（原東工大）MOT（技術經營專門職）</a></div>
             <div class="school-meta">國立・東京田町｜日語授課</div>
@@ -515,7 +525,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：科技創新管理、研發商業化、智財與產業戰略</div>
           </td>
         </tr>
-        <tr data-school-id="kwansei-iba-imc">
+        <tr data-school-id="kwansei-iba-imc" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kwansei-iba-imc/" style="color:inherit;text-decoration:none;">關西學院大學 IBA（國際經營課程 IMC）</a></div>
             <div class="school-meta">私立・兵庫西宮／大阪｜全英語授課</div>
@@ -531,7 +541,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">全英語授課專業職MBA，培養具備全球視野、科學經營管理能力與高職業倫理的國際商業領導人才。</div>
           </td>
         </tr>
-        <tr data-school-id="tus-mot">
+        <tr data-school-id="tus-mot" data-interaction="high">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tus-mot/" style="color:inherit;text-decoration:none;">東京理科大學 MOT（技術經營專攻）</a></div>
             <div class="school-meta">私立・東京神樂坂｜日語授課</div>
@@ -544,10 +554,10 @@
           <td data-label="HSP 學歷分 (含指定校)"><span class="badge b-blue">指定校 +10</span><div style="margin-top:4px;font-size:0.8rem;">45 分（專門職 25+日 10+指定 10）</div></td>
           <td data-label="估計倍率與核心課程">
             <div style="font-weight:600;color:#334155;">倍率：約 1.5～2.0 倍（參考）</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：科技與經營融合、創新事業創出、智慧財產與研發管理、DX 與產業政策</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：科技與經營融合、創新事業創出、智慧財產與研發管理、DX 與產業政策</div><div style="margin-top:4px;"><span class="badge b-amber">互動：高</span></div>
           </td>
         </tr>
-        <tr data-school-id="tsukuba-mba-ib">
+        <tr data-school-id="tsukuba-mba-ib" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tsukuba-mba-ib/" style="color:inherit;text-decoration:none;">筑波大學 MBA-IB（國際經營專業職・東京校區）</a></div>
             <div class="school-meta">國立・東京文京｜全英語授課</div>
@@ -563,7 +573,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">全英語國際商管、跨國企業策略與日本商業實務；涵蓋企業內專案（ICP）、創業計畫（BPD）、專案研究報告（IRR）或海內外實習（專門職學位）</div>
           </td>
         </tr>
-        <tr data-school-id="kyoto-imba">
+        <tr data-school-id="kyoto-imba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kyoto-imba/" style="color:inherit;text-decoration:none;">京都大學 GSM i-MBA（全英語國際課程）</a></div>
             <div class="school-meta">國立・京都｜全英語授課</div>
@@ -579,7 +589,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">商業領導（Business Leadership）、服務與款待業管理（Service &amp; Hospitality Management）、金融與會計（Finance &amp; Accounting）、永續發展。</div>
           </td>
         </tr>
-        <tr data-school-id="waseda-imba">
+        <tr data-school-id="waseda-imba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/waseda-imba/" style="color:inherit;text-decoration:none;">早稻田大學 WBS（全英語 2 年制 IMBA）</a></div>
             <div class="school-meta">私立・東京｜全英語授課</div>
@@ -595,7 +605,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">2 年制全英語國際商管、亞太商業策略與跨文化管理</div>
           </td>
         </tr>
-        <tr data-school-id="hitotsubashi-sba">
+        <tr data-school-id="hitotsubashi-sba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hitotsubashi-sba/" style="color:inherit;text-decoration:none;">一橋大學 SBA 經營分析（日語全日制）</a></div>
             <div class="school-meta">國立・東京（國立校區）｜日語授課</div>
@@ -611,7 +621,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">經營分析與實證研究（日語頂尖商管）；定員 40 名，經營學修士（MBA），2 年</div>
           </td>
         </tr>
-        <tr data-school-id="tuat-mot">
+        <tr data-school-id="tuat-mot" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tuat-mot/" style="color:inherit;text-decoration:none;">東京農工大學 MOT（產業技術專攻）</a></div>
             <div class="school-meta">國立・東京小金井｜日語授課</div>
@@ -627,7 +637,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">技術經營（MOT）：以生命、化學、機械、情報工學四大尖端科學技術為基礎，培養能推動研發・產品開發管理與產業技術創新的技術者、研究者與經營人才（偏理工背景，研究室制）。</div>
           </td>
         </tr>
-        <tr data-school-id="fukui-gcm">
+        <tr data-school-id="fukui-gcm" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/fukui-gcm/" style="color:inherit;text-decoration:none;">福井大學 GCM（國際地域管理專攻）</a></div>
             <div class="school-meta">國立・福井｜日語授課（平日夜間＋週六）</div>
@@ -643,7 +653,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">地方企業與自治體的全球化課題解決與管理領導者培育；定員 7 名，國際地域管理修士（専門職），2 年</div>
           </td>
         </tr>
-        <tr data-school-id="kagawa-gsm">
+        <tr data-school-id="kagawa-gsm" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kagawa-gsm/" style="color:inherit;text-decoration:none;">香川大學 地域管理專攻（MBA）</a></div>
             <div class="school-meta">國立・香川（高松）｜日語授課（平日夜間＋週六）</div>
@@ -659,7 +669,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">培育融合商業變革與地域公共振興之領導人才；定員 30 名，授予經營修士（專門職）MBA，標準修業 2 年</div>
           </td>
         </tr>
-        <tr data-school-id="nagano-si">
+        <tr data-school-id="nagano-si" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/nagano-si/" style="color:inherit;text-decoration:none;">長野縣立大學 SI 專攻（社會創新）</a></div>
             <div class="school-meta">公立・長野｜日語授課（平日夜間線上＋週六）</div>
@@ -675,7 +685,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">企業・行政・NPO 協作解決社會課題的社會創新；定員 10 名，經營學修士（専門職）MBA，2 年</div>
           </td>
         </tr>
-        <tr data-school-id="kaishi-mba">
+        <tr data-school-id="kaishi-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/kaishi-mba/" style="color:inherit;text-decoration:none;">開志創造大學 事業創造專攻（MBA）</a></div>
             <div class="school-meta">私立・新潟｜日語授課</div>
@@ -691,7 +701,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">事業創造與創業人才培育（前身事業創造大學院大學，留學生多）；定員 90 名，經營管理修士（専門職）MBA，2 年，4 月/10 月入學</div>
           </td>
         </tr>
-        <tr data-school-id="apu-mba">
+        <tr data-school-id="apu-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/apu-mba/" style="color:inherit;text-decoration:none;">立命館亞洲太平洋大學 APU MBA</a></div>
             <div class="school-meta">私立・大分（別府）｜英語授課</div>
@@ -707,7 +717,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">AACSB＋AMBA 雙認證、亞太視角國際化校園；定員 40 名/年，修士（經營管理）MBA，2 年（1.5 年加速可），4 月/9 月入學；專攻：日本經營、會計財務、行銷管理、創業創新營運</div>
           </td>
         </tr>
-        <tr data-school-id="tmu-mba">
+        <tr data-school-id="tmu-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tmu-mba/" style="color:inherit;text-decoration:none;">東京都立大學 經營學專攻（MBA）</a></div>
             <div class="school-meta">公立・東京（丸之內）｜日語授課（平日夜間＋週六）</div>
@@ -723,7 +733,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">丸之內衛星校區社會人向 MBA；定員經營學約 30 名，修士（經營學），2 年，修士論文 30 單位／課題論文 36 單位</div>
           </td>
         </tr>
-        <tr data-school-id="ynu-mba">
+        <tr data-school-id="ynu-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/ynu-mba/" style="color:inherit;text-decoration:none;">橫濱國立大學 經營學專攻（研究型碩士）</a></div>
             <div class="school-meta">國立・神奈川（橫濱）｜日語授課（平日日間）</div>
@@ -739,7 +749,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">研究型修士（經營學），非社會人 MBA；定員一般 1 次 30 名，2 年，修士論文。注意：YBS 社會人專修課程不可辦留學簽證，未收錄</div>
           </td>
         </tr>
-        <tr data-school-id="hyogo-mba">
+        <tr data-school-id="hyogo-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hyogo-mba/" style="color:inherit;text-decoration:none;">兵庫縣立大學 經營專門職專攻</a></div>
             <div class="school-meta">公立・兵庫（神戶）｜日語授課（週六）</div>
@@ -755,7 +765,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">地域創新／醫療／介護經營；定員 45 名，經營管理修士（專門職），1.5 年，週六開講</div>
           </td>
         </tr>
-        <tr data-school-id="doshisha-gmba">
+        <tr data-school-id="doshisha-gmba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/doshisha-gmba/" style="color:inherit;text-decoration:none;">同志社大學 Global MBA（GBMS 全英語）</a></div>
             <div class="school-meta">私立・京都｜全英語授課（全日制）</div>
@@ -771,7 +781,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">全英語全日制 MBA（Global Business and Management Studies）；定員 45 名，2 年 46 單位＋修士論文或研究報告，9 月入學；永續與全球經營</div>
           </td>
         </tr>
-        <tr data-school-id="osaka-mba">
+        <tr data-school-id="osaka-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/osaka-mba/" style="color:inherit;text-decoration:none;">大阪大學 經營學系專攻（研究型碩士）</a></div>
             <div class="school-meta">國立・大阪（豐中）｜日語授課（平日日間）</div>
@@ -787,7 +797,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">研究型經營學碩士（修士），設經營研究課程與商務課程（定員共 28 名），2 年全日制，須撰寫修士論文</div>
           </td>
         </tr>
-        <tr data-school-id="shizenkan-mba">
+        <tr data-school-id="shizenkan-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/shizenkan-mba/" style="color:inherit;text-decoration:none;">至善館大學 創新經營專攻 MBA</a></div>
             <div class="school-meta">私立・東京（日本橋）｜日語／英語雙軌（在職 part-time）</div>
@@ -803,7 +813,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">領導力與全人經營（日語／英語雙軌，日本橋校區，週 2 次在職可兼顧，2 年専門職 MBA）</div>
           </td>
         </tr>
-        <tr data-school-id="utokyo-management">
+        <tr data-school-id="utokyo-management" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/utokyo-management/" style="color:inherit;text-decoration:none;">東京大學 經濟學研究科マネジメント専攻 經營學コース（研究型碩士）</a></div>
             <div class="school-meta">國立・東京（本鄉）｜日語授課（平日日間）</div>
@@ -819,7 +829,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">研究型經營學碩士（修士（経営学）），官方明示未設 MBA 課程；經營戰略、組織、人事、行銷、技術管理、財務會計、經營史，2 年全日制、須撰寫修士論文。マネジメント専攻（經營學＋數量ファイナンス）2027 年度募集合計 50 名</div>
           </td>
         </tr>
-        <tr data-school-id="hokudai-mba">
+        <tr data-school-id="hokudai-mba" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hokudai-mba/" style="color:inherit;text-decoration:none;">北海道大學 經濟學院 經營管理（MBA）コース（專修コース）</a></div>
             <div class="school-meta">國立・北海道（札幌）｜日語授課（平日日間）</div>
@@ -835,7 +845,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">現代經濟經營専攻專修コース之經營管理（MBA）コース，研究與演習、論文指導比重高，官方明示非歐美商學院式個案討論中心課程；2 年全日制、修士論文。專修コース募集約 30 名程度（含經濟政策コース）</div>
           </td>
         </tr>
-        <tr data-school-id="tohoku-econ-mgmt">
+        <tr data-school-id="tohoku-econ-mgmt" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/tohoku-econ-mgmt/" style="color:inherit;text-decoration:none;">東北大學 經濟學研究科 經濟經營學専攻（研究型碩士）</a></div>
             <div class="school-meta">國立・宮城（仙台）｜日語授課（平日日間，另有全英語 GPEM）</div>
@@ -851,7 +861,7 @@
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">研究型經濟經營碩士（博士前期 2 年），經濟經營リサーチコース與全英語 GPEM 並設，2 年全日制、修士論文；入試成績上位約 1/3 留學生可獲授業料全額或半額相當獎學金（官方要項明載）</div>
           </td>
         </tr>
-        <tr data-school-id="hiroshima-econ-mgmt">
+        <tr data-school-id="hiroshima-econ-mgmt" data-interaction="unknown">
           <td data-label="學校與專攻">
             <div class="school-name"><a href="/zh-tw/programs/hiroshima-econ-mgmt/" style="color:inherit;text-decoration:none;">廣島大學 經濟學・經營學プログラム 經濟・マネジメントコース</a></div>
             <div class="school-meta">國立・廣島（東千田）｜日語授課（夜間開講中心）</div>
@@ -890,7 +900,7 @@
     <strong>【資料基準與免責聲明】</strong><br />1. <strong>資料時效性</strong>：本網站所載各校招生簡章、出願期限、選考方式、學費標準及日本法務大臣指定大學名單，最新更新基準日為 <strong>2026-12-14</strong>。各大學院之招生要項與日本出入國在留管理廳之指定校清單可能隨時修訂，報考前請務必以各校最新官方募集要項及官網公告為準。<br />2. <strong>推估數據與未確認欄位原則</strong>：表內所列之「估計倍率」若標註推估或參考，僅供選校參考；任何無官方來源或尚未確認之欄位一律標示為「未確認」，絕不會自動視為「否」或「不適用」。<br />3. <strong>簽證與法規合規提示</strong>：高度人才（HSP）學歷積分上限（45 分）及永住許可指引（含 2026/10/01 改定）均依現行公開法規彙整，最終點數採認與簽證核發以日本出入國在留管理廳實務審查為準。本網站為第三方資訊整理，不代表任何大學或官方背書；涉及具體簽證申請或法律文書代理，請務必委任日本持牌<strong>「行政書士」</strong>辦理。<br />4. <strong>問題回報與聯絡方式</strong>：如有任何資料勘誤、問題或建議，歡迎來信至 <a href="mailto:mba@vestential.com">mba@vestential.com</a>。本網站僅使用 Google Analytics 進行匿名瀏覽流量統計。<br />5. <strong>更新紀錄</strong>：本站最新功能與資料異動請見<a href="/zh-tw/updates/">更新紀錄與新功能</a>。
   </footer>
 </div>
-<script src="/assets/js/main.js?v=bf886cbb" defer></script>
+<script src="/assets/js/main.js?v=f7046d60" defer></script>
 <div id="sub-modal" class="sub-modal" hidden>
   <div class="sub-modal-card" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
     <h2 id="sub-modal-title">截止提醒訂閱</h2>
@@ -1017,6 +1027,6 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "zh-Hant", "strings": {"saving": "儲存中…", "saved": "訂閱已儲存。", "subscribeBtn": "訂閱此篩選的截止提醒", "subscribeBtnLogin": "登入以訂閱", "error": "發生錯誤，請再試一次。", "loginFailed": "Google 登入未完成，請再試一次。", "unsubConfirm": "確定取消訂閱嗎？取消後將不再收到任何截止提醒。", "signedInAs": "登入帳號：", "statusPrefix": "狀態：", "statusActive": "啟用中", "statusPaused": "已暫停", "statusUnsub": "已取消", "modalDesc": "當符合以下篩選條件的課程截止日剩下 30／7／1 天時寄信提醒，也會通知新課程上架與截止日異動。每個 Google 帳號限一筆訂閱。", "modalDescExisting": "修改目前訂閱的篩選條件或通知設定。", "pickSchool": "請至少選擇一所學校。"}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=bf886cbb"></script>
+<script src="/assets/js/subscription.js?v=f7046d60"></script>
 </body>
 </html>

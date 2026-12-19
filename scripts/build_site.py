@@ -124,6 +124,11 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "desigOpts": [("all", "All"), ("yes", "Designated (+10 pts)"), ("no", "Non-designated (0 pts)")],
         "lblCoe": "Student Visa (COE) Status",
         "coeOpts": [("all", "All"), ("confirmed", "Official COE Confirmed"), ("check", "Confirm COE in Advance")],
+        "lblInteraction": "Class Interaction",
+        "interactionOpts": [("all", "All"), ("high", "High (discussion/case)"), ("medium", "Medium (mixed)"), ("low", "Low (lecture)"), ("unknown", "Not checked yet")],
+        "badgeInteractionHigh": "Interaction: High",
+        "badgeInteractionMedium": "Interaction: Medium",
+        "badgeInteractionLow": "Interaction: Low",
         "lblSort": "Sort By",
         "sortOpts": [
             ("default", "Default Order"),
@@ -492,6 +497,11 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "desigOpts": [("all", "全部"), ("yes", "有指定校 (+10)"), ("no", "無指定校 (0)")],
         "lblCoe": "學生簽證 COE 狀態",
         "coeOpts": [("all", "全部"), ("confirmed", "官方確認可辦 COE"), ("check", "需事前確認 COE")],
+        "lblInteraction": "課堂互動強度",
+        "interactionOpts": [("all", "全部"), ("high", "高（討論/個案）"), ("medium", "中（混合）"), ("low", "低（講義）"), ("unknown", "尚未查證")],
+        "badgeInteractionHigh": "互動：高",
+        "badgeInteractionMedium": "互動：中",
+        "badgeInteractionLow": "互動：低",
         "lblSort": "排序方式",
         "sortOpts": [
             ("default", "預設分類排序"),
@@ -843,7 +853,7 @@ def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int]:
     return "closed", 9999
 
 
-def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date) -> str:
+def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date, interaction_entry: dict[str, Any] | None = None) -> str:
     sid = html.escape(str(school.get("id") or ""))
     status = school.get("status")
     status_label = html.escape(get_field(school, "statusLabel", lang, ui["unknown"]))
@@ -924,8 +934,14 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
     hsp_detail = html.escape(get_field(school, "hspDetail", lang, ui["unknown"]))
     ratio = html.escape(get_field(school, "ratio", lang, ui["unknown"]))
     focus = html.escape(get_field(school, "focus", lang, ui["unknown"]))
+    # Issue #113：課堂互動強度徽章（unknown 不顯示，避免誤讀為低互動）。
+    int_level = (interaction_entry or {}).get("interactionLevel") or "unknown"
+    int_badge = ""
+    if int_level in ("high", "medium", "low"):
+        int_cls = "b-amber" if int_level == "high" else ("b-blue" if int_level == "medium" else "b-green")
+        int_badge = f'<div style="margin-top:4px;"><span class="badge {int_cls}">{html.escape(ui["badgeInteraction" + int_level.capitalize()])}</span></div>'
 
-    return f"""        <tr data-school-id="{sid}">
+    return f"""        <tr data-school-id="{sid}" data-interaction="{html.escape(int_level)}">
           <td data-label="{html.escape(ui['dlSchool'])}">
             <div class="school-name">{name_html}</div>
             <div class="school-meta">{meta}</div>
@@ -938,7 +954,7 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
           <td data-label="{html.escape(ui['dlHsp'])}">{desig_badge}<div style="margin-top:4px;font-size:0.8rem;">{hsp_detail}</div></td>
           <td data-label="{html.escape(ui['dlFocus'])}">
             <div style="font-weight:600;color:#334155;">{html.escape(ui['ratioPrefix'])}{ratio}</div>
-            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">{focus}</div>
+            <div style="margin-top:4px;font-size:0.8rem;color:#475569;">{focus}</div>{int_badge}
           </td>
         </tr>"""
 
@@ -3470,6 +3486,7 @@ def render_page(
     assets_hash: str,
     today: date,
     updates_doc: dict[str, Any] | None = None,
+    interaction_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     ui = I18N_UI[lang]
     schools = schools_doc.get("schools", [])
@@ -3497,7 +3514,7 @@ def render_page(
             schools_doc.get("excludedNoteEn") if lang == "en" else schools_doc.get("excludedNote", "")
         )
 
-    rows_html = "\n".join(render_school_row(s, lang, ui, today) for s in schools)
+    rows_html = "\n".join(render_school_row(s, lang, ui, today, (interaction_by_id or {}).get(s.get("id"))) for s in schools)
 
     legacy_redirect = ""
     if lang == "en":
@@ -3605,6 +3622,12 @@ def render_page(
       <label for="coe">{html.escape(ui['lblCoe'])}</label>
       <select id="coe">
 {render_options(ui['coeOpts'])}
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="interaction">{html.escape(ui['lblInteraction'])}</label>
+      <select id="interaction">
+{render_options(ui['interactionOpts'])}
       </select>
     </div>
     <div class="control-group">
@@ -3769,15 +3792,24 @@ def main() -> None:
     except Exception:
         baseline_date = datetime.now().date()
 
+    # Issue #113：課堂互動強度（data/interaction.json，缺檔安全降級）。
+    interaction_by_id: dict[str, dict[str, Any]] = {}
+    interaction_path = DATA_DIR / "interaction.json"
+    if interaction_path.exists():
+        int_doc = json.loads(interaction_path.read_text(encoding="utf-8"))
+        for entry in int_doc.get("schools") or []:
+            if entry.get("schoolId"):
+                interaction_by_id[entry["schoolId"]] = entry
+
     (ROOT / "index.html").write_text(
-        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc),
+        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id),
         encoding="utf-8",
     )
 
     zh_dir = ROOT / "zh-tw"
     zh_dir.mkdir(parents=True, exist_ok=True)
     (zh_dir / "index.html").write_text(
-        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc),
+        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id),
         encoding="utf-8",
     )
 
@@ -3982,7 +4014,9 @@ def main() -> None:
                     topbar_html=render_topbar(p_lang, "home", f"/programs/{sid}/", f"/zh-tw/programs/{sid}/"),
                     auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash),
                     ui=I18N_UI[p_lang],
-                    curriculum_entry=curriculum_by_school.get(sid), events_entry=events_by_school.get(sid), events_cutoff=events_cutoff), encoding="utf-8")
+                    curriculum_entry=curriculum_by_school.get(sid),
+                    interaction_entry=interaction_by_id.get(sid),
+                    events_entry=events_by_school.get(sid), events_cutoff=events_cutoff), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
