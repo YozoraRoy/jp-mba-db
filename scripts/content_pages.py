@@ -1531,6 +1531,78 @@ def _render_curriculum_section(
 """
 
 
+# Issue #110：入試說明會／線上試聽（data/events.json，官方來源逐校查證）
+_EVENT_FORMAT = {"online": ("Online", "線上"), "in-person": ("In person", "對面"), "hybrid": ("Hybrid", "混合（線上＋對面）"), "unknown": ("See official page", "見官方頁")}
+_EVENT_LANG = {"ja": ("Japanese", "日語"), "en": ("English", "英語"), "zh": ("Chinese", "中文"), "unknown": ("Not stated", "未明載")}
+
+def _event_rows(events, lang, cutoff, school_name=None, prefix=""):
+    is_en = lang == "en"
+    rows = []
+    for e in sorted(events or [], key=lambda x: str(x.get("startAt") or "")):
+        start = str(e.get("startAt") or "")
+        if e.get("status") == "cancelled" or start[:10] < cutoff:
+            continue  # 過期／取消隱藏不刪除（資料保留）
+        when = start[:10] + ((" " + start[11:16] + " JST") if e.get("timeKnown") and len(start) > 15 else (" (time TBA)" if is_en else "（時間見官方頁）"))
+        fmt = _EVENT_FORMAT.get(e.get("format"), _EVENT_FORMAT["unknown"])[0 if is_en else 1]
+        lng = _EVENT_LANG.get(e.get("language"), _EVENT_LANG["unknown"])[0 if is_en else 1]
+        link_url = e.get("registrationUrl") or e.get("sourceUrl") or ""
+        link_label = ("Register / details ↗" if e.get("registrationUrl") else "Official page ↗") if is_en else ("報名／詳情 ↗" if e.get("registrationUrl") else "官方頁 ↗")
+        link = f'<a href="{html.escape(link_url)}" target="_blank" rel="noopener noreferrer">{link_label}</a>' if link_url.startswith(("http://","https://")) else ""
+        school_cell = f"<td>{school_name}</td>" if school_name else ""
+        rows.append(f"<tr><td>{html.escape(when)}</td>{school_cell}<td>{html.escape(str(e.get('title') or ''))}</td><td>{html.escape(fmt)}</td><td>{html.escape(lng)}</td><td>{link}</td></tr>")
+    return rows
+
+def _render_events_section(events_entry, lang, cutoff):
+    is_en = lang == "en"
+    entry = events_entry or {}
+    rows = _event_rows(entry.get("events"), lang, cutoff)
+    page_url = entry.get("eventPageUrl") or ""
+    page_link = ""
+    if page_url.startswith(("http://","https://")):
+        page_link = (f' <a href="{html.escape(page_url)}" target="_blank" rel="noopener noreferrer">Official events page ↗</a>' if is_en else f' <a href="{html.escape(page_url)}" target="_blank" rel="noopener noreferrer">官方說明會頁 ↗</a>')
+    checked = entry.get("checkedAt") or cutoff
+    if rows:
+        head = "<tr><th>Date (JST)</th><th>Event</th><th>Format</th><th>Language</th><th>Link</th></tr>" if is_en else "<tr><th>日期（JST）</th><th>活動</th><th>形式</th><th>語言</th><th>連結</th></tr>"
+        title = "Admission Info Sessions & Trial Classes" if is_en else "入試說明會／線上試聽"
+        note = f"Checked {checked} against official pages; verify before registering." if is_en else f"於 {checked} 依官方頁查證；報名前請再確認。"
+        return f"<h2>{title}</h2><table>{head}{''.join(rows)}</table><p>{note}{page_link}</p>"
+    if entry.get("noEventsFound"):
+        msg = f"No upcoming info session announced as of {checked}." if is_en else f"截至 {checked} 查證，官方未公告即將舉行的說明會。"
+    else:
+        msg = "Info-session schedule being verified." if is_en else "說明會資訊查證中。"
+    title = "Admission Info Sessions & Trial Classes" if is_en else "入試說明會／線上試聽"
+    return f"<h2>{title}</h2><p>{msg}{page_link}</p>"
+
+def build_events_page(lang, schools_doc, events_doc, assets_hash, disclaimer_html, updated, topbar_html="", auth_script=""):
+    """全校說明會一覽（/guides/admission-events/），依日期排序，過期隱藏。"""
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    cutoff = (events_doc or {}).get("updatedAt") or updated
+    names = {}
+    for s in schools_doc.get("schools", []):
+        names[s.get("id")] = str(((s.get("en") or {}).get("name") if is_en else None) or s.get("name") or s.get("id") or "")
+    rows = []
+    for entry in (events_doc or {}).get("schools", []):
+        sid = entry.get("schoolId")
+        name = html.escape(names.get(sid, sid or ""))
+        if sid in PROGRAM_PAGE_IDS:
+            name = f'<a href="{prefix}/programs/{html.escape(str(sid))}/">{name}</a>'
+        rows += _event_rows(entry.get("events"), lang, cutoff, school_name=name)
+    # 依日期排序（列首格為日期）
+    rows.sort(key=lambda r: r.split("<td>",2)[1][:10] if "<td>" in r else "")
+    head = "<tr><th>Date (JST)</th><th>Program</th><th>Event</th><th>Format</th><th>Language</th><th>Link</th></tr>" if is_en else "<tr><th>日期（JST）</th><th>學程</th><th>活動</th><th>形式</th><th>語言</th><th>連結</th></tr>"
+    empty = "<p>No upcoming sessions listed.</p>" if is_en else "<p>目前無即將舉行的場次。</p>"
+    table = f"<table>{head}{''.join(rows)}</table>" if rows else empty
+    body = (f"<p>Admission info sessions, open campuses and trial classes across all listed programs, compiled from official university pages (checked {cutoff}). Past sessions are hidden; always confirm on the official page before registering.</p>{table}" if is_en else f"<p>彙整全部收錄學程的入試說明會、オープンキャンパス與模擬授業／試聽，依官方頁查證（{cutoff}）。過期場次自動隱藏；報名前請至官方頁再確認。</p>{table}")
+    return render_article_shell(lang=lang, en_path="/guides/admission-events/", zh_path="/zh-tw/guides/admission-events/",
+        title=("Japan MBA/MOT Admission Info Sessions" if is_en else "日本 MBA/MOT 入試說明會一覽"),
+        description=("Upcoming admission info sessions and trial classes for Japanese MBA/MOT programs, from official pages." if is_en else "日本 MBA/MOT 各校入試說明會、線上試聽與模擬授業日期一覽，依官方頁查證。"),
+        h1=("Admission Info Sessions" if is_en else "入試說明會／線上試聽一覽"),
+        subtitle=("All programs · official sources" if is_en else "全部學程・官方來源查證"),
+        updated=cutoff, body_html=body, disclaimer_html=disclaimer_html, assets_hash=assets_hash,
+        topbar_html=topbar_html, auth_script=auth_script)
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1541,6 +1613,8 @@ def build_program_page(
     auth_script: str = "",
     ui: dict[str, Any] | None = None,
     curriculum_entry: dict[str, Any] | None = None,
+    events_entry: dict[str, Any] | None = None,
+    events_cutoff: str = "2026-12-19",
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -1583,6 +1657,7 @@ def build_program_page(
     )
 
     curriculum_html = _render_curriculum_section(school, curriculum_entry, lang)
+    events_html = _render_events_section(events_entry, lang, events_cutoff)
 
     if lang == "en":
         track_desc = (
@@ -1599,6 +1674,7 @@ def build_program_page(
 
 <h2>3. Application Period &amp; Current Status</h2>
 <p><strong>Status:</strong> {html.escape(status_label)}<br /><strong>Schedule:</strong> {html.escape(deadline)}</p>
+{events_html}
 
 <h2>4. Examination &amp; Interview Format</h2>
 <p>{html.escape(exam_text)}</p>
@@ -1660,6 +1736,7 @@ def build_program_page(
 
 <h2>3. 出願期限與當期狀態（Application Period）</h2>
 <p><strong>狀態：</strong>{html.escape(status_label)}<br /><strong>時程摘要：</strong>{html.escape(deadline)}</p>
+{events_html}
 
 <h2>4. 選考方式與筆試／面試（Examination &amp; Interview）</h2>
 <p>{html.escape(exam_text)}</p>

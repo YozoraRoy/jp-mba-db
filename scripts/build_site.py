@@ -29,6 +29,7 @@ from content_pages import (
     build_coe_guide,
     build_coe_student_visa_guide,
     build_english_mba_guide,
+    build_events_page,
     build_example_journey_guide,
     build_hsp_calculator_page,
     build_hsp_points_guide,
@@ -3725,6 +3726,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/tokyo-mba-japan/", lastmod),
         (f"{BASE_URL}/guides/example-journey/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/example-journey/", lastmod),
+        (f"{BASE_URL}/guides/admission-events/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/admission-events/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -3789,6 +3792,7 @@ def main() -> None:
     prep_doc = _load_doc("prep.json")
     curriculum_doc = _load_doc("curriculum.json")
     faculty_doc = _load_doc("faculty_papers.json")
+    events_doc = _load_doc("events.json")
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
@@ -3915,6 +3919,15 @@ def main() -> None:
             "zh-Hant", schools_doc, prep_doc, curriculum_doc, faculty_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        # Issue #110：全校入試說明會一覽（data/events.json，過期隱藏）。
+        (ROOT / "guides" / "admission-events" / "index.html", build_events_page(
+            "en", schools_doc, events_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "admission-events" / "index.html", build_events_page(
+            "zh-Hant", schools_doc, events_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3940,6 +3953,13 @@ def main() -> None:
 
     # Phase 4 + Issue #75：各校獨立專頁（整合 data/curriculum.json，缺檔時安全降級）
     curriculum_path = ROOT / "data" / "curriculum.json"
+    events_by_school: dict[str, dict[str, Any]] = {}
+    events_cutoff = "2026-12-19"
+    if events_doc:
+        events_cutoff = events_doc.get("updatedAt") or events_cutoff
+        for entry in events_doc.get("schools") or []:
+            if entry.get("schoolId"):
+                events_by_school[entry["schoolId"]] = entry
     curriculum_by_school: dict[str, dict[str, Any]] = {}
     if curriculum_path.exists():
         curr_doc = json.loads(curriculum_path.read_text(encoding="utf-8"))
@@ -3962,7 +3982,7 @@ def main() -> None:
                     topbar_html=render_topbar(p_lang, "home", f"/programs/{sid}/", f"/zh-tw/programs/{sid}/"),
                     auth_script=render_subscription_script(p_lang, I18N_UI[p_lang], assets_hash),
                     ui=I18N_UI[p_lang],
-                    curriculum_entry=curriculum_by_school.get(sid)), encoding="utf-8")
+                    curriculum_entry=curriculum_by_school.get(sid), events_entry=events_by_school.get(sid), events_cutoff=events_cutoff), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 
