@@ -86,6 +86,9 @@
       "guidelinePdfUrls": [
         "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_Special.pdf",
         "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_General.pdf"
+      ],
+      "applicationStartDates": [
+        "2026-12-21"
       ]
     },
     {
@@ -130,6 +133,9 @@
       "guidelinePdfUrls": [
         "https://www.aoyamabs.jp/admissions/files/mba/download/2027_mba_youkou_zentai.pdf",
         "https://www.aoyamabs.jp/admissions/files/mba/download/2027_mba_no1.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-08"
       ]
     },
     {
@@ -173,6 +179,9 @@
       ],
       "guidelinePdfUrls": [
         "https://www.meiji.ac.jp/mbs/exam/6t5h7p000000rk15-att/02_bs2027apr_guidline(JP)_1.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-08"
       ]
     },
     {
@@ -217,6 +226,9 @@
       "guidelinePdfUrls": [
         "https://bs.doshisha.ac.jp/file/2027_youkou_ippan.pdf",
         "https://bs.doshisha.ac.jp/file/2027_youkou_kigyo.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-06"
       ]
     },
     {
@@ -261,6 +273,10 @@
       ],
       "guidelinePdfUrls": [
         "https://www.chuo-u.ac.jp/media/academics/pro_graduateschool/business/mba_admission/mba_admission_00_20260914.pdf"
+      ],
+      "applicationStartDates": [
+        "2026-12-18",
+        "2027-01-22"
       ]
     },
     {
@@ -305,6 +321,9 @@
       "guidelinePdfUrls": [
         "https://www.kitakyu-u.ac.jp/uploads/dafd5ee7c8655e41572d451316314f21.pdf",
         "https://www.kitakyu-u.ac.jp/uploads/e5e2c14c1fe5783bb41594705717dc8d_3.pdf"
+      ],
+      "applicationStartDates": [
+        "2026-12-21"
       ]
     },
     {
@@ -350,6 +369,9 @@
       "guidelinePdfUrls": [
         "https://mot.yamaguchi-u.ac.jp/images/2027.4boshuu.pdf",
         "https://mot.yamaguchi-u.ac.jp/images/Viewing_2027.10.General.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-18"
       ]
     },
     {
@@ -395,6 +417,10 @@
       "guidelinePdfUrls": [
         "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf",
         "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/nyuukinn1_2027.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-13",
+        "2027-02-03"
       ]
     },
     {
@@ -438,6 +464,9 @@
       ],
       "guidelinePdfUrls": [
         "https://www.rikkyo.ac.jp/admissions/graduate/mknpps000003n0nr-att/guidelines_bd_master.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-08"
       ]
     },
     {
@@ -913,6 +942,9 @@
       "guidelinePdfUrls": [
         "https://www.kbs.keio.ac.jp/pdf/2027_mba_yoko.pdf",
         "https://www.kbs.keio.ac.jp/pdf/2027_emba_yoko.pdf"
+      ],
+      "applicationStartDates": [
+        "2026-12-25"
       ]
     },
     {
@@ -998,6 +1030,9 @@
       "guidelinePdfUrls": [
         "https://iba.kwansei.ac.jp/dl/admission/youkou_2026fall_2027spring.pdf",
         "https://iba.kwansei.ac.jp/dl/admission/admissionpolicy_iba_202704.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-13"
       ]
     },
     {
@@ -1263,6 +1298,9 @@
       },
       "guidelinePdfUrls": [
         "https://mot.tuat.ac.jp/_files/ugd/63740b_05b672be02fa403c82c559de89cbb43f.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-02-15"
       ]
     },
     {
@@ -1930,6 +1968,9 @@
       },
       "guidelinePdfUrls": [
         "https://www.hiroshima-u.ac.jp/system/files/307255/%EF%BC%88%E6%8E%B2%E8%BC%89%E7%94%A8%EF%BC%89%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9.2%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A5%E5%AD%A6%EF%BC%89.pdf"
+      ],
+      "applicationStartDates": [
+        "2027-01-05"
       ]
     }
   ],
