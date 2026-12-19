@@ -1,0 +1,1081 @@
+{
+  "updatedAt": "2026-12-19",
+  "timezone": "Asia/Tokyo",
+  "schools": [
+    {
+      "schoolId": "waseda-wbs",
+      "eventPageUrl": "https://www.waseda.jp/fcom/wbs/tag/events",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kyushu-qbs",
+      "eventPageUrl": "https://qbs.kyushu-u.ac.jp/newslist/cat/2",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "aoyama-abs",
+      "eventPageUrl": "http://www.aoyamabs.jp/index.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "meiji-mbs",
+      "eventPageUrl": "https://www.meiji.ac.jp/mbs/eventdetail.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "hybrid",
+          "language": "ja",
+          "program": "MBA（グローバル・ビジネス研究科）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.meiji.ac.jp/mbs/opencampus/2026opencampus12_2.html",
+          "startAt": "2026-12-19T13:30:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "明治大学ビジネススクール 公開授業「ディールサイクル」（2026年度第2回オンラインオープンキャンパス関連）",
+          "eventId": "meiji-mbs-2026-12-19-2026-2",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "in-person",
+          "language": "ja",
+          "program": "MBA（グローバル・ビジネス研究科）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.meiji.ac.jp/mbs/opencampus/2026opencampus12_2.html",
+          "startAt": "2026-12-19T13:30:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "明治大学ビジネススクール 特別講義「消費の行方と2027年の流通展望」",
+          "eventId": "meiji-mbs-2026-12-19-2027",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": "MBA（グローバル・ビジネス研究科）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/event/2026/11/13/30830/",
+          "startAt": "2027-01-17T09:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "第21回 MBA6大学合同オンライン説明会&相談会（明治大学 模擬授業「失われた30年で多様化してきたM&A」）",
+          "eventId": "meiji-mbs-2027-01-17-21-mba6-30-m-a",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "doshisha-dbs",
+      "eventPageUrl": "https://bs.doshisha.ac.jp/bs/admission/briefing.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "chuo-cbs",
+      "eventPageUrl": "https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/briefing/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "in-person",
+          "language": "ja",
+          "program": "MBAコース",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/briefing/",
+          "startAt": "2027-01-09T17:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "CBS MBAコース体験会（対面）模擬講義「マーケティング発想でいかに市場を創り出すか：ポジショニング戦略の実践」",
+          "eventId": "chuo-cbs-2027-01-09-cbs-mba",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": "MBAコース",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/briefing/",
+          "startAt": "2027-01-17T11:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "第21回 MBA6大学合同オンライン説明会&相談会（中央大学「最先端の実務で経営の知を磨く」）",
+          "eventId": "chuo-cbs-2027-01-17-21-mba6",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "kitakyushu-k2bs",
+      "eventPageUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=8956",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "yamaguchi-mot",
+      "eventPageUrl": "https://mot.yamaguchi-u.ac.jp/topics/index.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "hosei-im",
+      "eventPageUrl": "https://www.im.i.hosei.ac.jp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "in-person",
+          "language": "ja",
+          "program": "MBAコース／MBA特別プログラム（中小企業診断士登録養成課程）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/event/2026/12/04/30990/",
+          "startAt": "2027-01-10T13:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "第5回MBAオープンキャンパス＆第3回MBA特別プログラム説明会",
+          "eventId": "hosei-im-2027-01-10-5-mba-3-mba",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": "MBAコース",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.im.i.hosei.ac.jp/event/2026/11/13/30830/",
+          "startAt": "2027-01-17T12:30:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "第21回 MBA6大学合同オンライン説明会&相談会（法政大学「なぜMBAで論文を書くのか？」）",
+          "eventId": "hosei-im-2027-01-17-21-mba6-mba",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "rikkyo-mba",
+      "eventPageUrl": "https://business-school.rikkyo.ac.jp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "otaru-obs",
+      "eventPageUrl": "https://nyushi.otaru-uc.ac.jp/graduate/gevent/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "ritsumeikan-rbs",
+      "eventPageUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=60",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "in-person",
+          "language": "ja",
+          "program": "経営管理専攻・観光マネジメント専攻",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=61",
+          "startAt": "2026-12-19T15:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "＊留学生対象＊ 経営管理研究科（MBA）説明会（東京キャンパス開催）",
+          "eventId": "ritsumeikan-rbs-2026-12-19-mba",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "hybrid",
+          "language": "ja",
+          "program": "観光マネジメント専攻",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=59&utm_source=meta&utm_medium=display&utm_campaign=meta_display_1120_lead_sightseeing&fbclid=fbclid",
+          "startAt": "2026-12-19T18:30:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "観光マネジメント専攻体験クラス（社会人対象）",
+          "eventId": "ritsumeikan-rbs-2026-12-19-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": "経営管理専攻",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=60",
+          "startAt": "2027-01-11T14:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "経営管理専攻オンライン説明会（社会人対象）",
+          "eventId": "ritsumeikan-rbs-2027-01-11-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": "観光マネジメント専攻",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=59&utm_source=meta&utm_medium=display&utm_campaign=meta_display_1120_lead_sightseeing&fbclid=fbclid",
+          "startAt": "2027-01-11T16:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "観光マネジメント専攻オンライン説明会（社会人対象）",
+          "eventId": "ritsumeikan-rbs-2027-01-11-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "ritsumeikan-mot",
+      "eventPageUrl": "https://www.ritsumei.ac.jp/mot/event/?Year=2026",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "hybrid",
+          "language": "ja",
+          "program": "テクノロジー・マネジメント研究科（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.ritsumei.ac.jp/mot/event/detail/?id=126",
+          "startAt": "2027-01-09T11:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "MOT模擬講義＋説明会「技術基盤企業のITマネジメント」",
+          "eventId": "ritsumeikan-mot-2027-01-09-mot-it",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "eventPageUrl": "https://www.gsm.kyoto-u.ac.jp/admissions/briefing/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kobe-mba",
+      "eventPageUrl": "https://mba.kobe-u.ac.jp/news/page/2/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "tsukuba-mba",
+      "eventPageUrl": "https://www.tsukuba.ac.jp/admission/opencampus-graduate/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "hitotsubashi-ics",
+      "eventPageUrl": "https://www.ics.hub.hit-u.ac.jp/events",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "iuj-gsim",
+      "eventPageUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "online",
+          "language": "ja",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+          "startAt": "2027-01-14T12:10:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ大学説明会（日本語・オンライン）",
+          "eventId": "iuj-gsim-2027-01-14-iuj",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/admissions/info-session/index.html",
+          "startAt": "2027-01-14T15:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ Online Information Session (English)",
+          "eventId": "iuj-gsim-2027-01-14-iuj-online-information-session-english",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+          "startAt": "2027-01-28T12:10:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ大学説明会（日本語・オンライン）",
+          "eventId": "iuj-gsim-2027-01-28-iuj",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/news/news/20261214/818/",
+          "startAt": "2027-01-28T16:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ Virtual Open Day 2027",
+          "eventId": "iuj-gsim-2027-01-28-iuj-virtual-open-day-2027",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "in-person",
+          "language": "ja",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+          "startAt": "2027-02-09T11:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJオープンキャンパス（キャンパス開催・日本語）",
+          "eventId": "iuj-gsim-2027-02-09-iuj",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+          "startAt": "2027-02-18T12:10:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ大学説明会（日本語・オンライン）",
+          "eventId": "iuj-gsim-2027-02-18-iuj",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/admissions/info-session/index.html",
+          "startAt": "2027-02-18T15:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ Online Information Session (English)",
+          "eventId": "iuj-gsim-2027-02-18-iuj-online-information-session-english",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "ja",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
+          "startAt": "2027-03-11T12:10:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ大学説明会（日本語・オンライン）",
+          "eventId": "iuj-gsim-2027-03-11-iuj",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": null,
+          "registrationUrl": null,
+          "sourceUrl": "https://www.iuj.ac.jp/admissions/info-session/index.html",
+          "startAt": "2027-03-11T17:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "IUJ Online Information Session (English)",
+          "eventId": "iuj-gsim-2027-03-11-iuj-online-information-session-english",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "nucb-english",
+      "eventPageUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "online",
+          "language": "en",
+          "program": "Global MBA & MSc",
+          "registrationUrl": null,
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "startAt": "2026-12-25T20:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "Live Virtual Global MBA & MSc Information Session",
+          "eventId": "nucb-english-2026-12-25-live-virtual-global-mba-msc-information-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": "Global MBA & MSc",
+          "registrationUrl": null,
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "startAt": "2027-01-08T20:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "Live Virtual Global MBA & MSc Information Session",
+          "eventId": "nucb-english-2027-01-08-live-virtual-global-mba-msc-information-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "in-person",
+          "language": "en",
+          "program": "Global MBA & MSc",
+          "registrationUrl": null,
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "startAt": "2027-01-16T13:30:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "Global MBA & MSc Open Campus in Nagoya: Admissions Guidance, Campus Tour, Q&A",
+          "eventId": "nucb-english-2027-01-16-global-mba-msc-open-campus-in-nagoya-adm",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": "Global MBA & MSc",
+          "registrationUrl": null,
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "startAt": "2027-01-21T14:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "Live Virtual Global MBA & MSc Information Session",
+          "eventId": "nucb-english-2027-01-21-live-virtual-global-mba-msc-information-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "globis-english",
+      "eventPageUrl": "https://www.globis.ac.jp/events/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "format": "online",
+          "language": "en",
+          "program": "Full-time MBA",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.globis.ac.jp/events/2027-01-09-study-in-tokyo-mba-info-session/",
+          "startAt": "2027-01-09T20:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "Study in Tokyo - MBA Info Session",
+          "eventId": "globis-english-2027-01-09-study-in-tokyo-mba-info-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "format": "online",
+          "language": "en",
+          "program": "MBA Programs",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.globis.ac.jp/events/2027-01-13-mba-application-workshop/",
+          "startAt": "2027-01-13T20:00:00+09:00",
+          "status": "scheduled",
+          "timeKnown": true,
+          "title": "MBA Application Workshop",
+          "eventId": "globis-english-2027-01-13-mba-application-workshop",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "keio-kbs",
+      "eventPageUrl": "https://www.kbs.keio.ac.jp/graduate/mba/application.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "isct-mot",
+      "eventPageUrl": "https://admissions.isct.ac.jp/ja/news?tab=29",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kwansei-iba-imc",
+      "eventPageUrl": "https://iba.kwansei.ac.jp/en/imc/admission/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "入試説明会（国際経営コース IMC）",
+          "startAt": "2027-01-09T13:00:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "unknown",
+          "program": "国際経営コース（IMC）",
+          "registrationUrl": null,
+          "sourceUrl": "https://iba.kwansei.ac.jp/en/imc/admission/",
+          "status": "scheduled",
+          "eventId": "kwansei-iba-imc-2027-01-09-imc",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "tus-mot",
+      "eventPageUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "MOT公開授業＆入試説明会『技術・生産マネジメント 第5回』「サプライチェーン・マネジメント②」",
+          "startAt": "2026-12-19T12:45:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/public-teaching/1018/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2026-12-19-mot-5",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2026-12-22T19:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/admissions-briefing/1020/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2026-12-22-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT体験授業 & 入試説明会『体験！ ビジネススクールのケーススタディ ～売れない新技術が、なぜヒット商品に変わったのか？～』",
+          "startAt": "2027-01-06T19:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/trial-lesson/1050/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-06-mot",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT体験授業 & 入試説明会『ファイナンスと企業統治のエッセンスを体験～イノベーションを目指す経営幹部が必ず知っておくべき資本市場の論理とは？～』",
+          "startAt": "2027-01-09T13:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/trial-lesson/1052/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-09-mot",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT公開授業＆入試説明会『マーケティング 第7回』「ニーズ起点の商品開発と新事業創造」",
+          "startAt": "2027-01-13T18:50:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/public-teaching/1054/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-13-mot-7",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2027-01-16T13:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/admissions-briefing/1056/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-16-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2027-01-19T19:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/admissions-briefing/1058/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-19-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT体験授業＆入試説明会「先行後発の競争戦略」",
+          "startAt": "2027-01-23",
+          "timeKnown": false,
+          "format": "unknown",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-23-mot",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2027-01-26",
+          "timeKnown": false,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-26-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT公開授業＆入試説明会『経営戦略 第8回』「学んだ理論を活用した戦略の【総合分析】」",
+          "startAt": "2027-01-28",
+          "timeKnown": false,
+          "format": "unknown",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-01-28-mot-8",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "MOT体験授業 & 入試説明会『日本の弱みを強みに変える経営戦略』",
+          "startAt": "2027-02-03",
+          "timeKnown": false,
+          "format": "unknown",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-02-03-mot",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2027-02-05T19:00:00+09:00",
+          "timeKnown": true,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/topics/admissions-briefing/1068/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-02-05-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "入試説明会&トークセッション",
+          "startAt": "2027-02-13",
+          "timeKnown": false,
+          "format": "hybrid",
+          "language": "ja",
+          "program": "技術経営専攻（MOT）",
+          "registrationUrl": null,
+          "sourceUrl": "https://dept.tus.ac.jp/mot/eventlp/",
+          "status": "scheduled",
+          "eventId": "tus-mot-2027-02-13-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "tsukuba-mba-ib",
+      "eventPageUrl": "https://www.office.otsuka.tsukuba.ac.jp/setsumeikai1-Business/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kyoto-imba",
+      "eventPageUrl": "https://www.gsm.kyoto-u.ac.jp/en/news/category/admission/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "waseda-imba",
+      "eventPageUrl": "https://www.waseda.jp/fcom/wbs/news/13683",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "hitotsubashi-sba",
+      "eventPageUrl": "http://www.hub.hit-u.ac.jp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "tuat-mot",
+      "eventPageUrl": "https://mot.tuat.ac.jp/entrance-exam-session",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "2027年度入試第5回入試説明会（社会人向け）と講義公開",
+          "startAt": "2027-01-09T12:05:00+09:00",
+          "timeKnown": true,
+          "format": "in-person",
+          "language": "ja",
+          "program": "産業技術専攻（専門職大学院）",
+          "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdCqMBOkvah2QdPVHyeyooeOr5AKMKsJ2s_au9r6X5pO5bSvQ/viewform?usp=publish-editor",
+          "sourceUrl": "https://mot.tuat.ac.jp/entrance-exam-session",
+          "status": "scheduled",
+          "eventId": "tuat-mot-2027-01-09-2027-5",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "fukui-gcm",
+      "eventPageUrl": "https://www.gcs.u-fukui.ac.jp/gcm/news/index.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kagawa-gsm",
+      "eventPageUrl": "http://www.gsm.kagawa-u.ac.jp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "【冬期】現役生・修了生との懇談会＆説明会",
+          "startAt": "2026-12-19T10:00:00+09:00",
+          "timeKnown": true,
+          "format": "in-person",
+          "language": "ja",
+          "program": "地域マネジメント研究科",
+          "registrationUrl": null,
+          "sourceUrl": "http://www.gsm.kagawa-u.ac.jp/",
+          "status": "scheduled",
+          "eventId": "kagawa-gsm-2026-12-19-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "【冬期】現役生・修了生との懇談会＆説明会",
+          "startAt": "2027-01-07T18:20:00+09:00",
+          "timeKnown": true,
+          "format": "in-person",
+          "language": "ja",
+          "program": "地域マネジメント研究科",
+          "registrationUrl": null,
+          "sourceUrl": "http://www.gsm.kagawa-u.ac.jp/",
+          "status": "scheduled",
+          "eventId": "kagawa-gsm-2027-01-07-",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "nagano-si",
+      "eventPageUrl": "https://en.www.u-nagano.ac.jp/si/events/sisoudan/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": []
+    },
+    {
+      "schoolId": "kaishi-mba",
+      "eventPageUrl": null,
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "C",
+      "events": []
+    },
+    {
+      "schoolId": "apu-mba",
+      "eventPageUrl": "https://admissions.apu.ac.jp/Event/?&lang=ja",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": [],
+      "note": "Official APU events/webinars page lists general/undergraduate sessions (latest shown 2026-12-16); no upcoming GSM/MBA-specific session found in official search results."
+    },
+    {
+      "schoolId": "tmu-mba",
+      "eventPageUrl": "https://www.biz.tmu.ac.jp/gs/mba/entrance/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": [],
+      "note": "Official page states the 2nd information session has ended; no upcoming date listed."
+    },
+    {
+      "schoolId": "ynu-mba",
+      "eventPageUrl": "https://www.ynu.ac.jp/b/ybs/admission/index.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": [],
+      "note": "Official page states this year's sessions have ended (2026-08-29 in-person, 2026-09-11 online); only a recorded video remains."
+    },
+    {
+      "schoolId": "hyogo-mba",
+      "eventPageUrl": "https://www.u-hyogo.ac.jp/mba/entrance/event.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "第4回入試説明会",
+          "startAt": "2027-01-27T18:00:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "ja",
+          "program": "経営専門職専攻（MBA）",
+          "registrationUrl": null,
+          "sourceUrl": "https://www.u-hyogo.ac.jp/mba/entrance/event.html",
+          "status": "scheduled",
+          "eventId": "hyogo-mba-2027-01-27-4",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "doshisha-gmba",
+      "eventPageUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [
+        {
+          "title": "Information Session",
+          "startAt": "2027-01-12T09:30:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "en",
+          "program": "Global Business and Management Studies (Global MBA)",
+          "registrationUrl": "https://forms.cloud.microsoft/r/pTKusPWNst",
+          "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+          "status": "scheduled",
+          "eventId": "doshisha-gmba-2027-01-12-information-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "Information Session",
+          "startAt": "2027-02-04T16:30:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "en",
+          "program": "Global Business and Management Studies (Global MBA)",
+          "registrationUrl": null,
+          "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+          "status": "scheduled",
+          "eventId": "doshisha-gmba-2027-02-04-information-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "Information Session",
+          "startAt": "2027-03-03T09:30:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "en",
+          "program": "Global Business and Management Studies (Global MBA)",
+          "registrationUrl": null,
+          "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+          "status": "scheduled",
+          "eventId": "doshisha-gmba-2027-03-03-information-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "Information Session",
+          "startAt": "2027-03-31T16:30:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "en",
+          "program": "Global Business and Management Studies (Global MBA)",
+          "registrationUrl": null,
+          "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+          "status": "scheduled",
+          "eventId": "doshisha-gmba-2027-03-31-information-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        },
+        {
+          "title": "Information Session",
+          "startAt": "2027-05-11T09:30:00+09:00",
+          "timeKnown": true,
+          "format": "online",
+          "language": "en",
+          "program": "Global Business and Management Studies (Global MBA)",
+          "registrationUrl": null,
+          "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
+          "status": "scheduled",
+          "eventId": "doshisha-gmba-2027-05-11-information-session",
+          "timezone": "Asia/Tokyo",
+          "sourceType": "official"
+        }
+      ]
+    },
+    {
+      "schoolId": "osaka-mba",
+      "eventPageUrl": null,
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "C",
+      "events": [],
+      "note": "No official graduate admissions briefing/open-campus page found for 経営学系専攻; official site shows only undergraduate open campus (2026-08-18, past)."
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "eventPageUrl": "https://shizenkan.ac.jp/ja/admissions_lp_jp/",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": false,
+      "sourceTier": "A",
+      "events": [],
+      "note": "NEEDS RECHECK: official LP fetched 2026-12-19 lists admission-event dates 12/21, 1/13, 1/19, 2/8, 2/10, 2/22, 2/24, 3/9, 3/15, 3/17 (presumably 2026-12-21 to 2027-03-17) under アドミッションイベント（体験授業・学校説明会）, but extracted text contains no titles/times/formats/links, and further page fetches hit HTTP 429. Events intentionally not fabricated; verify titles/format/registration on the LP or https://admissions.shizenkan.ac.jp/events/ before publishing."
+    },
+    {
+      "schoolId": "utokyo-management",
+      "eventPageUrl": null,
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "C",
+      "events": [],
+      "note": "技術経営戦略学専攻 (TMI) briefings in the official 2027 entrance guide were 2026-04-20 and 2026-04-25 (past); no upcoming official session found. 東大EMP session 2026-12-08 is a different programme and also past."
+    },
+    {
+      "schoolId": "hokudai-mba",
+      "eventPageUrl": null,
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "C",
+      "events": [],
+      "note": "No official 経済学院/MBAコース admissions briefing found; official news shows only past lectures/other-programme sessions."
+    },
+    {
+      "schoolId": "tohoku-econ-mgmt",
+      "eventPageUrl": null,
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "C",
+      "events": [],
+      "note": "No official 経済経営学専攻 admissions briefing found in official search results."
+    },
+    {
+      "schoolId": "hiroshima-econ-mgmt",
+      "eventPageUrl": "https://www.hiroshima-u.ac.jp/mgt",
+      "checkedAt": "2026-12-19",
+      "noEventsFound": true,
+      "sourceTier": "A",
+      "events": [],
+      "note": "Latest 説明会 was 2026-11-14 (past). A 2026-12-19 in-person seminar 「働きながら学ぶ、その先にあるもの」 is listed but is not presented as an admissions briefing, so excluded."
+    }
+  ]
+}

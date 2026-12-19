@@ -41,6 +41,7 @@ PAGE_PAIRS = [
     ("guides/tokyo-mba-japan/index.html", "zh-tw/guides/tokyo-mba-japan/index.html", "/guides/tokyo-mba-japan/", "/zh-tw/guides/tokyo-mba-japan/"),
     # Issue #100：範例圖文介紹頁（公開頁數 116 → 118）。
     ("guides/example-journey/index.html", "zh-tw/guides/example-journey/index.html", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
+    ("guides/admission-events/index.html", "zh-tw/guides/admission-events/index.html", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。
