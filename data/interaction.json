@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-20",
   "issue": "jp-mba-db#113",
   "rules": {
     "high": "官方明載討論/個案法為課程主軸，或發言參與計入評量",
@@ -19,111 +19,111 @@
     },
     {
       "schoolId": "kyushu-qbs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁稱許多課堂結合「理論的学習と事例研究」，以案例、企業參訪與實務人士參與補強理論，但未稱討論為核心主軸。",
+      "basisEn": "The official program page says many classes combine theoretical study with case studies, site visits and practitioner input, without calling discussion the core axis.",
+      "sourceUrl": "https://qbs.kyushu-u.ac.jp/en/education-program/features-of-qbs",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "aoyama-abs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方明言教育方法「一方的な講義ではなく、討論、ケースメソッド、グループ学習などをふんだんに取り入れています」。",
+      "basisEn": "The official page states teaching is not one-sided lectures and incorporates plenty of discussion, the case method and group learning.",
+      "sourceUrl": "https://www.aoyama.ac.jp/faculty/graduate_abs/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "meiji-mbs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方課程方針稱授課混合少人數、雙向／多向、個案研究、英語講義與海外研修等「多様な形式」，屬講授與互動並存。",
+      "basisEn": "The official curriculum policy describes a mix of small classes, two-/multi-way teaching, case studies, English lectures and overseas training.",
+      "sourceUrl": "https://www.meiji.ac.jp/mbs/curriculum/curriculum.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "doshisha-dbs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁明言採用「議論に重点を置いた授業形式」，以培養問題解決能力。",
+      "basisEn": "The official curriculum page explicitly adopts a class format that places emphasis on discussion to build problem-solving ability.",
+      "sourceUrl": "https://bs.doshisha.ac.jp/bs/curriculum/curriculum.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "chuo-cbs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱「CBS型ディスカッション」は許多講義採用的教育方法，依序進行小組討論與全班再討論兩個步驟。",
+      "basisEn": "The official page calls CBS-style discussion the teaching method used in many lectures, with group discussion followed by whole-class re-discussion.",
+      "sourceUrl": "https://www.chuo-u.ac.jp/aboutus/communication/press/2021/06/54749/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kitakyushu-k2bs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱「一方的な講義ではなく双方向な授業を重視」し，小組作業、課堂議論與簡報機會眾多，並活用個案研究。",
+      "basisEn": "The official page emphasizes two-way classes over one-sided lectures, with many group-work, in-class discussion and presentation opportunities plus case studies.",
+      "sourceUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=7503",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "yamaguchi-mot",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方課程方針稱在「座学スタイルに加え」加入事例演習，並「適宜」導入小組討論等主動學習，屬講授加討論混合。",
+      "basisEn": "The official curriculum policy adds case-based exercises to classroom-style teaching and incorporates group discussion as appropriate.",
+      "sourceUrl": "https://mot.yamaguchi-u.ac.jp/mission.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hosei-im",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_syllabus",
+      "basis": "官方「リーダーシップ論」大綱稱除首末回外「すべて討論形式によるケースメソッド授業」，且課堂討論發言占成績最高29%。",
+      "basisEn": "The official Leadership syllabus says all sessions except the first and last are discussion-format case-method classes, with speaking in class discussion worth up to 29% of the grade.",
+      "sourceUrl": "https://syllabus.hosei.ac.jp/web/preview.php?no_id=2402958&nendo=2024&gakubueng=HB&t_mode=sp&radd",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "rikkyo-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_syllabus",
+      "basis": "官方「ビジネスケースメソッド１」大綱稱課程由小組討論與個案討論構成，「発言などのクラスへの貢献」占成績30%。",
+      "basisEn": "The official Business Case Method 1 syllabus says the course consists of group and case discussions, with speaking and class contribution worth 30% of the grade.",
+      "sourceUrl": "https://sy.rikkyo.ac.jp/web/preview.php?nendo=2024&kodo_2=VL245",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "otaru-obs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方模組型授課範例依序包含事前課題發表與個案講解、小組討論與簡報、全體討論，最後由教師總結講授，屬講授與討論混合。",
+      "basisEn": "The official module-class sample combines assignment presentations and case explanation, group discussion and presentations, whole-class discussion, and a closing faculty lecture.",
+      "sourceUrl": "https://obs.otaru-uc.ac.jp/course/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "ritsumeikan-rbs",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱將院生間密度濃厚的討論置於教育方法基礎，許多科目導入個案方法並以小組及全班討論進行。",
+      "basisEn": "The official page places intensive discussion among students at the foundation of its teaching method, with many courses using the case method in group and whole-class discussion.",
+      "sourceUrl": "https://www.ritsumei.ac.jp/mba/introduce/feature/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "ritsumeikan-mot",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱系統性講義中融入工作坊、小組專案、小組討論與簡報等互動手法，屬講義與討論混合。",
+      "basisEn": "The official page says systematic lectures incorporate interactive methods such as workshops, group projects, group discussion and presentations.",
+      "sourceUrl": "https://www.ritsumei.ac.jp/mot/adult/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kyoto-gsm",
@@ -136,39 +136,39 @@
     },
     {
       "schoolId": "kobe-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱核心科目由講義與個案研究演習構成，並設約6人團隊的個案／主題專案及約14人研討班。",
+      "basisEn": "The official page says core courses combine lectures with case-study exercises, alongside team case/theme projects and a seminar.",
+      "sourceUrl": "https://mba.kobe-u.ac.jp/about/outline/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "tsukuba-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱以碩士論文研究為中核，重視多次研究發表與議論機會，並強調不同背景學生間的對話互學。",
+      "basisEn": "The official page centers the program on thesis research, emphasizes repeated research presentations and discussion, and highlights dialogue among students from diverse backgrounds.",
+      "sourceUrl": "https://www.gssm.gsbs.tsukuba.ac.jp/program.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hitotsubashi-ics",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方稱課堂結合個案研究與討論、模擬、小組專案、講義及同儕教練等多種教學方式，並期待學生積極參與貢獻。",
+      "basisEn": "The official fact sheet says the classroom combines case studies and discussions, simulations, group projects, lectures and peer coaching, and expects active student engagement and contribution.",
+      "sourceUrl": "https://www.ics.hub.hit-u.ac.jp/hubfs/20251007%20Hitotsubashi%20ICS%20Factsheets%20for%20Exchange%20Students%20AY26-27.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "iuj-gsim",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱GSIM推動個案方法作為主要教學法，並以個案研究與討論培養整合決策能力。",
+      "basisEn": "The official page says GSIM promotes the case method as its main pedagogy, using case studies and discussions to build integrated decision-making ability.",
+      "sourceUrl": "https://www.iuj.ac.jp/research/icc/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "nucb-english",
@@ -199,21 +199,21 @@
     },
     {
       "schoolId": "isct-mot",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁稱配置與經營者、政策制定者及專家共同議論並進行事業企劃與政策立案的演習科目，與專業知識科目群並行。",
+      "basisEn": "The official curriculum page says exercise courses involve discussing with executives, policymakers and experts to develop business and policy proposals, alongside specialized subject groups.",
+      "sourceUrl": "https://educ.titech.ac.jp/isc/education/tim_graduate/curriculum.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kwansei-iba-imc",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方稱以講義、小組工作與報告實施課程，並透過個案研究、小組工作及個案討論等實務型授業培養決策能力。",
+      "basisEn": "The official page says courses are delivered through lectures, group work and reports, with practical classes using case studies, group work and case discussion.",
+      "sourceUrl": "https://iba.kwansei.ac.jp/imc/course/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "tus-mot",
@@ -226,147 +226,147 @@
     },
     {
       "schoolId": "tsukuba-mba-ib",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁稱核心的Business Strategy等課程為講義與理論及實務個案批判討論的混合，其他課程亦結合講義與個案討論。",
+      "basisEn": "The official course page describes core courses such as Business Strategy as a mixture of lecture and critical discussion of theory and practical cases, with other courses combining lectures and case discussion.",
+      "sourceUrl": "https://www.mbaib.gsbs.tsukuba.ac.jp/academics/curriculum-overview/business-strategy/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kyoto-imba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方課程政策稱基礎階段以講義形式為中心，應用與實務階段以少人數演習為中心，評量包含集體討論參與及工作坊。",
+      "basisEn": "The official curriculum policy says the foundation stage is lecture-centered, the applied/practical stage centers on small-group exercises, and assessment includes group-discussion participation and workshops.",
+      "sourceUrl": "https://www.gsm.kyoto-u.ac.jp/about/outline/policy/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "waseda-imba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁說明必修核心科目之外設有小組制 Zemi（seminar），學生須與同組成員討論與研究，屬講授課程與研討混合。",
+      "basisEn": "The official program page lists compulsory core courses alongside small-group Zemi seminars where students are required to discuss and research with fellow members, a lecture-plus-seminar mix.",
+      "sourceUrl": "https://www.waseda.jp/fcom/wbs/en/applicants/why/imba",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hitotsubashi-sba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方頁稱「講義だけではなくグループディスカッションを多く実施し」，並以講義與演習（ワークショップ）的反覆為教育方針，屬講授與討論／工作坊混合。",
+      "basisEn": "The official page says group discussions are held frequently, not lectures alone, and frames education as alternating lectures with workshop exercises, a lecture-plus-discussion mix.",
+      "sourceUrl": "http://ba.hub.hit-u.ac.jp/examinee/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "tuat-mot",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方科目一覽中多門課明載以「講義とディスカッションを通じて」學習，並設群組演習與簡報演習，屬講授與討論／演習混合。",
+      "basisEn": "The official course list describes several courses as learning through lectures and discussion, with group exercises and presentation seminars, a lecture-plus-discussion/exercise mix.",
+      "sourceUrl": "https://mot.tuat.ac.jp/courses",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "fukui-gcm",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程頁明載「Most classes emphasize interaction between faculty and students, incorporating discussions and presentations」，多數課程以互動討論為主軸。",
+      "basisEn": "The official curriculum page states that most classes emphasize interaction between faculty and students, incorporating discussions and presentations, making discussion a core axis.",
+      "sourceUrl": "https://www.gcs.u-fukui.ac.jp/gcm/eng/curriculum/index.html",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kagawa-gsm",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方要覽稱積極開發案例教材並活用於教育，且「通常の講義でのグループ単位によるケースディスカッション」為交流機會，屬講授與案例討論混合。",
+      "basisEn": "The official handbook says case materials are actively developed and used in teaching, with group case discussions in regular lectures, a lecture-plus-case-discussion mix.",
+      "sourceUrl": "http://www.gsm.kagawa-u.ac.jp/pdf/2025yoran.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "nagano-si",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方特色頁說明哲學思考以「哲学的な対話や探究的な議論」進行，藝術思考「座学のみではなくワークショップを通じて」體驗，屬講授與對話／工作坊混合。",
+      "basisEn": "The official features page describes philosophy through dialogue and inquiry-based discussion and art thinking through workshops rather than lectures alone, a lecture-plus-dialogue/workshop mix.",
+      "sourceUrl": "https://en.www.u-nagano.ac.jp/si/feature/features/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "kaishi-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方自我檢核報告書載明教育方法以「ディスカッションやグループワーク、プレゼンテーションなどアクティブラーニング」促進積極參與，並配合講義科目與少人數ゼミ演習，屬混合型。",
+      "basisEn": "The official self-evaluation report states teaching uses active learning such as discussion, group work and presentations alongside lecture subjects and small-group seminar exercises, a mixed format.",
+      "sourceUrl": "https://kaishi.ac.jp/graduate-school/wp-content/themes/jigyou_souzou/pdf/information/2026/jiko/2024_jiko.pdf?rand=2004711420",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "apu-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_syllabus",
+      "basis": "官方 syllabus 以案例討論與同儕辯論為教學法，Participation 占成績 50%，依課堂討論參與頻率與辯論投入程度評分，發言參與直接計入成績。",
+      "basisEn": "The official syllabus uses case discussions and peer debates, with Participation weighted at 50% based on frequency of class-discussion participation and engagement in debates, so speaking participation is graded.",
+      "sourceUrl": "https://syllabus.apu.ac.jp/syllabus/s/a-syllabus/a0ZQ8000004S4aoMAC/202670104?language=en_US",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "tmu-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方頁在少人數教育與充實科目群之外，明載「実務家とディスカッションできる授業も用意されています」，屬講授課程搭配討論型授業的混合。",
+      "basisEn": "The official page notes small-group education and a broad subject lineup, with classes where students can discuss with practitioners also provided, a lecture-plus-discussion mix.",
+      "sourceUrl": "https://www.biz.tmu.ac.jp/gs/mba/entrance_pr/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "ynu-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方說明以講義與案例學習傳授理論，並透過少人數的「活発なディスカッション」及研討形式演習培養問題解決能力，屬講義與討論／演習混合。",
+      "basisEn": "The official material combines lectures and case studies with active small-group discussion and seminar-style exercises, indicating a lecture-plus-discussion mix.",
+      "sourceUrl": "https://www.b.ynu.ac.jp/ybs/admission/2027leaflet2.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hyogo-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "high",
+      "evidenceType": "official_policy",
+      "basis": "官方課程政策明載學業成果以考試、報告、「授業貢献度」及發表內容等多面向評量；教育特色亦以案例學習的小組討論為問題解決型教育核心。",
+      "basisEn": "The official curriculum policy grades class contribution and presentations alongside exams and reports, and its problem-solving education centers on case-based group discussion.",
+      "sourceUrl": "https://www.u-hyogo.ac.jp/g3s/pdf/g3s/features/2025/Brochure2024_MBAG3SUH.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "doshisha-gmba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方手冊將教室定位為「Classrooms intended for face-to-face discussions」，並在核心與選修課程之外安排課堂討論及小組作業，屬課程講授與討論混合。",
+      "basisEn": "The official brochure describes classrooms intended for face-to-face discussions and includes class discussions and group work alongside core and elective courses.",
+      "sourceUrl": "https://gmba.doshisha.ac.jp/gmba/attach/page/GMBA-PAGE-EN-98/179305/file/2027_GBMS_Brochure.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "osaka-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方經營學系課程政策載明講義科目綜合評量報告內容與參與態度，研究指導則以報告及討論內容評量，屬講義與討論混合。",
+      "basisEn": "The official management-program policy evaluates lecture courses partly on presentations and participation attitude, and research supervision on presentations and discussion.",
+      "sourceUrl": "https://www.osaka-u.ac.jp/ja/education/announcement/main/policies/Latest_G_policy/2302md/@@download/file",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "shizenkan-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方說明提供「最先端の講義とダイアログ」機會，並透過與教授反覆進行濃密討論、工作坊及個人演習學習，屬講義與對話／工作坊混合。",
+      "basisEn": "The official program combines lectures with dialogue, intensive discussion with faculty, workshops, and individual seminars.",
+      "sourceUrl": "https://admissions.shizenkan.ac.jp/",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "utokyo-management",
@@ -375,34 +375,34 @@
       "basis": null,
       "basisEn": null,
       "sourceUrl": null,
-      "checkedAt": null
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hokudai-mba",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方明言此MBA並非以案例討論等課程作業為中心，而是重視演習與論文指導的研究型課程；因此有研討互動，但非討論主軸。",
+      "basisEn": "The university explicitly states that this MBA is not centered on case-discussion coursework, but emphasizes seminars and thesis supervision, indicating seminar interaction without discussion as the core.",
+      "sourceUrl": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/09MCsyakaijin.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "tohoku-econ-mgmt",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_policy",
+      "basis": "官方課程政策同時設置經濟學與經營學授業科目，以及演習與特別演習科目，且二年級演習為必修，屬講義與研討混合。",
+      "basisEn": "The official curriculum policy provides economics and management subjects together with seminar and special-seminar subjects, with second-year seminars compulsory.",
+      "sourceUrl": "https://www.tohoku.ac.jp/japanese/disclosure/disclosure/09/education0901/policy04_2021.pdf",
+      "checkedAt": "2026-12-20"
     },
     {
       "schoolId": "hiroshima-econ-mgmt",
-      "interactionLevel": "unknown",
-      "evidenceType": null,
-      "basis": null,
-      "basisEn": null,
-      "sourceUrl": null,
-      "checkedAt": null
+      "interactionLevel": "medium",
+      "evidenceType": "official_course_page",
+      "basis": "官方課程說明組織・經營領域不僅以講義提供專業知識，也提供透過「ディスカッション」培養邏輯思考的講義，並配置特別研究，屬講義與討論／研討混合。",
+      "basisEn": "The official course page states that organization and management lectures provide specialist knowledge and develop logical thinking through discussion, alongside special research seminars.",
+      "sourceUrl": "https://www.hiroshima-u.ac.jp/mgt/graduateschool/edu/master/master021",
+      "checkedAt": "2026-12-20"
     }
   ]
 }
