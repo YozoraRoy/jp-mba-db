@@ -17,6 +17,7 @@ routes = [
 SITE_ORIGIN = "https://mba.vestential.com"
 API_ORIGIN = "https://mba-api.vestential.com"
 SCHOOLS_JSON_URL = "https://mba.vestential.com/data/schools.json"
+EVENTS_JSON_URL = "https://mba.vestential.com/data/events.json"
 FACULTY_PAPERS_JSON_URL = "https://mba.vestential.com/data/faculty_papers.json"
 INTERVIEW_JSON_URL = "https://mba.vestential.com/data/interview.json"
 CURRICULUM_JSON_URL = "https://mba.vestential.com/data/curriculum.json"
