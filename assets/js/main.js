@@ -10,6 +10,8 @@
       urgencyTight: (d) => `🟠 Tight · ${d}d left`,
       urgencyPlenty: (d) => `🟢 Plenty · ${d}d left`,
       urgencyRolling: "⚪ Rolling / Check Site",
+      deadlineKindDocuments: "documents must arrive",
+      deadlineKindOverseas: "overseas arrive / Japan postmark",
       badgeTrackWorkingOnly: "Working Only",
       badgeWorkingNoExam: "Working: No Exam",
       badgeWorkingYesExam: "Working: Exam",
@@ -44,6 +46,8 @@
       urgencyTight: (d) => `🟠 有點趕 · 剩 ${d} 天`,
       urgencyPlenty: (d) => `🟢 充裕 · 剩 ${d} 天`,
       urgencyRolling: "⚪ 滾動／依官網梯次",
+      deadlineKindDocuments: "正本必着",
+      deadlineKindOverseas: "國外必着／國內消印",
       badgeTrackWorkingOnly: "僅限社會人",
       badgeWorkingNoExam: "社會人免筆試",
       badgeWorkingYesExam: "社會人須筆試",
@@ -117,18 +121,22 @@
     const now = new Date();
     const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     let minDays = Infinity;
+    let nearest = "";
     for (const dStr of dates) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dStr))) continue;
       const [y, m, d] = dStr.split("-").map(Number);
       const diff = Math.round((Date.UTC(y, m - 1, d) - todayUtc) / 86400000);
       if (diff >= 0 && diff < minDays) {
         minDays = diff;
+        nearest = String(dStr);
       }
     }
     if (minDays !== Infinity) {
-      if (minDays <= 14) return { level: "urgent", daysLeft: minDays };
-      if (minDays <= 45) return { level: "tight", daysLeft: minDays };
-      return { level: "plenty", daysLeft: minDays };
+      // Issue #108：最近未來日性質（未標籤 = 出願截止）。
+      const kind = school.deadlineKinds ? school.deadlineKinds[nearest] : null;
+      if (minDays <= 14) return { level: "urgent", daysLeft: minDays, kind };
+      if (minDays <= 45) return { level: "tight", daysLeft: minDays, kind };
+      return { level: "plenty", daysLeft: minDays, kind };
     }
     if (school.status !== "closed") {
       return { level: "rolling", daysLeft: 9998 };
@@ -138,9 +146,14 @@
 
   function buildUrgencyBadgeHtml(school) {
     const urg = getUrgencyInfo(school);
-    if (urg.level === "urgent") return `<span class="badge b-red">${escapeHtml(LABELS.urgencyUrgent(urg.daysLeft))}</span>`;
-    if (urg.level === "tight") return `<span class="badge b-amber">${escapeHtml(LABELS.urgencyTight(urg.daysLeft))}</span>`;
-    if (urg.level === "plenty") return `<span class="badge b-green">${escapeHtml(LABELS.urgencyPlenty(urg.daysLeft))}</span>`;
+    const kindSuffix = urg.kind === "documents-arrive"
+      ? ` · ${LABELS.deadlineKindDocuments}`
+      : urg.kind === "overseas-arrive"
+        ? ` · ${LABELS.deadlineKindOverseas}`
+        : "";
+    if (urg.level === "urgent") return `<span class="badge b-red">${escapeHtml(LABELS.urgencyUrgent(urg.daysLeft) + kindSuffix)}</span>`;
+    if (urg.level === "tight") return `<span class="badge b-amber">${escapeHtml(LABELS.urgencyTight(urg.daysLeft) + kindSuffix)}</span>`;
+    if (urg.level === "plenty") return `<span class="badge b-green">${escapeHtml(LABELS.urgencyPlenty(urg.daysLeft) + kindSuffix)}</span>`;
     if (urg.level === "rolling") return `<span class="badge b-gray">${escapeHtml(LABELS.urgencyRolling)}</span>`;
     return "";
   }

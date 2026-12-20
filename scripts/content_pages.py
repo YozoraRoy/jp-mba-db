@@ -12,6 +12,17 @@ from typing import Any
 BASE_URL = "https://mba.vestential.com"
 
 
+def format_deadline_date(school: dict[str, Any], date_str: str, is_en: bool) -> str:
+    """Issue #108：裸日期加性質註記（未標籤 = 出願截止，不加註）。"""
+    kinds = school.get("deadlineKinds")
+    kind = kinds.get(date_str) if isinstance(kinds, dict) else None
+    if kind == "documents-arrive":
+        return date_str + (" (documents must arrive)" if is_en else "（正本必着）")
+    if kind == "overseas-arrive":
+        return date_str + (" (overseas arrive / Japan postmark)" if is_en else "（國外必着／國內消印）")
+    return date_str
+
+
 def render_article_shell(
     *,
     lang: str,
@@ -705,7 +716,7 @@ def build_timeline_guide(
 
     def table_html(items: list[tuple[str, dict[str, Any]]]) -> str:
         rows = "\n".join(
-            f"<tr><td>{html.escape(d)}</td><td>{school_link(s)}</td>"
+            f"<tr><td>{html.escape(format_deadline_date(s, d, is_en))}</td><td>{school_link(s)}</td>"
             f"<td>{html.escape(str(s.get('lang') or ''))}</td></tr>"
             for d, s in items
         )
@@ -799,7 +810,7 @@ def build_english_mba_guide(
         if sid in PROGRAM_PAGE_IDS:
             name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
         dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
-        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        dates_html = "<br>".join(html.escape(format_deadline_date(s, d, is_en)) for d in dates) if dates else missing
         coe = str(s.get("coe") or "")
         coe_html = ("Confirmed" if coe == "confirmed" else "Check with school") if is_en else (
             "可辦（confirmed）" if coe == "confirmed" else "需向校方確認")
@@ -1866,7 +1877,7 @@ def build_mot_vs_mba_guide(
         if sid in PROGRAM_PAGE_IDS:
             name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
         dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
-        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        dates_html = "<br>".join(html.escape(format_deadline_date(s, d, is_en)) for d in dates) if dates else missing
         coe = str(s.get("coe") or "")
         coe_html = ("Confirmed" if coe == "confirmed" else "Check with school") if is_en else (
             "可辦（confirmed）" if coe == "confirmed" else "需向校方確認")
@@ -2228,7 +2239,7 @@ def build_tokyo_mba_guide(
         if sid in PROGRAM_PAGE_IDS:
             name = f'<a href="{prefix}/programs/{html.escape(sid)}/">{name}</a>'
         dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
-        dates_html = "<br>".join(html.escape(d) for d in dates) if dates else missing
+        dates_html = "<br>".join(html.escape(format_deadline_date(s, d, is_en)) for d in dates) if dates else missing
         coe_html = (("Confirmed" if s.get("coe") == "confirmed" else "Check with school") if is_en
                     else ("可辦（confirmed）" if s.get("coe") == "confirmed" else "需向校方確認"))
         exam = str(s.get("exam") or "")
@@ -2549,7 +2560,7 @@ def build_example_journey_guide(
 
     def deadlines(s: dict[str, Any]) -> str:
         dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
-        return "<br>".join(esc(d) for d in dates) if dates else missing
+        return "<br>".join(esc(format_deadline_date(s, d, is_en)) for d in dates) if dates else missing
 
     def course_items(sid: str) -> str:
         courses = (curr.get(sid) or {}).get("courses") or []

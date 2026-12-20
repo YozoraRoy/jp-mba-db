@@ -430,6 +430,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "urgencyTight": lambda d: f"🟠 Tight · {d}d left",
         "urgencyPlenty": lambda d: f"🟢 Plenty · {d}d left",
         "urgencyRolling": "⚪ Rolling / Check Site",
+        "deadlineKindDocuments": "documents must arrive",
+        "deadlineKindOverseas": "overseas arrive / Japan postmark",
         "emptyState": "No matching programs found. Please broaden your filters or click Reset Filters.",
         "excludeTitle": "Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
         "resultCount": lambda n: f"Showing {n} / {n} programs",
@@ -803,6 +805,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "urgencyTight": lambda d: f"🟠 有點趕 · 剩 {d} 天",
         "urgencyPlenty": lambda d: f"🟢 充裕 · 剩 {d} 天",
         "urgencyRolling": "⚪ 滾動／依官網梯次",
+        "deadlineKindDocuments": "正本必着",
+        "deadlineKindOverseas": "國外必着／國內消印",
         "emptyState": "沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。",
         "excludeTitle": "本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
         "resultCount": lambda n: f"顯示 {n} / {n} 筆課程",
@@ -828,9 +832,26 @@ def get_field(school: dict[str, Any], key: str, lang: str, unknown_text: str) ->
     return str(val)
 
 
-def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int]:
+def deadline_kind(school: dict[str, Any], date_str: str) -> str:
+    """Issue #108：deadlineKinds 平行 map 查性質；未標籤／非法值視為 application。"""
+    kinds = school.get("deadlineKinds")
+    kind = kinds.get(date_str) if isinstance(kinds, dict) else None
+    return kind if kind in ("documents-arrive", "overseas-arrive") else "application"
+
+
+def deadline_kind_label(school: dict[str, Any], date_str: str, ui: dict[str, Any]) -> str:
+    kind = deadline_kind(school, date_str)
+    if kind == "documents-arrive":
+        return str(ui["deadlineKindDocuments"])
+    if kind == "overseas-arrive":
+        return str(ui["deadlineKindOverseas"])
+    return ""
+
+
+def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int, str]:
     dates = school.get("deadlineDates") or []
     min_days: int | None = None
+    nearest: str = ""
     for d_str in dates:
         try:
             parts = [int(x) for x in str(d_str).split("-")]
@@ -840,17 +861,19 @@ def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int]:
             diff = (target - today).days
             if diff >= 0 and (min_days is None or diff < min_days):
                 min_days = diff
+                nearest = str(d_str)
         except Exception:
             continue
     if min_days is not None:
+        kind = deadline_kind(school, nearest)
         if min_days <= 14:
-            return "urgent", min_days
+            return "urgent", min_days, kind
         if min_days <= 45:
-            return "tight", min_days
-        return "plenty", min_days
+            return "tight", min_days, kind
+        return "plenty", min_days, kind
     if school.get("status") != "closed":
-        return "rolling", 9998
-    return "closed", 9999
+        return "rolling", 9998, "application"
+    return "closed", 9999, "application"
 
 
 def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date, interaction_entry: dict[str, Any] | None = None) -> str:
@@ -860,13 +883,19 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
     status_cls = "b-green" if status == "open_spring" else ("b-blue" if status == "open_fall" else "b-gray")
     status_badge = f'<span class="badge {status_cls}">{status_label}</span>'
 
-    urg_level, urg_days = compute_urgency(school, today)
+    urg_level, urg_days, urg_kind = compute_urgency(school, today)
+    # Issue #108：最近未來日非出願截止時 badge 加註性質，避免誤讀為出願截止。
+    kind_suffix = ""
+    if urg_kind == "documents-arrive":
+        kind_suffix = f' · {ui["deadlineKindDocuments"]}'
+    elif urg_kind == "overseas-arrive":
+        kind_suffix = f' · {ui["deadlineKindOverseas"]}' 
     if urg_level == "urgent":
-        urg_html = f'<span class="badge b-red">{html.escape(ui["urgencyUrgent"](urg_days))}</span>'
+        urg_html = f'<span class="badge b-red">{html.escape(ui["urgencyUrgent"](urg_days) + kind_suffix)}</span>'
     elif urg_level == "tight":
-        urg_html = f'<span class="badge b-amber">{html.escape(ui["urgencyTight"](urg_days))}</span>'
+        urg_html = f'<span class="badge b-amber">{html.escape(ui["urgencyTight"](urg_days) + kind_suffix)}</span>'
     elif urg_level == "plenty":
-        urg_html = f'<span class="badge b-green">{html.escape(ui["urgencyPlenty"](urg_days))}</span>'
+        urg_html = f'<span class="badge b-green">{html.escape(ui["urgencyPlenty"](urg_days) + kind_suffix)}</span>'
     elif urg_level == "rolling":
         urg_html = f'<span class="badge b-gray">{html.escape(ui["urgencyRolling"])}</span>'
     else:
@@ -1151,13 +1180,20 @@ PREP_JS = r"""
     if (days === 0) return STR.daysLeftToday;
     return fmt(STR.daysLeftTemplate, { d: days });
   }
+  // Issue #108：deadlineKinds 性質標籤（未標籤 = 出願截止，不加註）。
+  function kindLabel(school, dateStr) {
+    var k = school && school.deadlineKinds ? school.deadlineKinds[dateStr] : null;
+    if (k === "documents-arrive") return STR.deadlineKindDocuments;
+    if (k === "overseas-arrive") return STR.deadlineKindOverseas;
+    return "";
+  }
   function nextDeadline(school) {
     if (!todayJst) return null;
     var best = null;
     (school.deadlineDates || []).forEach(function (d) {
       var days = diffDays(d, todayJst);
       if (days === null || days < 0) return;
-      if (!best || days < best.days) best = { date: d, days: days };
+      if (!best || days < best.days) best = { date: d, days: days, kind: kindLabel(school, d) };
     });
     return best;
   }
@@ -1192,7 +1228,7 @@ PREP_JS = r"""
       var nd = nextDeadline(school);
       if (nd && (!summary.nearest || nd.days < summary.nearest.days)) summary.nearest = nd;
       var deadlineHtml = nd
-        ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
+        ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + (nd.kind ? " · " + esc(nd.kind) : "") + "</span>"
         : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
       var progressHtml = "";
       if (!mats || mats.length === 0) {
@@ -1226,7 +1262,7 @@ PREP_JS = r"""
     if (!school) { host.innerHTML = ""; return; }
     var nd = nextDeadline(school);
     var deadlineHtml = nd
-      ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + "</span>"
+      ? '<span class="badge b-blue">' + esc(daysLabel(nd.days)) + " · " + esc(nd.date) + (nd.kind ? " · " + esc(nd.kind) : "") + "</span>"
       : '<span class="badge b-gray">' + esc(STR.closed) + "</span>";
     var paused = subscription && subscription.status === "paused"
       ? ' <span class="badge b-gray">' + esc(STR.pausedBadge) + "</span>" : "";
@@ -1836,7 +1872,7 @@ PREP_JS = r"""
     }
     host.innerHTML = stat(STR.overallLabel, pct === null ? "—" : pct + "%")
       + stat(STR.nextDeadlineLabel,
-          nearest ? esc(nearest.date) + " · " + esc(daysLabel(nearest.days)) : "—",
+          nearest ? esc(nearest.date) + " · " + esc(daysLabel(nearest.days)) + (nearest.kind ? " · " + esc(nearest.kind) : "") : "—",
           nearest ? "" : STR.noDeadlines)
       + stat(STR.materialsLabel, total > 0 ? done + "/" + total : "—")
       + stat(STR.targetSchoolsLabel, String(targetSchools.length));
@@ -1855,7 +1891,7 @@ PREP_JS = r"""
       (school.deadlineDates || []).forEach(function (d) {
         var days = todayJst ? diffDays(d, todayJst) : null;
         if (days === null || days < 0) return;
-        rows.push({ school: school, date: d, days: days });
+        rows.push({ school: school, date: d, days: days, kind: kindLabel(school, d) });
       });
     });
     rows.sort(function (a, b) { return a.days - b.days || (a.date < b.date ? -1 : 1); });
@@ -1863,7 +1899,7 @@ PREP_JS = r"""
       host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
     } else {
       host.innerHTML = rows.map(function (r) {
-        return "<li><strong>" + esc(r.date) + "</strong> · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
+        return "<li><strong>" + esc(r.date) + "</strong>" + (r.kind ? "（" + esc(r.kind) + "）" : "") + " · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
       }).join("");
     }
   }
@@ -2697,6 +2733,8 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "progressTemplate": ui["prepProgress"](12345, 67890).replace("12345", "{d}").replace("67890", "{t}"),
         "overallLabel": ui["prepOverallLabel"],
         "nextDeadlineLabel": ui["prepNextDeadlineLabel"],
+        "deadlineKindDocuments": ui["deadlineKindDocuments"],
+        "deadlineKindOverseas": ui["deadlineKindOverseas"],
         "materialsLabel": ui["prepMaterialsLabel"],
         "targetSchoolsLabel": ui["prepSchoolsTitle"],
         "copiesTemplate": ui["prepCopies"](12345).replace("12345", "{n}"),
