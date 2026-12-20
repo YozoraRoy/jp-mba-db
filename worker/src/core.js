@@ -21,6 +21,10 @@ export const MAIL_FROM_DEFAULT = 'Japan MBA DB <notify@mba.vestential.com>';
 export const MAIL_REPLY_TO_DEFAULT = 'mba@vestential.com';
 export const ALERT_TO_DEFAULT = 'mba@vestential.com';
 export const SCHOOLS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/schools.json';
+/** Issue #110 第二期：入試說明會資料（data/events.json）公開 URL。 */
+export const EVENTS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/events.json';
+/** 說明會資料新鮮度上限（天）：checkedAt 超過此天數不推送（AGY 規格：lastVerified 有效期內）。 */
+export const ADMISSION_EVENT_FRESH_DAYS = 30;
 
 /** Resend 免費額度：100 封/天、3,000 封/月。見規格 §六。 */
 export const RESEND_DAILY_LIMIT = 100;
@@ -71,7 +75,7 @@ export function validatePrepProgress(input) {
   return { ok: true, value: { schoolId: input.schoolId, itemId: input.itemId, status: input.status } };
 }
 
-export const EVENT_TYPES = ['T30', 'T7', 'T1', 'OPEN_T3', 'NEW_SCHOOL', 'DEADLINE_CHANGED'];
+export const EVENT_TYPES = ['T30', 'T7', 'T1', 'OPEN_T3', 'NEW_SCHOOL', 'DEADLINE_CHANGED', 'EVENT_T7', 'EVENT_T1'];
 
 // ---------------------------------------------------------------------------
 // Issue #24 Phase 2：教授論文相關度分析（配對端點純邏輯層）
@@ -298,7 +302,7 @@ export function groundProfessorMatches(llmMatches, facultyData) {
   return out;
 }
 /** Daily Digest 內排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL（規格 §六）。 */
-export const EVENT_PRIORITY = { T1: 0, T7: 1, OPEN_T3: 2, T30: 3, DEADLINE_CHANGED: 4, NEW_SCHOOL: 5};
+export const EVENT_PRIORITY = { T1: 0, EVENT_T1: 1, T7: 2, EVENT_T7: 3, OPEN_T3: 4, T30: 5, DEADLINE_CHANGED: 6, NEW_SCHOOL: 7};
 /** 超量降級時同樣以此緊急度排序（T1 最優先）。 */
 export const EVENT_URGENCY = EVENT_PRIORITY;
 
@@ -409,6 +413,7 @@ deadlineT1: true,
 newSchool: true,
 deadlineChanged: true,
 openT3: true,
+admissionEvents: true,
 },
 };
 }
@@ -456,7 +461,7 @@ if (input.notifyEvents!== undefined) {
 if (!input.notifyEvents || typeof input.notifyEvents!== 'object') {
 return { ok: false, error: 'notifyEvents must be an object'};
 }
-for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged', 'openT3']) {
+for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged', 'openT3', 'admissionEvents']) {
 if (input.notifyEvents[key]!== undefined) {
 if (typeof input.notifyEvents[key]!== 'boolean') {
 return { ok: false, error: `notifyEvents.${key} must be a boolean`};
@@ -523,7 +528,7 @@ return true;
 * event = { schoolId, eventType, targetDate, daysLeft|null}
 * newSnapshots = 寫回 school_snapshots 用的全量快照（呼叫端於全部處理完成後寫入）
 */
-export function buildEvents({ schools, lastUpdated, subscriptions, snapshots, today}) {
+export function buildEvents({ schools, lastUpdated, subscriptions, snapshots, today, admissionEvents = null}) {
 const isFirstRun = snapshots.size === 0;
 const perSubscription = [];
 const newSnapshots = [];
@@ -599,6 +604,37 @@ if (!prev.has(d) && diffDays(d, today) >= 0 && filters.notifyEvents?.deadlineCha
 events.push({ schoolId: school.id, eventType: 'DEADLINE_CHANGED', targetDate: d, daysLeft: diffDays(d, today)});
 }
 }
+}
+}
+}
+
+// Issue #110 第二期：入試說明會 T-7 / T-1。只推訂閱篩選命中的學校
+//（mode='schools' 即關注清單；mode='filters' 即符合篩選），且須
+// status='scheduled'、該校 checkedAt 在新鮮度內（<=30 天、非未來日期）。
+// targetDate 以「日期#eventId」編碼，同一天多場各自去重（notification_logs
+// UNIQUE 鍵）；rendering 用的場次明細掛在 event.admissionEvent。
+// 說明會與出願狀態無關（closed 校的下一期說明會仍有用），故不套
+// closed/listed 抑制；listed stub 無 events 資料自然不觸發。
+if (admissionEvents && filters.notifyEvents?.admissionEvents!== false) {
+const schoolsByIdLocal = new Map(schools.map((x) => [x.id, x]));
+for (const entry of Array.isArray(admissionEvents.schools)? admissionEvents.schools: []) {
+const school = schoolsByIdLocal.get(entry?.schoolId);
+if (!school || !matchesFilters(school, filters)) continue;
+const checkedAge = diffDays(today, entry.checkedAt);
+if (checkedAge === null || checkedAge < 0 || checkedAge > ADMISSION_EVENT_FRESH_DAYS) continue;
+for (const ev of Array.isArray(entry.events)? entry.events: []) {
+if (!ev || ev.status!== 'scheduled' || typeof ev.eventId!== 'string' || !ev.eventId) continue;
+const date = typeof ev.startAt === 'string'? ev.startAt.slice(0, 10): '';
+if (parseYmd(date) === null) continue;
+const daysLeft = diffDays(date, today);
+if (daysLeft!== 7 && daysLeft!== 1) continue;
+events.push({
+schoolId: school.id,
+eventType: daysLeft === 7? 'EVENT_T7': 'EVENT_T1',
+targetDate: `${date}#${ev.eventId}`,
+daysLeft,
+admissionEvent: ev,
+});
 }
 }
 }
@@ -812,6 +848,17 @@ t30: '30 天後截止',
 deadlineChanged: '截止日異動',
 newSchool: '新學校上架',
 openT3: '出願將於 3 天後開始',
+eventT7: '說明會 7 天後舉行',
+eventT1: '說明會明天舉行',
+admissionEventsHeading: '近期說明會',
+admissionEventAt: '舉行時間',
+admissionEventRegister: '報名頁',
+admissionEventSource: '官方說明會頁',
+eventsOnlySubject: (n) => `說明會提醒：${n} 所學校有近期場次`,
+formatOnline: '線上',
+formatInPerson: '對面',
+formatHybrid: '混合（線上＋對面）',
+formatUnknown: '形式未定',
 application: '出願網址',
 opensOn: '出願開始日',
 deadline: '截止日',
@@ -852,6 +899,17 @@ t30: 'Deadline in 30 days',
 deadlineChanged: 'Deadline changed',
 newSchool: 'New school listed',
 openT3: 'Application opens in 3 days',
+eventT7: 'Admission event in 7 days',
+eventT1: 'Admission event tomorrow',
+admissionEventsHeading: 'Upcoming admission events',
+admissionEventAt: 'Starts',
+admissionEventRegister: 'Registration',
+admissionEventSource: 'Official event page',
+eventsOnlySubject: (n) => `[Japan MBA DB] Admission events from ${n} school(s)`,
+formatOnline: 'Online',
+formatInPerson: 'In person',
+formatHybrid: 'Hybrid (online + in person)',
+formatUnknown: 'Format TBA',
 application: 'Application page',
 opensOn: 'Application opens',
 deadline: 'Deadline',
@@ -886,7 +944,7 @@ footer: 'Japan MBA DB · From Japan MBA DB <notify@mba.vestential.com>',
 
 export function eventLabel(eventType, locale) {
 const t = I18N[locale] || I18N['zh-Hant'];
-return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool}[eventType] || eventType;
+return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool, EVENT_T7: t.eventT7, EVENT_T1: t.eventT1}[eventType] || eventType;
 }
 
 // Issue #108：deadline 性質標籤。deadlineKinds 為平行 map（日期 → 性質），
@@ -994,6 +1052,47 @@ const unsubUrl = `${apiOrigin}/api/subscriptions/unsubscribe?token=${encodeURICo
 return { t, manageUrl, unsubUrl};
 }
 
+
+export function isAdmissionEvent(event) {
+return event.eventType === 'EVENT_T7' || event.eventType === 'EVENT_T1';
+}
+
+function admissionEventWhen(ev, t) {
+const date = String(ev.startAt || '').slice(0, 10);
+const time = ev.timeKnown && typeof ev.startAt === 'string' && ev.startAt.length >= 16
+? ` ${ev.startAt.slice(11, 16)} JST` : '';
+const format = { online: t.formatOnline, 'in-person': t.formatInPerson, hybrid: t.formatHybrid}[ev.format] || t.formatUnknown;
+return { date, label: `${date}${time} · ${format}` };
+}
+
+function admissionEventCardHtml(school, event, locale, t) {
+const ev = event.admissionEvent || {};
+const name = locale === 'en' && school.en?.name? school.en.name: school.name;
+const when = admissionEventWhen(ev, t);
+const title = ev.title? truncateSummary(String(ev.title), 120): '';
+const reg = isSafeHttpUrl(ev.registrationUrl)? `<a href="${escapeHtml(ev.registrationUrl)}">${t.admissionEventRegister}</a>`: '';
+const src = isSafeHttpUrl(ev.sourceUrl)? `<a href="${escapeHtml(ev.sourceUrl)}">${t.admissionEventSource}</a>`: '';
+const links = [reg, src].filter(Boolean).join(' · ');
+return `<div style="border:1px solid #cfe3d8;border-radius:8px;padding:12px;margin:12px 0;">
+<p style="margin:0 0 6px;"><strong>[${escapeHtml(eventLabel(event.eventType, locale))}] ${escapeHtml(name)}</strong></p>
+${title? `<p style="margin:0 0 6px;">${escapeHtml(title)}</p>`: ''}
+<p style="margin:0 0 6px;">${t.admissionEventAt}：${escapeHtml(when.label)}</p>
+${links? `<p style="margin:0;">${links}</p>`: ''}
+</div>`;
+}
+
+function admissionEventCardText(school, event, locale, t) {
+const ev = event.admissionEvent || {};
+const name = locale === 'en' && school.en?.name? school.en.name: school.name;
+const when = admissionEventWhen(ev, t);
+const lines = [`[${eventLabel(event.eventType, locale)}] ${name}`];
+if (ev.title) lines.push(truncateSummary(String(ev.title), 120));
+lines.push(`${t.admissionEventAt}: ${when.label}`);
+if (isSafeHttpUrl(ev.registrationUrl)) lines.push(`${t.admissionEventRegister}: ${ev.registrationUrl}`);
+if (isSafeHttpUrl(ev.sourceUrl)) lines.push(`${t.admissionEventSource}: ${ev.sourceUrl}`);
+return lines.join('\n');
+}
+
 /**
 * Daily Digest 信件。events 已按 sortDigestEvents 排好序；schoolsById 為 id → school。
 * 回傳 { subject, html, text, headers}，headers 供 Resend `headers` 欄位
@@ -1005,20 +1104,39 @@ const { t, manageUrl, unsubUrl} = emailFooter({
 locale, siteOrigin, apiOrigin, unsubscribeToken: subscription.unsubscribe_token,
 });
 const schoolIds = [...new Set(events.map((e) => e.schoolId))];
-const subject = t.digestSubject(schoolIds.length);
-const cardsHtml = events.map((e) => {
+// Issue #110 第二期：說明會獨立區塊，與截止提醒分開呈現。
+const deadlineEvents = events.filter((e) => !isAdmissionEvent(e));
+const admissionEvents = events.filter(isAdmissionEvent);
+const subject = deadlineEvents.length === 0 && admissionEvents.length > 0
+? t.eventsOnlySubject(schoolIds.length)
+: t.digestSubject(schoolIds.length);
+const cardsHtml = deadlineEvents.map((e) => {
 const school = schoolsById.get(e.schoolId);
 return school? schoolCardHtml(school, e, locale, t): '';
 }).join('\n');
-const cardsText = events.map((e) => {
+const cardsText = deadlineEvents.map((e) => {
 const school = schoolsById.get(e.schoolId);
 return school? schoolCardText(school, e, locale, t): '';
 }).filter(Boolean).join('\n\n');
-const html = `<p>${t.greeting}</p><p>${t.digestIntro}</p>${cardsHtml}
+const eventCardsHtml = admissionEvents.map((e) => {
+const school = schoolsById.get(e.schoolId);
+return school? admissionEventCardHtml(school, e, locale, t): '';
+}).join('\n');
+const eventCardsText = admissionEvents.map((e) => {
+const school = schoolsById.get(e.schoolId);
+return school? admissionEventCardText(school, e, locale, t): '';
+}).filter(Boolean).join('\n\n');
+const eventsHtml = admissionEvents.length
+? `<h3 style="margin:18px 0 4px;">${t.admissionEventsHeading}</h3>${eventCardsHtml}` : '';
+const eventsText = admissionEvents.length
+? `\n\n${t.admissionEventsHeading}\n\n${eventCardsText}` : '';
+const introHtml = deadlineEvents.length? `<p>${t.digestIntro}</p>`: '';
+const introText = deadlineEvents.length? `${t.digestIntro}\n\n`: '';
+const html = `<p>${t.greeting}</p>${introHtml}${cardsHtml}${eventsHtml}
 <p>${t.disclaimer}</p>
 <p><a href="${manageUrl}">${t.manage}</a> · <a href="${unsubUrl}">${t.unsubscribe}</a></p>
 <p style="color:#888;font-size:12px;">${t.footer}</p>`;
-const text = `${t.greeting}\n\n${t.digestIntro}\n\n${cardsText}\n\n${t.disclaimer}\n\n${t.manage}: ${manageUrl}\n${t.unsubscribe}: ${unsubUrl}\n\n${t.footer}`;
+const text = `${t.greeting}\n\n${introText}${cardsText}${eventsText}\n\n${t.disclaimer}\n\n${t.manage}: ${manageUrl}\n${t.unsubscribe}: ${unsubUrl}\n\n${t.footer}`;
 return {
 subject,
 html,

@@ -629,3 +629,98 @@ test('#108 僅新增／修改 deadlineKinds 不觸發 DEADLINE_CHANGED', () => {
     [],
   );
 });
+
+// ---------------------------------------------------------------------------
+// Issue #110 第二期：說明會 digest（EVENT_T7 / EVENT_T1）
+// ---------------------------------------------------------------------------
+
+function admissionDoc(overrides = {}) {
+  return {
+    updatedAt: '2026-12-19',
+    schools: [{
+      schoolId: 'test-school', checkedAt: '2026-12-19', noEventsFound: false,
+      events: [
+        { eventId: 'ev-t7', title: '入試說明會（線上）', startAt: '2026-12-27T10:00:00+09:00',
+          timeKnown: true, format: 'online', status: 'scheduled',
+          registrationUrl: 'https://example.ac.jp/reg', sourceUrl: 'https://example.ac.jp/events' },
+        { eventId: 'ev-t1', title: '公開授業', startAt: '2026-12-21T13:00:00+09:00',
+          timeKnown: true, format: 'hybrid', status: 'scheduled',
+          registrationUrl: null, sourceUrl: 'https://example.ac.jp/events' },
+        { eventId: 'ev-cancelled', title: '取消場', startAt: '2026-12-27T10:00:00+09:00',
+          timeKnown: true, format: 'online', status: 'cancelled', sourceUrl: 'https://example.ac.jp/events' },
+        { eventId: 'ev-other', title: '非 T-7/T-1', startAt: '2026-12-25T10:00:00+09:00',
+          timeKnown: true, format: 'online', status: 'scheduled', sourceUrl: 'https://example.ac.jp/events' },
+      ],
+      ...overrides,
+    }],
+  };
+}
+
+function runAdmission({ today = '2026-12-20', doc = admissionDoc(), subscription = sub(), schoolOverrides = {} } = {}) {
+  const s = school({ deadlineDates: ['2027-06-01'], ...schoolOverrides });
+  return buildEvents({
+    schools: [s], lastUpdated: '2026-12-19', subscriptions: [subscription],
+    snapshots: new Map([['test-school', { deadline_dates: ['2027-06-01'], status: s.status }]]),
+    today, admissionEvents: doc,
+  }).perSubscription[0].events.filter((e) => e.eventType.startsWith('EVENT_'));
+}
+
+test('#110 說明會：T-7/T-1 觸發、取消與其他天數不觸發、targetDate 含 eventId', () => {
+  const evs = runAdmission();
+  assert.deepEqual(evs.map((e) => [e.eventType, e.targetDate, e.daysLeft]).sort(),
+    [['EVENT_T1', '2026-12-21#ev-t1', 1], ['EVENT_T7', '2026-12-27#ev-t7', 7]]);
+});
+
+test('#110 說明會：checkedAt 過期（>30 天）或未來日期不推送；邊界 30 天推送', () => {
+  assert.deepEqual(runAdmission({ doc: admissionDoc({ checkedAt: '2026-11-19' }) }), []);
+  assert.deepEqual(runAdmission({ doc: admissionDoc({ checkedAt: '2026-12-21' }) }), []);
+  assert.equal(runAdmission({ doc: admissionDoc({ checkedAt: '2026-11-20' }) }).length, 2);
+  assert.deepEqual(runAdmission({ doc: admissionDoc({ checkedAt: undefined }) }), []);
+});
+
+test('#110 說明會：只推篩選命中校；關閉開關不推；舊訂閱預設開啟', () => {
+  const schoolsMode = sub({ filters: { ...defaultFilters(), mode: 'schools', schoolIds: ['other'] } });
+  assert.deepEqual(runAdmission({ subscription: schoolsMode }), []);
+  const followed = sub({ filters: { ...defaultFilters(), mode: 'schools', schoolIds: ['test-school'] } });
+  assert.equal(runAdmission({ subscription: followed }).length, 2);
+  const off = sub({ filters: { ...defaultFilters(), notifyEvents: { ...defaultFilters().notifyEvents, admissionEvents: false } } });
+  assert.deepEqual(runAdmission({ subscription: off }), []);
+  const legacy = sub({ filters: { ...defaultFilters(), notifyEvents: { deadlineT30: true } } });
+  assert.equal(runAdmission({ subscription: legacy }).length, 2);
+  assert.equal(validateFilters({ notifyEvents: { admissionEvents: 'yes' } }).ok, false);
+  assert.equal(validateFilters({ notifyEvents: { admissionEvents: false } }).filters.notifyEvents.admissionEvents, false);
+  // closed 校的下一期說明會仍推（與截止抑制不同）
+  assert.equal(runAdmission({ schoolOverrides: { status: 'closed' } }).length, 2);
+});
+
+test('#110 說明會 digest：獨立區塊雙語、僅說明會時主旨切換、惡意連結攔截', () => {
+  const s = school({});
+  const evs = runAdmission();
+  const zh = buildDigestEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: evs, schoolsById: new Map([['test-school', s]]) });
+  assert.ok(zh.subject.includes('說明會提醒'));
+  assert.ok(zh.html.includes('近期說明會'));
+  assert.ok(zh.html.includes('說明會 7 天後舉行'));
+  assert.ok(zh.html.includes('2026-12-27 10:00 JST · 線上'));
+  assert.ok(zh.html.includes('https://example.ac.jp/reg'));
+  assert.ok(zh.text.includes('近期說明會'));
+  const en = buildDigestEmail({ subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: evs, schoolsById: new Map([['test-school', s]]) });
+  assert.ok(en.subject.includes('Admission events'));
+  assert.ok(en.html.includes('Upcoming admission events'));
+  assert.ok(en.html.includes('Admission event tomorrow'));
+  // 與截止事件同封：主旨維持截止提醒，兩區塊並存
+  const mixed = buildDigestEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'test-school', eventType: 'T7', targetDate: '2026-12-27' }, ...evs],
+    schoolsById: new Map([['test-school', s]]) });
+  assert.ok(mixed.subject.includes('截止提醒'));
+  assert.ok(mixed.html.includes('近期說明會'));
+  const evil = [{ schoolId: 'test-school', eventType: 'EVENT_T1', targetDate: '2026-12-21#x',
+    admissionEvent: { eventId: 'x', title: '<script>alert(1)</script>', startAt: '2026-12-21T10:00:00+09:00',
+      timeKnown: true, format: 'online', status: 'scheduled',
+      registrationUrl: 'javascript:alert(1)', sourceUrl: 'https://example.ac.jp/' } }];
+  const bad = buildDigestEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: evil, schoolsById: new Map([['test-school', s]]) });
+  assert.ok(!bad.html.includes('javascript:'));
+  assert.ok(!bad.html.includes('<script>'));
+});

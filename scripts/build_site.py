@@ -156,6 +156,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvNew": "New programs added",
         "subEvChanged": "Deadline changes",
         "subEvOpenT3": "3 days before applications open",
+        "subEvEvents": "Admission events (7 / 1 days before)",
         "subSave": "Save subscription",
         "subSaving": "Saving…",
         "subSaved": "Subscription saved.",
@@ -531,6 +532,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvNew": "新課程上架",
         "subEvChanged": "截止日異動",
         "subEvOpenT3": "出願開始前 3 天",
+        "subEvEvents": "說明會（前 7 / 1 天）",
         "subSave": "儲存訂閱",
         "subSaving": "儲存中…",
         "subSaved": "訂閱已儲存。",
@@ -3335,6 +3337,7 @@ def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list
       <label><input type="checkbox" id="sub-ev-new" checked /> {html.escape(ui['subEvNew'])}</label>
       <label><input type="checkbox" id="sub-ev-changed" checked /> {html.escape(ui['subEvChanged'])}</label>
       <label><input type="checkbox" id="sub-ev-open-t3" checked /> {html.escape(ui['subEvOpenT3'])}</label>
+      <label><input type="checkbox" id="sub-ev-events" checked /> {html.escape(ui['subEvEvents'])}</label>
     </div>"""
 
 

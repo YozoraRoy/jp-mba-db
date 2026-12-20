@@ -21,6 +21,7 @@ import {
   MAIL_FROM_DEFAULT,
   MAIL_REPLY_TO_DEFAULT,
   PREP_PROGRESS_MAX_ITEMS,
+  EVENTS_JSON_URL_DEFAULT,
   SCHOOLS_JSON_URL_DEFAULT,
   SCHOOLS_MIN_COUNT,
   SITE_ORIGIN_DEFAULT,
@@ -355,6 +356,7 @@ export async function runScheduled(env, opts = {}) {
   const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
   const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
   const schoolsUrl = envOr(env, 'SCHOOLS_JSON_URL', SCHOOLS_JSON_URL_DEFAULT);
+  const eventsUrl = envOr(env, 'EVENTS_JSON_URL', EVENTS_JSON_URL_DEFAULT);
   const today = todayJst(now);
 
   // Issue #103：順手清除到期 AI 報告（90 天保留；表未建時靜默跳過，不擋 digest）。
@@ -379,8 +381,16 @@ export async function runScheduled(env, opts = {}) {
   const subscriptions = await loadActiveSubscriptions(env.DB);
   const snapshots = await loadSnapshots(env.DB);
   const sentKeys = await loadSentKeys(env.DB);
+  // Issue #110 第二期：說明會資料 best-effort 抓取；失敗只略過說明會區塊，
+  // 不中止截止提醒 digest（events.json 為輔助資料，性質不同於 schools.json）。
+  let admissionEvents = null;
+  try {
+    admissionEvents = await fetchSchoolsJson(fetchImpl, eventsUrl, [0]);
+  } catch (e) {
+    console.error(`[scheduled] fetch events.json failed, skipping admission events: ${e.message}`);
+  }
   const { perSubscription, isFirstRun, newSnapshots } = buildEvents({
-    schools, lastUpdated, subscriptions, snapshots, today,
+    schools, lastUpdated, subscriptions, snapshots, today, admissionEvents,
   });
   const schoolsById = new Map(schools.map((s) => [s.id, s]));
   let digests = perSubscription.map(({ subscription, events }) => ({

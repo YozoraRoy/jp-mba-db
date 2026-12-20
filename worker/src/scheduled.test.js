@@ -409,3 +409,62 @@ test('Blocking 3：寄完跨過 80 封門檻時補寄告警，且寄信前未達
   assert.equal(alerts.length, 1); // 僅寄完後的補告警；寄信前 70 < 80 未告警
   assert.ok(alerts[0].subject.includes('額度告警'));
 });
+
+test('#110 排程：events.json 說明會 T-7 併入 digest 並寫 log；抓取失敗不擋截止 digest', async () => {
+  const schoolsPayload = {
+    lastUpdated: '2026-12-07',
+    schools: [
+      { id: 'school-a', name: 'A 大', lang: '日語', status: 'open_spring', exam: 'no',
+        examText: '免筆試', coe: 'confirmed', designated: 'yes', applicantTrack: 'both',
+        examWorking: 'no', examGeneral: 'no', deadlineDates: ['2026-12-11'],
+        sourceUrl: 'https://a.example/', lastUpdated: '2026-12-07' },
+      ...fillerSchools(14),
+    ],
+  };
+  const eventsPayload = { updatedAt: '2026-12-09', schools: [{
+    schoolId: 'school-a', checkedAt: '2026-12-09', noEventsFound: false,
+    events: [{ eventId: 'a-ev1', title: 'A 大入試說明會', startAt: '2026-12-17T10:00:00+09:00',
+      timeKnown: true, format: 'online', status: 'scheduled', sourceUrl: 'https://a.example/events' }],
+  }] };
+  // today = 2026-12-10 → 說明會 T-7、截止 T-1 同封
+  const db = makeFakeDb();
+  db.state.subscriptions.push(activeSub());
+  db.state.snapshots.push({ school_id: 'school-a', deadline_dates: '["2026-12-11"]', status: 'open_spring' });
+  const sentBodies = [];
+  const mockFetch = async (url, opts) => {
+    if (String(url).includes('events.json')) return { ok: true, json: async () => eventsPayload };
+    if (String(url).includes('schools.json')) return { ok: true, json: async () => schoolsPayload };
+    if (String(url).includes('api.resend.com')) {
+      sentBodies.push(JSON.parse(opts.body));
+      return { ok: true, json: async () => ({ id: 're_ev' }) };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  const r = await runScheduled(makeEnv(db), { fetchImpl: mockFetch, now: NOW });
+  assert.equal(r.digestsSent, 1);
+  assert.ok(sentBodies[0].html.includes('近期說明會'));
+  assert.ok(sentBodies[0].html.includes('A 大入試說明會'));
+  assert.ok(db.state.logs.some((l) => l.event_type === 'EVENT_T7' && l.target_date === '2026-12-17#a-ev1' && l.status === 'sent'));
+  // 同日重跑去重
+  const r2 = await runScheduled(makeEnv(db), { fetchImpl: mockFetch, now: NOW });
+  assert.equal(r2.digestsSent, 0);
+
+  // events.json 抓取失敗：截止 digest 照寄、無說明會區塊
+  const db2 = makeFakeDb();
+  db2.state.subscriptions.push(activeSub());
+  db2.state.snapshots.push({ school_id: 'school-a', deadline_dates: '["2026-12-11"]', status: 'open_spring' });
+  const bodies2 = [];
+  const failEventsFetch = async (url, opts) => {
+    if (String(url).includes('events.json')) throw new Error('network down');
+    if (String(url).includes('schools.json')) return { ok: true, json: async () => schoolsPayload };
+    if (String(url).includes('api.resend.com')) {
+      bodies2.push(JSON.parse(opts.body));
+      return { ok: true, json: async () => ({ id: 're_2' }) };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  const r3 = await runScheduled(makeEnv(db2), { fetchImpl: failEventsFetch, now: NOW });
+  assert.equal(r3.aborted, undefined);
+  assert.equal(r3.digestsSent, 1);
+  assert.ok(!bodies2[0].html.includes('近期說明會'));
+});
