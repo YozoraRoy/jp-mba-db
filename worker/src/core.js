@@ -815,6 +815,17 @@ openT3: '出願將於 3 天後開始',
 application: '出願網址',
 opensOn: '出願開始日',
 deadline: '截止日',
+deadlineApplication: '出願截止',
+deadlineDocuments: '正本必着',
+deadlineOverseas: '國外寄送必着（國內消印）',
+t1Documents: '明天正本必着',
+t7Documents: '7 天後正本必着',
+t30Documents: '30 天後正本必着',
+deadlineChangedDocuments: '正本必着日異動',
+t1Overseas: '明天截止（國外必着）',
+t7Overseas: '7 天後截止（國外必着）',
+t30Overseas: '30 天後截止（國外必着）',
+deadlineChangedOverseas: '截止日異動（國外必着）',
 updated: '更新日',
 examWorking: '社會人組',
 examGeneral: '一般組',
@@ -844,6 +855,17 @@ openT3: 'Application opens in 3 days',
 application: 'Application page',
 opensOn: 'Application opens',
 deadline: 'Deadline',
+deadlineApplication: 'Application deadline',
+deadlineDocuments: 'Documents must arrive',
+deadlineOverseas: 'Must arrive (overseas) / postmark (Japan)',
+t1Documents: 'Documents due tomorrow',
+t7Documents: 'Documents due in 7 days',
+t30Documents: 'Documents due in 30 days',
+deadlineChangedDocuments: 'Documents-arrive date changed',
+t1Overseas: 'Deadline tomorrow (overseas arrive)',
+t7Overseas: 'Deadline in 7 days (overseas arrive)',
+t30Overseas: 'Deadline in 30 days (overseas arrive)',
+deadlineChangedOverseas: 'Deadline changed (overseas arrive)',
 updated: 'Updated',
 examWorking: 'Working track',
 examGeneral: 'General track',
@@ -865,6 +887,38 @@ footer: 'Japan MBA DB · From Japan MBA DB <notify@mba.vestential.com>',
 export function eventLabel(eventType, locale) {
 const t = I18N[locale] || I18N['zh-Hant'];
 return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool}[eventType] || eventType;
+}
+
+// Issue #108：deadline 性質標籤。deadlineKinds 為平行 map（日期 → 性質），
+// 未標籤或非法值一律視為 application（一般出願截止），向後相容舊資料。
+export function deadlineKind(school, date) {
+const kind = school?.deadlineKinds?.[date];
+return kind === 'documents-arrive' || kind === 'overseas-arrive' ? kind : 'application';
+}
+
+// 徽章文案依性質切換，避免「[7 天後截止] 正本必着：…」語意矛盾；
+// NEW_SCHOOL / OPEN_T3 與 application 維持原 eventLabel。
+function kindEventLabel(eventType, kind, locale, t) {
+if (kind === 'documents-arrive') {
+return { T1: t.t1Documents, T7: t.t7Documents, T30: t.t30Documents, DEADLINE_CHANGED: t.deadlineChangedDocuments}[eventType] || eventLabel(eventType, locale);
+}
+if (kind === 'overseas-arrive') {
+return { T1: t.t1Overseas, T7: t.t7Overseas, T30: t.t30Overseas, DEADLINE_CHANGED: t.deadlineChangedOverseas}[eventType] || eventLabel(eventType, locale);
+}
+return eventLabel(eventType, locale);
+}
+
+function kindDateLabel(kind, t) {
+if (kind === 'documents-arrive') return t.deadlineDocuments;
+if (kind === 'overseas-arrive') return t.deadlineOverseas;
+return t.deadlineApplication;
+}
+
+// 非 application 日期附一行 deadline 摘要，保留 17:00 JST／須先完成線上出願等細部條件。
+function deadlineSummary(school, kind, locale) {
+if (kind === 'application') return '';
+const text = locale === 'en' && school.en?.deadline ? school.en.deadline : school.deadline;
+return text ? truncateSummary(String(text), 160) : '';
 }
 
 function examBadge(value, locale) {
@@ -893,15 +947,18 @@ if (school.examWorking!== undefined) badges.push(`${t.examWorking}：${examBadge
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}：${examBadge(school.examGeneral, locale)}`);
 const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
 const pdfLinks = pdfs.map((u) => `<a href="${escapeHtml(u)}">${t.guideline}</a>`).join(' · ');
-const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: t.deadline;
+const kind = deadlineKind(school, event.targetDate);
+const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: kindDateLabel(kind, t);
+const summary = deadlineSummary(school, kind, locale);
 const appUrl = isSafeHttpUrl(school.applicationUrl)? school.applicationUrl: null;
 const appLink = appUrl? `<a href="${escapeHtml(appUrl)}">${t.application}</a>`: '';
 const officialLink = isSafeHttpUrl(school.sourceUrl)
 ? `<a href="${escapeHtml(school.sourceUrl)}">${t.official}</a>`
 : escapeHtml(t.official);
 return `<div style="border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0;">
-<p style="margin:0 0 6px;"><strong>[${escapeHtml(eventLabel(event.eventType, locale))}] ${escapeHtml(name)}</strong></p>
+<p style="margin:0 0 6px;"><strong>[${escapeHtml(kindEventLabel(event.eventType, kind, locale, t))}] ${escapeHtml(name)}</strong></p>
 <p style="margin:0 0 6px;">${dateLabel}：${escapeHtml(event.targetDate)}</p>
+${summary? `<p style="margin:0 0 6px;">${escapeHtml(summary)}</p>`: ''}
 ${badges.length? `<p style="margin:0 0 6px;">${escapeHtml(badges.join(' · '))}</p>`: ''}
 ${examSummary? `<p style="margin:0 0 6px;">${examSummary}</p>`: ''}
 <p style="margin:0;">${appLink? `${appLink} · `: ''}${officialLink}${pdfLinks? ` · ${pdfLinks}`: ''}</p>
@@ -914,11 +971,14 @@ const badges = [];
 if (school.examWorking!== undefined) badges.push(`${t.examWorking}: ${examBadge(school.examWorking, locale)}`);
 if (school.examGeneral!== undefined) badges.push(`${t.examGeneral}: ${examBadge(school.examGeneral, locale)}`);
 const pdfs = Array.isArray(school.guidelinePdfUrls)? school.guidelinePdfUrls.filter(isSafeHttpUrl).slice(0, 2): [];
-const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: t.deadline;
+const kind = deadlineKind(school, event.targetDate);
+const dateLabel = event.eventType === 'NEW_SCHOOL'? t.updated: event.eventType === 'OPEN_T3'? t.opensOn: kindDateLabel(kind, t);
 const lines = [
-`[${eventLabel(event.eventType, locale)}] ${name}`,
+`[${kindEventLabel(event.eventType, kind, locale, t)}] ${name}`,
 `${dateLabel}: ${event.targetDate}`,
 ];
+const summary = deadlineSummary(school, kind, locale);
+if (summary) lines.push(summary);
 if (badges.length) lines.push(badges.join(' · '));
 if (isSafeHttpUrl(school.applicationUrl)) lines.push(`${t.application}: ${school.applicationUrl}`);
 if (isSafeHttpUrl(school.sourceUrl)) lines.push(`${t.official}: ${school.sourceUrl}`);

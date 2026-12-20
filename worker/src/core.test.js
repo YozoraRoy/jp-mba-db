@@ -515,3 +515,117 @@ test('OPEN_T3 digest：雙語標籤＋出願連結；惡意 applicationUrl 被�
   assert.ok(!bad.text.includes('javascript:'));
   assert.equal(eventLabel('OPEN_T3', 'zh-Hant'), '出願將於 3 天後開始');
 });
+
+// ---------------------------------------------------------------------------
+// Issue #108：deadline 性質標籤（deadlineKinds）
+// ---------------------------------------------------------------------------
+
+test('#108 QBS 正本必着與出願截止在 digest 雙語區分（徽章＋日期行一致）', () => {
+  const qbs = school({
+    id: 'kyushu-qbs',
+    name: '九州大學 QBS（特別選拔）',
+    deadlineDates: ['2027-01-04', '2027-01-08'],
+    deadlineKinds: { '2027-01-08': 'documents-arrive' },
+    deadline: '2026/12/21–2027/1/4（正本 2027/1/8 17:00 必着）',
+    en: {
+      name: 'Kyushu University QBS',
+      deadline: 'Dec 21, 2026 – Jan 4, 2027 (original documents must arrive by Jan 8, 2027, 17:00 JST)',
+    },
+  });
+  const schoolsById = new Map([['kyushu-qbs', qbs]]);
+
+  const zhDocs = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'kyushu-qbs', eventType: 'T7', targetDate: '2027-01-08' }],
+    schoolsById,
+  });
+  assert.ok(zhDocs.html.includes('[7 天後正本必着]'));
+  assert.ok(zhDocs.html.includes('正本必着：2027-01-08'));
+  assert.ok(!zhDocs.html.includes('7 天後截止'));
+  assert.ok(zhDocs.text.includes('正本必着: 2027-01-08'));
+  // 附 deadline 摘要保留 17:00 細部條件。
+  assert.ok(zhDocs.html.includes('17:00 必着'));
+
+  const enDocs = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'kyushu-qbs', eventType: 'T1', targetDate: '2027-01-08' }],
+    schoolsById,
+  });
+  assert.ok(enDocs.html.includes('[Documents due tomorrow]'));
+  assert.ok(enDocs.html.includes('Documents must arrive：2027-01-08'));
+  assert.ok(enDocs.text.includes('Documents must arrive: 2027-01-08'));
+
+  const zhApp = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'kyushu-qbs', eventType: 'T7', targetDate: '2027-01-04' }],
+    schoolsById,
+  });
+  assert.ok(zhApp.html.includes('[7 天後截止]'));
+  assert.ok(zhApp.html.includes('出願截止：2027-01-04'));
+
+  const enApp = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'kyushu-qbs', eventType: 'T30', targetDate: '2027-01-04' }],
+    schoolsById,
+  });
+  assert.ok(enApp.html.includes('[Deadline in 30 days]'));
+  assert.ok(enApp.html.includes('Application deadline：2027-01-04'));
+});
+
+test('#108 DEADLINE_CHANGED 與 overseas-arrive 帶性質，不誤讀為截止延期', () => {
+  const qbs = school({
+    id: 'kyushu-qbs',
+    deadlineDates: ['2027-01-04', '2027-01-08'],
+    deadlineKinds: { '2027-01-08': 'documents-arrive' },
+    deadline: '2026/12/21–2027/1/4（正本 2027/1/8 17:00 必着）',
+  });
+  const changed = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'kyushu-qbs', eventType: 'DEADLINE_CHANGED', targetDate: '2027-01-08' }],
+    schoolsById: new Map([['kyushu-qbs', qbs]]),
+  });
+  assert.ok(changed.html.includes('[正本必着日異動]'));
+  assert.ok(changed.html.includes('正本必着：2027-01-08'));
+  assert.ok(!changed.html.includes('Deadline: 2027-01-08'));
+
+  const tus = school({
+    id: 'tus-mot',
+    deadlineDates: ['2027-01-18', '2027-02-22'],
+    deadlineKinds: { '2027-01-18': 'overseas-arrive', '2027-02-22': 'overseas-arrive' },
+    deadline: '第3期 2026/12/15～2027/1/18（日本國內消印有効；國外寄送須於各期截止日必着）',
+    en: { deadline: 'Round 3 Dec 15, 2026 – Jan 18, 2027 (postmark valid within Japan only; overseas mail must arrive by Jan 18, 2027)' },
+  });
+  const zh = buildDigestEmail({
+    subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'tus-mot', eventType: 'T7', targetDate: '2027-01-18' }],
+    schoolsById: new Map([['tus-mot', tus]]),
+  });
+  assert.ok(zh.html.includes('[7 天後截止（國外必着）]'));
+  assert.ok(zh.html.includes('國外寄送必着（國內消印）：2027-01-18'));
+  const en = buildDigestEmail({
+    subscription: { locale: 'en', unsubscribe_token: 'tok' },
+    events: [{ schoolId: 'tus-mot', eventType: 'DEADLINE_CHANGED', targetDate: '2027-01-18' }],
+    schoolsById: new Map([['tus-mot', tus]]),
+  });
+  assert.ok(en.html.includes('[Deadline changed (overseas arrive)]'));
+  assert.ok(en.html.includes('Must arrive (overseas) / postmark (Japan)：2027-01-18'));
+});
+
+test('#108 僅新增／修改 deadlineKinds 不觸發 DEADLINE_CHANGED', () => {
+  const s = school({
+    id: 'kyushu-qbs',
+    deadlineDates: ['2027-01-04', '2027-01-08'],
+    deadlineKinds: { '2027-01-08': 'documents-arrive' },
+  });
+  const { perSubscription } = buildEvents({
+    schools: [s],
+    lastUpdated: '2026-12-20',
+    subscriptions: [sub()],
+    snapshots: new Map([['kyushu-qbs', { deadline_dates: ['2027-01-04', '2027-01-08'], status: 'open_spring' }]]),
+    today: '2026-12-20',
+  });
+  assert.deepEqual(
+    perSubscription[0].events.filter((e) => e.eventType === 'DEADLINE_CHANGED'),
+    [],
+  );
+});

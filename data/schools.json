@@ -83,6 +83,9 @@
         "2027-01-04",
         "2027-01-08"
       ],
+      "deadlineKinds": {
+        "2027-01-08": "documents-arrive"
+      },
       "guidelinePdfUrls": [
         "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_Special.pdf",
         "https://qbs.kyushu-u.ac.jp/documents/2027QBS_Admission_General.pdf"
@@ -318,6 +321,9 @@
       "deadlineDates": [
         "2027-01-14"
       ],
+      "deadlineKinds": {
+        "2027-01-14": "documents-arrive"
+      },
       "guidelinePdfUrls": [
         "https://www.kitakyu-u.ac.jp/uploads/dafd5ee7c8655e41572d451316314f21.pdf",
         "https://www.kitakyu-u.ac.jp/uploads/e5e2c14c1fe5783bb41594705717dc8d_3.pdf"
@@ -508,6 +514,9 @@
       "deadlineDates": [
         "2027-01-05"
       ],
+      "deadlineKinds": {
+        "2027-01-05": "documents-arrive"
+      },
       "guidelinePdfUrls": [
         "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/entre_youkou2027.pdf",
         "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/2027nitteihyo_daigakuin.pdf"
@@ -1075,6 +1084,10 @@
         "2027-01-18",
         "2027-02-22"
       ],
+      "deadlineKinds": {
+        "2027-01-18": "overseas-arrive",
+        "2027-02-22": "overseas-arrive"
+      },
       "applicationStartDates": [
         "2026-12-15",
         "2027-01-22"
@@ -1408,6 +1421,10 @@
         "2026-08-03",
         "2027-01-19"
       ],
+      "deadlineKinds": {
+        "2026-08-03": "documents-arrive",
+        "2027-01-19": "documents-arrive"
+      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -1584,6 +1601,9 @@
         "2026-07-23",
         "2026-12-17"
       ],
+      "deadlineKinds": {
+        "2026-12-17": "documents-arrive"
+      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -1677,6 +1697,14 @@
         "2027-03-30",
         "2027-04-23"
       ],
+      "deadlineKinds": {
+        "2026-11-17": "documents-arrive",
+        "2026-12-22": "documents-arrive",
+        "2027-02-02": "documents-arrive",
+        "2027-03-09": "documents-arrive",
+        "2027-03-30": "documents-arrive",
+        "2027-04-23": "documents-arrive"
+      },
       "exam": "no",
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -1722,6 +1750,10 @@
         "2026-07-01",
         "2026-11-18"
       ],
+      "deadlineKinds": {
+        "2026-07-01": "documents-arrive",
+        "2026-11-18": "documents-arrive"
+      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -1849,6 +1881,10 @@
         "2026-07-10",
         "2026-12-08"
       ],
+      "deadlineKinds": {
+        "2026-07-10": "documents-arrive",
+        "2026-12-08": "documents-arrive"
+      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "no",
@@ -1894,6 +1930,10 @@
         "2026-05-26",
         "2026-10-28"
       ],
+      "deadlineKinds": {
+        "2026-05-26": "documents-arrive",
+        "2026-10-28": "documents-arrive"
+      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "no",
