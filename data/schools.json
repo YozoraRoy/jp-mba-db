@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-21",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -388,41 +388,41 @@
       "status": "open_spring",
       "statusLabel": "2027/4 尚可申請",
       "deadline": "第 3 回：2027/1/13～1/20；第 4 回：2027/2/3～2/10",
+      "deadlineDates": [
+        "2027-01-20",
+        "2027-02-10"
+      ],
       "exam": "yes",
-      "examText": "【社會人 AO 免筆試／一般・外國人組須筆試】一般與外國人入試須現場日語小論文＋口試；AO 入試免現場筆試",
+      "applicantTrack": "both",
+      "examWorking": "no",
+      "examGeneral": "yes",
+      "examText": "【一般・外國人組須筆試／AO 入試免筆試】一般入試與外國人入試需考小論文（日語）與口述試驗；AO 入試（企業派遣、後繼者、士業、MBA特別專案）免筆試小論文，僅需口述試驗",
       "coe": "confirmed",
-      "coeText": "可辦 COE（入學手續完成後校方協助在留手續；海外居住無日本住民票者無法報考 1 月以後之第 3、4 回，考試簽證需自理）",
+      "coeText": "可辦 COE（入學手續完成後由校方協助在留手續；海外居住無日本住民票者無法報考 1 月以後之第 3、4 回，赴日應試之簽證須自理）",
       "tuitionNum": 292.4,
-      "tuitionText": "1 年制 ¥292.4 萬／2 年制 ¥312.4 萬（MBA 特別課程 1 年制為 ¥312.4 萬）",
+      "tuitionText": "1 年制 MBA 為 292.4 萬日圓（特別養成專案為 312.4 萬日圓）；2 年制 MBA 總計 312.4 萬日圓（第 1 年 169.7 萬、第 2 年 142.7 萬）",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
       "ratio": "約 1.5 倍（推估）",
-      "focus": "創新管理、企業實務與策略分析（設有 1 年制與 2 年制 MBA、中小企業診斷士養成課程）",
+      "focus": "創新管理、中小企業診斷士養成、企業革新與策略實務（設有 1 年制與 2 年制 MBA 課程）",
       "sourceUrl": "https://www.im.i.hosei.ac.jp/admission/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "Hosei University IM (1-Yr / 2-Yr)",
         "meta": "Private · Tokyo | Japanese-taught",
         "statusLabel": "Open for Apr 2027",
         "deadline": "Round 3: Jan 13–20, 2027; Round 4: Feb 3–10, 2027",
-        "examText": "[Working AO: No Written Exam / General: Written Exam] General & international tracks require JP essay + oral; AO track waives written exam",
-        "coeText": "COE supported after enrollment (overseas residents without Japan address cannot apply in Rounds 3–4)",
-        "tuitionText": "1-yr ¥2.924M / 2-yr ¥3.124M (Special 1-yr MBA ¥3.124M)",
+        "examText": "[General/Intl: Essay + Oral / AO: Oral Only] General and International applicants take Japanese essay and oral interview; AO applicants are exempt from the written essay.",
+        "coeText": "COE supported after completing admission procedures. Overseas applicants without Japan residency are not eligible for Round 3 or 4 (conducted in Jan/Feb).",
+        "tuitionText": "1-Year MBA: ¥2,924,000 (SME Special track: ¥3,124,000); 2-Year MBA total: ¥3,124,000 (Yr 1: ¥1,697,000, Yr 2: ¥1,427,000).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5x (est.)",
-        "focus": "Innovation management, practical strategy & SME consultant training (1-yr & 2-yr tracks)"
+        "focus": "Innovation management, practical business strategy, SME management consultant training (1-Year and 2-Year MBA tracks)."
       },
-      "applicantTrack": "both",
-      "examWorking": "no",
-      "examGeneral": "yes",
-      "deadlineDates": [
-        "2027-01-20",
-        "2027-02-10"
-      ],
       "guidelinePdfUrls": [
         "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf",
-        "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/nyuukinn1_2027.pdf"
+        "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/12/2027sainyugakuyoko.pdf"
       ],
       "applicationStartDates": [
         "2027-01-13",
@@ -1052,51 +1052,51 @@
       "status": "open_spring",
       "statusLabel": "春季招生中（第3〜4期）",
       "deadline": "2027年春入學：第2期 2026/11/30截止、第3期 2026/12/15～2027/1/18、第4期 2027/1/22～2/22（日本國內消印有効；國外寄送須於各期截止日必着，第3期為 2027/1/18）",
+      "deadlineDates": [
+        "2027-01-18",
+        "2027-02-22"
+      ],
       "exam": "no",
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
-      "examText": "【僅限社會人・免筆試】書類審查＋面試（僅限實體，於神樂坂校區舉行，不提供線上面試；出願資格規定須具備企業或官公廳實務經驗，不含工讀與實習）",
+      "examText": "【僅限社會人・免筆試】書面審查＋實體面試（20分鐘：10分鐘個人簡報＋質疑應答，面試全程日語，須親赴神樂坂校區，不提供線上面試。報考須具備企業或公部門全職實務經驗，不含工讀與實習）",
       "coe": "confirmed",
-      "coeText": "校方 2026-12-07 書面回覆確認：合格後可由校方代理申請「留學」在留資格認定證明書（COE）；台灣 4 年制大學畢業符合出願資格，免個別入學資格審查。惟第 3 期（2027/2/7 選考）合格後趕 2027 年 4 月入學之 COE 時程，校方表示無法一概保證，須合格後洽國際支援課",
-      "tuitionNum": 314,
-      "tuitionText": "2 年總計 314 萬日圓（初年度 167 萬日圓［入學金 20 萬＋授業料 117 萬＋教育充實費 30 萬］、次年度 147 萬日圓）",
+      "coeText": "校方已書面確認可代理申請「留學」在留資格認定證明書（COE）；具備學士學位者符合正規出願資格，免個別入學資格審查。惟第3期（2027/2/7選考）後辦理COE時程較為緊湊，校方不保證4月前必能及時核發，錄取後須儘速洽國際支援課辦理。",
+      "tuitionNum": 314.3,
+      "tuitionText": "2年總計約314.3萬日圓（初年度1,672,740日圓［含入學金20萬、授業料117萬、教育充實費30萬、傷害共濟補償費2,740日圓］，第2年約147萬日圓）",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
       "ratio": "約 1.5～2.0 倍（參考）",
-      "focus": "技術經營（MOT）：科技與經營融合、創新事業創出、智慧財產與研發管理、DX 與產業政策",
+      "focus": "技術經營（MOT）：科學技術與經營實務融合、創新事業創出、智慧財產與研發管理、DX策略與組織治理",
       "sourceUrl": "https://dept.tus.ac.jp/mot/",
-      "lastVerified": "2026-12-07",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "Tokyo University of Science MOT (Management of Technology)",
         "meta": "Private · Tokyo (Kagurazaka) | Japanese-taught",
         "statusLabel": "Spring Rounds 3–4 Open",
         "deadline": "Spring 2027 Intake: Round 2 deadline Nov 30, 2026; Round 3 Dec 15, 2026 – Jan 18, 2027; Round 4 Jan 22 – Feb 22, 2027 (postmark valid within Japan only; applications mailed from overseas must arrive by each round's deadline — Jan 18, 2027 for Round 3)",
-        "examText": "[Working Professionals Only / No Written Exam] Document evaluation + interview (in-person only at the Kagurazaka campus; no online interviews. Requires professional work experience; internships and part-time jobs excluded)",
-        "coeText": "Confirmed in writing by the university (Dec 7, 2026): the university will apply for the Certificate of Eligibility (Student status) on behalf of admitted students, and a 4-year bachelor's degree meets the admission eligibility criteria with no individual pre-screening required. Note: for Round 3 (selection on Feb 7, 2027), the university cannot guarantee the COE/visa will be issued in time for April 2027 enrollment — contact its International Support Section after admission.",
-        "tuitionText": "2-year total approx. ¥3.14M (Year 1: ¥1.67M [¥200k admission + ¥1.17M tuition + ¥300k facilities], Year 2: ¥1.47M)",
+        "examText": "[Working Professionals Only / No Written Exam] Document screening + in-person interview (approx. 20 min: 10 min presentation + Q&A in Japanese at Kagurazaka Campus; online interview not available. Full-time professional experience required; internships and part-time jobs excluded).",
+        "coeText": "Confirmed by university: the institution will sponsor and apply for student COE on behalf of admitted applicants. Bachelor's degree holders meet general eligibility without pre-screening. Note: for Round 3 (interview Feb 7, 2027), COE processing for an April start is tight and not guaranteed; admitted students must contact the International Support Office promptly.",
+        "tuitionText": "2-year total approx. ¥3.14M (Year 1: ¥1,672,740 [admission fee ¥200k, tuition ¥1.17M, education facilities fee ¥300k, mutual aid insurance ¥2,740]; Year 2: approx. ¥1.47M).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (ref.)",
-        "focus": "Management of Technology (MOT): Tech-business integration, corporate venturing, IP & R&D management, DX & industrial policy"
+        "focus": "Management of Technology (MOT): Integrating science/technology and management, business innovation, R&D & IP management, DX strategy, and governance."
       },
-      "deadlineDates": [
-        "2027-01-18",
-        "2027-02-22"
+      "guidelinePdfUrls": [
+        "https://www.tus.ac.jp/today/archive/2026/TOEFLiBT_GraduateAdmission_20260803.pdf",
+        "https://www.tus.ac.jp/admissions/university/guideline/graduateschool/file/2026/2027spr_mot_app_guide_01.pdf"
       ],
-      "deadlineKinds": {
-        "2027-01-18": "overseas-arrive",
-        "2027-02-22": "overseas-arrive"
-      },
       "applicationStartDates": [
         "2026-12-15",
         "2027-01-22"
       ],
       "applicationUrl": "https://dept.tus.ac.jp/mot/entranceexamination/",
-      "guidelinePdfUrls": [
-        "https://www.tus.ac.jp/admissions/university/guideline/graduateschool/file/2026/2027spr_mot_app_guide_01.pdf",
-        "https://www.tus.ac.jp/today/archive/2026/20261210_0476.pdf"
-      ]
+      "deadlineKinds": {
+        "2027-01-18": "overseas-arrive",
+        "2027-02-22": "overseas-arrive"
+      }
     },
     {
       "id": "tsukuba-mba-ib",
@@ -1463,36 +1463,36 @@
       "meta": "私立・新潟｜日語授課",
       "lang": "日語",
       "status": "listed",
-      "statusLabel": "資料整理中",
-      "deadline": "4 月／10 月入學，海外入試多輪次（詳細日期資料整理中，請以官網募集要項為準）",
+      "statusLabel": "海外入試已截止（資料整理中）",
+      "deadline": "2027年4月入學：國內第2次 2026/12/24、第3次 2027/01/21、第4次 2027/02/25、第5次 2027/03/12（海外入試梯次已於 2026/10/30 截止）",
       "deadlineDates": [],
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "examText": "書類審査＋記述式試驗／課題審査＋面接（面接原則線上；海外入試可渡日前申請）",
+      "examText": "書類審查＋記述式試驗（或課題審查）＋面試（線上進行）。外國籍原則須考記述式試驗；符合 GPA 2.30 以上且持 JLPT N1 者可申請免除筆試/課題。",
       "coe": "confirmed",
-      "coeText": "明確可辦 COE（渡日前入學許可制度，接受海外入試；留學簽證生對面履修）",
+      "coeText": "明確可辦理 COE（設有渡日前入學許可之海外入試，持有留學簽證者須採實體面授履修）",
       "tuitionNum": 320,
-      "tuitionText": "2 年合計 ¥320 萬（入學金 ¥20 萬、年授業料 ¥125 萬＋施設設備金 ¥25 萬；外國籍者可申請學納金減免）",
+      "tuitionText": "2 年合計 320 萬日圓（入學金 20 萬、授業料每年 125 萬、設施設備費每年 25 萬；外國籍學生可申請學納金減免制度）",
       "designated": "no",
       "hspMax": 35,
       "hspDetail": "35 分（專門職 25+日 10+無指定 0）",
       "ratio": "依官網公告",
-      "focus": "事業創造與創業人才培育（前身事業創造大學院大學，留學生多）；定員 90 名，經營管理修士（専門職）MBA，2 年，4 月/10 月入學",
+      "focus": "培養創業與企業內部新事業創造（Entrepreneurship）之實踐人才。課程涵蓋經營戰略、財務金融、情報技術、創業家精神及事業環境等五大領域，修畢授予經營管理修士（專門職）MBA 學位。",
       "sourceUrl": "https://kaishi.ac.jp/graduate-school/about/",
-      "lastVerified": "2026-12-13",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "Kaishi Sozo University MBA (Project Design)",
         "meta": "Private · Niigata | Japanese-taught",
-        "statusLabel": "Details coming soon",
-        "deadline": "April/October intakes with multiple overseas rounds (dates being compiled)",
-        "examText": "Document screening + written/assignment exam + interview (online in principle; pre-arrival admission for overseas applicants)",
-        "coeText": "COE sponsorship confirmed (pre-arrival admission system for overseas applicants; in-person study for student-visa holders)",
-        "tuitionText": "¥3.2M total for 2 years (admission ¥200k, tuition ¥1.25M/yr + facilities ¥250k/yr; fee reductions for international students)",
-        "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
+        "statusLabel": "Overseas rounds closed (details coming soon)",
+        "deadline": "Spring 2027 Intake: Domestic Round 2 by Dec 24, 2026; Round 3 by Jan 21, 2027; Round 4 by Feb 25, 2027; Round 5 by Mar 12, 2027 (Overseas screening rounds closed on Oct 30, 2026)",
+        "examText": "Document screening + written essay (or assignment screening) + online interview. International applicants generally take the written test, but can apply for a waiver if holding JLPT N1 and GPA 2.30+.",
+        "coeText": "COE sponsorship confirmed (pre-arrival admission available for overseas applicants; student visa holders must attend classes in-person).",
+        "tuitionText": "¥3,200,000 total for 2 years (Admission fee: ¥200,000; Annual tuition: ¥1,250,000; Annual facility fee: ¥250,000; Tuition reduction available for international students).",
+        "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Entrepreneurship and new-business creation (formerly Graduate Institute for Entrepreneurial Studies; many international students); intake 90, MBA (professional), 2 years, April/October intakes"
+        "focus": "Fosters entrepreneurial leadership for startup ventures and corporate innovation. Offers 5 core domains: business strategy, finance, technology, entrepreneurship, and business environment, conferring an MBA (Professional) degree."
       },
       "guidelinePdfUrls": [
         "https://kaishi.ac.jp/graduate-school/pdf/2027/application/y_ja2027-4.pdf"
@@ -1836,7 +1836,7 @@
       "lang": "日語",
       "status": "closed",
       "statusLabel": "2027/4 入學已截止",
-      "deadline": "2027/4 入學一般入試：出願 2026-06-30～07-03，已截止（供下年度參考）",
+      "deadline": "2027/4 入學：Web 登錄與出願郵送 2026-06-30～2026-07-03，已截止（供下年度參考）",
       "deadlineDates": [
         "2026-07-03"
       ],
@@ -1844,7 +1844,7 @@
       "applicantTrack": "both",
       "examWorking": "yes",
       "examGeneral": "yes",
-      "examText": "一般入試：専門科目筆記（經營・財務會計問題群 4 問選 2）＋口述試驗＋書類審查；外國人出願者須繳 JLPT N1 成績證明（日本高中/大學畢業者免），英語以 TOEFL/TOEIC 外部成績評量。社會人特別選抜僅限數量ファイナンスコース，經營學コース無社會人枠",
+      "examText": "一般入試選考：専門科目筆試（問題群II：經營1/2、財務・會計1/2，4題任選2題）＋書類審查（含研究計畫書、推薦書1封必須）＋線上口述試驗（Zoom）。外國人出願者須提交 JLPT N1 合格證明（日本高中/大學畢業者免）；英語檢定採 TOEFL iBT 或 TOEIC L&R（限日本國內考場），數量ファイナンスコース為 GMAT 制，經營學コース無社會人特別選拔專設枠。",
       "coe": "confirmed",
       "coeText": "明確可辦 COE（正規課程留學生由大學透過ビザ・コンサルティングサービス代理申請在留資格認定證明書）",
       "tuitionNum": 135.4,
@@ -1853,21 +1853,25 @@
       "hspMax": 40,
       "hspDetail": "40 分（一般修士 20+日 10+指定 10）",
       "ratio": "依官網公告",
-      "focus": "研究型經營學碩士（修士（経営学）），官方明示未設 MBA 課程；經營戰略、組織、人事、行銷、技術管理、財務會計、經營史，2 年全日制、須撰寫修士論文。マネジメント専攻（經營學＋數量ファイナンス）2027 年度募集合計 50 名",
+      "focus": "研究型經營學碩士（修士（経営学）），官方明示未設 MBA 專業學位課程；涵蓋經營（組織論、戰略、行銷、創新、人資、國際經營、經營史）與會計（財務會計、管理會計）兩大領域，2 年平日全日制、須撰寫碩士論文。マネジメント専攻（經營學＋數量金融）2027 年度合計募集 50 名。",
       "sourceUrl": "https://www.student.e.u-tokyo.ac.jp/grad/m-nyushi-e",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "University of Tokyo, Graduate School of Economics — Management (Research Master's)",
         "meta": "National · Tokyo (Hongo) | Japanese-taught (weekday daytime)",
         "statusLabel": "April 2027 intake closed",
         "deadline": "April 2027 general admission: applications Jun 30–Jul 3, 2026; closed (reference for next cycle)",
-        "examText": "General admission: specialized written exam (2 of 4 questions from Management / Finance & Accounting sets) + oral exam + document screening; international applicants must submit JLPT N1 (exempt if graduated from a Japanese high school/university), English assessed via TOEFL/TOEIC. The career-professionals selection is only for Quantitative Finance, not Management",
-        "coeText": "COE confirmed (the university applies for the Certificate of Eligibility on behalf of regular degree students via its visa consulting service)",
-        "tuitionText": "¥1.354M total for 2 years (admission ¥282k, tuition ¥535.8k/yr)",
+        "examText": "General admission: specialized written exam (choose 2 from Management 1/2 and Accounting/Finance 1/2) + document screening (research proposal, 1 mandatory recommendation) + online oral examination (via Zoom). International applicants must submit JLPT N1 certificates (exempt if graduated from Japanese secondary/higher education). English proficiency accepted via TOEFL iBT or TOEIC L&R (domestic Japan testing only).",
+        "coeText": "COE confirmed (the university sponsors and applies for the Certificate of Eligibility on behalf of admitted regular students via its visa consulting service).",
+        "tuitionText": "¥1.354M total for 2 years (admission fee ¥282,000, annual tuition ¥535,800).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Research-oriented Master of Business Administration degree (MBA program explicitly not offered); strategy, organization, HR, marketing, technology management, finance/accounting, business history; 2-year full-time with master's thesis. Management division (Management + Quantitative Finance) intake approx. 50 for AY2027"
-      }
+        "focus": "Academic Research Master's degree (Master of Economics in Management; MBA professional program is explicitly not offered). Fields include management (strategy, organization, marketing, innovation, HR, international business, business history) and accounting (financial/management accounting). 2-year full-time daytime program requiring a master's thesis. Total quota for the Division of Management is 50."
+      },
+      "guidelinePdfUrls": [
+        "https://www.student.e.u-tokyo.ac.jp/grad/2027M_youkou.pdf",
+        "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf"
+      ]
     },
     {
       "id": "hokudai-mba",
@@ -1881,42 +1885,42 @@
         "2026-07-10",
         "2026-12-08"
       ],
-      "deadlineKinds": {
-        "2026-07-10": "documents-arrive",
-        "2026-12-08": "documents-arrive"
-      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "no",
       "examGeneral": "yes",
-      "examText": "一般入試：學科試驗＋面接（口述）＋外國語能力證明書類；社會人入試（出願時 2 年以上社會經驗）：免學科試驗，面接＋研究計畫書等書類審查。外國人留學生特別入試已廢止，留學生亦以一般入試受験；出願前須取得指導希望教員事前內諾",
+      "examText": "一般入試：學科試驗（由マクロ・ミクロ等7科目中擇1）＋面試（口述試驗）＋提出外國語能力證明（TOEFL/TOEIC/IELTS，留學生另須JLPT N1）；社會人入試（出願時具2年以上社會經驗者）：免學科筆試，僅行面試（口述試驗）與書類審查。註：外國人留學生特別入試已廢止，留學生須循一般入試報考；出願前必須先於規定期限內取得指導教員事前內諾。",
       "coe": "confirmed",
-      "coeText": "明確可辦 COE（募集要項明載外國籍出願者須取得在留資格「留学」，大學國際支援單位協助 COE 申請手續）",
+      "coeText": "明確可辦 COE（簡章明訂外國籍出願者須取得在留資格「留学」，並載明在留資格認定證明書審查需3個月以上，由學校專門窗口提供簽證協助）",
       "tuitionNum": 135.4,
-      "tuitionText": "2 年合計 ¥135.4 萬（入學料 ¥28.2 萬、年授業料 ¥53.58 萬）",
+      "tuitionText": "2 年合計約 ¥135.4 萬（入學料 ¥282,000、年授業料 ¥535,800）",
       "designated": "yes",
       "hspMax": 40,
       "hspDetail": "40 分（一般修士 20+日 10+指定 10）",
       "ratio": "依官網公告",
-      "focus": "現代經濟經營専攻專修コース之經營管理（MBA）コース，研究與演習、論文指導比重高，官方明示非歐美商學院式個案討論中心課程；2 年全日制、修士論文。專修コース募集約 30 名程度（含經濟政策コース）",
+      "focus": "現代經濟經營專攻專修課程之「經營管理（MBA）學程」，旨在培養具備高度專業知識的實務職業人才，課程兼重研討演習與修士論文指導。簡章特別強調本學程非歐美商學院純粹以 Case Discussion 課程為中心的模式，保有國立大學深厚學術研究底蘊。專修課程總招募名額約 30 名（含經濟政策學程；社會人入試為若干名）。",
       "sourceUrl": "https://www.econ.hokudai.ac.jp/e_exam/daigakuin/",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "Hokkaido University, Graduate School of Economics and Business — Business Management (MBA) Course",
         "meta": "National · Hokkaido (Sapporo) | Japanese-taught (weekday daytime)",
         "statusLabel": "April 2027 intake closed",
-        "deadline": "April 2027 entry: round 1 documents due Jul 10, 2026; round 2 documents due Dec 8, 2026; both closed (prior consent from a prospective supervisor required before applying)",
-        "examText": "General admission: written subject exam + interview (oral) + foreign-language proficiency documents; working-professional admission (2+ years work experience): no written exam, interview + research plan screening. The former international-student special admission was abolished — international applicants take the general admission; prior consent from a prospective supervisor is mandatory",
-        "coeText": "COE confirmed (guidelines state foreign applicants must obtain Student status; university international support assists with COE procedures)",
-        "tuitionText": "¥1.354M total for 2 years (admission ¥282k, tuition ¥535.8k/yr)",
+        "deadline": "April 2027 entry: Round 1 documents due Jul 10, 2026; Round 2 documents due Dec 8, 2026; both rounds closed (prior consent from a prospective faculty supervisor is required before application).",
+        "examText": "General admission: written subject exam (select 1 from 7 subjects) + oral interview + foreign language proficiency scores (TOEFL/TOEIC/IELTS; JLPT N1 is also required for international students). Working-professional track (2+ years work experience): written exam waived; screening based on oral interview and documents. Note: International Student Special Admission has been abolished—international applicants must apply via General Admission; prior consent from a prospective supervisor is strictly required before application.",
+        "coeText": "COE confirmed (the application guidelines explicitly state that foreign applicants must acquire 'Student' residence status and provide links to the university's international visa assistance procedures).",
+        "tuitionText": "Approx. ¥1.354M total for 2 years (admission fee ¥282,000, annual tuition ¥535,800).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Business Management (MBA) course within the professional track of Modern Economics and Business; research, seminars and thesis supervision carry significant weight — officially noted as not a Western-style case-discussion curriculum; 2-year full-time with master's thesis. Professional track intake approx. 30 (including Economic Policy course)"
+        "focus": "Business Management (MBA) Course within the Professional Master's Program of Modern Economics and Business. Focuses on nurturing highly skilled professionals with strong research foundations, seminars, and master's thesis guidance. The guidelines explicitly note that this is not a conventional Western-style business school primarily driven by case discussions. Total quota for the Professional Master's program is approx. 30 students (including Economic Policy course; working-professional quota is a few)."
       },
       "guidelinePdfUrls": [
         "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/04/09MCippan_revised20260423.pdf",
         "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/03/09MCsyakaijin.pdf"
-      ]
+      ],
+      "deadlineKinds": {
+        "2026-07-10": "documents-arrive",
+        "2026-12-08": "documents-arrive"
+      }
     },
     {
       "id": "tohoku-econ-mgmt",
@@ -1925,46 +1929,46 @@
       "lang": "日語",
       "status": "closed",
       "statusLabel": "2027/4 入學已截止",
-      "deadline": "2027/4 入學：一般選抜 I 期出願 2026-05-15～05-26 16:00 必著、一般選抜 II 期與社會人特別選抜出願 2026-10-19～10-28 16:00 必著，皆已截止",
+      "deadline": "2027/4 入學：事前審查/出願資格審查Ⅰ期 2026-05-15～05-26 16:00 必著、Ⅱ期與社會人 2026-10-19～10-28 16:00 必著（正式出願分別為 7 月及 12 月），本年度梯次皆已截止",
       "deadlineDates": [
         "2026-05-26",
         "2026-10-28"
       ],
-      "deadlineKinds": {
-        "2026-05-26": "documents-arrive",
-        "2026-10-28": "documents-arrive"
-      },
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "no",
       "examGeneral": "yes",
-      "examText": "一般選抜：經濟經營科目筆答＋口述＋書類審查（無永住許可之外國人另加日語能力口述）；社會人特別選抜：口述＋書類審查。經濟經營リサーチコース與全英語高度グローバル人材コース（GPEM）並設",
+      "examText": "一般選抜：經濟經營科目筆答＋口述＋書類審查（無永住許可之外國人另加日語能力口述；英語採外檢 TOEIC/TOEFL/IELTS）；社會人特別選抜（需2年以上社會經驗且須事先取得指導教員內諾）：口述＋書類審查。設有經濟經營研究課程與全英語授課之高度全球人才課程（GPEM）",
       "coe": "confirmed",
-      "coeText": "明確可辦 COE（東北大學國際サポートセンター以專用系統代理申請 COE，電子交付）",
+      "coeText": "明確可辦 COE（東北大學國際支援中心 International Support Center 以專屬系統代辦在留資格認定證明書 COE，採電子簽證交付）",
       "tuitionNum": 208.2,
-      "tuitionText": "外國人留學生 2 年合計 ¥208.2 萬（入學料 ¥28.2 萬、年授業料 ¥90 萬，2027 年度入學起留學生授業料調升；日本人等年 ¥53.58 萬）",
+      "tuitionText": "外國人留學生 2 年合計約 ¥208.2 萬（入學料 ¥28.2 萬、年授業料 ¥90 萬；2027 年度起留學生授業料適用新額；日本人學生年授業料為 ¥53.58 萬）",
       "designated": "yes",
       "hspMax": 40,
       "hspDetail": "40 分（一般修士 20+日 10+指定 10）",
       "ratio": "依官網公告",
-      "focus": "研究型經濟經營碩士（博士前期 2 年），經濟經營リサーチコース與全英語 GPEM 並設，2 年全日制、修士論文；入試成績上位約 1/3 留學生可獲授業料全額或半額相當獎學金（官方要項明載）",
+      "focus": "研究型經濟經營碩士（博士課程前期 2 年，全日制、修畢撰寫修士論文）。入試成績評定優秀之外國留學生上位約 1/3 可獲授業料全額或半額相當之專屬獎學金給付",
       "sourceUrl": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-21",
       "en": {
         "name": "Tohoku University, Graduate School of Economics and Management — Economics and Management (Research Master's)",
         "meta": "National · Miyagi (Sendai) | Japanese-taught (weekday daytime; English-taught GPEM also available)",
         "statusLabel": "April 2027 intake closed",
-        "deadline": "April 2027 entry: General Selection I applications May 15–26, 2026 (16:00); General Selection II and working-professional selection Oct 19–28, 2026 (16:00); all closed",
-        "examText": "General selection: written exam in economics/management subjects + oral exam + document screening (additional Japanese oral test for foreign applicants without permanent residency); working-professional selection: oral exam + document screening. Research course and English-taught Global Program in Economics and Management (GPEM) run in parallel",
-        "coeText": "COE confirmed (Tohoku University International Support Center applies for the COE on students' behalf via its web system, issued electronically)",
-        "tuitionText": "International students: ¥2.082M total for 2 years (admission ¥282k, tuition ¥900k/yr from AY2027 entry; domestic students ¥535.8k/yr)",
+        "deadline": "April 2027 entry: Preliminary eligibility screening round I closed May 26, 2026 (16:00); round II & working professionals closed Oct 28, 2026 (16:00). All application rounds are closed",
+        "examText": "General selection: written examination in economics/management + oral exam + document screening (oral Japanese test for non-permanent resident foreign applicants; English proficiency assessed via TOEIC/TOEFL/IELTS score). Working-professional selection (requires 2+ yrs work experience & prior supervisor informal consent): oral exam + document screening. Offers both Research Course and all-English GPEM",
+        "coeText": "COE confirmed (Tohoku University International Support Center assists and applies for COE electronically via university system)",
+        "tuitionText": "International students: approx. ¥2.082M total for 2 years (admission fee ¥282,000, tuition ¥900,000/year starting AY2027; domestic students ¥535,800/year)",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Research-oriented master's in economics and management (2-year first-stage doctoral program) with Research course and English-taught GPEM in parallel; 2-year full-time with master's thesis. Roughly the top third of international entrants by entrance-exam results receive a scholarship equivalent to full or half tuition (per official guidelines)"
+        "focus": "Research-oriented master's degree (first 2-year doctoral stage, daytime full-time, master's thesis). Top one-third of admitted international students receive a scholarship equivalent to full or half tuition waiver"
       },
       "guidelinePdfUrls": [
         "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf"
-      ]
+      ],
+      "deadlineKinds": {
+        "2026-05-26": "documents-arrive",
+        "2026-10-28": "documents-arrive"
+      }
     },
     {
       "id": "hiroshima-econ-mgmt",
@@ -2007,7 +2011,7 @@
         "focus": "New Economics and Management Course from the April 2027 integration of the Economics and Management programs, aimed mainly at working professionals in management, accounting and market science (Management and Finance fields), mainly evening classes at Higashi-Senda Campus, 2 years with master's thesis"
       },
       "guidelinePdfUrls": [
-        "https://www.hiroshima-u.ac.jp/system/files/307255/%EF%BC%88%E6%8E%B2%E8%BC%89%E7%94%A8%EF%BC%89%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8B%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9.2%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A5%E5%AD%A6%EF%BC%89.pdf"
+        "https://www.hiroshima-u.ac.jp/system/files/307255/%EF%BC%88%E6%8E%B2%E8%BC%89%E7%94%A8%EF%BC%89%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9.2%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A5%E5%AD%A6%EF%BC%89.pdf"
       ],
       "applicationStartDates": [
         "2027-01-05"
