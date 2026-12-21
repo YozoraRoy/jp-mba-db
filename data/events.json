@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-21",
   "timezone": "Asia/Tokyo",
   "schools": [
     {
       "schoolId": "waseda-wbs",
       "eventPageUrl": "https://www.waseda.jp/fcom/wbs/tag/events",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -13,7 +13,7 @@
     {
       "schoolId": "kyushu-qbs",
       "eventPageUrl": "https://qbs.kyushu-u.ac.jp/newslist/cat/2",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -21,7 +21,7 @@
     {
       "schoolId": "aoyama-abs",
       "eventPageUrl": "http://www.aoyamabs.jp/index.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -29,7 +29,7 @@
     {
       "schoolId": "meiji-mbs",
       "eventPageUrl": "https://www.meiji.ac.jp/mbs/eventdetail.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -40,7 +40,7 @@
           "registrationUrl": null,
           "sourceUrl": "https://www.meiji.ac.jp/mbs/opencampus/2026opencampus12_2.html",
           "startAt": "2026-12-19T13:30:00+09:00",
-          "status": "scheduled",
+          "status": "expired",
           "timeKnown": true,
           "title": "明治大学ビジネススクール 公開授業「ディールサイクル」（2026年度第2回オンラインオープンキャンパス関連）",
           "eventId": "meiji-mbs-2026-12-19-2026-2",
@@ -54,7 +54,7 @@
           "registrationUrl": null,
           "sourceUrl": "https://www.meiji.ac.jp/mbs/opencampus/2026opencampus12_2.html",
           "startAt": "2026-12-19T13:30:00+09:00",
-          "status": "scheduled",
+          "status": "expired",
           "timeKnown": true,
           "title": "明治大学ビジネススクール 特別講義「消費の行方と2027年の流通展望」",
           "eventId": "meiji-mbs-2026-12-19-2027",
@@ -80,7 +80,7 @@
     {
       "schoolId": "doshisha-dbs",
       "eventPageUrl": "https://bs.doshisha.ac.jp/bs/admission/briefing.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -88,7 +88,7 @@
     {
       "schoolId": "chuo-cbs",
       "eventPageUrl": "https://www.chuo-u.ac.jp/academics/pro_graduateschool/business/briefing/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -125,7 +125,7 @@
     {
       "schoolId": "kitakyushu-k2bs",
       "eventPageUrl": "https://k2bs.kitakyu-u.ac.jp/?page_id=8956",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -133,7 +133,7 @@
     {
       "schoolId": "yamaguchi-mot",
       "eventPageUrl": "https://mot.yamaguchi-u.ac.jp/topics/index.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -141,7 +141,7 @@
     {
       "schoolId": "hosei-im",
       "eventPageUrl": "https://www.im.i.hosei.ac.jp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -178,7 +178,7 @@
     {
       "schoolId": "rikkyo-mba",
       "eventPageUrl": "https://business-school.rikkyo.ac.jp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -186,7 +186,7 @@
     {
       "schoolId": "otaru-obs",
       "eventPageUrl": "https://nyushi.otaru-uc.ac.jp/graduate/gevent/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -194,7 +194,7 @@
     {
       "schoolId": "ritsumeikan-rbs",
       "eventPageUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=60",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -205,7 +205,7 @@
           "registrationUrl": null,
           "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=61",
           "startAt": "2026-12-19T15:00:00+09:00",
-          "status": "scheduled",
+          "status": "expired",
           "timeKnown": true,
           "title": "＊留学生対象＊ 経営管理研究科（MBA）説明会（東京キャンパス開催）",
           "eventId": "ritsumeikan-rbs-2026-12-19-mba",
@@ -219,7 +219,7 @@
           "registrationUrl": null,
           "sourceUrl": "https://www.ritsumei.ac.jp/mba/admission/meeting/detail/?id=59&utm_source=meta&utm_medium=display&utm_campaign=meta_display_1120_lead_sightseeing&fbclid=fbclid",
           "startAt": "2026-12-19T18:30:00+09:00",
-          "status": "scheduled",
+          "status": "expired",
           "timeKnown": true,
           "title": "観光マネジメント専攻体験クラス（社会人対象）",
           "eventId": "ritsumeikan-rbs-2026-12-19-",
@@ -236,7 +236,7 @@
           "status": "scheduled",
           "timeKnown": true,
           "title": "経営管理専攻オンライン説明会（社会人対象）",
-          "eventId": "ritsumeikan-rbs-2027-01-11-",
+          "eventId": "ritsumeikan-rbs-2027-01-11-keiei",
           "timezone": "Asia/Tokyo",
           "sourceType": "official"
         },
@@ -250,7 +250,7 @@
           "status": "scheduled",
           "timeKnown": true,
           "title": "観光マネジメント専攻オンライン説明会（社会人対象）",
-          "eventId": "ritsumeikan-rbs-2027-01-11-",
+          "eventId": "ritsumeikan-rbs-2027-01-11-kanko",
           "timezone": "Asia/Tokyo",
           "sourceType": "official"
         }
@@ -259,7 +259,7 @@
     {
       "schoolId": "ritsumeikan-mot",
       "eventPageUrl": "https://www.ritsumei.ac.jp/mot/event/?Year=2026",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -282,7 +282,7 @@
     {
       "schoolId": "kyoto-gsm",
       "eventPageUrl": "https://www.gsm.kyoto-u.ac.jp/admissions/briefing/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -290,7 +290,7 @@
     {
       "schoolId": "kobe-mba",
       "eventPageUrl": "https://mba.kobe-u.ac.jp/news/page/2/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -298,7 +298,7 @@
     {
       "schoolId": "tsukuba-mba",
       "eventPageUrl": "https://www.tsukuba.ac.jp/admission/opencampus-graduate/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -306,7 +306,7 @@
     {
       "schoolId": "hitotsubashi-ics",
       "eventPageUrl": "https://www.ics.hub.hit-u.ac.jp/events",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -314,7 +314,7 @@
     {
       "schoolId": "iuj-gsim",
       "eventPageUrl": "https://www.iuj.ac.jp/jp/admissions/info-session/index.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -448,8 +448,8 @@
     },
     {
       "schoolId": "nucb-english",
-      "eventPageUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
-      "checkedAt": "2026-12-19",
+      "eventPageUrl": "https://mba.nucba.ac.jp/en/event/",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -458,7 +458,7 @@
           "language": "en",
           "program": "Global MBA & MSc",
           "registrationUrl": null,
-          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/",
           "startAt": "2026-12-25T20:00:00+09:00",
           "status": "scheduled",
           "timeKnown": true,
@@ -472,7 +472,7 @@
           "language": "en",
           "program": "Global MBA & MSc",
           "registrationUrl": null,
-          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/",
           "startAt": "2027-01-08T20:00:00+09:00",
           "status": "scheduled",
           "timeKnown": true,
@@ -486,7 +486,7 @@
           "language": "en",
           "program": "Global MBA & MSc",
           "registrationUrl": null,
-          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/",
           "startAt": "2027-01-16T13:30:00+09:00",
           "status": "scheduled",
           "timeKnown": true,
@@ -500,7 +500,7 @@
           "language": "en",
           "program": "Global MBA & MSc",
           "registrationUrl": null,
-          "sourceUrl": "https://mba.nucba.ac.jp/en/event/?source=ppc&gad_source=5&gclid=EAIaIQobChMIqenGw7D8iQMVbGyRBR1vNTtwEAAYASAAEgJHK_D_BwE",
+          "sourceUrl": "https://mba.nucba.ac.jp/en/event/",
           "startAt": "2027-01-21T14:00:00+09:00",
           "status": "scheduled",
           "timeKnown": true,
@@ -514,7 +514,7 @@
     {
       "schoolId": "globis-english",
       "eventPageUrl": "https://www.globis.ac.jp/events/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -551,7 +551,7 @@
     {
       "schoolId": "keio-kbs",
       "eventPageUrl": "https://www.kbs.keio.ac.jp/graduate/mba/application.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -559,7 +559,7 @@
     {
       "schoolId": "isct-mot",
       "eventPageUrl": "https://admissions.isct.ac.jp/ja/news?tab=29",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -567,7 +567,7 @@
     {
       "schoolId": "kwansei-iba-imc",
       "eventPageUrl": "https://iba.kwansei.ac.jp/en/imc/admission/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -590,7 +590,7 @@
     {
       "schoolId": "tus-mot",
       "eventPageUrl": "https://dept.tus.ac.jp/mot/eventlp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -603,7 +603,7 @@
           "program": "技術経営専攻（MOT）",
           "registrationUrl": null,
           "sourceUrl": "https://dept.tus.ac.jp/mot/topics/public-teaching/1018/",
-          "status": "scheduled",
+          "status": "expired",
           "eventId": "tus-mot-2026-12-19-mot-5",
           "timezone": "Asia/Tokyo",
           "sourceType": "official"
@@ -781,7 +781,7 @@
     {
       "schoolId": "tsukuba-mba-ib",
       "eventPageUrl": "https://www.office.otsuka.tsukuba.ac.jp/setsumeikai1-Business/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -789,7 +789,7 @@
     {
       "schoolId": "kyoto-imba",
       "eventPageUrl": "https://www.gsm.kyoto-u.ac.jp/en/news/category/admission/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -797,7 +797,7 @@
     {
       "schoolId": "waseda-imba",
       "eventPageUrl": "https://www.waseda.jp/fcom/wbs/news/13683",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -805,7 +805,7 @@
     {
       "schoolId": "hitotsubashi-sba",
       "eventPageUrl": "http://www.hub.hit-u.ac.jp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -813,7 +813,7 @@
     {
       "schoolId": "tuat-mot",
       "eventPageUrl": "https://mot.tuat.ac.jp/entrance-exam-session",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -836,7 +836,7 @@
     {
       "schoolId": "fukui-gcm",
       "eventPageUrl": "https://www.gcs.u-fukui.ac.jp/gcm/news/index.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -844,7 +844,7 @@
     {
       "schoolId": "kagawa-gsm",
       "eventPageUrl": "http://www.gsm.kagawa-u.ac.jp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -857,7 +857,7 @@
           "program": "地域マネジメント研究科",
           "registrationUrl": null,
           "sourceUrl": "http://www.gsm.kagawa-u.ac.jp/",
-          "status": "scheduled",
+          "status": "expired",
           "eventId": "kagawa-gsm-2026-12-19-",
           "timezone": "Asia/Tokyo",
           "sourceType": "official"
@@ -881,7 +881,7 @@
     {
       "schoolId": "nagano-si",
       "eventPageUrl": "https://en.www.u-nagano.ac.jp/si/events/sisoudan/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": []
@@ -889,7 +889,7 @@
     {
       "schoolId": "kaishi-mba",
       "eventPageUrl": null,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "C",
       "events": []
@@ -897,7 +897,7 @@
     {
       "schoolId": "apu-mba",
       "eventPageUrl": "https://admissions.apu.ac.jp/Event/?&lang=ja",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": [],
@@ -906,7 +906,7 @@
     {
       "schoolId": "tmu-mba",
       "eventPageUrl": "https://www.biz.tmu.ac.jp/gs/mba/entrance/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": [],
@@ -915,7 +915,7 @@
     {
       "schoolId": "ynu-mba",
       "eventPageUrl": "https://www.ynu.ac.jp/b/ybs/admission/index.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": [],
@@ -924,7 +924,7 @@
     {
       "schoolId": "hyogo-mba",
       "eventPageUrl": "https://www.u-hyogo.ac.jp/mba/entrance/event.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -947,7 +947,7 @@
     {
       "schoolId": "doshisha-gmba",
       "eventPageUrl": "https://gmba.doshisha.ac.jp/gmba/en/prospective/information_session.html",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [
@@ -1026,7 +1026,7 @@
     {
       "schoolId": "osaka-mba",
       "eventPageUrl": null,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "C",
       "events": [],
@@ -1035,16 +1035,16 @@
     {
       "schoolId": "shizenkan-mba",
       "eventPageUrl": "https://shizenkan.ac.jp/ja/admissions_lp_jp/",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": false,
       "sourceTier": "A",
       "events": [],
-      "note": "NEEDS RECHECK: official LP fetched 2026-12-19 lists admission-event dates 12/21, 1/13, 1/19, 2/8, 2/10, 2/22, 2/24, 3/9, 3/15, 3/17 (presumably 2026-12-21 to 2027-03-17) under アドミッションイベント（体験授業・学校説明会）, but extracted text contains no titles/times/formats/links, and further page fetches hit HTTP 429. Events intentionally not fabricated; verify titles/format/registration on the LP or https://admissions.shizenkan.ac.jp/events/ before publishing."
+      "note": "NEEDS RECHECK: rechecked 2026-12-21. Official LP still lists admission-event dates 12/21, 1/13, 1/19, 2/8, 2/10, 2/22, 2/24, 3/9, 3/15, 3/17 (presumably 2026-12-21 to 2027-03-17) under アドミッションイベント（体験授業・学校説明会） with no titles/times/formats/registration links in extracted text, and https://admissions.shizenkan.ac.jp/events/ shows 0 upcoming events. Events intentionally not fabricated; verify titles/format/registration before publishing."
     },
     {
       "schoolId": "utokyo-management",
       "eventPageUrl": null,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "C",
       "events": [],
@@ -1053,7 +1053,7 @@
     {
       "schoolId": "hokudai-mba",
       "eventPageUrl": null,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "C",
       "events": [],
@@ -1062,7 +1062,7 @@
     {
       "schoolId": "tohoku-econ-mgmt",
       "eventPageUrl": null,
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "C",
       "events": [],
@@ -1071,7 +1071,7 @@
     {
       "schoolId": "hiroshima-econ-mgmt",
       "eventPageUrl": "https://www.hiroshima-u.ac.jp/mgt",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "noEventsFound": true,
       "sourceTier": "A",
       "events": [],
