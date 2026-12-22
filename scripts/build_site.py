@@ -182,7 +182,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subLogoutBtn": "Sign out",
         "subLoading": "Loading…",
         "subNoSub": "You don't have an active subscription yet. Choose your filters below and save to start receiving alerts.",
-        "subNote": "Alerts are sent from Japan MBA DB (notify@mba.vestential.com). You can unsubscribe anytime from any alert email or from this page.",
+        "subNote": "Alerts are sent from Vestential Japan MBA (notify@mba.vestential.com). You can unsubscribe anytime from any alert email or from this page.",
         # Issue #23 Phase 1：申請準備工作台 /prep/
         "prepNav": "Prep",
         "prepTitle": "Application Prep Dashboard",
@@ -558,7 +558,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subLogoutBtn": "登出",
         "subLoading": "載入中…",
         "subNoSub": "你目前沒有啟用的訂閱。請在下方選擇篩選條件並儲存，即可開始收到提醒。",
-        "subNote": "提醒信由 Japan MBA DB（notify@mba.vestential.com）寄出。你可以隨時從提醒信或本頁取消訂閱。",
+        "subNote": "提醒信由 Vestential Japan MBA（notify@mba.vestential.com）寄出。你可以隨時從提醒信或本頁取消訂閱。",
         # Issue #23 Phase 1：申請準備工作台 /prep/
         "prepNav": "準備工作台",
         "prepTitle": "申請準備工作台",
