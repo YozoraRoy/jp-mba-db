@@ -17,7 +17,7 @@ import professorDisclaimer from '../../shared/professor_disclaimer.json' with { 
 
 export const SITE_ORIGIN_DEFAULT = 'https://mba.vestential.com';
 export const API_ORIGIN_DEFAULT = 'https://mba-api.vestential.com';
-export const MAIL_FROM_DEFAULT = 'Japan MBA DB <notify@mba.vestential.com>';
+export const MAIL_FROM_DEFAULT = 'Vestential Japan MBA <notify@mba.vestential.com>';
 export const MAIL_REPLY_TO_DEFAULT = 'mba@vestential.com';
 export const ALERT_TO_DEFAULT = 'mba@vestential.com';
 export const SCHOOLS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/schools.json';
@@ -887,7 +887,7 @@ unsubscribe: '一鍵退訂',
 greeting: '您好，',
 digestIntro: '以下學校符合您的訂閱篩選，且有截止或異動提醒：',
 welcomeBody: '您的 Japan MBA DB 截止提醒訂閱已啟用。符合篩選條件的學校在截止前 30 / 7 / 1 天、或有新學校／截止日異動時，我們會寄 Daily Digest 給您。',
-footer: 'Japan MBA DB · 寄件者 Japan MBA DB <notify@mba.vestential.com>',
+footer: 'Japan MBA DB · 寄件者 Vestential Japan MBA <notify@mba.vestential.com>',
 },
 en: {
 digestSubject: (n) => `[Japan MBA DB] Deadline reminder: updates from ${n} school(s)`,
@@ -938,7 +938,7 @@ unsubscribe: 'Unsubscribe in one click',
 greeting: 'Hello,',
 digestIntro: 'The following schools match your subscription filters and have deadline or update reminders:',
 welcomeBody: 'Your Japan MBA DB deadline reminder subscription is now active. We will send you a Daily Digest when a matching school hits T-30 / T-7 / T-1, or when a new school is listed or a deadline changes.',
-footer: 'Japan MBA DB · From Japan MBA DB <notify@mba.vestential.com>',
+footer: 'Japan MBA DB · From Vestential Japan MBA <notify@mba.vestential.com>',
 },
 };
 

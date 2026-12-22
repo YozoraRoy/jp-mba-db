@@ -86,7 +86,7 @@ function makeEnv(db) {
     SITE_ORIGIN: 'https://mba.vestential.com',
     API_ORIGIN: 'https://mba-api.vestential.com',
     SCHOOLS_JSON_URL: 'https://mba.vestential.com/data/schools.json',
-    MAIL_FROM: 'Japan MBA DB <notify@mba.vestential.com>',
+    MAIL_FROM: 'Vestential Japan MBA <notify@mba.vestential.com>',
     MAIL_REPLY_TO: 'mba@vestential.com',
     ALERT_TO: 'mba@vestential.com',
   };

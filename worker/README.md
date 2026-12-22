@@ -50,7 +50,7 @@ flowchart LR
 不動爬蟲同步流程；訂閱者資料與寄信紀錄只存在 D1，不寫回靜態站；
 教授配對端點讀公開站上的 `data/faculty_papers.json`（Cache API 快取 10 分鐘，
 由爬蟲端每週離線更新，種子檔為 PoC 驗證資料）；寄件者為
-`Japan MBA DB <notify@mba.vestential.com>`（Reply-To: `mba@vestential.com`）。
+`Vestential Japan MBA <notify@mba.vestential.com>`（Reply-To: `mba@vestential.com`）。
 首頁／`zh-tw/` 篩選列的訂閱按鈕與 Modal 會直接呼叫 Worker API，不需經過 `/manage/`。
 
 ## 專案變更摘要（相對 Issue #19 合併前）

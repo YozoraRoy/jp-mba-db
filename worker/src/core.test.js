@@ -18,6 +18,8 @@ import {
   isSafeHttpUrl,
   isSafeReturnTo,
   logKey,
+  MAIL_FROM_DEFAULT,
+  MAIL_REPLY_TO_DEFAULT,
   matchesFilters,
   parseYmd,
   pkceChallenge,
@@ -25,6 +27,11 @@ import {
   todayJst,
   validateFilters,
 } from './core.js';
+
+test('#119 寄件者顯示名稱為 Vestential Japan MBA，地址與 Reply-To 不變', () => {
+  assert.equal(MAIL_FROM_DEFAULT, 'Vestential Japan MBA <notify@mba.vestential.com>');
+  assert.equal(MAIL_REPLY_TO_DEFAULT, 'mba@vestential.com');
+});
 
 function school(overrides = {}) {
   return {
