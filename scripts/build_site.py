@@ -222,6 +222,21 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepCatOther": "Other",
         "prepPausedBadge": "Paused",
         "prepSchoolsTitle": "Target schools",
+        "prepRemoveSchool": "Remove subscription",
+        "prepRemoveSchoolConfirm": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.",
+        "prepRemoveLastConfirm": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?",
+        "prepRemoved": "Removed {name} from your subscription.",
+        "prepUnsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.",
+        "prepFiltersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.",
+        "prepManageFilters": "Adjust filters in subscription management",
+        "prepCancelAll": "Cancel entire subscription",
+        "prepCancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.",
+        "prepCommonTitle": "Common materials",
+        "prepCommonDesc": "Materials needed by two or more of your target schools, grouped in one place. Changing a status here updates every school that needs it; check each school's own checklist for format differences.",
+        "prepCommonSchools": "Needed by {n} schools",
+        "prepCommonRequiredAll": "Required by all",
+        "prepCommonRequiredSome": "Required by some schools",
+        "prepCommonMaxCopies": "Up to {n} copies",
         "prepOverviewTitle": "Overview",
         "prepOverallLabel": "Overall progress",
         "prepNextDeadlineLabel": "Next deadline",
@@ -598,6 +613,21 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepCatOther": "其他",
         "prepPausedBadge": "已暫停",
         "prepSchoolsTitle": "目標學校",
+        "prepRemoveSchool": "移除此校訂閱",
+        "prepRemoveSchoolConfirm": "確定移除 {name} 的訂閱嗎？之後將不再收到此校的截止提醒。",
+        "prepRemoveLastConfirm": "{name} 是你最後一間訂閱學校，移除後將取消整個訂閱並停止所有截止提醒。確定繼續嗎？",
+        "prepRemoved": "已移除 {name} 的訂閱。",
+        "prepUnsubscribed": "已取消訂閱，之後將不再收到截止提醒。",
+        "prepFiltersModeNote": "目前為條件篩選訂閱，無法在此逐校移除。",
+        "prepManageFilters": "前往訂閱管理調整篩選條件",
+        "prepCancelAll": "取消全部訂閱",
+        "prepCancelAllConfirm": "確定取消全部訂閱嗎？之後將不再收到任何截止提醒。",
+        "prepCommonTitle": "共通準備資料",
+        "prepCommonDesc": "兩間以上目標學校都需要準備的材料，集中在這裡一次追蹤。在此切換狀態會同步更新所有需要此項的學校；格式差異請再看各校待辦清單。",
+        "prepCommonSchools": "{n} 間學校需要",
+        "prepCommonRequiredAll": "各校皆必要",
+        "prepCommonRequiredSome": "部分學校必要",
+        "prepCommonMaxCopies": "最多 {n} 份",
         "prepOverviewTitle": "總覽",
         "prepOverallLabel": "整體完成率",
         "prepNextDeadlineLabel": "下一截止日",
@@ -1254,6 +1284,8 @@ PREP_JS = r"""
     }).join("");
     renderOverview(summary);
     renderDetail();
+    renderCommon();
+    renderSubActions();
   }
 
   // Issue #40 方案 A：單校詳細內容（分頁切換，只顯示該校內容）。
@@ -1273,8 +1305,10 @@ PREP_JS = r"""
       var labelKey = "tab" + t.charAt(0).toUpperCase() + t.slice(1);
       return '<button type="button" role="tab" class="prep-tab" data-tab="' + t + '" aria-selected="' + (activeTab === t ? "true" : "false") + '">' + esc(STR[labelKey] || t) + "</button>";
     }).join("");
+    var removeBtn = (subscription && subscription.filters && subscription.filters.mode === "schools")
+      ? '<div class="prep-detail-remove"><button type="button" class="btn-secondary prep-remove-btn" data-remove-school="' + esc(school.id) + '" aria-label="' + esc(STR.removeSchool + "：" + schoolName(school)) + '">' + esc(STR.removeSchool) + "</button></div>" : "";
     host.innerHTML = '<div class="prep-detail">'
-      + '<h2 class="prep-detail-title">' + esc(schoolName(school)) + paused + "</h2>"
+      + '<h2 class="prep-detail-title">' + esc(schoolName(school)) + paused + "</h2>" + removeBtn
       + (meta ? '<p class="prep-card-meta">' + esc(meta) + "</p>" : "")
       + "<p>" + deadlineHtml + "</p>"
       + '<div class="prep-tabs" role="tablist">' + tabsHtml + "</div>"
@@ -1885,6 +1919,183 @@ PREP_JS = r"""
     }
   }
 
+
+  // Issue #121：共通材料 canonical itemId 統一雙語名稱（各校原始名稱寫法不一，
+  // 共通區塊不可直接取第一間學校的 name；未知 itemId fallback 該校名稱）。
+  var COMMON_NAMES = {
+    graduation_certificate: ["畢業（見込）證明書", "Certificate of (Expected) Graduation"],
+    transcript: ["成績證明書", "Academic Transcript"],
+    application_form: ["入學願書／申請表", "Application Form"],
+    passport_copy: ["護照影本", "Copy of Passport"],
+    jlpt_score: ["日語能力證明（JLPT 等）", "Japanese Language Proficiency Certificate"],
+    statement_of_purpose: ["志望理由書", "Statement of Purpose"],
+    recommendation_letter: ["推薦書", "Letter of Recommendation"],
+    english_score: ["英語能力證明", "English Proficiency Score Report"],
+    cv_resume: ["履歷書／職務經歷書", "Curriculum Vitae / Resume"],
+    work_certificate: ["在職證明書", "Certificate of Employment"],
+    research_plan: ["研究計畫書", "Research Plan"],
+    essay: ["小論文／課題論文", "Essay"],
+    financial_proof: ["財力證明", "Proof of Financial Resources"],
+    gmat_gre: ["GMAT／GRE 成績", "GMAT / GRE Score Report"]
+  };
+  function commonName(itemId, fallback) {
+    var pair = COMMON_NAMES[itemId];
+    if (pair) return PAGE_LANG === "en" ? pair[1] : pair[0];
+    return fallback || itemId;
+  }
+  // Issue #121：共通材料彙整（itemId 出現在 ≥2 間目標學校、排除 other_* 校別專屬項）。
+  function commonMaterials() {
+    var byItem = {}, order = [];
+    targetSchools.forEach(function (school) {
+      var entry = prepBySchool[school.id];
+      (entry ? (entry.materials || []) : []).forEach(function (m) {
+        if (!m.itemId || m.itemId.indexOf("other_") === 0) return;
+        if (!byItem[m.itemId]) { byItem[m.itemId] = []; order.push(m.itemId); }
+        byItem[m.itemId].push({ school: school, material: m });
+      });
+    });
+    return order.filter(function (id) { return byItem[id].length >= 2; })
+      .map(function (id) { return { itemId: id, entries: byItem[id] }; })
+      .sort(function (a, b) { return b.entries.length - a.entries.length; });
+  }
+  function commonStatus(entries, itemId) {
+    var sts = entries.map(function (e) { return statusOf(e.school.id, itemId); });
+    if (sts.every(function (s) { return s === "done"; })) return "done";
+    if (sts.every(function (s) { return s === "todo"; })) return "todo";
+    return "doing";
+  }
+  function renderCommon() {
+    var section = $("prep-common-section"), host = $("prep-common");
+    if (!section || !host) return;
+    var list = targetSchools.length >= 2 ? commonMaterials() : [];
+    if (list.length === 0) { section.hidden = true; host.innerHTML = ""; return; }
+    section.hidden = false;
+    host.innerHTML = '<ul class="prep-materials">' + list.map(function (g) {
+      var st = commonStatus(g.entries, g.itemId);
+      var maxCopies = 0, anyOriginal = false, anyTranslation = false, reqCount = 0;
+      g.entries.forEach(function (e) {
+        if (e.material.copies > maxCopies) maxCopies = e.material.copies;
+        if (e.material.original) anyOriginal = true;
+        if (e.material.translation) anyTranslation = true;
+        if (e.material.required) reqCount++;
+      });
+      var bits = [fmt(STR.commonSchoolsTemplate, { n: g.entries.length }),
+        reqCount === g.entries.length ? STR.commonRequiredAll : STR.commonRequiredSome];
+      if (maxCopies) bits.push(fmt(STR.commonMaxCopiesTemplate, { n: maxCopies }));
+      if (anyOriginal) bits.push(STR.original);
+      if (anyTranslation) bits.push(STR.translation);
+      var detail = g.entries.map(function (e) {
+        return '<li>' + esc(schoolName(e.school)) + "：" + esc(pickLang(e.material.name, e.material.nameEn))
+          + "（" + esc(materialMeta(e.material)) + "）</li>";
+      }).join("");
+      return '<li class="prep-item">'
+        + '<button type="button" class="prep-status prep-st-' + st + '" data-common-item="' + esc(g.itemId) + '" data-status="' + st + '">' + esc(STR["status_" + st]) + "</button>"
+        + '<div class="prep-item-body"><div class="prep-item-name">' + esc(commonName(g.itemId, pickLang(g.entries[0].material.name, g.entries[0].material.nameEn))) + "</div>"
+        + '<div class="prep-item-meta">' + esc(bits.join(" · ")) + "</div>"
+        + '<details class="prep-common-detail"><summary>' + esc(g.entries.map(function (e) { return schoolName(e.school); }).join("、")) + "</summary><ul>" + detail + "</ul></details>"
+        + "</div></li>";
+    }).join("") + "</ul>";
+  }
+  // Issue #121：訂閱操作區（mode=filters 說明＋管理連結＋取消全部；mode=schools 取消全部）。
+  function renderSubActions() {
+    var host = $("prep-sub-actions");
+    if (!host || !subscription || subscription.status === "unsubscribed") { if (host) host.innerHTML = ""; return; }
+    var filters = subscription.filters || {};
+    var manageHref = PAGE_LANG === "en" ? "/manage/" : "/zh-tw/manage/";
+    var html = "";
+    if (filters.mode !== "schools") {
+      html += '<p class="sub-desc">' + esc(STR.filtersModeNote)
+        + ' <a href="' + manageHref + '">' + esc(STR.manageFilters) + "</a></p>";
+    }
+    html += '<button type="button" class="btn-secondary prep-remove-btn" data-remove-all="1">' + esc(STR.cancelAll) + "</button>";
+    host.innerHTML = html;
+  }
+  function putSubscription(status, filters) {
+    var body = { locale: PAGE_LANG, status: status };
+    if (filters) body.filters = filters;
+    return fetch(API_BASE + "/api/subscriptions/me", {
+      method: "PUT", credentials: "include",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("put-sub:" + res.status);
+      return res.json();
+    });
+  }
+  function refreshAfterRemoval(removedId) {
+    targetSchools = targetSchools.filter(function (s) { return s.id !== removedId; });
+    if (selectedSchoolId === removedId) selectedSchoolId = targetSchools.length ? targetSchools[0].id : null;
+    allTopics = allTopics.filter(function (t) { return t.schoolId !== removedId; });
+    var researchSel = $("research-school");
+    if (researchSel && researchSel.value === removedId) researchSel.value = "";
+    if (targetSchools.length === 0) { showEmptyGuide(); return; }
+    renderSchoolTable(); renderTimeline(); renderCommon(); renderSubActions();
+    fillTopicFilters(); renderTopics();
+  }
+  function showEmptyGuide() {
+    var dashboard = $("prep-dashboard"); if (dashboard) dashboard.hidden = true;
+    var guide = $("prep-empty-guide"); if (guide) guide.hidden = false;
+    renderCommon();
+  }
+  function cancelEntireSubscription() {
+    // 不傳 filters：避免 mode=schools 空 schoolIds 被 Worker 驗證拒絕（400）。
+    return putSubscription("unsubscribed", null).then(function (result) {
+      if (result && result.subscription) subscription = result.subscription;
+      else if (subscription) subscription.status = "unsubscribed";
+      targetSchools = []; selectedSchoolId = null; allTopics = [];
+      showEmptyGuide();
+      setMsg(STR.unsubscribed, false);
+    }).catch(function () { setMsg(STR.saveFailed, true); });
+  }
+  function removeSchoolSubscription(schoolId, btn) {
+    var school = schoolsById[schoolId];
+    if (!school || !subscription) return;
+    var filters = subscription.filters || {};
+    var ids = (filters.schoolIds || []).slice();
+    var isLast = ids.length <= 1;
+    var confirmText = fmt(isLast ? STR.removeLastConfirmTemplate : STR.removeSchoolConfirmTemplate, { name: schoolName(school) });
+    if (!window.confirm(confirmText)) return;
+    if (btn) btn.disabled = true;
+    if (isLast) { cancelEntireSubscription(); return; }
+    var nextFilters = {};
+    Object.keys(filters).forEach(function (k) { nextFilters[k] = filters[k]; });
+    nextFilters.schoolIds = ids.filter(function (id) { return id !== schoolId; });
+    putSubscription(subscription.status === "paused" ? "paused" : "active", nextFilters)
+      .then(function (result) {
+        if (result && result.subscription) subscription = result.subscription;
+        else subscription.filters = nextFilters;
+        refreshAfterRemoval(schoolId);
+        setMsg(fmt(STR.removedTemplate, { name: schoolName(school) }), false);
+      })
+      .catch(function () { if (btn) btn.disabled = false; setMsg(STR.saveFailed, true); });
+  }
+  function cycleCommonStatus(itemId, btn) {
+    var group = commonMaterials().filter(function (g) { return g.itemId === itemId; })[0];
+    if (!group) return;
+    var next = cycleStatus(commonStatus(group.entries, itemId));
+    var todo = group.entries.filter(function (e) { return statusOf(e.school.id, itemId) !== next; });
+    var prev = {};
+    todo.forEach(function (e) { prev[e.school.id] = statusOf(e.school.id, itemId); progress[e.school.id + "|" + itemId] = next; });
+    if (btn) btn.disabled = true;
+    renderSchoolTable(); renderCommon();
+    var failed = [];
+    function batch(list) {
+      if (list.length === 0) return Promise.resolve();
+      return Promise.allSettled(list.slice(0, 5).map(function (e) {
+        return fetch(API_BASE + "/api/prep/progress", {
+          method: "PUT", credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ schoolId: e.school.id, itemId: itemId, status: next })
+        }).then(function (res) { if (!res.ok) throw new Error("put:" + res.status); })
+          .catch(function () { failed.push(e); });
+      })).then(function () { return batch(list.slice(5)); });
+    }
+    batch(todo).then(function () {
+      failed.forEach(function (e) { progress[e.school.id + "|" + itemId] = prev[e.school.id]; });
+      renderSchoolTable(); renderCommon();
+      if (failed.length) setMsg(STR.saveFailed, true);
+    });
+  }
+
   function renderTimeline() {
     var host = $("prep-timeline");
     if (!host) return;
@@ -1966,6 +2177,15 @@ PREP_JS = r"""
   function onPrepClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var removeBtn = t.closest("[data-remove-school]");
+    if (removeBtn) { removeSchoolSubscription(removeBtn.getAttribute("data-remove-school"), removeBtn); return; }
+    var removeAllBtn = t.closest("[data-remove-all]");
+    if (removeAllBtn) {
+      if (window.confirm(STR.cancelAllConfirm)) { removeAllBtn.disabled = true; cancelEntireSubscription(); }
+      return;
+    }
+    var commonBtn = t.closest("[data-common-item]");
+    if (commonBtn) { cycleCommonStatus(commonBtn.getAttribute("data-common-item"), commonBtn); return; }
     var row = t.closest("[data-select-school]");
     if (row) {
       var sid = row.getAttribute("data-select-school");
@@ -2669,6 +2889,10 @@ PREP_JS = r"""
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  var commonHost = $("prep-common");
+  if (commonHost) commonHost.addEventListener("click", onPrepClick);
+  var subActionsHost = $("prep-sub-actions");
+  if (subActionsHost) subActionsHost.addEventListener("click", onPrepClick);
   var reportsHost = $("prep-reports-section");
   if (reportsHost) reportsHost.addEventListener("click", function (e) {
     var t = e.target;
@@ -2739,6 +2963,19 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "deadlineKindOverseas": ui["deadlineKindOverseas"],
         "materialsLabel": ui["prepMaterialsLabel"],
         "targetSchoolsLabel": ui["prepSchoolsTitle"],
+        "removeSchool": ui["prepRemoveSchool"],
+        "removeSchoolConfirmTemplate": ui["prepRemoveSchoolConfirm"],
+        "removeLastConfirmTemplate": ui["prepRemoveLastConfirm"],
+        "removedTemplate": ui["prepRemoved"],
+        "unsubscribed": ui["prepUnsubscribed"],
+        "filtersModeNote": ui["prepFiltersModeNote"],
+        "manageFilters": ui["prepManageFilters"],
+        "cancelAll": ui["prepCancelAll"],
+        "cancelAllConfirm": ui["prepCancelAllConfirm"],
+        "commonSchoolsTemplate": ui["prepCommonSchools"],
+        "commonRequiredAll": ui["prepCommonRequiredAll"],
+        "commonRequiredSome": ui["prepCommonRequiredSome"],
+        "commonMaxCopiesTemplate": ui["prepCommonMaxCopies"],
         "copiesTemplate": ui["prepCopies"](12345).replace("12345", "{n}"),
         "wordLimitTemplate": ui["prepWordLimit"](12345).replace("12345", "{n}"),
         # Issue #40：學校選擇器＋單校分頁
@@ -3002,6 +3239,11 @@ PREP_PAGE_CSS = """
 .prep-research-result { border-top: 1px solid #f1f5f9; padding: 14px 0; }
 .prep-research-prof { padding: 6px 0; }
 .prep-research-followups { margin: 4px 0 0; padding-left: 18px; font-size: 0.92rem; }
+.prep-remove-btn { min-height: 44px; padding: 10px 16px; margin: 8px 0; }
+.prep-detail-remove { margin: 8px 0; }
+.prep-common-detail { font-size: 0.85rem; color: #475569; margin-top: 4px; }
+.prep-common-detail summary { cursor: pointer; padding: 6px 0; overflow-wrap: anywhere; }
+.prep-common-detail ul { margin: 4px 0; padding-left: 18px; }
 @media (max-width: 768px) {
   /* iOS focus zoom 防護：表單字體 ≥16px（375px 靜態審計 2026-12-12）。 */
   .prep-research-box textarea, .prep-research-box input[type="text"], .prep-research-box select { font-size: 16px; }
@@ -3199,9 +3441,15 @@ def render_prep_page(
           <h2 class="prep-section-title">{html.escape(ui['prepTimelineTitle'])}</h2>
           <ul id="prep-timeline" class="prep-timeline"></ul>
         </section>
+        <section id="prep-common-section" hidden>
+          <h2 class="prep-section-title">{html.escape(ui['prepCommonTitle'])}</h2>
+          <p class="sub-desc">{html.escape(ui['prepCommonDesc'])}</p>
+          <div id="prep-common"></div>
+        </section>
         <section>
           <h2 class="prep-section-title">{html.escape(ui['prepSchoolsTitle'])}</h2>
           <p class="sub-desc">{html.escape(ui['prepSelectHint'])}</p>
+          <div id="prep-sub-actions"></div>
           <div id="prep-school-table-wrap" class="prep-school-table-wrap"><div id="prep-cards"></div></div>
           <div id="prep-detail"></div>
         </section>
