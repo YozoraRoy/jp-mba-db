@@ -1922,6 +1922,7 @@ PREP_JS = r"""
 
   // Issue #121：共通材料 canonical itemId 統一雙語名稱（各校原始名稱寫法不一，
   // 共通區塊不可直接取第一間學校的 name；未知 itemId fallback 該校名稱）。
+  var commonBusy = {}; // Issue #121：共通進度送出中旗標（防連點競態）
   var COMMON_NAMES = {
     graduation_certificate: ["畢業（見込）證明書", "Certificate of (Expected) Graduation"],
     transcript: ["成績證明書", "Academic Transcript"],
@@ -1985,14 +1986,15 @@ PREP_JS = r"""
       if (anyOriginal) bits.push(STR.original);
       if (anyTranslation) bits.push(STR.translation);
       var detail = g.entries.map(function (e) {
-        return '<li>' + esc(schoolName(e.school)) + "：" + esc(pickLang(e.material.name, e.material.nameEn))
-          + "（" + esc(materialMeta(e.material)) + "）</li>";
+        var sep = PAGE_LANG === "en" ? ": " : "：", lp = PAGE_LANG === "en" ? " (" : "（", rp = PAGE_LANG === "en" ? ")" : "）";
+        return '<li>' + esc(schoolName(e.school)) + sep + esc(pickLang(e.material.name, e.material.nameEn))
+          + lp + materialMeta(e.material) + rp + "</li>";
       }).join("");
       return '<li class="prep-item">'
-        + '<button type="button" class="prep-status prep-st-' + st + '" data-common-item="' + esc(g.itemId) + '" data-status="' + st + '">' + esc(STR["status_" + st]) + "</button>"
+        + '<button type="button" class="prep-status prep-st-' + st + '" data-common-item="' + esc(g.itemId) + '" data-status="' + st + '"' + (commonBusy[g.itemId] ? " disabled" : "") + '>' + esc(STR["status_" + st]) + "</button>"
         + '<div class="prep-item-body"><div class="prep-item-name">' + esc(commonName(g.itemId, pickLang(g.entries[0].material.name, g.entries[0].material.nameEn))) + "</div>"
         + '<div class="prep-item-meta">' + esc(bits.join(" · ")) + "</div>"
-        + '<details class="prep-common-detail"><summary>' + esc(g.entries.map(function (e) { return schoolName(e.school); }).join("、")) + "</summary><ul>" + detail + "</ul></details>"
+        + '<details class="prep-common-detail"><summary>' + esc(g.entries.map(function (e) { return schoolName(e.school); }).join(PAGE_LANG === "en" ? ", " : "、")) + "</summary><ul>" + detail + "</ul></details>"
         + "</div></li>";
     }).join("") + "</ul>";
   }
@@ -2036,7 +2038,7 @@ PREP_JS = r"""
     var guide = $("prep-empty-guide"); if (guide) guide.hidden = false;
     renderCommon();
   }
-  function cancelEntireSubscription() {
+  function cancelEntireSubscription(btn) {
     // 不傳 filters：避免 mode=schools 空 schoolIds 被 Worker 驗證拒絕（400）。
     return putSubscription("unsubscribed", null).then(function (result) {
       if (result && result.subscription) subscription = result.subscription;
@@ -2044,7 +2046,7 @@ PREP_JS = r"""
       targetSchools = []; selectedSchoolId = null; allTopics = [];
       showEmptyGuide();
       setMsg(STR.unsubscribed, false);
-    }).catch(function () { setMsg(STR.saveFailed, true); });
+    }).catch(function () { if (btn) btn.disabled = false; setMsg(STR.saveFailed, true); });
   }
   function removeSchoolSubscription(schoolId, btn) {
     var school = schoolsById[schoolId];
@@ -2055,7 +2057,7 @@ PREP_JS = r"""
     var confirmText = fmt(isLast ? STR.removeLastConfirmTemplate : STR.removeSchoolConfirmTemplate, { name: schoolName(school) });
     if (!window.confirm(confirmText)) return;
     if (btn) btn.disabled = true;
-    if (isLast) { cancelEntireSubscription(); return; }
+    if (isLast) { cancelEntireSubscription(btn); return; }
     var nextFilters = {};
     Object.keys(filters).forEach(function (k) { nextFilters[k] = filters[k]; });
     nextFilters.schoolIds = ids.filter(function (id) { return id !== schoolId; });
@@ -2069,14 +2071,15 @@ PREP_JS = r"""
       .catch(function () { if (btn) btn.disabled = false; setMsg(STR.saveFailed, true); });
   }
   function cycleCommonStatus(itemId, btn) {
+    if (commonBusy[itemId]) return;
     var group = commonMaterials().filter(function (g) { return g.itemId === itemId; })[0];
     if (!group) return;
     var next = cycleStatus(commonStatus(group.entries, itemId));
     var todo = group.entries.filter(function (e) { return statusOf(e.school.id, itemId) !== next; });
     var prev = {};
     todo.forEach(function (e) { prev[e.school.id] = statusOf(e.school.id, itemId); progress[e.school.id + "|" + itemId] = next; });
-    if (btn) btn.disabled = true;
-    renderSchoolTable(); renderCommon();
+    commonBusy[itemId] = true;
+    renderSchoolTable();
     var failed = [];
     function batch(list) {
       if (list.length === 0) return Promise.resolve();
@@ -2091,7 +2094,8 @@ PREP_JS = r"""
     }
     batch(todo).then(function () {
       failed.forEach(function (e) { progress[e.school.id + "|" + itemId] = prev[e.school.id]; });
-      renderSchoolTable(); renderCommon();
+      delete commonBusy[itemId];
+      renderSchoolTable();
       if (failed.length) setMsg(STR.saveFailed, true);
     });
   }
@@ -2181,7 +2185,7 @@ PREP_JS = r"""
     if (removeBtn) { removeSchoolSubscription(removeBtn.getAttribute("data-remove-school"), removeBtn); return; }
     var removeAllBtn = t.closest("[data-remove-all]");
     if (removeAllBtn) {
-      if (window.confirm(STR.cancelAllConfirm)) { removeAllBtn.disabled = true; cancelEntireSubscription(); }
+      if (window.confirm(STR.cancelAllConfirm)) { removeAllBtn.disabled = true; cancelEntireSubscription(removeAllBtn); }
       return;
     }
     var commonBtn = t.closest("[data-common-item]");
