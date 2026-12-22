@@ -26,7 +26,7 @@ MOCK_DAILY_TOKEN_CAP = "200000"
 DEEPSEEK_MODEL = "deepseek-flash"
 DEEPSEEK_API_BASE = "https://api.deepseek.com/v1"
 AI_CONTROL_USAGE_URL = "https://ai.vestential.com/api/usage/report"
-MAIL_FROM = "Japan MBA DB <notify@mba.vestential.com>"
+MAIL_FROM = "Vestential Japan MBA <notify@mba.vestential.com>"
 MAIL_REPLY_TO = "mba@vestential.com"
 ALERT_TO = "mba@vestential.com"
 
