@@ -3293,7 +3293,7 @@ def _latest_update_date_from_file() -> str:
 
 def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     """Issue #31：全站共用 56px topbar（#28 設計）。首頁、文章頁、管理頁、/prep/
-    共用同一結構、同一順序：選校比較／COE 指南／免筆試／HSP 試算／關於／準備工作台。
+    共用同一結構、同一順序：選校比較／COE 指南／免筆試／HSP 試算／關於／準備工作台／說明會／更新。
     右側為語系切換＋唯一登入狀態區（initialMe() 共用，不增加 API 請求）。"""
     ui = I18N_UI[lang]
     en_active = " active" if lang == "en" else ""
@@ -3307,6 +3307,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     hsp_href = prefix + "/tools/hsp-calculator/"
     about_href = prefix + "/about/"
     prep_href = prefix + "/prep/"
+    events_href = prefix + "/guides/admission-events/"
     updates_href = prefix + "/updates/"
     if lang == "en":
         links = [
@@ -3316,6 +3317,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("hsp", hsp_href, "HSP Calculator"),
             ("about", about_href, "About"),
             ("prep", prep_href, "Prep"),
+            ("events", events_href, "Events"),
             ("updates", updates_href, "Updates"),
         ]
     else:
@@ -3326,6 +3328,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("hsp", hsp_href, "HSP 試算"),
             ("about", about_href, "關於"),
             ("prep", prep_href, "準備工作台"),
+            ("events", events_href, "說明會"),
             ("updates", updates_href, "更新"),
         ]
     latest_update = _latest_update_date_from_file()
@@ -4247,11 +4250,11 @@ def main() -> None:
         # Issue #110：全校入試說明會一覽（data/events.json，過期隱藏）。
         (ROOT / "guides" / "admission-events" / "index.html", build_events_page(
             "en", schools_doc, events_doc, assets_hash, en_disc, updated_str,
-            topbar_html=render_topbar("en", "", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+            topbar_html=render_topbar("en", "events", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
             auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
         (ROOT / "zh-tw" / "guides" / "admission-events" / "index.html", build_events_page(
             "zh-Hant", schools_doc, events_doc, assets_hash, zh_disc, updated_str,
-            topbar_html=render_topbar("zh-Hant", "", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+            topbar_html=render_topbar("zh-Hant", "events", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:
