@@ -362,7 +362,7 @@ footer.disclaimer a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 56px;
+  min-height: 56px;
   background: #fff;
   border-bottom: 1px solid var(--border);
   margin: -16px -24px 18px;
