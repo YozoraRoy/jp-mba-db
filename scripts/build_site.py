@@ -304,6 +304,13 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockSessionExpired": "Your session has expired. Please sign in again.",
         "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.",
         "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.",
+        # Issue #125：輸入框字數提示／即時計數／達上限與超上限紅字（zh 同步）
+        "mockTopicHint": "Max 500 characters",
+        "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.",
+        "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.",
+        "charCountTemplate": lambda n, m: f"{n} / {m} characters",
+        "charAtLimitTemplate": lambda m: f"You have reached the {m}-character limit; anything beyond it will not be sent.",
+        "charOverLimitTemplate": lambda m: f"You are over the {m}-character limit. Please shorten it before sending.",
         # Issue #103: AI report saving + completion email
         "mockEmailReport": "Email me the report link when finished",
         "reportsTitle": "My AI reports",
@@ -340,6 +347,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subPending": "Thank you! Your submission is pending review and will appear after approval.",
         "mockSubError": "Submission failed. Please try again.",
         "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.",
+        "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.",
+        "subQuestionEnHint": "Max 500 characters",
+        "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.",
         "subMissing": "Please fill in the year, round, category and question.",
         "subCommunityTitle": "Community-submitted questions",
         "subCommunityBadge": "Community submission",
@@ -695,6 +705,13 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "mockSessionExpired": "登入已過期，請重新登入。",
         "mockSessionInvalid": "這場模擬口試已失效，請重新開始。",
         "mockAnswerTooLong": "回答超過 1000 字，請縮短後再送出。",
+        # Issue #125：輸入框字數提示／即時計數／達上限與超上限紅字（en 同步）
+        "mockTopicHint": "上限 500 字",
+        "mockAnswerHint": "每輪回答上限 1,000 字。請以面試回答方式輸入；與面試無關的指令將被忽略。",
+        "mockTopicTooLong": "研究主題超過 500 字，請縮短後再送出。",
+        "charCountTemplate": lambda n, m: f"{n} / {m} 字",
+        "charAtLimitTemplate": lambda m: f"已達 {m} 字上限，超出部分不會送出。",
+        "charOverLimitTemplate": lambda m: f"已超過 {m} 字上限，請縮短後再送出。",
         # Issue #103：AI 報告保存＋完成寄信
         "mockEmailReport": "完成後寄送報告連結到信箱",
         "reportsTitle": "我的 AI 報告",
@@ -731,6 +748,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subPending": "謝謝分享！投稿待審核中，通過後才會公開顯示。",
         "mockSubError": "投稿失敗，請再試一次。",
         "subQuestionTooLong": "題目超過 500 字，請縮短後再送出。",
+        "subQuestionHint": "上限 500 字，內容經人工審核後公開，請勿填個人資料／廣告／程式碼。",
+        "subQuestionEnHint": "上限 500 字",
+        "subDailyLimit": "今日投稿已達每日上限 10 篇，請明天再試。",
         "subMissing": "請填寫年度、輪次、分類與題目。",
         "subCommunityTitle": "社群投稿題目",
         "subCommunityBadge": "社群投稿",
@@ -1493,6 +1513,47 @@ PREP_JS = r"""
     m.textContent = text || "";
     m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
   }
+  // Issue #125：輸入框字數提示＋即時計數（mock 主題 500／回答 1,000／投稿
+  // 題目與英文題目各 500）。計數以 value.length 計算（與 maxlength 行為一致）；
+  // 達警示門檻（上限九成）轉警示色，達上限與超過上限皆紅字但文案區分
+  // （語音／自動帶入以 JS 寫 value 不受 maxlength 限制，可能真的超限，
+  // 寫入後須主動呼叫 updateCharCount 同步，見 startVoiceInput／
+  // bringResearchToMock）。一般輸入／貼上由 prep-detail 的 input 委派更新。
+  var CHAR_COUNT_FIELDS = {
+    "mock-topic": { countId: "mock-topic-count", max: 500, warnAt: 450 },
+    "mock-answer": { countId: "mock-answer-count", max: 1000, warnAt: 900 },
+    "sub-question": { countId: "sub-question-count", max: 500, warnAt: 450 },
+    "sub-question-en": { countId: "sub-question-en-count", max: 500, warnAt: 450 }
+  };
+  function charMaxLabel(max) { return max === 1000 ? "1,000" : String(max); }
+  function charCountState(len, cfg) {
+    if (len > cfg.max) return { cls: " prep-char-over", warn: fmt(STR.charOverLimitTemplate, { m: charMaxLabel(cfg.max) }) };
+    if (len === cfg.max) return { cls: " prep-char-over", warn: fmt(STR.charAtLimitTemplate, { m: charMaxLabel(cfg.max) }) };
+    if (len >= cfg.warnAt) return { cls: " prep-char-warn-state", warn: "" };
+    return { cls: "", warn: "" };
+  }
+  function charCountHtml(fieldId, hint, initialValue) {
+    var cfg = CHAR_COUNT_FIELDS[fieldId];
+    var len = (initialValue || "").length;
+    var st = charCountState(len, cfg);
+    return '<span class="prep-char-count"><span class="prep-char-hint">' + esc(hint) + "</span>"
+      + ' <span id="' + cfg.countId + '" class="prep-char-count-num' + st.cls + '" aria-live="polite">'
+      + esc(fmt(STR.charCountTemplate, { n: len, m: charMaxLabel(cfg.max) })) + "</span>"
+      + ' <span id="' + cfg.countId + '-warn" class="prep-char-warn" aria-live="polite">' + esc(st.warn) + "</span></span>";
+  }
+  function updateCharCount(fieldId) {
+    var cfg = CHAR_COUNT_FIELDS[fieldId];
+    if (!cfg) return;
+    var el = $(fieldId);
+    var countEl = $(cfg.countId);
+    if (!el || !countEl) return;
+    var len = (el.value || "").length;
+    var st = charCountState(len, cfg);
+    countEl.textContent = fmt(STR.charCountTemplate, { n: len, m: charMaxLabel(cfg.max) });
+    countEl.className = "prep-char-count-num" + st.cls;
+    var warnEl = $(cfg.countId + "-warn");
+    if (warnEl) warnEl.textContent = st.warn;
+  }
   // 進行中的模擬會話暫存（#19 前例：只用 sessionStorage）：重整頁面後可續答；
   // 完成、重開或失效即清除。存取失敗不擋口試。
   function saveMockSession() {
@@ -1551,7 +1612,8 @@ PREP_JS = r"""
       var pendingTopic = pendingMockTopic && (!pendingMockSchoolId || pendingMockSchoolId === school.id)
         ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
-        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
+        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea>"
+        + charCountHtml("mock-topic", STR.mockTopicHint, pendingTopic) + "</label>"
         + '<label class="prep-mock-email"><input type="checkbox" id="mock-email-report" checked> ' + esc(STR.mockEmailReport) + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
@@ -1576,7 +1638,8 @@ PREP_JS = r"""
         + '<button type="button" class="btn-secondary" data-mock-action="speak"' + (ttsSupported() ? "" : " hidden") + ">" + esc(STR.mockSpeak) + "</button>"
         + '<button type="button" class="btn-secondary" data-mock-action="voice"' + (speechSupported() ? "" : " hidden") + ">" + esc(STR.mockVoice) + "</button></div>"
         + '<label>' + esc(STR.mockAnswerLabel)
-        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea></label>'
+        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea>'
+        + charCountHtml("mock-answer", STR.mockAnswerHint, "") + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="send">' + esc(STR.mockSend) + "</button></div>";
     }
     return html + "</div></div>";
@@ -1608,7 +1671,11 @@ PREP_JS = r"""
           if (res && res[0]) transcript = res[0].transcript || "";
         } catch (e) { transcript = ""; }
         var ansEl = $("mock-answer");
-        if (ansEl && transcript) ansEl.value = (ansEl.value ? ansEl.value + " " : "") + transcript;
+        if (ansEl && transcript) {
+          ansEl.value = (ansEl.value ? ansEl.value + " " : "") + transcript;
+          // Issue #125：JS 寫 value 不觸發 input 也不受 maxlength 限制，主動同步計數。
+          updateCharCount("mock-answer");
+        }
       };
       rec.onend = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
       rec.onerror = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
@@ -1632,7 +1699,8 @@ PREP_JS = r"""
     if (!schoolId) return;
     if (action === "start") {
       var topicEl = $("mock-topic");
-      var topic = topicEl ? topicEl.value.trim().slice(0, 500) : "";
+      // Issue #125：不靜默 slice 截斷；超限由後端 topic_too_long 回紅字提示。
+      var topic = topicEl ? topicEl.value.trim() : "";
       if (btn) { btn.disabled = true; btn.textContent = STR.mockStarting; }
       setMockMsg("", false);
       var body = { action: "start", schoolId: schoolId };
@@ -1657,6 +1725,16 @@ PREP_JS = r"""
             throw new Error("mock:429");
           });
         }
+        if (res.status === 400) {
+          // Issue #125：topic_too_long 顯示含 500 字上限的紅字（比照
+          // answer_too_long），不重繪，保留已輸入主題。
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            var err = (json && json.error) || "";
+            if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
+            setMockMsg(err === "topic_too_long" ? STR.mockTopicTooLong : STR.mockServiceError, true);
+            throw new Error("mock:400:kept");
+          });
+        }
         if (!res.ok) throw new Error("mock:" + res.status);
         return res.json();
       }).then(function (json) {
@@ -1675,6 +1753,7 @@ PREP_JS = r"""
         renderDetail();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:429") === 0) return;
+        if (String(e.message).indexOf("mock:400") === 0) return;
         // 其他錯誤（5xx／網路）：不重繪，保留已輸入的研究主題，只提示並恢復按鈕。
         if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
         setMockMsg(STR.mockServiceError, true);
@@ -1793,8 +1872,10 @@ PREP_JS = r"""
       + '<option value="school">' + esc(STR.subCatSchool) + "</option>"
       + '<option value="followup">' + esc(STR.subCatFollowup) + "</option>"
       + "</select></label>"
-      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea></label>'
-      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea></label>'
+      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea>'
+      + charCountHtml("sub-question", STR.subQuestionHint, "") + "</label>"
+      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea>'
+      + charCountHtml("sub-question-en", STR.subQuestionEnHint, "") + "</label>"
       + '<label class="prep-sub-consent"><input id="sub-consent" type="checkbox"> ' + esc(STR.subConsent) + "</label>"
       + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-sub-action="submit">' + esc(STR.subSubmit) + "</button></div>"
       + "</div></div>";
@@ -1825,6 +1906,16 @@ PREP_JS = r"""
       body: JSON.stringify(body)
     }).then(function (res) {
       if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; } setSubMsg(STR.subLogin, true); throw new Error("sub:401"); }
+      if (res.status === 429) {
+        // Issue #125：每日投稿上限 10 篇（submission_daily_limit）紅字提示，
+        // 不重繪，保留已填表單。
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          var err = (json && json.error) || "";
+          if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; }
+          setSubMsg(err === "submission_daily_limit" ? STR.subDailyLimit : STR.mockSubError, true);
+          throw new Error("sub:429");
+        });
+      }
       if (res.status === 400) {
         // 後端錯誤碼（worker/src/submissions.js）：400 不重繪，保留已填表單；
         // 超字（question_too_long／question_en_too_long）顯示專屬提示。
@@ -1845,7 +1936,7 @@ PREP_JS = r"""
       setSubMsg(STR.subPending, false);
       renderDetail();
     }).catch(function (e) {
-      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0) return;
+      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0 || String(e.message).indexOf("sub:429") === 0) return;
       setSubMsg(STR.mockSubError, true);
       renderDetail();
     });
@@ -2562,6 +2653,8 @@ PREP_JS = r"""
       var topicEl = $("mock-topic");
       if (topicEl) {
         topicEl.value = pendingMockTopic;
+        // Issue #125：自動帶入後主動同步計數（JS 寫 value 不觸發 input）。
+        updateCharCount("mock-topic");
         if (topicEl.focus) topicEl.focus();
       }
       var detail = $("prep-detail");
@@ -2893,6 +2986,10 @@ PREP_JS = r"""
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  // Issue #125：字數計數 input 委派（涵蓋打字與貼上；欄位由 renderDetail 重建）。
+  if (detailHost) detailHost.addEventListener("input", function (e) {
+    if (e.target && CHAR_COUNT_FIELDS[e.target.id]) updateCharCount(e.target.id);
+  });
   var commonHost = $("prep-common");
   if (commonHost) commonHost.addEventListener("click", onPrepClick);
   var subActionsHost = $("prep-sub-actions");
@@ -3045,6 +3142,12 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "mockSessionExpired": ui["mockSessionExpired"],
         "mockSessionInvalid": ui["mockSessionInvalid"],
         "mockAnswerTooLong": ui["mockAnswerTooLong"],
+        "mockTopicHint": ui["mockTopicHint"],
+        "mockAnswerHint": ui["mockAnswerHint"],
+        "mockTopicTooLong": ui["mockTopicTooLong"],
+        "charCountTemplate": ui["charCountTemplate"](12345, 67890).replace("12345", "{n}").replace("67890", "{m}"),
+        "charAtLimitTemplate": ui["charAtLimitTemplate"](12345).replace("12345", "{m}"),
+        "charOverLimitTemplate": ui["charOverLimitTemplate"](12345).replace("12345", "{m}"),
         # Issue #103：AI 報告保存＋完成寄信
         "mockEmailReport": ui["mockEmailReport"],
         "reportsTitle": ui["reportsTitle"],
@@ -3081,6 +3184,9 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "subPending": ui["subPending"],
         "mockSubError": ui["mockSubError"],
         "subQuestionTooLong": ui["subQuestionTooLong"],
+        "subQuestionHint": ui["subQuestionHint"],
+        "subQuestionEnHint": ui["subQuestionEnHint"],
+        "subDailyLimit": ui["subDailyLimit"],
         "subMissing": ui["subMissing"],
         "subCommunityTitle": ui["subCommunityTitle"],
         "subCommunityBadge": ui["subCommunityBadge"],
@@ -3185,6 +3291,13 @@ PREP_PAGE_CSS = """
 .prep-sub-form textarea { resize: vertical; }
 .prep-sub-consent { display: flex !important; gap: 8px; align-items: flex-start; }
 .prep-sub-consent input { margin-top: 3px; flex-shrink: 0; }
+/* Issue #125：字數提示／即時計數（375px flex-wrap 自然換行不溢出；警示色
+   達九成、紅字達／超過上限；tabular-nums 避免數字跳動）。 */
+.prep-char-count { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-top: 4px; font-size: 0.85rem; color: #64748b; min-height: 1.2em; }
+.prep-char-count-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prep-char-warn-state { color: #b45309; font-weight: 600; }
+.prep-char-over { color: #b91c1c; font-weight: 700; }
+.prep-char-warn { color: #b91c1c; font-weight: 600; }
 .prep-card-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
 .prep-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }

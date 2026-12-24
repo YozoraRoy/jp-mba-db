@@ -62,6 +62,13 @@
 .prep-sub-form textarea { resize: vertical; }
 .prep-sub-consent { display: flex !important; gap: 8px; align-items: flex-start; }
 .prep-sub-consent input { margin-top: 3px; flex-shrink: 0; }
+/* Issue #125：字數提示／即時計數（375px flex-wrap 自然換行不溢出；警示色
+   達九成、紅字達／超過上限；tabular-nums 避免數字跳動）。 */
+.prep-char-count { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-top: 4px; font-size: 0.85rem; color: #64748b; min-height: 1.2em; }
+.prep-char-count-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prep-char-warn-state { color: #b45309; font-weight: 600; }
+.prep-char-over { color: #b91c1c; font-weight: 700; }
+.prep-char-warn { color: #b91c1c; font-weight: 600; }
 .prep-card-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .prep-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
 .prep-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
@@ -300,7 +307,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
+  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockTopicHint": "Max 500 characters", "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.", "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.", "charCountTemplate": "{n} / {m} characters", "charAtLimitTemplate": "You have reached the {m}-character limit; anything beyond it will not be sent.", "charOverLimitTemplate": "You are over the {m}-character limit. Please shorten it before sending.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.", "subQuestionEnHint": "Max 500 characters", "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -719,6 +726,47 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     m.textContent = text || "";
     m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
   }
+  // Issue #125：輸入框字數提示＋即時計數（mock 主題 500／回答 1,000／投稿
+  // 題目與英文題目各 500）。計數以 value.length 計算（與 maxlength 行為一致）；
+  // 達警示門檻（上限九成）轉警示色，達上限與超過上限皆紅字但文案區分
+  // （語音／自動帶入以 JS 寫 value 不受 maxlength 限制，可能真的超限，
+  // 寫入後須主動呼叫 updateCharCount 同步，見 startVoiceInput／
+  // bringResearchToMock）。一般輸入／貼上由 prep-detail 的 input 委派更新。
+  var CHAR_COUNT_FIELDS = {
+    "mock-topic": { countId: "mock-topic-count", max: 500, warnAt: 450 },
+    "mock-answer": { countId: "mock-answer-count", max: 1000, warnAt: 900 },
+    "sub-question": { countId: "sub-question-count", max: 500, warnAt: 450 },
+    "sub-question-en": { countId: "sub-question-en-count", max: 500, warnAt: 450 }
+  };
+  function charMaxLabel(max) { return max === 1000 ? "1,000" : String(max); }
+  function charCountState(len, cfg) {
+    if (len > cfg.max) return { cls: " prep-char-over", warn: fmt(STR.charOverLimitTemplate, { m: charMaxLabel(cfg.max) }) };
+    if (len === cfg.max) return { cls: " prep-char-over", warn: fmt(STR.charAtLimitTemplate, { m: charMaxLabel(cfg.max) }) };
+    if (len >= cfg.warnAt) return { cls: " prep-char-warn-state", warn: "" };
+    return { cls: "", warn: "" };
+  }
+  function charCountHtml(fieldId, hint, initialValue) {
+    var cfg = CHAR_COUNT_FIELDS[fieldId];
+    var len = (initialValue || "").length;
+    var st = charCountState(len, cfg);
+    return '<span class="prep-char-count"><span class="prep-char-hint">' + esc(hint) + "</span>"
+      + ' <span id="' + cfg.countId + '" class="prep-char-count-num' + st.cls + '" aria-live="polite">'
+      + esc(fmt(STR.charCountTemplate, { n: len, m: charMaxLabel(cfg.max) })) + "</span>"
+      + ' <span id="' + cfg.countId + '-warn" class="prep-char-warn" aria-live="polite">' + esc(st.warn) + "</span></span>";
+  }
+  function updateCharCount(fieldId) {
+    var cfg = CHAR_COUNT_FIELDS[fieldId];
+    if (!cfg) return;
+    var el = $(fieldId);
+    var countEl = $(cfg.countId);
+    if (!el || !countEl) return;
+    var len = (el.value || "").length;
+    var st = charCountState(len, cfg);
+    countEl.textContent = fmt(STR.charCountTemplate, { n: len, m: charMaxLabel(cfg.max) });
+    countEl.className = "prep-char-count-num" + st.cls;
+    var warnEl = $(cfg.countId + "-warn");
+    if (warnEl) warnEl.textContent = st.warn;
+  }
   // 進行中的模擬會話暫存（#19 前例：只用 sessionStorage）：重整頁面後可續答；
   // 完成、重開或失效即清除。存取失敗不擋口試。
   function saveMockSession() {
@@ -777,7 +825,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       var pendingTopic = pendingMockTopic && (!pendingMockSchoolId || pendingMockSchoolId === school.id)
         ? pendingMockTopic : "";
       html += '<div class="prep-mock-start"><label>' + esc(STR.mockTopicLabel)
-        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea></label>"
+        + ' <textarea id="mock-topic" rows="2" maxlength="500" placeholder="' + esc(STR.mockTopicPlaceholder) + '" aria-label="' + esc(STR.mockTopicLabel) + '">' + esc(pendingTopic) + "</textarea>"
+        + charCountHtml("mock-topic", STR.mockTopicHint, pendingTopic) + "</label>"
         + '<label class="prep-mock-email"><input type="checkbox" id="mock-email-report" checked> ' + esc(STR.mockEmailReport) + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="start">' + esc(STR.mockStart) + "</button></div></div>";
       return html + "</div>";
@@ -802,7 +851,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         + '<button type="button" class="btn-secondary" data-mock-action="speak"' + (ttsSupported() ? "" : " hidden") + ">" + esc(STR.mockSpeak) + "</button>"
         + '<button type="button" class="btn-secondary" data-mock-action="voice"' + (speechSupported() ? "" : " hidden") + ">" + esc(STR.mockVoice) + "</button></div>"
         + '<label>' + esc(STR.mockAnswerLabel)
-        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea></label>'
+        + ' <textarea id="mock-answer" rows="4" maxlength="1000" placeholder="' + esc(STR.mockAnswerPlaceholder) + '" aria-label="' + esc(STR.mockAnswerLabel) + '"></textarea>'
+        + charCountHtml("mock-answer", STR.mockAnswerHint, "") + "</label>"
         + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-mock-action="send">' + esc(STR.mockSend) + "</button></div>";
     }
     return html + "</div></div>";
@@ -834,7 +884,11 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
           if (res && res[0]) transcript = res[0].transcript || "";
         } catch (e) { transcript = ""; }
         var ansEl = $("mock-answer");
-        if (ansEl && transcript) ansEl.value = (ansEl.value ? ansEl.value + " " : "") + transcript;
+        if (ansEl && transcript) {
+          ansEl.value = (ansEl.value ? ansEl.value + " " : "") + transcript;
+          // Issue #125：JS 寫 value 不觸發 input 也不受 maxlength 限制，主動同步計數。
+          updateCharCount("mock-answer");
+        }
       };
       rec.onend = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
       rec.onerror = function () { if (btn) { btn.disabled = false; btn.textContent = origText || STR.mockVoice; } };
@@ -858,7 +912,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     if (!schoolId) return;
     if (action === "start") {
       var topicEl = $("mock-topic");
-      var topic = topicEl ? topicEl.value.trim().slice(0, 500) : "";
+      // Issue #125：不靜默 slice 截斷；超限由後端 topic_too_long 回紅字提示。
+      var topic = topicEl ? topicEl.value.trim() : "";
       if (btn) { btn.disabled = true; btn.textContent = STR.mockStarting; }
       setMockMsg("", false);
       var body = { action: "start", schoolId: schoolId };
@@ -883,6 +938,16 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
             throw new Error("mock:429");
           });
         }
+        if (res.status === 400) {
+          // Issue #125：topic_too_long 顯示含 500 字上限的紅字（比照
+          // answer_too_long），不重繪，保留已輸入主題。
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            var err = (json && json.error) || "";
+            if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
+            setMockMsg(err === "topic_too_long" ? STR.mockTopicTooLong : STR.mockServiceError, true);
+            throw new Error("mock:400:kept");
+          });
+        }
         if (!res.ok) throw new Error("mock:" + res.status);
         return res.json();
       }).then(function (json) {
@@ -901,6 +966,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         renderDetail();
       }).catch(function (e) {
         if (String(e.message).indexOf("mock:401") === 0 || String(e.message).indexOf("mock:429") === 0) return;
+        if (String(e.message).indexOf("mock:400") === 0) return;
         // 其他錯誤（5xx／網路）：不重繪，保留已輸入的研究主題，只提示並恢復按鈕。
         if (btn) { btn.disabled = false; btn.textContent = STR.mockStart; }
         setMockMsg(STR.mockServiceError, true);
@@ -1019,8 +1085,10 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       + '<option value="school">' + esc(STR.subCatSchool) + "</option>"
       + '<option value="followup">' + esc(STR.subCatFollowup) + "</option>"
       + "</select></label>"
-      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea></label>'
-      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea></label>'
+      + "<label>" + esc(STR.subQuestionLabel) + ' <textarea id="sub-question" rows="3" maxlength="500" aria-label="' + esc(STR.subQuestionLabel) + '"></textarea>'
+      + charCountHtml("sub-question", STR.subQuestionHint, "") + "</label>"
+      + "<label>" + esc(STR.subQuestionEnLabel) + ' <textarea id="sub-question-en" rows="2" maxlength="500" aria-label="' + esc(STR.subQuestionEnLabel) + '"></textarea>'
+      + charCountHtml("sub-question-en", STR.subQuestionEnHint, "") + "</label>"
       + '<label class="prep-sub-consent"><input id="sub-consent" type="checkbox"> ' + esc(STR.subConsent) + "</label>"
       + '<div class="prep-match-controls"><button type="button" class="btn-primary" data-sub-action="submit">' + esc(STR.subSubmit) + "</button></div>"
       + "</div></div>";
@@ -1051,6 +1119,16 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       body: JSON.stringify(body)
     }).then(function (res) {
       if (res.status === 401) { if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; } setSubMsg(STR.subLogin, true); throw new Error("sub:401"); }
+      if (res.status === 429) {
+        // Issue #125：每日投稿上限 10 篇（submission_daily_limit）紅字提示，
+        // 不重繪，保留已填表單。
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          var err = (json && json.error) || "";
+          if (btn) { btn.disabled = false; btn.textContent = STR.subSubmit; }
+          setSubMsg(err === "submission_daily_limit" ? STR.subDailyLimit : STR.mockSubError, true);
+          throw new Error("sub:429");
+        });
+      }
       if (res.status === 400) {
         // 後端錯誤碼（worker/src/submissions.js）：400 不重繪，保留已填表單；
         // 超字（question_too_long／question_en_too_long）顯示專屬提示。
@@ -1071,7 +1149,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       setSubMsg(STR.subPending, false);
       renderDetail();
     }).catch(function (e) {
-      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0) return;
+      if (String(e.message).indexOf("sub:401") === 0 || String(e.message).indexOf("sub:400") === 0 || String(e.message).indexOf("sub:429") === 0) return;
       setSubMsg(STR.mockSubError, true);
       renderDetail();
     });
@@ -1788,6 +1866,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       var topicEl = $("mock-topic");
       if (topicEl) {
         topicEl.value = pendingMockTopic;
+        // Issue #125：自動帶入後主動同步計數（JS 寫 value 不觸發 input）。
+        updateCharCount("mock-topic");
         if (topicEl.focus) topicEl.focus();
       }
       var detail = $("prep-detail");
@@ -2119,6 +2199,10 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   if (cardsHost) cardsHost.addEventListener("click", onPrepClick);
   var detailHost = $("prep-detail");
   if (detailHost) detailHost.addEventListener("click", onPrepClick);
+  // Issue #125：字數計數 input 委派（涵蓋打字與貼上；欄位由 renderDetail 重建）。
+  if (detailHost) detailHost.addEventListener("input", function (e) {
+    if (e.target && CHAR_COUNT_FIELDS[e.target.id]) updateCharCount(e.target.id);
+  });
   var commonHost = $("prep-common");
   if (commonHost) commonHost.addEventListener("click", onPrepClick);
   var subActionsHost = $("prep-sub-actions");

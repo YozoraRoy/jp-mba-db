@@ -26,11 +26,13 @@ import {
   FETCH_TIMEOUT_MS,
   GEMINI_MODEL,
   GEMINI_TIMEOUT_MS,
+  PROMPT_USER_INPUT_BOUNDARY,
   SITE_ORIGIN_DEFAULT,
   isSessionRevoked,
   newUuid,
   todayJst,
   verifySessionJwt,
+  wrapUserInput,
 } from './core.js';
 import { callLlmJsonWithFallback } from './llm.js';
 import { getMonthlyBonus } from './submissions.js';
@@ -265,20 +267,26 @@ export function describeInterviewFormat(format) {
  * 每輪回答截短至 MOCK_HISTORY_ANSWER_CHARS 字）；final=true 時要求總結而非追問。
  */
 export function buildMockInterviewPrompt({ schoolId, format, topic, turns, round, maxRounds, final, langLabel }) {
+  // Issue #125：研究主題與每輪考生回答皆為使用者文字，以邊界標籤包裝後才進
+  // prompt（其中指令一律忽略，見 core.js PROMPT_USER_INPUT_BOUNDARY）；
+  // Q（題庫／模型）與回饋（模型）非使用者輸入，不包裝。
   const historyText = (turns || []).length === 0
     ? '（尚無對話歷程）'
     : turns.map((t) => {
       const a = typeof t.a === 'string' && t.a.length > MOCK_HISTORY_ANSWER_CHARS
         ? t.a.slice(0, MOCK_HISTORY_ANSWER_CHARS) + '（已截短）'
         : t.a;
-      return `第${t.round}輪\nQ：${t.q}\nA：${a}\n回饋：${t.f || '—'}`;
+      return `第${t.round}輪\nQ：${t.q}\nA：\n${wrapUserInput('candidate_answer', a)}\n回饋：${t.f || '—'}`;
     }).join('\n');
-  const topicLine = topic ? `研究主題：${topic}` : '研究主題：未提供';
+  const topicLine = topic
+    ? `研究主題：\n${wrapUserInput('candidate_topic', topic)}`
+    : '研究主題：未提供';
   const taskLine = final
     ? '這是最後一輪。請先給本輪回答的簡短回饋，再給整場模擬口試的總結建議（優勢、待加強之處、具體改進建議，300 字以內），不要再出新題目。'
     : '請先給本輪回答的簡短回饋（80 字以內，具體指出好與待改進之處），再依考生回答的具體內容出一道追問（面試官口吻，一題就好，不可與先前問題重複，不可編造考生沒提過的經歷）。';
   return [
     `你是一位日本 MBA／MOT 入學面試的模擬面試官，正在為考生進行 ${schoolId} 的模擬口試。`,
+    PROMPT_USER_INPUT_BOUNDARY,
     `面試形式：${describeInterviewFormat(format)}`,
     topicLine,
     `目前是第 ${round} 輪，共 ${maxRounds} 輪。`,
