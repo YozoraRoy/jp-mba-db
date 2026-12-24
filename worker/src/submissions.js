@@ -82,6 +82,12 @@ export const SUBMISSION_YEAR_MIN = 2000;
 export const SUBMISSION_YEAR_MAX = 2100;
 /** 公開讀／mine 單次回傳上限（防單一請求掃全表）。 */
 export const SUBMISSION_LIST_LIMIT = 100;
+/**
+ * 每人每日投稿上限（Issue #125，AGY 定案 10/日）：防灌爆 pending 人工審核
+ * 佇列。依 interview_submissions 既有 google_sub＋created_at 以 JST 當日
+ * 計數（免 migration）；超限回 429 submission_daily_limit。
+ */
+export const SUBMISSION_DAILY_LIMIT = 10;
 
 /**
  * 絕對不接受的個資欄位（比對時不分大小寫）：
@@ -331,7 +337,7 @@ function ownSubmission(row) {
 // POST /api/prep/interview/submissions — 匿名投稿（需登入，未登入 401）
 // ---------------------------------------------------------------------------
 
-export async function handleCreateInterviewSubmission(env, request) {
+export async function handleCreateInterviewSubmission(env, request, opts = {}) {
   const siteOrigin = envOr(env, 'SITE_ORIGIN', SITE_ORIGIN_DEFAULT);
   if (!checkOrigin(request, siteOrigin)) {
     return jsonResponse({ error: 'bad_origin' }, 403);
@@ -345,8 +351,23 @@ export async function handleCreateInterviewSubmission(env, request) {
   if (!validated.ok) return jsonResponse({ error: validated.error }, 400);
   const { schoolId, year, round, category, question, questionEn } = validated.value;
 
+  // Issue #125：每日投稿上限。JST 當日起訖換算 UTC ISO，與 created_at
+  // （toISOString）同口徑字串比較；達上限回 429 且不寫入。
+  const now = opts.now || new Date();
+  const dayStartUtc = new Date(`${todayJst(now)}T00:00:00+09:00`);
+  const dayEndUtc = new Date(dayStartUtc.getTime() + 24 * 3600 * 1000);
+  const countRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM interview_submissions WHERE google_sub = ? AND created_at >= ? AND created_at < ?',
+  ).bind(session.payload.sub, dayStartUtc.toISOString(), dayEndUtc.toISOString()).first();
+  if (Number(countRow?.n || 0) >= SUBMISSION_DAILY_LIMIT) {
+    return jsonResponse(
+      { error: 'submission_daily_limit', dailyLimit: SUBMISSION_DAILY_LIMIT },
+      429,
+    );
+  }
+
   const id = newUuid();
-  const createdAt = new Date().toISOString();
+  const createdAt = now.toISOString();
   await env.DB.prepare(
     `INSERT INTO interview_submissions
        (id, google_sub, school_id, year, round, category, question, question_en, status, created_at)

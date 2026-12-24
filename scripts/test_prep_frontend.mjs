@@ -104,6 +104,9 @@ async function fetchStub(url, opts = {}) {
   if (String(url).includes('/api/prep/interview/mock')) {
     const body = JSON.parse(opts.body);
     if (body.action === 'start') {
+      if (String(body.researchTopic || '').length > 500) {
+        return { ok: false, status: 400, json: async () => ({ error: 'topic_too_long' }) };
+      }
       if (body.researchTopic === 'TRIGGER_429') {
         return { ok: false, status: 429, json: async () => ({ remainingToday: 0, remainingMonth: 0 }) };
       }
@@ -146,6 +149,9 @@ async function fetchStub(url, opts = {}) {
     const body = JSON.parse(opts.body);
     if (body.question === 'TRIGGER_401') {
       return { ok: false, status: 401, json: async () => ({ error: 'unauthorized' }) };
+    }
+    if (body.question === 'TRIGGER_DAILY_LIMIT') {
+      return { ok: false, status: 429, json: async () => ({ error: 'submission_daily_limit', dailyLimit: 10 }) };
     }
     if (String(body.question).length > 500 || String(body.questionEn || '').length > 500) {
       return { ok: false, status: 400, json: async () => ({ error: 'question_too_long' }) };
@@ -226,6 +232,12 @@ function clickOn(hostId, selectorMap) {
   const fn = (listeners[`${hostId}:click`] || [])[0];
   assert.ok(fn, `${hostId} click listener wired`);
   fn({ target: { closest: (sel) => selectorMap[sel] || null }, preventDefault() {} });
+}
+// Issue #125：字數計數 input 委派模擬。
+function inputOn(fieldId) {
+  const fn = (listeners['prep-detail:input'] || [])[0];
+  assert.ok(fn, 'prep-detail input listener wired');
+  fn({ target: { id: fieldId } });
 }
 const tableHtml = () => els['prep-cards'].innerHTML;
 const detailHtml = () => els['prep-detail'].innerHTML;
@@ -423,6 +435,55 @@ assert.equal(subPosts().length, 4, '401 submission POST issued');
 assert.ok(els['sub-msg'].textContent.includes('登入後即可分享'), 'submission 401 login message shown');
 assert.equal(subBtn401.disabled, false, 'submit button re-enabled after 401');
 assert.equal(subBtn401.textContent, '送出審核', 'submit button label restored after 401');
+// Issue #125：字數提示／即時計數（mock 主題、投稿題目／英文題目）。
+assert.ok(detailHtml().includes('id="mock-topic-count"'), 'mock topic count element present');
+assert.ok(detailHtml().includes('上限 500 字'), 'mock topic limit hint shown');
+assert.ok(detailHtml().includes('0 / 500 字'), 'mock topic initial count shown');
+assert.ok(detailHtml().includes('id="sub-question-count"'), 'sub question count element present');
+assert.ok(detailHtml().includes('id="sub-question-en-count"'), 'sub question-en count element present');
+assert.ok(detailHtml().includes('內容經人工審核後公開，請勿填個人資料／廣告／程式碼'), 'sub review/PII hint shown');
+assert.ok(detailHtml().includes('aria-live="polite"'), 'char count aria-live present');
+// 投稿計數：達上限紅字（已達…），超過上限文案區分（已超過…）。
+documentStub.getElementById('sub-question').value = '題'.repeat(500);
+inputOn('sub-question');
+assert.equal(els['sub-question-count'].textContent, '500 / 500 字');
+assert.ok(els['sub-question-count'].className.includes('prep-char-over'), 'sub count red at limit');
+assert.ok(els['sub-question-count-warn'].textContent.includes('已達 500 字上限'), 'sub at-limit warning shown');
+documentStub.getElementById('sub-question').value = '題'.repeat(501);
+inputOn('sub-question');
+assert.ok(els['sub-question-count-warn'].textContent.includes('已超過 500 字上限'), 'sub over-limit warning shown');
+// 投稿每日上限 429：紅字提示、表單保留、按鈕恢復。
+const subBtn429 = { disabled: false, textContent: '送出審核', getAttribute: (n) => (n === 'data-sub-action' ? 'submit' : null) };
+documentStub.getElementById('sub-question').value = 'TRIGGER_DAILY_LIMIT';
+documentStub.getElementById('sub-question-en').value = '';
+documentStub.getElementById('sub-consent').checked = true;
+clickOn('prep-detail', { '[data-sub-action]': subBtn429 });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['sub-msg'].textContent.includes('每日上限 10 篇'), 'submission daily-limit message shown');
+assert.equal(documentStub.getElementById('sub-question').value, 'TRIGGER_DAILY_LIMIT', 'form kept after submission 429');
+assert.equal(subBtn429.disabled, false, 'submit button re-enabled after 429');
+assert.equal(subBtn429.textContent, '送出審核', 'submit button label restored after 429');
+// mock 主題計數：450 警示色、500 已達紅字、501 已超過紅字。
+documentStub.getElementById('mock-topic').value = '主'.repeat(450);
+inputOn('mock-topic');
+assert.equal(els['mock-topic-count'].textContent, '450 / 500 字');
+assert.ok(els['mock-topic-count'].className.includes('prep-char-warn-state'), 'mock topic warn color at 450');
+documentStub.getElementById('mock-topic').value = '主'.repeat(500);
+inputOn('mock-topic');
+assert.ok(els['mock-topic-count'].className.includes('prep-char-over'), 'mock topic red at 500');
+assert.ok(els['mock-topic-count-warn'].textContent.includes('已達 500 字上限，超出部分不會送出'), 'mock topic at-limit warning');
+documentStub.getElementById('mock-topic').value = '主'.repeat(501);
+inputOn('mock-topic');
+assert.ok(els['mock-topic-count-warn'].textContent.includes('已超過 500 字上限'), 'mock topic over-limit warning');
+// topic_too_long：後端 400 紅字含 500 上限、主題保留、按鈕恢復（不靜默截斷）。
+const startBtnLong = { disabled: false, textContent: '開始模擬口試', getAttribute: (n) => (n === 'data-mock-action' ? 'start' : null) };
+clickOn('prep-detail', { '[data-mock-action]': startBtnLong });
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(els['mock-msg'].textContent.includes('研究主題超過 500 字'), 'topic-too-long message shown');
+assert.equal(documentStub.getElementById('mock-topic').value.length, 501, 'overlong topic kept after 400');
+assert.equal(startBtnLong.disabled, false, 'start button re-enabled after topic_too_long');
+assert.equal(startBtnLong.textContent, '開始模擬口試', 'start button label restored after topic_too_long');
+
 // 模擬口試：開始 → 回答 → 回饋 → 第 2 輪
 documentStub.getElementById('mock-topic').value = '供應鏈風險管理';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'start' }) });
@@ -437,19 +498,49 @@ assert.ok(detailHtml().includes('data-mock-action="voice"'), 'voice button rende
 assert.ok(/data-mock-action="voice"[^>]*hidden/.test(detailHtml()), 'voice button hidden when SpeechRecognition unsupported');
 assert.ok(/data-mock-action="speak"[^>]*hidden/.test(detailHtml()), 'speak button hidden when speechSynthesis unsupported');
 assert.ok(detailHtml().includes('今日剩餘 0 場'), 'quota updated after start');
+// Issue #125：回答框提示（上限＋無關指令忽略）與計數；900 警示、1000 已達、1001 已超過。
+assert.ok(detailHtml().includes('id="mock-answer-count"'), 'mock answer count element present');
+assert.ok(detailHtml().includes('每輪回答上限 1,000 字'), 'mock answer limit hint shown');
+assert.ok(detailHtml().includes('與面試無關的指令將被忽略'), 'mock answer instruction-boundary hint shown');
+assert.ok(detailHtml().includes('0 / 1,000 字'), 'mock answer initial count shown');
+documentStub.getElementById('mock-answer').value = '答'.repeat(900);
+inputOn('mock-answer');
+assert.equal(els['mock-answer-count'].textContent, '900 / 1,000 字');
+assert.ok(els['mock-answer-count'].className.includes('prep-char-warn-state'), 'mock answer warn color at 900');
+documentStub.getElementById('mock-answer').value = '答'.repeat(1000);
+inputOn('mock-answer');
+assert.ok(els['mock-answer-count'].className.includes('prep-char-over'), 'mock answer red at 1000');
+assert.ok(els['mock-answer-count-warn'].textContent.includes('已達 1,000 字上限，超出部分不會送出'), 'mock answer at-limit warning');
+documentStub.getElementById('mock-answer').value = '答'.repeat(1001);
+inputOn('mock-answer');
+assert.ok(els['mock-answer-count-warn'].textContent.includes('已超過 1,000 字上限'), 'mock answer over-limit warning');
+// Issue #125：語音寫入（JS 設 value，不觸發 input）後計數主動同步，超限紅字。
+documentStub.getElementById('mock-answer').value = '';
+sandbox.window.SpeechRecognition = class {
+  start() {
+    this.onresult({ results: [[{ transcript: '語'.repeat(1001) }]] });
+    this.onend();
+  }
+};
+const voiceBtn = { disabled: false, textContent: '語音回答', getAttribute: (n) => (n === 'data-mock-action' ? 'voice' : null) };
+clickOn('prep-detail', { '[data-mock-action]': voiceBtn });
+assert.equal(documentStub.getElementById('mock-answer').value.length, 1001, 'voice transcript written');
+assert.equal(els['mock-answer-count'].textContent, '1001 / 1,000 字', 'voice input count synced');
+assert.ok(els['mock-answer-count-warn'].textContent.includes('已超過 1,000 字上限'), 'voice over-limit warning shown');
+delete sandbox.window.SpeechRecognition;
 const mockPosts = () => postCalls.filter((c) => c.url.includes('/api/prep/interview/mock'));
-assert.equal(mockPosts().length, 1, 'one mock start POST issued');
-assert.deepEqual(mockPosts()[0].body, { action: 'start', schoolId: 'kyushu-qbs', researchTopic: '供應鏈風險管理' }, 'mock start POST body');
+assert.equal(mockPosts().length, 2, 'mock start POST issued (incl. #125 topic_too_long attempt)');
+assert.deepEqual(mockPosts()[1].body, { action: 'start', schoolId: 'kyushu-qbs', researchTopic: '供應鏈風險管理' }, 'mock start POST body');
 // 空回答不送出
 documentStub.getElementById('mock-answer').value = '   ';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
-assert.equal(mockPosts().length, 1, 'no POST for empty answer');
+assert.equal(mockPosts().length, 2, 'no POST for empty answer');
 assert.ok(els['mock-msg'].textContent.includes('請先輸入你的回答'), 'empty answer message shown');
 documentStub.getElementById('mock-answer').value = '我的回答測試';
 clickOn('prep-detail', { '[data-mock-action]': fakeEl({ 'data-mock-action': 'send' }) });
 await new Promise((r) => setTimeout(r, 50));
-assert.equal(mockPosts().length, 2, 'mock answer POST issued');
-assert.deepEqual(mockPosts()[1].body, { action: 'answer', sessionId: 'mock-1', answer: '我的回答測試', emailReport: true }, 'mock answer POST body（#103 預設勾選寄信）');
+assert.equal(mockPosts().length, 3, 'mock answer POST issued');
+assert.deepEqual(mockPosts()[2].body, { action: 'answer', sessionId: 'mock-1', answer: '我的回答測試', emailReport: true }, 'mock answer POST body（#103 預設勾選寄信）');
 assert.ok(detailHtml().includes('回饋：回答具體。'), 'round feedback shown');
 assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'round 2 question shown');
 assert.ok(detailHtml().includes('第 2／6 輪'), 'round indicator 2/6 shown');
@@ -458,7 +549,7 @@ const sendBtn = { disabled: false, textContent: '送出回答', getAttribute: (n
 documentStub.getElementById('mock-answer').value = `TRIGGER_TOOLONG${'超'.repeat(1000)}`;
 clickOn('prep-detail', { '[data-mock-action]': sendBtn });
 await new Promise((r) => setTimeout(r, 50));
-assert.equal(mockPosts().length, 3, 'overlong mock answer POST issued');
+assert.equal(mockPosts().length, 4, 'overlong mock answer POST issued');
 assert.ok(els['mock-msg'].textContent.includes('超過 1000 字'), 'answer-too-long message shown');
 assert.ok(detailHtml().includes('模擬提問二：你的研究計畫是？'), 'session kept after answer_too_long');
 assert.ok(documentStub.getElementById('mock-answer').value.includes('TRIGGER_TOOLONG'), 'typed answer kept after answer_too_long');
@@ -469,7 +560,7 @@ const sendBtn401 = { disabled: false, textContent: '送出回答', getAttribute:
 documentStub.getElementById('mock-answer').value = 'TRIGGER_401';
 clickOn('prep-detail', { '[data-mock-action]': sendBtn401 });
 await new Promise((r) => setTimeout(r, 50));
-assert.equal(mockPosts().length, 4, '401 mock answer POST issued');
+assert.equal(mockPosts().length, 5, '401 mock answer POST issued');
 assert.ok(els['mock-msg'].textContent.includes('登入已過期'), 'mock answer 401 session-expired message shown');
 assert.equal(sendBtn401.disabled, false, 'send button re-enabled after 401');
 assert.equal(sendBtn401.textContent, '送出回答', 'send button label restored after 401');
@@ -643,6 +734,12 @@ clickOn('research-results', { '[data-research-mock]': fakeEl({ 'data-research-mo
 assert.ok(detailHtml().includes('id="mock-topic"'), 'mock topic field rendered after bring-to-mock');
 assert.ok(detailHtml().includes('半導體供應鏈韌性研究'), 'topic carried into mock interview field');
 assert.ok(documentStub.getElementById('mock-topic').value.includes('半導體供應鏈韌性研究'), 'mock-topic value set');
+// Issue #125：自動帶入後計數同步（JS 寫 value 不觸發 input）。
+assert.equal(
+  els['mock-topic-count'].textContent,
+  `${documentStub.getElementById('mock-topic').value.length} / 500 字`,
+  'bring-to-mock count synced',
+);
 assert.ok(els['research-msg'].textContent.includes('已帶入'), 'brought message shown');
 // 429：額度訊息＋剩餘歸零。
 documentStub.getElementById('research-keywords').value = 'TRIGGER_429';

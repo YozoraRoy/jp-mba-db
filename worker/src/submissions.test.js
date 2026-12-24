@@ -18,6 +18,7 @@ import {
   handleReviewInterviewSubmission,
   isAdmin,
   SUBMISSION_BONUS_SESSIONS,
+  SUBMISSION_DAILY_LIMIT,
   validateInterviewSubmission,
   validateReviewBody,
 } from './submissions.js';
@@ -66,6 +67,13 @@ function makeFakeDb(subRows) {
         async first() {
           if (sql.includes('FROM subscriptions WHERE google_sub')) {
             return state.subs.get(stmt._args[0]) || null;
+          }
+          if (sql.includes('COUNT(*)') && sql.includes('FROM interview_submissions')) {
+            const [sub, from, to] = stmt._args;
+            const n = state.submissions.filter(
+              (r) => r.google_sub === sub && r.created_at >= from && r.created_at < to,
+            ).length;
+            return { n };
           }
           if (sql.includes('FROM interview_submissions WHERE id')) {
             // 讓出一個 macrotask 再讀：兩個併發審核的 SELECT 都必須在任一 UPDATE
@@ -196,7 +204,7 @@ async function createReq(env, token, body, opts = {}) {
     method: 'POST',
     headers: authHeaders(token, opts.origin === undefined ? SITE_ORIGIN : opts.origin),
     body: body === undefined ? undefined : JSON.stringify(body),
-  }));
+  }), { now: opts.now });
   return { status: res.status, json: await res.json() };
 }
 
@@ -624,4 +632,32 @@ test('POST review：僅修訂 questionEn 或僅修訂 question 時保留另一�
   const saved2 = db.state.submissions.find((s) => s.id === 's-only-ja');
   assert.equal(saved2.question, '去識別化後題目');
   assert.equal(saved2.question_en, 'Original EN');
+});
+
+test('#125 POST create：每日 10 篇上限（JST 當日計數），第 11 篇 429 且不寫入', async () => {
+  const db = makeFakeDb([makeRow()]);
+  const env = makeEnv(db);
+  const token = await sessionToken(USER_SUB);
+  // now = JST 2026-12-24 13:00；JST 當日起點 = UTC 2026-12-23T15:00:00Z。
+  const now = new Date('2026-12-24T04:00:00Z');
+  assert.equal(SUBMISSION_DAILY_LIMIT, 10);
+  // 昨日 JST 的投稿不計入今日（UTC 12-23 14:59 = JST 12-23 23:59）。
+  seedSubmission(db, { created_at: '2026-12-23T14:59:00Z' });
+  // 今日 JST 已 9 篇（UTC 12-23 15:00 起 = JST 12-24 00:00 起）。
+  for (let i = 0; i < 9; i++) {
+    seedSubmission(db, { created_at: '2026-12-23T15:00:00Z' });
+  }
+  // 他人今日投稿不計入本人。
+  seedSubmission(db, { google_sub: OTHER_SUB, created_at: '2026-12-24T00:00:00Z' });
+  const tenth = await createReq(env, token, VALID_BODY, { now });
+  assert.equal(tenth.status, 201, '10th submission of the JST day allowed');
+  const before = db.state.submissions.length;
+  const eleventh = await createReq(env, token, VALID_BODY, { now });
+  assert.equal(eleventh.status, 429);
+  assert.equal(eleventh.json.error, 'submission_daily_limit');
+  assert.equal(eleventh.json.dailyLimit, 10);
+  assert.equal(db.state.submissions.length, before, 'over-limit submission not written');
+  // 次日 JST 額度重置。
+  const nextDay = await createReq(env, token, VALID_BODY, { now: new Date('2026-12-24T15:00:00Z') });
+  assert.equal(nextDay.status, 201, 'next JST day allowed again');
 });
