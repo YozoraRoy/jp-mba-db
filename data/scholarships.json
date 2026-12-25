@@ -1,0 +1,181 @@
+{
+  "updatedAt": "2026-12-25",
+  "scholarships": [
+    {
+      "id": "koryu-taiwan",
+      "category": "government",
+      "applicabilityTier": "conditional-mba",
+      "scope": "direct",
+      "eligibleSchoolIds": [],
+      "name": "日本台灣交流協會日本獎學金（碩・博士）",
+      "amount": "碩士／專門職 144,000 日圓/月＋學費等＋機票",
+      "restrictions": "台灣籍（雙重日本籍除外）、未滿35歲、EJU台北初試",
+      "cadenceText": "年度招募，2027梯次已截止，依年度節奏留意下一梯次",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.koryu.or.jp/tw/business/scholarship/longterm/",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "Japan–Taiwan Exchange Association Scholarship (Master's/Doctoral)",
+        "amount": "¥144,000/month for master's/professional + tuition etc. + airfare",
+        "restrictions": "Taiwan nationality (excluding dual Japanese), under 35, EJU Taipei screening",
+        "cadenceText": "Annual; 2027 intake closed"
+      }
+    },
+    {
+      "id": "jasso-shoreihi",
+      "category": "government",
+      "applicabilityTier": "general-mba",
+      "scope": "school-recommended",
+      "eligibleSchoolIds": [],
+      "name": "JASSO 學習獎勵費（私費留學生）",
+      "amount": "研究所 48,000 日圓/月，12或6個月",
+      "restrictions": "私費留學生、透過在學學校申請、語言門檻（JLPT N2等）、GPA 2.30+",
+      "cadenceText": "透過學校申請，依校內公告",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/about.html",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "JASSO Honors Scholarship",
+        "amount": "¥48,000/month for graduate students, 12 or 6 months",
+        "restrictions": "Privately financed, apply via enrolled school, language/GPA requirements",
+        "cadenceText": "Via school"
+      }
+    },
+    {
+      "id": "jasso-yoyaku",
+      "category": "government",
+      "applicabilityTier": "conditional-mba",
+      "scope": "school-recommended",
+      "eligibleSchoolIds": [],
+      "name": "JASSO 渡日前預約制度",
+      "amount": "48,000 日圓/月，12個月",
+      "restrictions": "赴日前經預定入學學校申請、研究所正規生，不接受個人直接申請",
+      "cadenceText": "赴日前，經預定入學學校",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/yoyaku_tonichimae.html",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "JASSO Pre-arrival Reservation",
+        "amount": "¥48,000/month, 12 months",
+        "restrictions": "Apply before arrival via planned school; no direct individual application",
+        "cadenceText": "Before arrival via school"
+      }
+    },
+    {
+      "id": "yoneyama",
+      "category": "foundation",
+      "applicabilityTier": "conditional-mba",
+      "scope": "school-recommended",
+      "eligibleSchoolIds": [],
+      "name": "米山記念獎學金",
+      "amount": "修士 140,000 日圓/月，最長2年",
+      "restrictions": "45歲未滿、留学在留、學校推薦、日語面試；平日夜間／週末only／通信課程除外",
+      "cadenceText": "學校推薦，依指定校公告",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.rotary-yoneyama.or.jp/content/uploads/pdf-data/201.pdf",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "Rotary Yoneyama Memorial Scholarship",
+        "amount": "¥140,000/month for master's, up to 2 years",
+        "restrictions": "Under 45, school recommendation, Japanese interview; weekday-evening/weekend-only/correspondence excluded",
+        "cadenceText": "School recommendation"
+      }
+    },
+    {
+      "id": "kyoritsu",
+      "category": "foundation",
+      "applicabilityTier": "conditional-mba",
+      "scope": "school-recommended",
+      "eligibleSchoolIds": [],
+      "name": "共立國際交流獎學金",
+      "amount": "大學院 110,000 日圓/月，1年",
+      "restrictions": "亞洲國籍私費正規生（對象國名單請以財團官方要項確認）、學校推薦各校名額極少、併給不可",
+      "cadenceText": "校內截止約12–1月，依學校公告",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.kif-org.com/activity/scholarship_zaidan.html",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "Kyoritsu International Foundation Scholarship",
+        "amount": "¥110,000/month for graduate students, 1 year",
+        "restrictions": "Asian privately-financed regular students (confirm eligible countries in official guidelines), school recommendation, very limited slots",
+        "cadenceText": "School deadline around Dec–Jan"
+      }
+    },
+    {
+      "id": "nitori",
+      "category": "foundation",
+      "applicabilityTier": "mostly-ineligible",
+      "scope": "direct",
+      "eligibleSchoolIds": [],
+      "name": "似鳥國際獎學金",
+      "amount": "修士 60,000–80,000 日圓/月",
+      "restrictions": "26歲以下、2年制全日制修士正規生；專業職大學院除外——多數 MBA/MOT 不適用",
+      "cadenceText": "直接申請，約1–4月",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.nitori-shougakuzaidan.com/application/",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "Nitori International Scholarship",
+        "amount": "¥60,000–80,000/month for master's",
+        "restrictions": "Age 26 or under, full-time 2-year master's; professional graduate schools excluded — most MBA/MOT ineligible",
+        "cadenceText": "Direct application, approx Jan–Apr"
+      }
+    },
+    {
+      "id": "tjcea-tu",
+      "category": "foundation",
+      "applicabilityTier": "conditional-mba",
+      "scope": "direct",
+      "eligibleSchoolIds": [],
+      "name": "杜萬全日本碩士獎學金",
+      "amount": "新台幣 50,000 元（一次）",
+      "restrictions": "中華民國籍、30歲以下、已取得日本碩博士入學許可（台日文化經濟領域為主）",
+      "cadenceText": "年度招募，約秋季至11月底",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://www.tjcea.org.tw/blank-15",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "Tu Wan-chuan Japan Master's Scholarship",
+        "amount": "NT$50,000 one-time",
+        "restrictions": "ROC nationality, age 30 or under, admission offer required",
+        "cadenceText": "Annual, autumn to late Nov"
+      }
+    },
+    {
+      "id": "moe-study-abroad",
+      "category": "government",
+      "applicabilityTier": "mostly-ineligible",
+      "scope": "direct",
+      "eligibleSchoolIds": [],
+      "name": "教育部留學獎學金",
+      "amount": "16,000 美元/年，最長2年",
+      "restrictions": "一般生限博士為主（藝術／建築規劃設計及特殊生可碩士）——MBA 一般生多半不適用；須先取得入學許可",
+      "cadenceText": "年度招募，約1–2月報名",
+      "nextDeadlineDate": null,
+      "deadlineEstimated": true,
+      "status": "annual",
+      "officialUrl": "https://depart.moe.edu.tw/ed2500/News_Content.aspx?n=79D4CEEC271FCB57&s=325424AB29A7DA0A",
+      "lastVerified": "2026-12-25",
+      "en": {
+        "name": "MOE Study Abroad Scholarship",
+        "amount": "US$16,000/year, up to 2 years",
+        "restrictions": "Mainly doctoral only — most MBA applicants ineligible; admission offer required",
+        "cadenceText": "Annual, approx Jan–Feb"
+      }
+    }
+  ]
+}

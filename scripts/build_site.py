@@ -37,6 +37,7 @@ from content_pages import (
     build_no_exam_guide,
     build_program_page,
     build_pro_page,
+    build_scholarships_page,
     build_timeline_guide,
     build_tokyo_mba_guide,
     build_tuition_ranking_guide,
@@ -3421,6 +3422,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     about_href = prefix + "/about/"
     prep_href = prefix + "/prep/"
     events_href = prefix + "/guides/admission-events/"
+    scholarships_href = prefix + "/scholarships/"
     updates_href = prefix + "/updates/"
     if lang == "en":
         links = [
@@ -3431,6 +3433,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("about", about_href, "About"),
             ("prep", prep_href, "Prep"),
             ("events", events_href, "Events"),
+            ("scholarships", scholarships_href, "Scholarships"),
             ("updates", updates_href, "Updates"),
         ]
     else:
@@ -3442,6 +3445,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
             ("about", about_href, "關於"),
             ("prep", prep_href, "準備工作台"),
             ("events", events_href, "說明會"),
+            ("scholarships", scholarships_href, "獎學金"),
             ("updates", updates_href, "更新"),
         ]
     latest_update = _latest_update_date_from_file()
@@ -4160,6 +4164,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/guides/example-journey/", lastmod),
         (f"{BASE_URL}/guides/admission-events/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/admission-events/", lastmod),
+        (f"{BASE_URL}/scholarships/", lastmod),
+        (f"{BASE_URL}/zh-tw/scholarships/", lastmod),
     ] + program_entries
     entries = "\n".join(
         f"  <url>\n    <loc>{u}</loc>" + (f"\n    <lastmod>{html.escape(lm)}</lastmod>" if lm else "") + "\n  </url>"
@@ -4234,6 +4240,7 @@ def main() -> None:
     curriculum_doc = _load_doc("curriculum.json")
     faculty_doc = _load_doc("faculty_papers.json")
     events_doc = _load_doc("events.json")
+    scholarships_doc = _load_doc("scholarships.json")
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
@@ -4368,6 +4375,13 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "admission-events" / "index.html", build_events_page(
             "zh-Hant", schools_doc, events_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "events", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),        (ROOT / "scholarships" / "index.html", build_scholarships_page(
+            "en", scholarships_doc, assets_hash, en_disc, updated_str,
+            topbar_html=render_topbar("en", "scholarships", "/scholarships/", "/zh-tw/scholarships/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "scholarships" / "index.html", build_scholarships_page(
+            "zh-Hant", scholarships_doc, assets_hash, zh_disc, updated_str,
+            topbar_html=render_topbar("zh-Hant", "scholarships", "/scholarships/", "/zh-tw/scholarships/"),
             auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
     ]
     for out_path, content in pages_to_write:

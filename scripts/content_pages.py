@@ -1634,6 +1634,27 @@ def build_events_page(lang, schools_doc, events_doc, assets_hash, disclaimer_htm
         topbar_html=topbar_html, auth_script=auth_script)
 
 
+# Issue #127：獎學金獨立頁（data/scholarships.json，官方來源查證）
+def build_scholarships_page(lang, scholarships_doc, assets_hash, disclaimer_html, updated, topbar_html="", auth_script=""):
+    is_en = lang == "en"
+    cards=[]
+    tier_label={"general-mba":("Generally applicable","通用型"),"conditional-mba":("Conditional","有條件適用"),"mostly-ineligible":("Mostly ineligible for MBA — check carefully","MBA 多半不適用，請特別注意")}
+    for it in (scholarships_doc or {}).get("scholarships") or []:
+        en=it.get("en") or {}
+        name=(en.get("name") if is_en else None) or it.get("name") or ""
+        amt=(en.get("amount") if is_en else None) or it.get("amount") or ""
+        rest=(en.get("restrictions") if is_en else None) or it.get("restrictions") or ""
+        cad=(en.get("cadenceText") if is_en else None) or it.get("cadenceText") or ""
+        tier=tier_label.get(it.get("applicabilityTier"),("",""))[0 if is_en else 1]
+        warn=' style="border-left:4px solid #b45309;padding-left:12px"' if it.get("applicabilityTier")=="mostly-ineligible" else ""
+        url=it.get("officialUrl") or ""
+        link=f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{"Official page ↗" if is_en else "官方頁 ↗"}</a>' if url.startswith("https://") else ""
+        cards.append(f'<section{warn}><h2>{html.escape(name)}</h2><p><strong>{html.escape(tier)}</strong></p><p><strong>{"Amount" if is_en else "金額"}:</strong> {html.escape(amt)}</p><p><strong>{"Eligibility / restrictions" if is_en else "資格／限制"}:</strong> {html.escape(rest)}</p><p><strong>{"Timing" if is_en else "申請節奏"}:</strong> {html.escape(cad)}</p><p>{link} · {"Checked" if is_en else "查證日"} {html.escape(str(it.get("lastVerified") or ""))}</p></section>')
+    intro=("<p>Scholarships Taiwan-based applicants to Japanese MBA/MOT programs may be able to use, compiled from official sources. Eligibility, amounts and deadlines change yearly — always confirm on the official page. Note: MEXT government scholarships require nationality of a country with diplomatic relations with Japan, so Taiwan applicants generally use the Japan–Taiwan Exchange Association route instead. School-specific scholarships and recommendation slots: check each school's latest official announcements.</p>" if is_en else "<p>整理台灣申請者報考日本 MBA/MOT 可能用到的獎學金，依官方來源查證。資格、金額與期限每年可能變動，申請前請以官方頁為準。注意：MEXT 國費留學須具與日本有邦交國國籍，台灣籍一般改走日本台灣交流協會獎學金。校內專屬獎學金與推薦名額請以該校最新官網公告為準。</p>")
+    body=intro+"".join(cards)
+    return render_article_shell(lang=lang,en_path="/scholarships/",zh_path="/zh-tw/scholarships/",title=("Scholarships for Japan MBA/MOT Applicants from Taiwan" if is_en else "日本 MBA/MOT 獎學金整理（台灣申請者）"),description=("Official-source scholarships for Taiwan applicants to Japanese MBA/MOT programs: amounts, eligibility and timing." if is_en else "台灣申請者可用的日本 MBA/MOT 獎學金：金額、資格與申請節奏，依官方來源查證。"),h1=("Scholarships" if is_en else "獎學金申請整理"),subtitle=("Official sources · checked 2026-12-25" if is_en else "官方來源查證・2026-12-25"),updated=updated,body_html=body,disclaimer_html=disclaimer_html,assets_hash=assets_hash,topbar_html=topbar_html,auth_script=auth_script)
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1718,6 +1739,7 @@ def build_program_page(
 
 <h2>6. Estimated Total Tuition</h2>
 <p><strong>{html.escape(tuition)}</strong> (verify latest enrollment &amp; facility fees in the official guidelines).</p>
+<p>Possibly applicable scholarships: <a href="/scholarships/">Scholarships overview</a> (general schemes; school-specific scholarships and recommendation slots per the school's latest official announcements — please confirm).</p>
 
 <h2>7. Student Visa (COE) Eligibility</h2>
 <p>{coe_badge}</p>
@@ -1781,6 +1803,7 @@ def build_program_page(
 
 <h2>6. 預估總學費（Tuition）</h2>
 <p><strong>{html.escape(tuition)}</strong>（實際學雜費與入學金請以當年度官方募集要項為準）。</p>
+<p>可能適用的獎學金：<a href="/zh-tw/scholarships/">獎學金整理</a>（通用型為主；校內專屬獎學金與推薦名額請以該校最新官網公告為準，需再確認）。</p>
 
 <h2>7. 留學簽證（COE）申請資格</h2>
 <p>{coe_badge}</p>
