@@ -42,6 +42,7 @@ PAGE_PAIRS = [
     # Issue #100：範例圖文介紹頁（公開頁數 116 → 118）。
     ("guides/example-journey/index.html", "zh-tw/guides/example-journey/index.html", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
     ("guides/admission-events/index.html", "zh-tw/guides/admission-events/index.html", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+    ("scholarships/index.html", "zh-tw/scholarships/index.html", "/scholarships/", "/zh-tw/scholarships/"),
 ]
 
 # Program 專頁清單以 content_pages.PROGRAM_PAGE_IDS 為唯一來源，自動追隨增減。

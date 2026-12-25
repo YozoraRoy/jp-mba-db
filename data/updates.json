@@ -2,6 +2,17 @@
   "entries": [
     {
       "category": "feature",
+      "date": "2026-12-25",
+      "hrefEn": "/scholarships/",
+      "hrefZh": "/zh-tw/scholarships/",
+      "id": "2026-12-25-scholarships",
+      "summary": "新增獎學金獨立頁：整理台灣申請者可能用到的 8 筆獎學金（金額、資格、申請節奏、官方連結），導覽列新增入口，學校頁學費段加適用提示。",
+      "summaryEn": "New scholarships page: 8 schemes Taiwan applicants may use, with amounts, eligibility, timing and official links; nav entry and program-page hints added.",
+      "title": "新增獎學金整理頁",
+      "titleEn": "New Scholarships Page"
+    },
+    {
+      "category": "feature",
       "date": "2026-12-15",
       "hrefEn": "/guides/example-journey/",
       "hrefZh": "/zh-tw/guides/example-journey/",
