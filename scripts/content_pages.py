@@ -1936,7 +1936,7 @@ def build_mot_vs_mba_guide(
             f"<tr><td>Programs listed</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
             f"<tr><td>Median recorded total tuition</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
             f"<tr><td>Tuition range</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
-            f"<tr><td>Japanese-taught / English-taught</td><td>{ms['japanese']} / {ms['english']}</td>"
+            f"<tr><td>Japanese-taught / English-taught<br><small>(counted by each program's primary language filter; Yamaguchi MOT also has an October English-taught intake — see the list below)</small></td><td>{ms['japanese']} / {ms['english']}</td>"
             f"<td>{os_['japanese']} / {os_['english']}</td></tr>"
             f"<tr><td>COE sponsorship confirmed</td><td>{ms['coe_confirmed']} of {ms['count']}</td>"
             f"<td>{os_['coe_confirmed']} of {os_['count']}</td></tr>"
@@ -1948,13 +1948,13 @@ def build_mot_vs_mba_guide(
 <p>An MBA trains general management: strategy, marketing, finance, accounting, organisational leadership — the toolkit for running a business unit or company. An MOT (Management of Technology, 技術経営) applies management to technology itself: R&amp;D management, intellectual-property strategy, technology commercialisation, innovation and DX. If your career asset is technical expertise and you want to lead product, R&amp;D or technology strategy, MOT builds directly on it; if you want to move into general management, marketing or finance roles, an MBA's breadth usually fits better. The boundary is porous — several business schools teach MOT themes inside an MBA, and degree titles vary by school — so judge each program by its curriculum and faculty, not the label alone.</p>
 <h2>Side by side in our database</h2>
 {summary}
-<p>Two practical consequences stand out. First, language: every MOT-leaning program we list is Japanese-taught, while the English-taught options all sit on the MBA side — if you need English instruction, start from the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>. Second, cost: the MOT median recorded total ({ms['median']}) sits below the MBA-side median ({os_['median']}), largely because most MOT programs here are national universities; see the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> for program-by-program figures. COE sponsorship also needs care on the MOT side — only {ms['coe_confirmed']} of {ms['count']} are confirmed sponsors, so check the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees.</p>
+<p>Two practical consequences stand out. First, language: the MOT-leaning programs we list are mostly Japanese-taught, with an English-taught intake exception (Yamaguchi MOT's October 2027 intake at the Ube campus is taught in English), while English-taught options are still concentrated mainly on the MBA side — if you need English instruction, start from the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>. Second, cost: the MOT median recorded total ({ms['median']}) sits below the MBA-side median ({os_['median']}), largely because most MOT programs here are national universities; see the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> for program-by-program figures. COE sponsorship also needs care on the MOT side — only {ms['coe_confirmed']} of {ms['count']} are confirmed sponsors, so check the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees.</p>
 <h2>The {ms['count']} MOT-leaning programs</h2>
 <table class="pro-table"><thead>{head}</thead><tbody>
 {rows_html}
 </tbody></table>
 <h2>How to decide</h2>
-<p>Ask three questions. (1) What will you sell after graduation — technical leadership (product/R&amp;D/IP strategy) or general management? (2) Can you study in Japanese? All {ms['count']} MOT-leaning programs above are Japanese-taught, so check each program page for exam format and whether an on-site written exam applies (see also <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>). (3) Does the school sponsor your COE and fit your timeline? Cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>. When in doubt, compare curricula and faculty on the individual program pages linked above rather than relying on the MOT/MBA label.</p>
+<p>Ask three questions. (1) What will you sell after graduation — technical leadership (product/R&amp;D/IP strategy) or general management? (2) Can you study in Japanese? Most of the {ms['count']} MOT-leaning programs above are Japanese-taught (the exception is Yamaguchi MOT: its April intake is Japanese-taught and its October intake at the Ube campus is English-taught), so check each program page to confirm the language of each intake, the exam format and whether an on-site written exam applies (see also <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>). (3) Does the school sponsor your COE and fit your timeline? Cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>. When in doubt, compare curricula and faculty on the individual program pages linked above rather than relying on the MOT/MBA label.</p>
 <p><a class="update-link" href="{prefix}/guides/tuition-ranking/">Tuition ranking →</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
 <p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
@@ -1977,7 +1977,7 @@ def build_mot_vs_mba_guide(
         f"<tr><td>收錄課程數</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
         f"<tr><td>收錄總學費中位數</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
         f"<tr><td>學費區間</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
-        f"<tr><td>日語授課／全英語授課</td><td>{ms['japanese']}／{ms['english']}</td>"
+        f"<tr><td>日語授課／全英語授課<br><small>（上表依主篩選欄位統計，其中山口 MOT 另有 10 月全英語梯次（詳見下方清單））</small></td><td>{ms['japanese']}／{ms['english']}</td>"
         f"<td>{os_['japanese']}／{os_['english']}</td></tr>"
         f"<tr><td>COE 代辦已確認</td><td>{ms['coe_confirmed']}／{ms['count']}</td>"
         f"<td>{os_['coe_confirmed']}／{os_['count']}</td></tr>"
@@ -1989,13 +1989,13 @@ def build_mot_vs_mba_guide(
 <p>MBA 訓練的是綜合經營管理：策略、行銷、財務、會計、組織領導——經營一個事業單位或公司所需的工具箱。MOT（Management of Technology，技術經營）則把管理用在「技術」本身：研發管理、智慧財產戰略、技術商品化、創新與 DX。若你的職涯資產是技術專業，想往產品、研發或技術戰略領導走，MOT 直接疊加在既有優勢上；若想轉向綜合管理、行銷或財務職能，MBA 的廣度通常更合適。兩者邊界並不絕對——不少商學院在 MBA 內教 MOT 主題，各校學位名稱也不同——請以課程與師資判斷，不要只看標籤。</p>
 <h2>本站資料並排比較</h2>
 {summary}
-<p>兩個實務後果最值得注意。第一是語言：本站 MOT 導向課程全為日語授課，全英語選項都在 MBA 側——需要英語授課者請先看<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>。第二是費用：MOT 收錄總學費中位數（{ms['median']}）低於 MBA 側（{os_['median']}），主因是 MOT 多為國立大學；逐校數字見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>。COE 方面 MOT 側僅 {ms['coe_confirmed']}／{ms['count']} 已確認代辦，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。</p>
+<p>兩個實務後果最值得注意。第一是語言：本站 MOT 導向課程多以日語授課，但有全英語梯次例外（如山口 MOT 2027 年 10 月宇部教室為全英語授課）；全英語選項仍主要集中在 MBA 側——需要英語授課者請先看<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>。第二是費用：MOT 收錄總學費中位數（{ms['median']}）低於 MBA 側（{os_['median']}），主因是 MOT 多為國立大學；逐校數字見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>。COE 方面 MOT 側僅 {ms['coe_confirmed']}／{ms['count']} 已確認代辦，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。</p>
 <h2>{ms['count']} 個 MOT 導向課程</h2>
 <table class="pro-table"><thead>{head}</thead><tbody>
 {rows_html}
 </tbody></table>
 <h2>怎麼決定</h2>
-<p>問自己三個問題。（1）畢業後要賣的是什麼——技術領導（產品／研發／智財戰略）還是綜合管理？（2）能用日語上課嗎？上表 {ms['count']} 個 MOT 導向課程全為日語授課，請逐校看專頁確認選考方式與是否需現場筆試（另見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。（3）學校是否代辦 COE、時程是否配合？截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。拿不定主意時，比較上表連結的各校專頁課程與師資，比只看 MOT／MBA 標籤可靠。</p>
+<p>問自己三個問題。（1）畢業後要賣的是什麼——技術領導（產品／研發／智財戰略）還是綜合管理？（2）能用日語上課嗎？上表 {ms['count']} 個 MOT 導向課程以日語授課為主（僅山口 MOT 10 月宇部梯次為全英語），請逐校看專頁確認各梯次授課語言、選考方式與是否需現場筆試（另見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。（3）學校是否代辦 COE、時程是否配合？截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。拿不定主意時，比較上表連結的各校專頁課程與師資，比只看 MOT／MBA 標籤可靠。</p>
 <p><a class="update-link" href="{prefix}/guides/tuition-ranking/">學費排行 →</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
 <p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
