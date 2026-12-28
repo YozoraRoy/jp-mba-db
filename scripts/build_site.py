@@ -4527,6 +4527,7 @@ def main() -> None:
     faculty_doc = _load_doc("faculty_papers.json")
     events_doc = _load_doc("events.json")
     scholarships_doc = _load_doc("scholarships.json")
+    insights_doc = _load_doc("school_insights.json")
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
@@ -4702,6 +4703,11 @@ def main() -> None:
         for entry in events_doc.get("schools") or []:
             if entry.get("schoolId"):
                 events_by_school[entry["schoolId"]] = entry
+    insights_by_school: dict[str, dict[str, Any]] = {}
+    if insights_doc:
+        for entry in insights_doc.get("schools") or []:
+            if entry.get("schoolId"):
+                insights_by_school[entry["schoolId"]] = entry
     curriculum_by_school: dict[str, dict[str, Any]] = {}
     if curriculum_path.exists():
         curr_doc = json.loads(curriculum_path.read_text(encoding="utf-8"))
@@ -4726,7 +4732,8 @@ def main() -> None:
                     ui=I18N_UI[p_lang],
                     curriculum_entry=curriculum_by_school.get(sid),
                     interaction_entry=interaction_by_id.get(sid),
-                    events_entry=events_by_school.get(sid), events_cutoff=events_cutoff), encoding="utf-8")
+                    events_entry=events_by_school.get(sid), events_cutoff=events_cutoff,
+                    insights_entry=insights_by_school.get(sid)), encoding="utf-8")
             program_sitemap_entries.append((f"{BASE_URL}/programs/{sid}/", lm))
             program_sitemap_entries.append((f"{BASE_URL}/zh-tw/programs/{sid}/", lm))
 

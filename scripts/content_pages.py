@@ -1656,6 +1656,65 @@ def build_scholarships_page(lang, scholarships_doc, assets_hash, disclaimer_html
     return render_article_shell(lang=lang,en_path="/scholarships/",zh_path="/zh-tw/scholarships/",title=("Scholarships for Japan MBA/MOT Applicants from Taiwan" if is_en else "日本 MBA/MOT 獎學金整理（台灣申請者）"),description=("Official-source scholarships for Taiwan applicants to Japanese MBA/MOT programs: amounts, eligibility and timing." if is_en else "台灣申請者可用的日本 MBA/MOT 獎學金：金額、資格與申請節奏，依官方來源查證。"),h1=("Scholarships" if is_en else "獎學金申請整理"),subtitle=(f"Official sources · checked {checked}" if is_en and checked else "Official sources" if is_en else f"官方來源查證・{checked}" if checked else "官方來源查證"),updated=updated,body_html=body,disclaimer_html=disclaimer_html,assets_hash=assets_hash,topbar_html=topbar_html,auth_script=auth_script)
 
 
+# Issue #139：學校特色與為什麼選擇這所（data/school_insights.json，摘要自寫＋引導連結）
+_REASON_LABELS = {
+    "international": ("International environment", "國際化環境"),
+    "case_method": ("Case method", "個案教學"),
+    "industry_network": ("Industry links", "產學連結"),
+    "alumni_network": ("Alumni network", "校友網絡"),
+    "entrepreneurship": ("Entrepreneurship", "創業創新"),
+    "faculty": ("Faculty", "教授陣容"),
+    "part_time_flex": ("Working-adult flexibility", "在職彈性"),
+    "location": ("Location", "地理區位"),
+    "tuition_value": ("Tuition value", "學費性價比"),
+    "tech_management": ("Technology management", "技術與科技管理"),
+}
+_LANG_LABELS = {"zh-TW": ("Traditional Chinese", "繁體中文"), "zh": ("Chinese", "中文"), "en": ("English", "英文"), "ja": ("Japanese", "日文")}
+
+def _render_insights_section(entry, lang):
+    if not entry:
+        return ""
+    is_en = lang == "en"
+    feats = ((entry.get("schoolFeatures") or {}).get("en" if is_en else "zh")) or []
+    sources = ((entry.get("schoolFeatures") or {}).get("sources")) or []
+    reasons = entry.get("choiceReasons") or []
+    articles = entry.get("referenceArticles") or []
+    if not feats and not articles:
+        return ""
+    title = "School Highlights and Why Students Choose This Program" if is_en else "學校特色與為什麼選擇這所"
+    feat_html = "".join(f"<li>{html.escape(str(f))}</li>" for f in feats)
+    badges = " ".join(
+        f'<span class="badge b-gray">{html.escape(_REASON_LABELS.get(r, (r, r))[0 if is_en else 1])}</span>'
+        for r in reasons if r in _REASON_LABELS)
+    src_links = " · ".join(
+        f'<a href="{html.escape(u)}" target="_blank" rel="noopener noreferrer">{"Feature source ↗" if is_en else "特色來源 ↗"}</a>'
+        for u in sources if isinstance(u, str) and u.startswith(("http://", "https://")))
+    cards = []
+    for a in articles:
+        url = a.get("url") or ""
+        if not url.startswith(("http://", "https://")):
+            continue
+        summary = ((a.get("summary") or {}).get("en" if is_en else "zh")) or ""
+        note = ((a.get("programNote") or {}).get("en" if is_en else "zh")) or ""
+        meta_bits = [x for x in [a.get("author"), a.get("sourceName"), a.get("publishedAt"),
+                                 _LANG_LABELS.get(a.get("lang"), (a.get("lang"), a.get("lang")))[0 if is_en else 1]] if x]
+        cards.append(
+            f'<section style="border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;max-width:100%;box-sizing:border-box">'
+            f'<h3 style="margin:0 0 6px;overflow-wrap:anywhere">{html.escape(str(a.get("title") or ""))}</h3>'
+            f'<p><small>{html.escape(" · ".join(str(x) for x in meta_bits))}</small></p>'
+            f'<p>{html.escape(summary)}</p>'
+            + (f'<p><strong>{"Program note" if is_en else "學制註記"}:</strong> {html.escape(note)}</p>' if note else "")
+            + f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{"Read the original ↗" if is_en else "閱讀原文 ↗"}</a>'
+            f' · {"Checked" if is_en else "查證日"} {html.escape(str(a.get("verifiedAt") or ""))}</p></section>')
+    intro = ("Original short summaries by Japan MBA DB, linking to the source articles. Read the original for the full story."
+             if is_en else "以下為本站自寫短摘要並引導至原文，完整內容請閱讀原文。")
+    return (f"<h2>{title}</h2><p>{intro}</p>"
+            + (f"<ul>{feat_html}</ul>" if feat_html else "")
+            + (f"<p>{badges}</p>" if badges else "")
+            + (f"<p><small>{src_links}</small></p>" if src_links else "")
+            + "".join(cards) + "\n")
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1669,6 +1728,7 @@ def build_program_page(
     interaction_entry: dict[str, Any] | None = None,
     events_entry: dict[str, Any] | None = None,
     events_cutoff: str = "2026-12-19",
+    insights_entry: dict[str, Any] | None = None,
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -1727,6 +1787,7 @@ def build_program_page(
     curriculum_html = _render_curriculum_section(school, curriculum_entry, lang)
     interaction_html = _render_interaction_section(interaction_entry, lang)
     events_html = _render_events_section(events_entry, lang, events_cutoff)
+    insights_html = _render_insights_section(insights_entry, lang)
 
     if lang == "en":
         track_desc = (
@@ -1739,7 +1800,7 @@ def build_program_page(
 <p><strong>{html.escape(name)}</strong> ({html.escape(meta)}). Core curriculum focus: {html.escape(focus)}.</p>
 {curriculum_html}
 {interaction_html}
-<h2>2. Admission Requirements &amp; Applicant Tracks</h2>
+{insights_html}<h2>2. Admission Requirements &amp; Applicant Tracks</h2>
 <p><strong>Eligible Tracks:</strong> {html.escape(track_desc)}. Estimated historical ratio: {html.escape(ratio)}.</p>
 
 <h2>3. Application Period &amp; Current Status</h2>
@@ -1804,7 +1865,7 @@ def build_program_page(
 <p><strong>{html.escape(name)}</strong>（{html.escape(meta)}）。核心課程方向：{html.escape(focus)}。</p>
 {curriculum_html}
 {interaction_html}
-<h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
+{insights_html}<h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
 <p><strong>適用身分：</strong>{html.escape(track_desc_zh)}。歷史／推估倍率：{html.escape(ratio)}。</p>
 
 <h2>3. 出願期限與當期狀態（Application Period）</h2>
