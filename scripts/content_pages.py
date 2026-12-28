@@ -1684,6 +1684,20 @@ def build_program_page(
     src = school.get("sourceUrl") or ""
     last_verified = school.get("lastVerified") or "2026-11-29"
     teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
+    # jp-mba-crawler #95：人工查證 langText（入學梯次別授課語言）優先於 lang 推導顯示；
+    # lang 本身仍為篩選欄位（日語／全英語），不因 langText 改變。
+    _lang_text = (school.get("en") or {}).get("langText") if lang == "en" else school.get("langText")
+    if isinstance(_lang_text, str) and _lang_text.strip():
+        teach_lang = _lang_text.strip()
+    # jp-mba-crawler #95：sourceUrls 為人工查證補充官方來源，專頁來源區一併列出。
+    _extra_sources = [
+        u.strip() for u in (school.get("sourceUrls") or [])
+        if isinstance(u, str) and u.strip().startswith(("https://", "http://")) and u.strip() != src
+    ]
+    extra_sources_html = "".join(
+        f'<p><a href="{html.escape(u)}" target="_blank" rel="noopener noreferrer">{html.escape(u)} ↗</a></p>\n'
+        for u in _extra_sources
+    )
 
     # Issue #15：專頁 §7 補 COE 徽章，與首頁表格同一套文案與 class。
     # ui 由 build_site.py 傳入 I18N_UI[lang]；直接呼叫時退回同文案的內建值。
@@ -1752,6 +1766,7 @@ def build_program_page(
 
 <h2>9. Official Sources</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+{extra_sources_html}
 
 <h2>10. Last Verified</h2>
 <p>{html.escape(last_verified)} (compiled from official university admission guidelines).</p>
@@ -1816,6 +1831,7 @@ def build_program_page(
 
 <h2>9. 官方資料來源（Official Sources）</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+{extra_sources_html}
 
 <h2>10. 最後核實日期（Last Verified）</h2>
 <p>{html.escape(last_verified)}（依據大學官方最新招生簡章整理）。</p>
