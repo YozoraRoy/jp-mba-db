@@ -1199,7 +1199,8 @@ PREP_JS = r"""
     if (filters.mode === "schools") {
       return Array.isArray(filters.schoolIds) && filters.schoolIds.indexOf(school.id) !== -1;
     }
-    if (filters.lang && filters.lang !== "all" && school.lang !== filters.lang) return false;
+    // #134 雙語／多梯次語言：有 langs 以包含比對，未設 fallback lang 精確比對。
+    if (filters.lang && filters.lang !== "all" && !(Array.isArray(school.langs) && school.langs.length ? school.langs.indexOf(filters.lang) !== -1 : school.lang === filters.lang)) return false;
     if (filters.coe && filters.coe !== "all" && school.coe !== filters.coe) return false;
     if (filters.designated && filters.designated !== "all" && school.designated !== filters.designated) return false;
     var track = filters.applicantTrack || "all";
