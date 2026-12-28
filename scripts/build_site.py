@@ -194,8 +194,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepEmptyTitle": "No target schools yet",
         "prepEmptyDesc": "Your prep dashboard follows your deadline-alert subscription. Pick your target schools first, then come back to track materials and essay topics.",
         "prepBrowseSchools": "Browse schools",
-        "prepTimelineTitle": "Upcoming deadlines",
-        "prepNoDeadlines": "No upcoming deadlines for your target schools.",
+        "prepTimelineTitle": "Application calendar (countdown plan)",
+        "prepTimelineDesc": "Suggested preparation milestones counted back from each target school's deadlines. These are planning suggestions, not official dates — always follow the school's admission guidelines.",
+        "prepNoDeadlines": "No deadlines on record for your target schools yet, so no calendar milestones can be shown. Pick schools with published deadlines, or use the general shipping guide below.",
         "prepMaterialsTitle": "Application materials",
         "prepPendingData": "Materials being compiled — check back after the next crawl.",
         "prepTopicsTitle": "Essay topic bank",
@@ -460,6 +461,23 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "urgencyRolling": "⚪ Rolling / Check Site",
         "deadlineKindDocuments": "documents must arrive",
         "deadlineKindOverseas": "overseas arrive / Japan postmark",
+        "calKindApplication": "application deadline (online)",
+        "calApplicationStart": "application opens",
+        "calPrepStart": "suggested start preparing documents (-30d)",
+        "calRecommendInvite": "invite recommenders (-30d)",
+        "calRecommendRemind": "remind recommenders (-14d)",
+        "calTranscript": "request transcripts / graduation certificate (-21d)",
+        "calDraft": "first draft of statements (-21d)",
+        "calDocCheck": "final document check (3 days before safe ship date)",
+        "calShipSafe": "safe ship-by date (must-arrive -7d)",
+        "calUploadCheck": "online upload check (-2d)",
+        "calPast": "passed",
+        "calPastGroup": "Past milestones ({n}) — expand",
+        "calSchoolPage": "School page",
+        "calOfficial": "Official application page",
+        "calGuidelinePdf": "Guideline PDF",
+        "calChecklist": "Prep checklist",
+        "calShippingGuide": "Shipping guide",
         "emptyState": "No matching programs found. Please broaden your filters or click Reset Filters.",
         "excludeTitle": "Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
         "resultCount": lambda n: f"Showing {n} / {n} programs",
@@ -596,8 +614,9 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "prepEmptyTitle": "尚未設定目標學校",
         "prepEmptyDesc": "準備工作台會跟著你的截止提醒訂閱走。請先選好目標學校並儲存訂閱，再回來看材料清單與題目庫。",
         "prepBrowseSchools": "去選校比較",
-        "prepTimelineTitle": "即將到來的截止日",
-        "prepNoDeadlines": "目標學校目前沒有即將到來的截止日。",
+        "prepTimelineTitle": "申請行事曆（倒推準備節點）",
+        "prepNoDeadlines": "目標學校目前沒有已登錄的截止日，無法顯示行事曆節點。請先選有公布截止日的學校，或參考下方通用寄送指南。",
+        "prepTimelineDesc": "依目標學校截止日倒推的準備節點，僅為規劃建議、非官方日期；實際申請期間與寄送要求以各校招生簡章為準。",
         "prepMaterialsTitle": "申請材料",
         "prepPendingData": "資料整理中，待下次爬蟲更新後再回來看。",
         "prepTopicsTitle": "書類題目庫",
@@ -862,6 +881,23 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "urgencyRolling": "⚪ 滾動／依官網梯次",
         "deadlineKindDocuments": "正本必着",
         "deadlineKindOverseas": "國外必着／國內消印",
+        "calKindApplication": "申請截止（線上）",
+        "calApplicationStart": "申請開始",
+        "calPrepStart": "準備資料建議日（截止-30 天）",
+        "calRecommendInvite": "推薦信邀請（截止-30 天）",
+        "calRecommendRemind": "推薦信提醒（截止-14 天）",
+        "calTranscript": "成績單／畢業證明申請（截止-21 天）",
+        "calDraft": "書類初稿（截止-21 天）",
+        "calDocCheck": "文件齊備檢查（寄出保險日前 3 天）",
+        "calShipSafe": "寄出保險日（必着-7 天）",
+        "calUploadCheck": "線上上傳檢查（截止-2 天）",
+        "calPast": "已過／逾期",
+        "calPastGroup": "已過節點（{n}）— 點此展開",
+        "calSchoolPage": "學校頁",
+        "calOfficial": "官方申請連結",
+        "calGuidelinePdf": "招生簡章 PDF",
+        "calChecklist": "prep 清單",
+        "calShippingGuide": "寄送指南",
         "emptyState": "沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。",
         "excludeTitle": "本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
         "resultCount": lambda n: f"顯示 {n} / {n} 筆課程",
@@ -1241,6 +1277,68 @@ PREP_JS = r"""
     if (k === "documents-arrive") return STR.deadlineKindDocuments;
     if (k === "overseas-arrive") return STR.deadlineKindOverseas;
     return "";
+  }
+  // Issue #130：行事曆倒推節點。deadlineKinds 未標示/非法值 = 申請截止（線上）；
+  // documents-arrive / overseas-arrive 為紙本必着，寄送節點只對必着日產生。
+  var CAL_OFFSETS = { prepStart: -30, recommendInvite: -30, recommendRemind: -14,
+    transcript: -21, draft: -21, shipSafe: -7, docCheckFromShip: -3, uploadCheck: -2 };
+  function deadlineKindOf(school, dateStr) {
+    var k = school && school.deadlineKinds ? school.deadlineKinds[dateStr] : null;
+    return (k === "documents-arrive" || k === "overseas-arrive") ? k : "application";
+  }
+  function addDaysYmd(dateStr, delta) {
+    var ms = parseYmd(dateStr);
+    if (ms === null) return null;
+    var dt = new Date(ms + delta * 86400000);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+  }
+  // 同梯次去重：線上截止後 14 天內緊接必着日視為同一梯次（例：線上 1/4、
+  // 正本必着 1/8），準備節點以梯次最早截止日倒推一次，不重複產生。
+  function buildCalendarNodes(school) {
+    var dates = (school.deadlineDates || []).filter(function (d) { return parseYmd(d) !== null; }).slice().sort();
+    var groups = [];
+    dates.forEach(function (d) {
+      var prev = groups[groups.length - 1];
+      var prevLast = prev ? prev[prev.length - 1] : null;
+      if (prev && deadlineKindOf(school, prevLast) === "application"
+          && deadlineKindOf(school, d) !== "application"
+          && diffDays(d, prevLast) >= 0 && diffDays(d, prevLast) <= 14) {
+        prev.push(d);
+      } else { groups.push([d]); }
+    });
+    var starts = (school.applicationStartDates || []).filter(function (d) { return parseYmd(d) !== null; }).slice().sort();
+    var nodes = [];
+    groups.forEach(function (group) {
+      var base = group[0];
+      var arriveDates = group.filter(function (d) { return deadlineKindOf(school, d) !== "application"; });
+      var onlineDates = group.filter(function (d) { return deadlineKindOf(school, d) === "application"; });
+      // 申請開始：取不晚於梯次首個截止日、且未被前一梯次用掉的最近一個開始日。
+      var start = null;
+      starts.forEach(function (st) { if (diffDays(base, st) >= 0) start = st; });
+      if (start) { nodes.push({ date: start, type: "applicationStart", base: base }); starts = starts.filter(function (x) { return x !== start; }); }
+      [["prepStart", CAL_OFFSETS.prepStart], ["recommendInvite", CAL_OFFSETS.recommendInvite],
+       ["transcript", CAL_OFFSETS.transcript], ["draft", CAL_OFFSETS.draft],
+       ["recommendRemind", CAL_OFFSETS.recommendRemind]].forEach(function (pair) {
+        nodes.push({ date: addDaysYmd(base, pair[1]), type: pair[0], base: base });
+      });
+      arriveDates.forEach(function (d) {
+        var ship = addDaysYmd(d, CAL_OFFSETS.shipSafe);
+        nodes.push({ date: addDaysYmd(ship, CAL_OFFSETS.docCheckFromShip), type: "docCheck", base: d });
+        nodes.push({ date: ship, type: "shipSafe", base: d });
+      });
+      onlineDates.forEach(function (d) {
+        nodes.push({ date: addDaysYmd(d, CAL_OFFSETS.uploadCheck), type: "uploadCheck", base: d });
+      });
+      group.forEach(function (d) {
+        nodes.push({ date: d, type: "deadline", kind: deadlineKindOf(school, d), base: d });
+      });
+    });
+    return nodes.filter(function (n) { return n.date; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__prepCalendar = { buildCalendarNodes: buildCalendarNodes, addDaysYmd: addDaysYmd, deadlineKindOf: deadlineKindOf };
   }
   function nextDeadline(school) {
     if (!todayJst) return null;
@@ -2194,25 +2292,60 @@ PREP_JS = r"""
     });
   }
 
+  // Issue #130：升級原截止日列表為跨校行事曆（同一 prep-timeline，不另開第二套）。
+  // 未來/今日節點優先顯示；已過節點保留並標示，分組收合、一鍵展開。
+  function calNodeLabel(n) {
+    if (n.type === "deadline") {
+      if (n.kind === "documents-arrive") return STR.deadlineKindDocuments;
+      if (n.kind === "overseas-arrive") return STR.deadlineKindOverseas;
+      return STR.calKindApplication;
+    }
+    return STR["cal_" + n.type] || n.type;
+  }
+  function calNodeHtml(n) {
+    var school = n.school;
+    var prefix = PAGE_LANG === "en" ? "" : "/zh-tw";
+    var links = ['<a href="' + prefix + "/programs/" + esc(school.id) + '/">' + esc(STR.calSchoolPage) + "</a>"];
+    var official = school.applicationUrl || school.sourceUrl;
+    if (isSafeHttpUrl(official)) links.push('<a href="' + esc(official) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.calOfficial) + " ↗</a>");
+    var pdfs = (school.guidelinePdfUrls || []).filter(isSafeHttpUrl);
+    if (pdfs.length) links.push('<a href="' + esc(pdfs[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.calGuidelinePdf) + " ↗</a>");
+    links.push('<a href="#prep-detail" data-cal-school="' + esc(school.id) + '">' + esc(STR.calChecklist) + "</a>");
+    if (n.type === "shipSafe" || n.type === "docCheck") links.push('<a href="#prep-shipping-guide">' + esc(STR.calShippingGuide) + "</a>");
+    var when = n.days === null ? "" : n.days < 0
+      ? '<span class="badge b-gray">' + esc(STR.calPast) + "</span>"
+      : '<span class="badge b-blue">' + esc(daysLabel(n.days)) + "</span>";
+    return '<li class="prep-cal-node' + (n.days !== null && n.days < 0 ? " prep-cal-past" : "") + '">'
+      + "<strong>" + esc(n.date) + "</strong> " + when + " · " + esc(schoolName(school))
+      + " · " + esc(calNodeLabel(n))
+      + '<div class="prep-cal-links">' + links.join(" · ") + "</div></li>";
+  }
   function renderTimeline() {
     var host = $("prep-timeline");
     if (!host) return;
-    var rows = [];
+    var nodes = [];
     targetSchools.forEach(function (school) {
-      (school.deadlineDates || []).forEach(function (d) {
-        var days = todayJst ? diffDays(d, todayJst) : null;
-        if (days === null || days < 0) return;
-        rows.push({ school: school, date: d, days: days, kind: kindLabel(school, d) });
+      buildCalendarNodes(school).forEach(function (n) {
+        n.school = school;
+        n.days = todayJst ? diffDays(n.date, todayJst) : null;
+        nodes.push(n);
       });
     });
-    rows.sort(function (a, b) { return a.days - b.days || (a.date < b.date ? -1 : 1); });
-    if (rows.length === 0) {
+    if (nodes.length === 0) {
       host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
-    } else {
-      host.innerHTML = rows.map(function (r) {
-        return "<li><strong>" + esc(r.date) + "</strong>" + (r.kind ? "（" + esc(r.kind) + "）" : "") + " · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
-      }).join("");
+      return;
     }
+    var upcoming = nodes.filter(function (n) { return n.days === null || n.days >= 0; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var past = nodes.filter(function (n) { return n.days !== null && n.days < 0; })
+      .sort(function (a, b) { return a.date > b.date ? -1 : a.date < b.date ? 1 : 0; });
+    var html = upcoming.map(calNodeHtml).join("");
+    if (past.length) {
+      html += '<li class="prep-cal-past-group"><details><summary>'
+        + esc(fmt(STR.calPastGroupTemplate, { n: past.length })) + "</summary><ul class=\"prep-timeline\">"
+        + past.map(calNodeHtml).join("") + "</ul></details></li>";
+    }
+    host.innerHTML = html;
   }
 
   function topicCategoryLabel(c) {
@@ -2993,6 +3126,15 @@ PREP_JS = r"""
   if (detailHost) detailHost.addEventListener("input", function (e) {
     if (e.target && CHAR_COUNT_FIELDS[e.target.id]) updateCharCount(e.target.id);
   });
+  var timelineHost = $("prep-timeline");
+  if (timelineHost) timelineHost.addEventListener("click", function (e) {
+    var t = e.target;
+    var link = t && t.closest ? t.closest("[data-cal-school]") : null;
+    if (!link) return;
+    selectedSchoolId = link.getAttribute("data-cal-school");
+    activeTab = "materials";
+    renderSchoolTable();
+  });
   var commonHost = $("prep-common");
   if (commonHost) commonHost.addEventListener("click", onPrepClick);
   var subActionsHost = $("prep-sub-actions");
@@ -3065,6 +3207,24 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "nextDeadlineLabel": ui["prepNextDeadlineLabel"],
         "deadlineKindDocuments": ui["deadlineKindDocuments"],
         "deadlineKindOverseas": ui["deadlineKindOverseas"],
+        # Issue #130：行事曆節點標籤
+        "calKindApplication": ui["calKindApplication"],
+        "cal_applicationStart": ui["calApplicationStart"],
+        "cal_prepStart": ui["calPrepStart"],
+        "cal_recommendInvite": ui["calRecommendInvite"],
+        "cal_recommendRemind": ui["calRecommendRemind"],
+        "cal_transcript": ui["calTranscript"],
+        "cal_draft": ui["calDraft"],
+        "cal_docCheck": ui["calDocCheck"],
+        "cal_shipSafe": ui["calShipSafe"],
+        "cal_uploadCheck": ui["calUploadCheck"],
+        "calPast": ui["calPast"],
+        "calPastGroupTemplate": ui["calPastGroup"],
+        "calSchoolPage": ui["calSchoolPage"],
+        "calOfficial": ui["calOfficial"],
+        "calGuidelinePdf": ui["calGuidelinePdf"],
+        "calChecklist": ui["calChecklist"],
+        "calShippingGuide": ui["calShippingGuide"],
         "materialsLabel": ui["prepMaterialsLabel"],
         "targetSchoolsLabel": ui["prepSchoolsTitle"],
         "removeSchool": ui["prepRemoveSchool"],
@@ -3318,6 +3478,17 @@ PREP_PAGE_CSS = """
 .prep-item-notes { font-size: 0.85rem; color: #475569; margin-top: 2px; }
 .prep-timeline { list-style: none; padding: 0; }
 .prep-timeline li { padding: 6px 0; border-top: 1px solid #f1f5f9; }
+/* Issue #130：行事曆節點＋寄送指南（375px：連結可換行、表格容器橫滑不溢出頁面）。 */
+.prep-cal-node { overflow-wrap: anywhere; }
+.prep-cal-past { color: var(--muted); }
+.prep-cal-links { font-size: 0.85rem; margin-top: 2px; overflow-wrap: anywhere; }
+.prep-cal-past-group summary { cursor: pointer; padding: 6px 0; }
+.prep-shipping { margin-top: 28px; }
+.prep-shipping ol { padding-left: 20px; }
+.prep-shipping li { margin: 6px 0; overflow-wrap: anywhere; }
+.prep-courier-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prep-courier { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 0.9rem; }
+.prep-courier th, .prep-courier td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .prep-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .prep-filters label { font-size: 0.9rem; color: #334155; }
 .prep-topics { list-style: none; padding: 0; }
@@ -3484,6 +3655,115 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
 </nav>{updates_dot_script}"""
 
 
+
+# Issue #130：通用寄送指南＋台灣寄日本快遞比較。靜態渲染於 prep dashboard
+# 之外，未登入/未訂閱也可看。快遞資訊 2026-12-28 查證各官網；無查證到
+# 現行官方公開價者只連官方試算/資費頁，不列價格（嚴禁杜撰）。
+COURIER_CHECKED = "2026-12-28"
+COURIERS = [
+    {
+        "name_zh": "EMS（中華郵政國際快捷）", "name_en": "EMS (Chunghwa Post)",
+        "transit_zh": "日本約 2–3 天（不含通關與日本國內投遞）",
+        "transit_en": "Japan approx. 2-3 days (excluding customs and domestic delivery in Japan)",
+        "fee_zh": "依中華郵政國際快捷資費表（本站未列未查證價格）",
+        "fee_en": "Per Chunghwa Post EMS rate table (no unverified price listed here)",
+        "note_zh": "一般文件性價比首選；必着前 7 天寄出為保險線。寄日本須先用 EZPost 輸入電子通關資料。",
+        "note_en": "Best value for regular documents; ship 7 days before the must-arrive date. Use EZPost first for electronic customs data to Japan.",
+        "url": "https://www.post.gov.tw/post/internet/U_english2/index.jsp?ID=3514040717",
+        "url_label_zh": "中華郵政 EMS 寄達天數", "url_label_en": "Chunghwa Post EMS delivery days",
+    },
+    {
+        "name_zh": "DHL Express", "name_en": "DHL Express",
+        "transit_zh": "最快下一個工作日送達（依寄件地/目的地/服務，報價時顯示預估）",
+        "transit_en": "As fast as next business day (estimate shown with quote, varies by lane/service)",
+        "fee_zh": "官方線上報價試算（無帳戶也可取得報價）",
+        "fee_en": "Official online quote (no account needed)",
+        "note_zh": "急件選項；追蹤用 10 位數提單號碼。",
+        "note_en": "Urgent option; track with the 10-digit waybill number.",
+        "url": "https://www.dhl.com/tw-zh/home/express/shipping-and-tracking/shipping.html",
+        "url_label_zh": "DHL 台灣寄件/報價", "url_label_en": "DHL Taiwan shipping/quote",
+    },
+    {
+        "name_zh": "FedEx", "name_en": "FedEx",
+        "transit_zh": "依官方 Rate Tool 試算顯示（服務/郵遞區號而異）",
+        "transit_en": "Shown by the official Rate Tool (varies by service/postal code)",
+        "fee_zh": "官方資費頁/Rate Tool 試算（2027-01-04 起新資費）",
+        "fee_en": "Official rates page / Rate Tool (new rates from 2027-01-04)",
+        "note_zh": "急件選項；文件封/袋有重量與包裝限制，試算時確認。",
+        "note_en": "Urgent option; envelope/pak weight and packaging limits apply — confirm in the quote.",
+        "url": "https://www.fedex.com/en-tw/shipping/rates.html",
+        "url_label_zh": "FedEx 台灣資費", "url_label_en": "FedEx Taiwan rates",
+    },
+    {
+        "name_zh": "順豐速運（台灣）", "name_en": "SF Express (Taiwan)",
+        "transit_zh": "依官方運費及時效查詢（服務範圍而異）",
+        "transit_en": "Per official rates & transit-time lookup (varies by service coverage)",
+        "fee_zh": "官方運費及時效查詢試算（2027-01-01 起國際件價格調整）",
+        "fee_en": "Official rates & transit-time lookup (international prices adjust from 2027-01-01)",
+        "note_zh": "視服務範圍選用；下單前先查該日本地址是否在派送範圍。",
+        "note_en": "Use depending on coverage; check the Japanese address is in the delivery area first.",
+        "url": "https://htm.sf-express.com/TW/EN/index.html",
+        "url_label_zh": "順豐台灣官網（運費及時效/追蹤）", "url_label_en": "SF Express Taiwan (rates & transit/tracking)",
+    },
+]
+
+SHIPPING_STEPS = {
+    "zh-Hant": [
+        "確認收件地址：郵遞區號（〒）、都道府縣・市區町村・番地、建物名/室號，逐字照招生簡章的寄送地址抄寫；本站無各校官方地址資料，請依招生簡章確認，並從行事曆的簡章 PDF/官方申請連結核對。",
+        "確認收件者/單位：研究科・入試課等單位名稱照簡章原文（不要自行翻譯或縮寫），並確認收件電話（學校代表號或入試課電話，照簡章）。",
+        "文件逐項核對：對照簡章清單與 prep 清單，確認正本/影本份數、證明文件效期、推薦信是否需彌封、照片規格等。",
+        "影本與掃描留存：寄出前把全部文件影印並掃描存檔，封口前拍照記錄內容物。",
+        "包裝與標示：文件放防水袋/硬紙板防折，信封外清楚寫收件地址、收件者與寄件人聯絡方式；快遞單的收件電話必填。",
+        "寄出時機：必着日前 7 天寄出為保險線（EMS 日本約 2–3 天＋通關/假日緩衝）；剩 3 天內只剩 DHL/FedEx 等急件且不保證必着。",
+        "保存追蹤號碼：保留寄件收據與追蹤號碼，在快遞官網查詢進度；EMS 可同時查中華郵政與日本郵便。",
+        "確認簽收：追蹤顯示送達後，保存簽收紀錄截圖；若簡章有受理確認方式（如系統狀態/Email），再確認學校已受理。",
+    ],
+    "en": [
+        "Confirm the recipient address: postal code, prefecture/city/ward, street address, building name/room — copy it exactly from the admission guidelines. This site does not hold official school addresses; confirm from the guidelines via the calendar's guideline PDF / official link.",
+        "Confirm the recipient/unit: write the graduate school / admissions office name exactly as printed in the guidelines (do not translate or abbreviate), plus the phone number shown there.",
+        "Check every document against the guideline list and your prep checklist: originals vs copies, certificate validity, sealed recommendation letters, photo specs.",
+        "Keep copies: photocopy and scan everything before sending, and photograph the contents before sealing the envelope.",
+        "Pack and label: use a waterproof sleeve/cardboard against bending; write the recipient address, recipient name and your contact clearly; the courier waybill phone number is required.",
+        "Timing: ship 7 days before the must-arrive date as a safety line (EMS to Japan approx. 2-3 days plus customs/holiday buffer); within 3 days only urgent couriers remain and arrival is not guaranteed.",
+        "Keep the tracking number and receipt, and track on the courier's official site; for EMS check both Chunghwa Post and Japan Post.",
+        "Confirm delivery: save a screenshot of the delivery record; if the guidelines offer an application-status check, confirm the school received it.",
+    ],
+}
+
+
+def render_shipping_guide(lang: str) -> str:
+    """Issue #130：寄送步驟＋快遞比較（zh/en，dashboard 外靜態區塊）。"""
+    zh = lang != "en"
+    title = "寄送指南：台灣寄日本申請文件" if zh else "Shipping guide: sending application documents from Taiwan to Japan"
+    desc = ("紙本必着的學校，寄出前照這份清單確認收件資訊與文件；收件地址本站不代填，一律依招生簡章確認。"
+            if zh else
+            "For schools with paper must-arrive deadlines, confirm recipient details and documents with this checklist before sending. Addresses are not pre-filled here — always confirm from the admission guidelines.")
+    steps = "".join(f"<li>{html.escape(t)}</li>" for t in SHIPPING_STEPS[lang])
+    headers = (["快遞", "官方時效", "文件費用", "備註/追蹤", "官方連結"]
+               if zh else ["Courier", "Official transit time", "Document fee", "Notes / tracking", "Official link"])
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+    rows = ""
+    for c in COURIERS:
+        suf = "zh" if zh else "en"
+        rows += ("<tr>"
+                 f"<td><strong>{html.escape(c['name_' + suf])}</strong></td>"
+                 f"<td>{html.escape(c['transit_' + suf])}</td>"
+                 f"<td>{html.escape(c['fee_' + suf])}</td>"
+                 f"<td>{html.escape(c['note_' + suf])}</td>"
+                 f'<td><a href="{html.escape(c["url"])}" target="_blank" rel="noopener noreferrer">{html.escape(c["url_label_" + suf])} ↗</a>'
+                 f"<br />{'查證日' if zh else 'Checked'} {COURIER_CHECKED}</td></tr>")
+    rec = ("推薦邏輯：一般文件先比 EMS 性價比；必着剩 3–7 天改比 DHL/FedEx 急件報價；順豐先確認日本收件地址在服務範圍。費用與時效以各官網試算/公告為準，寄出前再查一次。"
+           if zh else
+           "How to choose: compare EMS first for regular documents; with 3-7 days left compare DHL/FedEx urgent quotes; for SF Express confirm the Japanese address is covered first. Fees and transit times follow each courier's official quote/notices — re-check before sending.")
+    return f"""<section id="prep-shipping-guide" class="prep-shipping">
+      <h2 class="prep-section-title">{html.escape(title)}</h2>
+      <p class="sub-desc">{html.escape(desc)}</p>
+      <ol>{steps}</ol>
+      <div class="prep-courier-wrap"><table class="prep-courier"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
+      <p class="sub-desc">{html.escape(rec)}</p>
+    </section>
+"""
+
 def render_prep_page(
     lang: str,
     schools_doc: dict[str, Any],
@@ -3565,6 +3845,7 @@ def render_prep_page(
         </section>
         <section>
           <h2 class="prep-section-title">{html.escape(ui['prepTimelineTitle'])}</h2>
+          <p class="sub-desc">{html.escape(ui['prepTimelineDesc'])}</p>
           <ul id="prep-timeline" class="prep-timeline"></ul>
         </section>
         <section id="prep-common-section" hidden>
@@ -3637,6 +3918,7 @@ def render_prep_page(
         </section>
       </div>
     </div>
+    {render_shipping_guide(lang)}
   </main>
 
   <footer class="disclaimer">
