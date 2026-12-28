@@ -32,6 +32,10 @@
       dlExam: "Screening & Exams",
       dlCoe: "Student Visa (COE)",
       dlTuition: "Est. Total Tuition",
+      dlLiving: "Living Cost (Program)",
+      dlTotal: "Total Cost",
+      livingSub: (region, monthly, months) => `${region} · ¥${monthly.toLocaleString("en-US")}/mo × ${months} mo`,
+      totalSub: "Tuition + living cost",
       dlHsp: "HSP Academic Pts",
       dlFocus: "Competition & Core Focus",
       badgeInteractionHigh: "Interaction: High",
@@ -68,6 +72,10 @@
       dlExam: "選考方式與筆試",
       dlCoe: "COE 簽證狀態",
       dlTuition: "預估總學費",
+      dlLiving: "生活成本（修業期間）",
+      dlTotal: "總成本",
+      livingSub: (region, monthly, months) => `${region} · 月額 ¥${monthly.toLocaleString("en-US")} × ${months} 個月`,
+      totalSub: "學費＋生活成本",
       dlHsp: "HSP 學歷分 (含指定校)",
       dlFocus: "估計倍率與核心課程",
       badgeInteractionHigh: "互動：高",
@@ -78,6 +86,64 @@
 
   let schools = [];
   let interactionById = new Map();
+  // Issue #145：生活成本（data/living_costs.json，JASSO 2023 地區月額×修業月數）。
+  let livingDoc = null;
+
+  function livingCostYen(school) {
+    if (!livingDoc || !livingDoc.schools || !livingDoc.regions) return null;
+    const entry = livingDoc.schools[school.id];
+    if (!entry) return null;
+    const region = livingDoc.regions[entry.regionCode];
+    const months = entry.durationMonths;
+    if (!region || !(region.monthlyYen > 0) || !(months > 0)) return null;
+    return region.monthlyYen * months;
+  }
+
+  function totalCostYen(school) {
+    const living = livingCostYen(school);
+    if (living === null || typeof school.tuitionNum !== "number") return null;
+    return Math.round(school.tuitionNum * 10000) + living;
+  }
+
+  // 與 scripts/build_site.py format_yen_amount 同步：zh ¥123.4 萬／en ¥1.234M。
+  function formatYenAmount(yen) {
+    if (yen === null || yen === undefined) return LABELS.unknown;
+    if (pageLang === "en") {
+      const text = (yen / 1000000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+      return `¥${text}M`;
+    }
+    return `¥${(yen / 10000).toFixed(1)} 萬`;
+  }
+
+  function livingCellsHtml(school) {
+    const living = livingCostYen(school);
+    const total = totalCostYen(school);
+    let livingHtml = `<strong>${escapeHtml(formatYenAmount(living))}</strong>`;
+    if (living !== null) {
+      const entry = livingDoc.schools[school.id];
+      const region = livingDoc.regions[entry.regionCode];
+      const regionLabel = pageLang === "en" ? region.labelEn : region.labelZh;
+      livingHtml += `<div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(LABELS.livingSub(regionLabel || "", region.monthlyYen, entry.durationMonths))}</div>`;
+      const note = pageLang === "en" ? entry.regionNoteEn : entry.regionNoteZh;
+      if (note) livingHtml += `<div style="margin-top:2px;font-size:0.8rem;color:#475569;">${escapeHtml(note)}</div>`;
+    }
+    let totalHtml = `<strong>${escapeHtml(formatYenAmount(total))}</strong>`;
+    if (total !== null) {
+      totalHtml += `<div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(LABELS.totalSub)}</div>`;
+    }
+    return { livingHtml, totalHtml };
+  }
+
+  // 缺資料（null）排序一律最後，不分升降冪。
+  function compareNullable(getter, dir) {
+    return (a, b) => {
+      const va = getter(a);
+      const vb = getter(b);
+      if (va === null || va === undefined) return vb === null || vb === undefined ? 0 : 1;
+      if (vb === null || vb === undefined) return -1;
+      return dir === "desc" ? vb - va : va - vb;
+    };
+  }
 
   // 專頁連結以 SSG 預渲染列為準：PROGRAM_PAGE_IDS 的單一來源在 Python 端
   // （scripts/content_pages.py），JS 重渲染時沿用 SSR 的 href，
@@ -212,9 +278,14 @@
     });
 
     if (sort === "deadlineAsc") filtered.sort((a, b) => getUrgencyInfo(a).daysLeft - getUrgencyInfo(b).daysLeft);
-    if (sort === "tuitionAsc") filtered.sort((a, b) => (a.tuitionNum || 0) - (b.tuitionNum || 0));
-    if (sort === "tuitionDesc") filtered.sort((a, b) => (b.tuitionNum || 0) - (a.tuitionNum || 0));
+    if (sort === "tuitionAsc") filtered.sort(compareNullable((s) => (typeof s.tuitionNum === "number" ? s.tuitionNum : null), "asc"));
+    if (sort === "tuitionDesc") filtered.sort(compareNullable((s) => (typeof s.tuitionNum === "number" ? s.tuitionNum : null), "desc"));
+    if (sort === "livingAsc") filtered.sort(compareNullable(livingCostYen, "asc"));
+    if (sort === "livingDesc") filtered.sort(compareNullable(livingCostYen, "desc"));
+    if (sort === "totalAsc") filtered.sort(compareNullable(totalCostYen, "asc"));
+    if (sort === "totalDesc") filtered.sort(compareNullable(totalCostYen, "desc"));
     if (sort === "hspDesc") filtered.sort((a, b) => (b.hspMax || 0) - (a.hspMax || 0));
+    syncSortHeader(sort);
 
     const tbody = document.getElementById("tableBody");
     const empty = document.getElementById("emptyState");
@@ -276,19 +347,22 @@
         ? `<a href="${escapeHtml(progHref)}" style="color:inherit;text-decoration:none;">${escName}</a>`
         : escName;
 
+      const costCells = livingCellsHtml(s);
       return `
         <tr data-school-id="${escapeHtml(s.id || "")}">
-          <td data-label="${escapeHtml(LABELS.dlSchool)}">
+          <td data-col="school" data-label="${escapeHtml(LABELS.dlSchool)}">
             <div class="school-name">${nameHtml}</div>
             <div class="school-meta">${escapeHtml(getField(s, "meta"))}</div>
             ${sourceLinkHtml}
           </td>
-          <td data-label="${escapeHtml(LABELS.dlDeadline)}">${statusBadge}${urgencyBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
-          <td data-label="${escapeHtml(LABELS.dlExam)}">${workingBadge}${generalBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "examText"))}</div></td>
-          <td data-label="${escapeHtml(LABELS.dlCoe)}">${coeBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "coeText"))}</div></td>
-          <td data-label="${escapeHtml(LABELS.dlTuition)}"><strong>${escapeHtml(getField(s, "tuitionText"))}</strong></td>
-          <td data-label="${escapeHtml(LABELS.dlHsp)}">${desigBadge}<div style="margin-top:4px;font-size:0.8rem;">${escapeHtml(getField(s, "hspDetail"))}</div></td>
-          <td data-label="${escapeHtml(LABELS.dlFocus)}">
+          <td data-col="deadline" data-label="${escapeHtml(LABELS.dlDeadline)}">${statusBadge}${urgencyBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
+          <td data-col="exam" data-label="${escapeHtml(LABELS.dlExam)}">${workingBadge}${generalBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "examText"))}</div></td>
+          <td data-col="coe" data-label="${escapeHtml(LABELS.dlCoe)}">${coeBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "coeText"))}</div></td>
+          <td data-col="tuition" data-label="${escapeHtml(LABELS.dlTuition)}"><strong>${escapeHtml(getField(s, "tuitionText"))}</strong></td>
+          <td data-col="living" data-label="${escapeHtml(LABELS.dlLiving)}">${costCells.livingHtml}</td>
+          <td data-col="total" data-label="${escapeHtml(LABELS.dlTotal)}">${costCells.totalHtml}</td>
+          <td data-col="hsp" data-label="${escapeHtml(LABELS.dlHsp)}">${desigBadge}<div style="margin-top:4px;font-size:0.8rem;">${escapeHtml(getField(s, "hspDetail"))}</div></td>
+          <td data-col="focus" data-label="${escapeHtml(LABELS.dlFocus)}">
             <div style="font-weight:600;color:#334155;">${LABELS.ratioPrefix}${escapeHtml(getField(s, "ratio"))}</div>
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">${escapeHtml(getField(s, "focus"))}</div>${intBadge}
           </td>
@@ -296,6 +370,117 @@
       `;
     }).join("");
   }
+
+  // Issue #145：表頭排序 button 與排序下拉同步（aria-sort 掛在 th 上）。
+  const SORT_COLS = ["tuition", "living", "total"];
+  function syncSortHeader(sortValue) {
+    SORT_COLS.forEach((col) => {
+      const btn = document.querySelector(`.th-sort[data-sort-col="${col}"]`);
+      if (!btn) return;
+      const th = btn.closest("th");
+      const indicator = btn.querySelector(".sort-indicator");
+      if (sortValue === `${col}Asc` || sortValue === `${col}Desc`) {
+        const asc = sortValue === `${col}Asc`;
+        if (th) th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        if (indicator) indicator.textContent = asc ? "▲" : "▼";
+      } else {
+        if (th) th.removeAttribute("aria-sort");
+        if (indicator) indicator.textContent = "↕";
+      }
+    });
+  }
+  document.querySelectorAll(".th-sort[data-sort-col]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const col = btn.getAttribute("data-sort-col");
+      const sortEl = document.getElementById("sort");
+      sortEl.value = sortEl.value === `${col}Asc` ? `${col}Desc` : `${col}Asc`;
+      syncSortHeader(sortEl.value);
+      renderTable();
+    });
+  });
+
+  // Issue #145：欄位設定。學校欄固定；桌面預設收合 focus，手機（≤768px，含 375px）
+  // 預設學校／期限／總成本／COE。偏好存 localStorage（全站唯一例外），
+  // 僅使用者實際修改後才寫入；恢復預設移除該鍵並回到裝置預設。
+  const HOME_COLUMNS = ["school", "deadline", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
+  const COLUMNS_STORAGE_KEY = "mba-home-columns-v1";
+  function defaultColumns() {
+    return window.matchMedia("(max-width: 768px)").matches
+      ? ["school", "deadline", "total", "coe"]
+      : HOME_COLUMNS.filter((c) => c !== "focus");
+  }
+  function storedColumns() {
+    try {
+      const raw = window.localStorage.getItem(COLUMNS_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return null;
+      const valid = parsed.filter((c) => HOME_COLUMNS.includes(c));
+      if (!valid.includes("school")) valid.unshift("school");
+      return valid.length ? valid : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyColumns(visible) {
+    const table = document.getElementById("homeTable");
+    if (table) {
+      HOME_COLUMNS.forEach((col) => {
+        table.classList.toggle(`hide-col-${col}`, col !== "school" && !visible.includes(col));
+      });
+    }
+    document.querySelectorAll("[data-col-toggle]").forEach((box) => {
+      box.checked = visible.includes(box.getAttribute("data-col-toggle"));
+    });
+  }
+  (function initColumns() {
+    const btn = document.getElementById("columnsBtn");
+    const popover = document.getElementById("columnsPopover");
+    if (!btn || !popover) return;
+    applyColumns(storedColumns() || defaultColumns());
+    const closePopover = () => {
+      popover.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    };
+    btn.addEventListener("click", () => {
+      const open = popover.hidden;
+      popover.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (e) => {
+      if (!popover.hidden && !popover.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+        closePopover();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !popover.hidden) {
+        closePopover();
+        btn.focus();
+      }
+    });
+    popover.querySelectorAll("[data-col-toggle]").forEach((box) => {
+      box.addEventListener("change", () => {
+        const visible = ["school"];
+        popover.querySelectorAll("[data-col-toggle]").forEach((b) => {
+          const col = b.getAttribute("data-col-toggle");
+          if (col !== "school" && b.checked) visible.push(col);
+        });
+        applyColumns(visible);
+        try {
+          window.localStorage.setItem(COLUMNS_STORAGE_KEY, JSON.stringify(visible));
+        } catch {}
+      });
+    });
+    const resetColumnsBtn = document.getElementById("columnsResetBtn");
+    if (resetColumnsBtn) {
+      resetColumnsBtn.addEventListener("click", () => {
+        try {
+          window.localStorage.removeItem(COLUMNS_STORAGE_KEY);
+        } catch {}
+        applyColumns(defaultColumns());
+      });
+    }
+  })();
 
   document.getElementById("tableBody").addEventListener("click", (e) => {
     const link = e.target.closest("a.source-link");
@@ -335,6 +520,10 @@
           const idoc = await ires.json();
           (idoc.schools || []).forEach((e) => { if (e.schoolId) interactionById.set(e.schoolId, e); });
         }
+      } catch {}
+      try {
+        const lres = await fetch(`/data/living_costs.json?v=${encodeURIComponent(dataVersion)}`);
+        if (lres.ok) livingDoc = await lres.json();
       } catch {}
       // 保留 SSG 預先渲染的表格（零閃爍），僅更新即時倒數天數徽章
       refreshLiveUrgencyBadges();

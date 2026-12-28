@@ -1,0 +1,330 @@
+{
+  "source": "JASSO 2023 Lifestyle Survey of Privately-Financed International Students (令和5年度私費外国人留学生生活実態調査), Table 7-4 regional breakdown, via Study in Japan (JASSO)",
+  "sourceUrl": "https://www.studyinjapan.go.jp/en/life/cost-of-living/",
+  "checkedAt": "2026-12-29",
+  "methodology": {
+    "zh": "生活成本＝JASSO 2023 年私費留學生調查各地區月平均支出（住居、食費、通學、光熱水道、保險醫療、趣味娛樂、其他日常經費）× 修業月數；月數與各校 tuitionNum 對應的學制對齊（1 年制 12 個月、兵庫 1.5 年制 18 個月、其餘 24 個月）。口徑排除學習研究費（学習研究費，含學費）與殘額（残額），學費另列，總成本＝學費＋生活成本。關東地區月額包含東京在內（JASSO 關東欄含東京），神奈川等非東京校區套用關東值可能高估，僅供地區平均參考。分項為千日圓四捨五入，合計可能與月額相差 1,000 日圓（如中國地區）。跨地區校區於該校欄位標示採計地區。",
+    "en": "Living cost = JASSO 2023 regional monthly average for privately-financed international students (housing, food, commuting, utilities, insurance/medical, hobbies, other daily expenses) x program duration in months, aligned with the track behind each school's tuitionNum (12 months for 1-year tracks, 18 for Hyogo's 1.5-year track, 24 otherwise). Study/research expenses (including tuition) and the residual balance are excluded; tuition is shown separately and total cost = tuition + living cost. The Kanto figure includes Tokyo (JASSO's Kanto column covers Tokyo), so applying it to non-Tokyo campuses such as Kanagawa may overstate costs; treat it as a regional average only. Breakdown items are rounded to the nearest 1,000 yen, so they may sum to 1,000 yen more or less than the monthly total (e.g. Chugoku). Cross-region campuses note the region applied."
+  },
+  "regions": {
+    "tokyo": {
+      "labelZh": "東京",
+      "labelEn": "Tokyo",
+      "labelJa": "東京",
+      "monthlyYen": 130000,
+      "breakdownYen": {
+        "housing": 57000,
+        "food": 37000,
+        "commuting": 6000,
+        "utilities": 7000,
+        "insuranceMedical": 3000,
+        "hobbies": 10000,
+        "other": 10000
+      }
+    },
+    "kanto": {
+      "labelZh": "關東（含東京）",
+      "labelEn": "Kanto (incl. Tokyo)",
+      "labelJa": "関東",
+      "monthlyYen": 123000,
+      "breakdownYen": {
+        "housing": 51000,
+        "food": 36000,
+        "commuting": 6000,
+        "utilities": 8000,
+        "insuranceMedical": 3000,
+        "hobbies": 10000,
+        "other": 9000
+      }
+    },
+    "kinki": {
+      "labelZh": "近畿",
+      "labelEn": "Kinki",
+      "labelJa": "近畿",
+      "monthlyYen": 101000,
+      "breakdownYen": {
+        "housing": 40000,
+        "food": 32000,
+        "commuting": 4000,
+        "utilities": 7000,
+        "insuranceMedical": 3000,
+        "hobbies": 7000,
+        "other": 8000
+      }
+    },
+    "hokkaido": {
+      "labelZh": "北海道",
+      "labelEn": "Hokkaido",
+      "labelJa": "北海道",
+      "monthlyYen": 94000,
+      "breakdownYen": {
+        "housing": 34000,
+        "food": 29000,
+        "commuting": 3000,
+        "utilities": 10000,
+        "insuranceMedical": 3000,
+        "hobbies": 7000,
+        "other": 8000
+      }
+    },
+    "chubu": {
+      "labelZh": "中部",
+      "labelEn": "Chubu",
+      "labelJa": "中部",
+      "monthlyYen": 89000,
+      "breakdownYen": {
+        "housing": 30000,
+        "food": 30000,
+        "commuting": 3000,
+        "utilities": 8000,
+        "insuranceMedical": 4000,
+        "hobbies": 6000,
+        "other": 8000
+      }
+    },
+    "chugoku": {
+      "labelZh": "中國",
+      "labelEn": "Chugoku",
+      "labelJa": "中国",
+      "monthlyYen": 83000,
+      "breakdownYen": {
+        "housing": 26000,
+        "food": 29000,
+        "commuting": 2000,
+        "utilities": 9000,
+        "insuranceMedical": 3000,
+        "hobbies": 6000,
+        "other": 9000
+      }
+    },
+    "tohoku": {
+      "labelZh": "東北",
+      "labelEn": "Tohoku",
+      "labelJa": "東北",
+      "monthlyYen": 82000,
+      "breakdownYen": {
+        "housing": 26000,
+        "food": 27000,
+        "commuting": 2000,
+        "utilities": 9000,
+        "insuranceMedical": 3000,
+        "hobbies": 6000,
+        "other": 9000
+      }
+    },
+    "kyushu": {
+      "labelZh": "九州",
+      "labelEn": "Kyushu",
+      "labelJa": "九州",
+      "monthlyYen": 82000,
+      "breakdownYen": {
+        "housing": 29000,
+        "food": 27000,
+        "commuting": 3000,
+        "utilities": 7000,
+        "insuranceMedical": 3000,
+        "hobbies": 5000,
+        "other": 8000
+      }
+    },
+    "shikoku": {
+      "labelZh": "四國",
+      "labelEn": "Shikoku",
+      "labelJa": "四国",
+      "monthlyYen": 80000,
+      "breakdownYen": {
+        "housing": 27000,
+        "food": 28000,
+        "commuting": 1000,
+        "utilities": 8000,
+        "insuranceMedical": 3000,
+        "hobbies": 5000,
+        "other": 8000
+      }
+    }
+  },
+  "schools": {
+    "waseda-wbs": {
+      "regionCode": "tokyo",
+      "durationMonths": 12
+    },
+    "kyushu-qbs": {
+      "regionCode": "kyushu",
+      "durationMonths": 24
+    },
+    "aoyama-abs": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "meiji-mbs": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "doshisha-dbs": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "chuo-cbs": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "kitakyushu-k2bs": {
+      "regionCode": "kyushu",
+      "durationMonths": 24
+    },
+    "yamaguchi-mot": {
+      "regionCode": "chugoku",
+      "durationMonths": 24,
+      "regionNoteZh": "宇部／福岡・廣島教室，採計中國地區",
+      "regionNoteEn": "Ube / Fukuoka & Hiroshima classrooms; Chugoku region applied"
+    },
+    "hosei-im": {
+      "regionCode": "tokyo",
+      "durationMonths": 12
+    },
+    "rikkyo-mba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "otaru-obs": {
+      "regionCode": "hokkaido",
+      "durationMonths": 24,
+      "regionNoteZh": "札幌／小樽，採計北海道地區",
+      "regionNoteEn": "Sapporo / Otaru; Hokkaido region applied"
+    },
+    "ritsumeikan-rbs": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "ritsumeikan-mot": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "kyoto-gsm": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "kobe-mba": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "tsukuba-mba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "hitotsubashi-ics": {
+      "regionCode": "tokyo",
+      "durationMonths": 12
+    },
+    "iuj-gsim": {
+      "regionCode": "chubu",
+      "durationMonths": 24
+    },
+    "nucb-english": {
+      "regionCode": "chubu",
+      "durationMonths": 12
+    },
+    "globis-english": {
+      "regionCode": "tokyo",
+      "durationMonths": 12
+    },
+    "keio-kbs": {
+      "regionCode": "kanto",
+      "durationMonths": 24
+    },
+    "isct-mot": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "kwansei-iba-imc": {
+      "regionCode": "kinki",
+      "durationMonths": 24,
+      "regionNoteZh": "兵庫西宮／大阪，採計近畿地區",
+      "regionNoteEn": "Nishinomiya, Hyogo / Osaka; Kinki region applied"
+    },
+    "tus-mot": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "tsukuba-mba-ib": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "kyoto-imba": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "waseda-imba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "hitotsubashi-sba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "tuat-mot": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "fukui-gcm": {
+      "regionCode": "chubu",
+      "durationMonths": 24
+    },
+    "kagawa-gsm": {
+      "regionCode": "shikoku",
+      "durationMonths": 24
+    },
+    "nagano-si": {
+      "regionCode": "chubu",
+      "durationMonths": 24
+    },
+    "kaishi-mba": {
+      "regionCode": "chubu",
+      "durationMonths": 24
+    },
+    "apu-mba": {
+      "regionCode": "kyushu",
+      "durationMonths": 24
+    },
+    "tmu-mba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "ynu-mba": {
+      "regionCode": "kanto",
+      "durationMonths": 24
+    },
+    "hyogo-mba": {
+      "regionCode": "kinki",
+      "durationMonths": 18
+    },
+    "doshisha-gmba": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "osaka-mba": {
+      "regionCode": "kinki",
+      "durationMonths": 24
+    },
+    "shizenkan-mba": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "utokyo-management": {
+      "regionCode": "tokyo",
+      "durationMonths": 24
+    },
+    "hokudai-mba": {
+      "regionCode": "hokkaido",
+      "durationMonths": 24
+    },
+    "tohoku-econ-mgmt": {
+      "regionCode": "tohoku",
+      "durationMonths": 24
+    },
+    "hiroshima-econ-mgmt": {
+      "regionCode": "chugoku",
+      "durationMonths": 24
+    }
+  }
+}
