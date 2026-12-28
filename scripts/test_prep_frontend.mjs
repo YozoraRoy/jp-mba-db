@@ -780,9 +780,35 @@ assert.equal(byType(onlineOnly, 'uploadCheck')[0].date, '2027-02-14', 'online up
 assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'overseas-arrive' } }, '2027-01-18'), 'overseas-arrive');
 assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'bogus' } }, '2027-01-18'), 'application');
 assert.equal(cal.addDaysYmd('2027-03-01', -7), '2027-02-22', 'addDays across month');
-// 渲染：未來優先、已過分組收合、節點連結齊全（todayJst stub = 2026-12-11）。
-const timelineHtml = els['prep-timeline'].innerHTML;
-assert.ok(timelineHtml.includes('寄出保險日'), 'ship-safe node rendered');
+// Issue #143 渲染：預設月曆格（todayJst stub = 2026-12-11）＋工具列＋圖例＋當日清單。
+let timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('prep-cal-grid'), 'month grid rendered by default');
+assert.ok(timelineHtml.includes('data-cal-view="month"') && timelineHtml.includes('data-cal-view="week"')
+  && timelineHtml.includes('data-cal-view="list"'), 'month/week/list switcher');
+assert.ok(timelineHtml.includes('prep-cal-legend'), 'school legend filter rendered');
+assert.ok(timelineHtml.includes('data-cal-event="kyushu-qbs|'), 'event chips with keys');
+assert.ok(timelineHtml.includes('2026-12-11 的節點'), 'selected day list (mobile C)');
+const calUi = sandbox.__prepCalendarUi;
+assert.ok(calUi, 'calendar UI helpers exposed');
+assert.equal(calUi.monthGridDates('2026-12-11').length, 42, 'month grid 42 cells');
+assert.equal(calUi.monthGridDates('2026-12-11')[0], '2026-11-30', 'month grid starts Monday');
+assert.equal(calUi.weekDates('2026-12-11').join(','), '2026-12-07,2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-12,2026-12-13', 'week Mon-Sun');
+assert.equal(calUi.schoolColorIndex('kyushu-qbs'), calUi.schoolColorIndex('kyushu-qbs'), 'school color stable by id');
+assert.equal(Object.keys(calUi.icons).length, 10, '10 node type icons');
+// 週視圖切換。
+clickOn('prep-timeline', { '[data-cal-view]': fakeEl({ 'data-cal-view': 'week' }) });
+assert.ok(els['prep-timeline'].innerHTML.includes('prep-cal-week'), 'week view rendered');
+// 事件詳情抽屜＋另開新分頁連結。
+const shipKey = 'kyushu-qbs|shipSafe|2027-01-01|2027-01-08|';
+clickOn('prep-timeline', { '[data-cal-event]': fakeEl({ 'data-cal-event': shipKey }) });
+timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('prep-cal-drawer'), 'event detail drawer');
+assert.ok(timelineHtml.includes('寄出保險日'), 'ship-safe node in drawer');
+assert.ok(timelineHtml.includes('?event=' + encodeURIComponent(shipKey)), 'open-in-new-tab event link');
+assert.ok(timelineHtml.includes('#prep-shipping-guide'), 'shipping guide anchor from ship node');
+// 清單視圖：未來優先、已過分組收合、節點連結齊全。
+clickOn('prep-timeline', { '[data-cal-view]': fakeEl({ 'data-cal-view': 'list' }) });
+timelineHtml = els['prep-timeline'].innerHTML;
 assert.ok(timelineHtml.includes('正本必着'), 'documents-arrive label rendered');
 assert.ok(timelineHtml.includes('申請截止（線上）'), 'application kind label rendered');
 assert.ok(timelineHtml.includes('已過節點（'), 'past nodes grouped in details');
@@ -790,7 +816,6 @@ assert.ok(timelineHtml.indexOf('已過節點（') > timelineHtml.indexOf('寄出
 assert.ok(timelineHtml.includes('/zh-tw/programs/kyushu-qbs/'), 'school page link');
 assert.ok(timelineHtml.includes('招生簡章 PDF'), 'guideline PDF link');
 assert.ok(timelineHtml.includes('data-cal-school="kyushu-qbs"'), 'prep checklist anchor link');
-assert.ok(timelineHtml.includes('#prep-shipping-guide'), 'shipping guide anchor from ship node');
 // 空狀態：無截止日學校不產生假節點。
 assert.equal(cal.buildCalendarNodes({ id: 'y', deadlineDates: [] }).length, 0, 'no deadlines -> no fake nodes');
 // 寄送指南靜態區塊在 dashboard 外（未登入也可見）：查產出 HTML 本體。
