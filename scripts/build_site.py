@@ -158,6 +158,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvChanged": "Deadline changes",
         "subEvOpenT3": "3 days before applications open",
         "subEvEvents": "Admission events (7 / 1 days before)",
+        "subEvScholarships": "Scholarship hints (monthly + 30 / 7 days before a verified deadline)",
         "subSave": "Save subscription",
         "subSaving": "Saving…",
         "subSaved": "Subscription saved.",
@@ -559,6 +560,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "subEvChanged": "截止日異動",
         "subEvOpenT3": "出願開始前 3 天",
         "subEvEvents": "說明會（前 7 / 1 天）",
+        "subEvScholarships": "獎學金提示（每月一次＋查證截止前 30 / 7 天）",
         "subSave": "儲存訂閱",
         "subSaving": "儲存中…",
         "subSaved": "訂閱已儲存。",
@@ -3710,6 +3712,7 @@ def render_subscription_form_fields(lang: str, ui: dict[str, Any], schools: list
       <label><input type="checkbox" id="sub-ev-changed" checked /> {html.escape(ui['subEvChanged'])}</label>
       <label><input type="checkbox" id="sub-ev-open-t3" checked /> {html.escape(ui['subEvOpenT3'])}</label>
       <label><input type="checkbox" id="sub-ev-events" checked /> {html.escape(ui['subEvEvents'])}</label>
+      <label><input type="checkbox" id="sub-ev-scholarships" checked /> {html.escape(ui['subEvScholarships'])}</label>
     </div>"""
 
 
@@ -4375,7 +4378,8 @@ def main() -> None:
         (ROOT / "zh-tw" / "guides" / "admission-events" / "index.html", build_events_page(
             "zh-Hant", schools_doc, events_doc, assets_hash, zh_disc, updated_str,
             topbar_html=render_topbar("zh-Hant", "events", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
-            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),        (ROOT / "scholarships" / "index.html", build_scholarships_page(
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
+        (ROOT / "scholarships" / "index.html", build_scholarships_page(
             "en", scholarships_doc, assets_hash, en_disc, updated_str,
             topbar_html=render_topbar("en", "scholarships", "/scholarships/", "/zh-tw/scholarships/"),
             auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),

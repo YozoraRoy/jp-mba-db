@@ -22,6 +22,7 @@ import {
   MAIL_REPLY_TO_DEFAULT,
   PREP_PROGRESS_MAX_ITEMS,
   EVENTS_JSON_URL_DEFAULT,
+  SCHOLARSHIPS_JSON_URL_DEFAULT,
   SCHOOLS_JSON_URL_DEFAULT,
   SCHOOLS_MIN_COUNT,
   SITE_ORIGIN_DEFAULT,
@@ -357,6 +358,7 @@ export async function runScheduled(env, opts = {}) {
   const apiOrigin = envOr(env, 'API_ORIGIN', API_ORIGIN_DEFAULT);
   const schoolsUrl = envOr(env, 'SCHOOLS_JSON_URL', SCHOOLS_JSON_URL_DEFAULT);
   const eventsUrl = envOr(env, 'EVENTS_JSON_URL', EVENTS_JSON_URL_DEFAULT);
+  const scholarshipsUrl = envOr(env, 'SCHOLARSHIPS_JSON_URL', SCHOLARSHIPS_JSON_URL_DEFAULT);
   const today = todayJst(now);
 
   // Issue #103：順手清除到期 AI 報告（90 天保留；表未建時靜默跳過，不擋 digest）。
@@ -389,8 +391,16 @@ export async function runScheduled(env, opts = {}) {
   } catch (e) {
     console.error(`[scheduled] fetch events.json failed, skipping admission events: ${e.message}`);
   }
+  // Issue #127 Phase 2：獎學金資料 best-effort 抓取（fetchSchoolsJson 含
+  // 10 秒 timeout）；失敗只略過獎學金區塊，不中止 digest。
+  let scholarships = null;
+  try {
+    scholarships = await fetchSchoolsJson(fetchImpl, scholarshipsUrl, [0]);
+  } catch (e) {
+    console.error(`[scheduled] fetch scholarships.json failed, skipping scholarships: ${e.message}`);
+  }
   const { perSubscription, isFirstRun, newSnapshots } = buildEvents({
-    schools, lastUpdated, subscriptions, snapshots, today, admissionEvents,
+    schools, lastUpdated, subscriptions, snapshots, today, admissionEvents, scholarships,
   });
   const schoolsById = new Map(schools.map((s) => [s.id, s]));
   let digests = perSubscription.map(({ subscription, events }) => ({
