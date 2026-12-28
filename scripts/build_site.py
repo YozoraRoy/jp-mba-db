@@ -489,6 +489,14 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "docUnspecified": "unspecified", "docSource": "Official source", "docChecked": "checked",
         "calTranscriptWindow": "validity {n} months — do not request before {d}",
         "calTranscriptNoLimit": "no issue-date limit",
+        # Issue #143: graphical calendar UI
+        "calViewMonth": "Month", "calViewWeek": "Week", "calViewList": "List",
+        "calPrev": "Previous", "calNext": "Next", "calToday": "Today",
+        "calJumpNext": "Next milestone", "calMore": "+{n} more",
+        "calDayEvents": "Milestones on {d}", "calNoDayEvents": "No milestones this day.",
+        "calClose": "Close", "calOpenNewTab": "Open in new tab",
+        "calEventDetail": "Milestone detail", "calLegend": "Schools (tap to filter)",
+        "calOverdue": "overdue",
         "emptyState": "No matching programs found. Please broaden your filters or click Reset Filters.",
         "excludeTitle": "Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
         "resultCount": lambda n: f"Showing {n} / {n} programs",
@@ -920,6 +928,14 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "docUnspecified": "未明文", "docSource": "官方來源", "docChecked": "查證日",
         "calTranscriptWindow": "效期 {n} 個月，勿早於 {d} 申請",
         "calTranscriptNoLimit": "明文不限發行日",
+        # Issue #143：圖形化行事曆 UI
+        "calViewMonth": "月", "calViewWeek": "週", "calViewList": "清單",
+        "calPrev": "上一個", "calNext": "下一個", "calToday": "回今天",
+        "calJumpNext": "跳至下一個節點", "calMore": "+{n} 件",
+        "calDayEvents": "{d} 的節點", "calNoDayEvents": "這天沒有節點。",
+        "calClose": "關閉", "calOpenNewTab": "另開新分頁檢視",
+        "calEventDetail": "節點詳情", "calLegend": "學校（點選篩選）",
+        "calOverdue": "逾期",
         "emptyState": "沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。",
         "excludeTitle": "本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
         "resultCount": lambda n: f"顯示 {n} / {n} 筆課程",
@@ -2358,8 +2374,35 @@ PREP_JS = r"""
     });
   }
 
-  // Issue #130：升級原截止日列表為跨校行事曆（同一 prep-timeline，不另開第二套）。
-  // 未來/今日節點優先顯示；已過節點保留並標示，分組收合、一鍵展開。
+  // Issue #130/#143：跨校行事曆。同一份倒推節點三種呈現（Roy 選定三種都做）：
+  // 月曆格（學校色膠囊＋工作圖示）／週視圖／清單；手機月曆縮略＋當日清單。
+  // 點事件開 overlay 詳情抽屜，詳情可另開新分頁（?event=school|type|date|base）。
+  var CAL_ICONS = { applicationStart: "▶", prepStart: "✎", recommendInvite: "✉",
+    recommendRemind: "⏰", transcript: "🎓", draft: "✍", docCheck: "✓",
+    shipSafe: "📦", uploadCheck: "⬆", deadline: "🏁" };
+  // 學校固定色：school.id 穩定雜湊對應色盤，增減學校顏色不跳動（AGY #143 note）。
+  var CAL_PALETTE = [
+    ["#dbeafe", "#1e40af"], ["#dcfce7", "#166534"], ["#fef3c7", "#92400e"],
+    ["#fce7f3", "#9d174d"], ["#e0e7ff", "#3730a3"], ["#ccfbf1", "#115e59"],
+    ["#ffedd5", "#9a3412"], ["#f3e8ff", "#6b21a8"], ["#fee2e2", "#991b1b"],
+    ["#ecfccb", "#3f6212"]
+  ];
+  function calSchoolColorIndex(schoolId) {
+    var h = 0, s = String(schoolId || "");
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % CAL_PALETTE.length;
+  }
+  function calEventKey(n) {
+    return [n.school.id, n.type, n.date, n.base || "", n.kind || ""].join("|");
+  }
+  var calView = "month"; // month | week | list
+  var calCursor = null; // 顯示基準日 YYYY-MM-DD（月/週視圖）
+  var calSelectedDate = null;
+  var calHiddenSchools = {}; // schoolId -> true（圖例篩選）
+  var calNodesCache = [];
+  var calDetailKey = null;
+  var calQueryChecked = false;
+
   function calNodeLabel(n) {
     if (n.type === "deadline") {
       if (n.kind === "documents-arrive") return STR.deadlineKindDocuments;
@@ -2368,7 +2411,7 @@ PREP_JS = r"""
     }
     return STR["cal_" + n.type] || n.type;
   }
-  function calNodeHtml(n) {
+  function calNodeLinks(n) {
     var school = n.school;
     var prefix = PAGE_LANG === "en" ? "" : "/zh-tw";
     var links = ['<a href="' + prefix + "/programs/" + esc(school.id) + '/">' + esc(STR.calSchoolPage) + "</a>"];
@@ -2378,13 +2421,185 @@ PREP_JS = r"""
     if (pdfs.length) links.push('<a href="' + esc(pdfs[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.calGuidelinePdf) + " ↗</a>");
     links.push('<a href="#prep-detail" data-cal-school="' + esc(school.id) + '">' + esc(STR.calChecklist) + "</a>");
     if (n.type === "shipSafe" || n.type === "docCheck") links.push('<a href="#prep-shipping-guide">' + esc(STR.calShippingGuide) + "</a>");
-    var when = n.days === null ? "" : n.days < 0
-      ? '<span class="badge b-gray">' + esc(STR.calPast) + "</span>"
-      : '<span class="badge b-blue">' + esc(daysLabel(n.days)) + "</span>";
+    return links;
+  }
+  function calWhenBadge(n) {
+    if (n.days === null) return "";
+    if (n.days < 0) return '<span class="badge b-gray">' + esc(STR.calPast) + "</span>";
+    return '<span class="badge b-blue">' + esc(daysLabel(n.days)) + "</span>";
+  }
+  function calNodeHtml(n) {
     return '<li class="prep-cal-node' + (n.days !== null && n.days < 0 ? " prep-cal-past" : "") + '">'
-      + "<strong>" + esc(n.date) + "</strong> " + when + " · " + esc(schoolName(school))
-      + " · " + esc(calNodeLabel(n)) + (n.note ? "（" + esc(n.note) + "）" : "")
-      + '<div class="prep-cal-links">' + links.join(" · ") + "</div></li>";
+      + "<strong>" + esc(n.date) + "</strong> " + calWhenBadge(n) + " · " + esc(schoolName(n.school))
+      + " · " + esc(CAL_ICONS[n.type] || "") + " " + esc(calNodeLabel(n))
+      + (n.note ? "（" + esc(n.note) + "）" : "")
+      + '<div class="prep-cal-links">' + calNodeLinks(n).join(" · ") + "</div></li>";
+  }
+  function calVisibleNodes() {
+    return calNodesCache.filter(function (n) { return !calHiddenSchools[n.school.id]; });
+  }
+  function calNodesOn(dateStr) {
+    return calVisibleNodes().filter(function (n) { return n.date === dateStr; });
+  }
+  function calChipHtml(n) {
+    var c = CAL_PALETTE[calSchoolColorIndex(n.school.id)];
+    var label = schoolName(n.school) + " · " + calNodeLabel(n);
+    return '<button type="button" class="prep-cal-chip' + (n.days !== null && n.days < 0 ? " prep-cal-chip-past" : "") + '"'
+      + ' data-cal-event="' + esc(calEventKey(n)) + '" title="' + esc(label) + '" aria-label="' + esc(n.date + " " + label) + '"'
+      + ' style="background:' + c[0] + ";color:" + c[1] + '">'
+      + '<span class="prep-cal-chip-icon" aria-hidden="true">' + esc(CAL_ICONS[n.type] || "•") + "</span>"
+      + '<span class="prep-cal-chip-text">' + esc(schoolName(n.school)) + "</span></button>";
+  }
+  function calFmtMonth(dateStr) {
+    var ms = parseYmd(dateStr); if (ms === null) return dateStr;
+    try {
+      return new Intl.DateTimeFormat(PAGE_LANG === "en" ? "en-US" : "zh-TW",
+        { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(ms));
+    } catch (e) { return dateStr.slice(0, 7); }
+  }
+  function calWeekdayNames() {
+    var out = [], base = Date.UTC(2026, 11, 28); // 2026-12-28 是週一
+    for (var i = 0; i < 7; i++) {
+      try {
+        out.push(new Intl.DateTimeFormat(PAGE_LANG === "en" ? "en-US" : "zh-TW",
+          { weekday: "short", timeZone: "UTC" }).format(new Date(base + i * 86400000)));
+      } catch (e) { out.push(String(i + 1)); }
+    }
+    return out;
+  }
+  function calMonthGridDates(cursor) {
+    var first = cursor.slice(0, 8) + "01";
+    var dow = new Date(parseYmd(first)).getUTCDay(); // 0=Sun
+    var start = addDaysYmd(first, -((dow + 6) % 7)); // 週一起
+    var out = [];
+    for (var i = 0; i < 42; i++) out.push(addDaysYmd(start, i));
+    return out;
+  }
+  function calWeekDates(cursor) {
+    var dow = new Date(parseYmd(cursor)).getUTCDay();
+    var start = addDaysYmd(cursor, -((dow + 6) % 7));
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(addDaysYmd(start, i));
+    return out;
+  }
+  function calToolbarHtml() {
+    function viewBtn(v, label) {
+      return '<button type="button" class="prep-cal-viewbtn" data-cal-view="' + v + '" aria-pressed="'
+        + (calView === v ? "true" : "false") + '">' + esc(label) + "</button>";
+    }
+    var period = calView === "month" ? calFmtMonth(calCursor)
+      : calView === "week" ? calWeekDates(calCursor)[0] + " – " + calWeekDates(calCursor)[6] : "";
+    return '<div class="prep-cal-toolbar">'
+      + '<div class="prep-cal-views" role="group" aria-label="calendar view">'
+      + viewBtn("month", STR.calViewMonth) + viewBtn("week", STR.calViewWeek) + viewBtn("list", STR.calViewList)
+      + "</div>"
+      + (calView === "list" ? "" :
+        '<div class="prep-cal-nav">'
+        + '<button type="button" class="prep-cal-navbtn" data-cal-nav="-1" aria-label="' + esc(STR.calPrev) + '">‹</button>'
+        + '<strong class="prep-cal-period">' + esc(period) + "</strong>"
+        + '<button type="button" class="prep-cal-navbtn" data-cal-nav="1" aria-label="' + esc(STR.calNext) + '">›</button>'
+        + '<button type="button" class="prep-cal-navbtn" data-cal-today="1">' + esc(STR.calToday) + "</button>"
+        + '<button type="button" class="prep-cal-navbtn" data-cal-jump="1">' + esc(STR.calJumpNext) + "</button>"
+        + "</div>")
+      + "</div>";
+  }
+  function calLegendHtml() {
+    var seen = {}, schools = [];
+    calNodesCache.forEach(function (n) {
+      if (!seen[n.school.id]) { seen[n.school.id] = true; schools.push(n.school); }
+    });
+    if (schools.length < 2) return "";
+    return '<div class="prep-cal-legend" aria-label="' + esc(STR.calLegend) + '">'
+      + schools.map(function (school) {
+        var c = CAL_PALETTE[calSchoolColorIndex(school.id)];
+        var off = !!calHiddenSchools[school.id];
+        return '<button type="button" class="prep-cal-legend-chip' + (off ? " prep-cal-legend-off" : "") + '"'
+          + ' data-cal-legend="' + esc(school.id) + '" aria-pressed="' + (off ? "false" : "true") + '">'
+          + '<span class="prep-cal-dot" style="background:' + c[1] + '"></span>' + esc(schoolName(school)) + "</button>";
+      }).join("") + "</div>";
+  }
+  function calDayCellHtml(dateStr, inMonth) {
+    var nodes = calNodesOn(dateStr);
+    var isToday = dateStr === todayJst;
+    var isSel = dateStr === calSelectedDate;
+    var chips = nodes.slice(0, 3).map(calChipHtml).join("");
+    if (nodes.length > 3) {
+      chips += '<button type="button" class="prep-cal-more" data-cal-day="' + esc(dateStr) + '">'
+        + esc(fmt(STR.calMore, { n: nodes.length - 3 })) + "</button>";
+    }
+    return '<div class="prep-cal-cell' + (inMonth ? "" : " prep-cal-cell-out")
+      + (isToday ? " prep-cal-cell-today" : "") + (isSel ? " prep-cal-cell-sel" : "") + '">'
+      + '<button type="button" class="prep-cal-daynum" data-cal-day="' + esc(dateStr) + '"'
+      + ' aria-label="' + esc(dateStr) + (isToday ? " (" + STR.calToday + ")" : "") + '">'
+      + Number(dateStr.slice(8, 10)) + "</button>"
+      + '<div class="prep-cal-chips">' + chips + "</div></div>";
+  }
+  function calMonthHtml() {
+    var month = calCursor.slice(0, 7);
+    var head = calWeekdayNames().map(function (w) {
+      return '<div class="prep-cal-wd">' + esc(w) + "</div>";
+    }).join("");
+    var cells = calMonthGridDates(calCursor).map(function (d) {
+      return calDayCellHtml(d, d.slice(0, 7) === month);
+    }).join("");
+    return '<div class="prep-cal-grid" role="grid">' + head + cells + "</div>" + calDayListHtml();
+  }
+  function calWeekHtml() {
+    var names = calWeekdayNames();
+    var cols = calWeekDates(calCursor).map(function (d, i) {
+      var nodes = calNodesOn(d);
+      return '<div class="prep-cal-weekcol' + (d === todayJst ? " prep-cal-cell-today" : "") + '">'
+        + '<button type="button" class="prep-cal-daynum" data-cal-day="' + esc(d) + '">'
+        + esc(names[i]) + " " + Number(d.slice(8, 10)) + "</button>"
+        + '<div class="prep-cal-chips prep-cal-chips-week">'
+        + (nodes.length ? nodes.map(calChipHtml).join("") : '<span class="sub-desc">—</span>')
+        + "</div></div>";
+    }).join("");
+    return '<div class="prep-cal-week">' + cols + "</div>" + calDayListHtml();
+  }
+  function calDayListHtml() {
+    if (!calSelectedDate) return "";
+    var nodes = calNodesOn(calSelectedDate);
+    return '<div class="prep-cal-daylist"><h3>' + esc(fmt(STR.calDayEvents, { d: calSelectedDate })) + "</h3>"
+      + (nodes.length
+        ? '<ul class="prep-timeline">' + nodes.map(calNodeHtml).join("") + "</ul>"
+        : '<p class="sub-desc">' + esc(STR.calNoDayEvents) + "</p>")
+      + "</div>";
+  }
+  function calListHtml() {
+    var nodes = calVisibleNodes();
+    var upcoming = nodes.filter(function (n) { return n.days === null || n.days >= 0; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var past = nodes.filter(function (n) { return n.days !== null && n.days < 0; })
+      .sort(function (a, b) { return a.date > b.date ? -1 : a.date < b.date ? 1 : 0; });
+    var html = '<ul class="prep-timeline">' + upcoming.map(calNodeHtml).join("");
+    if (past.length) {
+      html += '<li class="prep-cal-past-group"><details><summary>'
+        + esc(fmt(STR.calPastGroupTemplate, { n: past.length })) + '</summary><ul class="prep-timeline">'
+        + past.map(calNodeHtml).join("") + "</ul></details></li>";
+    }
+    return html + "</ul>";
+  }
+  function calDetailHtml() {
+    if (!calDetailKey) return "";
+    var n = calNodesCache.filter(function (x) { return calEventKey(x) === calDetailKey; })[0];
+    if (!n) return "";
+    var c = CAL_PALETTE[calSchoolColorIndex(n.school.id)];
+    var newTab = (PAGE_LANG === "en" ? "/prep/" : "/zh-tw/prep/")
+      + "?event=" + encodeURIComponent(calEventKey(n));
+    return '<div class="prep-cal-overlay" data-cal-overlay="1">'
+      + '<div class="prep-cal-drawer" role="dialog" aria-modal="true" aria-label="' + esc(STR.calEventDetail) + '">'
+      + '<button type="button" class="prep-cal-close" data-cal-close="1" aria-label="' + esc(STR.calClose) + '">×</button>'
+      + '<p><span class="prep-cal-chip" style="background:' + c[0] + ";color:" + c[1] + '">'
+      + esc(CAL_ICONS[n.type] || "") + " " + esc(schoolName(n.school)) + "</span></p>"
+      + "<h3>" + esc(calNodeLabel(n)) + "</h3>"
+      + '<p><strong>' + esc(n.date) + "</strong> " + calWhenBadge(n)
+      + (n.days !== null && n.days < 0 ? " · " + esc(STR.calOverdue) : "") + "</p>"
+      + (n.note ? '<p class="prep-item-notes">' + esc(n.note) + "</p>" : "")
+      + '<div class="prep-cal-links">' + calNodeLinks(n).join(" · ") + "</div>"
+      + '<p><a href="' + esc(newTab) + '" target="_blank" rel="noopener noreferrer">'
+      + esc(STR.calOpenNewTab) + " ↗</a></p>"
+      + "</div></div>";
   }
   function renderTimeline() {
     var host = $("prep-timeline");
@@ -2397,21 +2612,82 @@ PREP_JS = r"""
         nodes.push(n);
       });
     });
+    calNodesCache = nodes;
     if (nodes.length === 0) {
-      host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.noDeadlines) + "</p>";
       return;
     }
-    var upcoming = nodes.filter(function (n) { return n.days === null || n.days >= 0; })
-      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-    var past = nodes.filter(function (n) { return n.days !== null && n.days < 0; })
-      .sort(function (a, b) { return a.date > b.date ? -1 : a.date < b.date ? 1 : 0; });
-    var html = upcoming.map(calNodeHtml).join("");
-    if (past.length) {
-      html += '<li class="prep-cal-past-group"><details><summary>'
-        + esc(fmt(STR.calPastGroupTemplate, { n: past.length })) + "</summary><ul class=\"prep-timeline\">"
-        + past.map(calNodeHtml).join("") + "</ul></details></li>";
+    if (!calCursor) calCursor = todayJst || nodes[0].date;
+    if (!calSelectedDate) calSelectedDate = todayJst || nodes[0].date;
+    // ?event= 另開新分頁：自動展開該事件詳情並定位月份。
+    if (!calQueryChecked) {
+      calQueryChecked = true;
+      try {
+        var q = new URLSearchParams(window.location.search).get("event");
+        if (q) {
+          var hit = nodes.filter(function (n) { return calEventKey(n) === q; })[0];
+          if (hit) { calDetailKey = q; calCursor = hit.date; calSelectedDate = hit.date; }
+        }
+      } catch (e) { /* URLSearchParams 不可用時略過 */ }
     }
-    host.innerHTML = html;
+    var body = calView === "week" ? calWeekHtml()
+      : calView === "list" ? calListHtml() : calMonthHtml();
+    host.innerHTML = calToolbarHtml() + calLegendHtml() + body + calDetailHtml();
+  }
+  function calShiftCursor(dir) {
+    if (calView === "week") { calCursor = addDaysYmd(calCursor, dir * 7); return; }
+    var y = Number(calCursor.slice(0, 4)), m = Number(calCursor.slice(5, 7)) + dir;
+    if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+    calCursor = y + "-" + (m < 10 ? "0" : "") + m + "-01";
+  }
+  function onCalendarClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var schoolLink = t.closest("[data-cal-school]");
+    if (schoolLink) {
+      selectedSchoolId = schoolLink.getAttribute("data-cal-school");
+      activeTab = "materials";
+      calDetailKey = null;
+      renderSchoolTable();
+      renderTimeline();
+      return;
+    }
+    var viewBtn = t.closest("[data-cal-view]");
+    if (viewBtn) { calView = viewBtn.getAttribute("data-cal-view"); renderTimeline(); return; }
+    var navBtn = t.closest("[data-cal-nav]");
+    if (navBtn) { calShiftCursor(Number(navBtn.getAttribute("data-cal-nav"))); renderTimeline(); return; }
+    if (t.closest("[data-cal-today]")) {
+      if (todayJst) { calCursor = todayJst; calSelectedDate = todayJst; }
+      renderTimeline(); return;
+    }
+    if (t.closest("[data-cal-jump]")) {
+      var next = calVisibleNodes().filter(function (n) { return n.days !== null && n.days >= 0; })
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+      if (next) { calCursor = next.date; calSelectedDate = next.date; }
+      renderTimeline(); return;
+    }
+    var legendBtn = t.closest("[data-cal-legend]");
+    if (legendBtn) {
+      var sid = legendBtn.getAttribute("data-cal-legend");
+      if (calHiddenSchools[sid]) delete calHiddenSchools[sid]; else calHiddenSchools[sid] = true;
+      renderTimeline(); return;
+    }
+    var eventBtn = t.closest("[data-cal-event]");
+    if (eventBtn) { calDetailKey = eventBtn.getAttribute("data-cal-event"); renderTimeline(); return; }
+    if (t.closest("[data-cal-close]")) { calDetailKey = null; renderTimeline(); return; }
+    var overlay = t.closest("[data-cal-overlay]");
+    if (overlay && t === overlay) { calDetailKey = null; renderTimeline(); return; }
+    var dayBtn = t.closest("[data-cal-day]");
+    if (dayBtn) {
+      calSelectedDate = dayBtn.getAttribute("data-cal-day");
+      calCursor = calSelectedDate;
+      renderTimeline(); return;
+    }
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__prepCalendarUi = { schoolColorIndex: calSchoolColorIndex,
+      eventKey: calEventKey, monthGridDates: calMonthGridDates, weekDates: calWeekDates,
+      icons: CAL_ICONS };
   }
 
   function topicCategoryLabel(c) {
@@ -3194,13 +3470,9 @@ PREP_JS = r"""
     if (e.target && CHAR_COUNT_FIELDS[e.target.id]) updateCharCount(e.target.id);
   });
   var timelineHost = $("prep-timeline");
-  if (timelineHost) timelineHost.addEventListener("click", function (e) {
-    var t = e.target;
-    var link = t && t.closest ? t.closest("[data-cal-school]") : null;
-    if (!link) return;
-    selectedSchoolId = link.getAttribute("data-cal-school");
-    activeTab = "materials";
-    renderSchoolTable();
+  if (timelineHost) timelineHost.addEventListener("click", onCalendarClick);
+  if (document.addEventListener) document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && calDetailKey) { calDetailKey = null; renderTimeline(); }
   });
   var commonHost = $("prep-common");
   if (commonHost) commonHost.addEventListener("click", onPrepClick);
@@ -3300,6 +3572,13 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "docElectronicAccepted": ui["docElectronicAccepted"], "docElectronicRejected": ui["docElectronicRejected"],
         "docUnspecified": ui["docUnspecified"], "docSource": ui["docSource"], "docChecked": ui["docChecked"],
         "calTranscriptWindow": ui["calTranscriptWindow"], "calTranscriptNoLimit": ui["calTranscriptNoLimit"],
+        "calViewMonth": ui["calViewMonth"], "calViewWeek": ui["calViewWeek"], "calViewList": ui["calViewList"],
+        "calPrev": ui["calPrev"], "calNext": ui["calNext"], "calToday": ui["calToday"],
+        "calJumpNext": ui["calJumpNext"], "calMore": ui["calMore"],
+        "calDayEvents": ui["calDayEvents"], "calNoDayEvents": ui["calNoDayEvents"],
+        "calClose": ui["calClose"], "calOpenNewTab": ui["calOpenNewTab"],
+        "calEventDetail": ui["calEventDetail"], "calLegend": ui["calLegend"],
+        "calOverdue": ui["calOverdue"],
         "materialsLabel": ui["prepMaterialsLabel"],
         "targetSchoolsLabel": ui["prepSchoolsTitle"],
         "removeSchool": ui["prepRemoveSchool"],
@@ -3558,6 +3837,49 @@ PREP_PAGE_CSS = """
 .prep-cal-past { color: var(--muted); }
 .prep-cal-links { font-size: 0.85rem; margin-top: 2px; overflow-wrap: anywhere; }
 .prep-cal-past-group summary { cursor: pointer; padding: 6px 0; }
+/* Issue #143：圖形化行事曆（月格/週欄/清單、學校色、手機縮略+當日清單）。 */
+.prep-calendar { min-width: 0; }
+.prep-cal-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.prep-cal-views { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.prep-cal-viewbtn { border: 0; background: #fff; font: inherit; padding: 6px 16px; cursor: pointer; color: var(--muted); }
+.prep-cal-viewbtn[aria-pressed="true"] { background: var(--primary); color: #fff; font-weight: 700; }
+.prep-cal-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.prep-cal-navbtn { border: 1px solid var(--border); background: #fff; border-radius: 999px; font: inherit; padding: 4px 12px; cursor: pointer; }
+.prep-cal-period { min-width: 7em; text-align: center; }
+.prep-cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.prep-cal-legend-chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--border); background: #fff; border-radius: 999px; font: inherit; font-size: 0.85rem; padding: 3px 10px; cursor: pointer; max-width: 100%; }
+.prep-cal-legend-off { opacity: 0.4; text-decoration: line-through; }
+.prep-cal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.prep-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.prep-cal-wd { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 2px 0; }
+.prep-cal-cell { border: 1px solid #e2e8f0; border-radius: 8px; min-height: 92px; padding: 4px; box-sizing: border-box; min-width: 0; background: #fff; }
+.prep-cal-cell-out { background: #f8fafc; color: var(--muted); }
+.prep-cal-cell-today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.prep-cal-cell-sel { background: #eff6ff; }
+.prep-cal-daynum { border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.prep-cal-chips { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; min-width: 0; }
+.prep-cal-chip { display: inline-flex; gap: 4px; align-items: center; border: 0; border-radius: 6px; font: inherit; font-size: 0.75rem; line-height: 1.3; padding: 2px 6px; cursor: pointer; text-align: left; max-width: 100%; box-sizing: border-box; }
+.prep-cal-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prep-cal-chip-past { opacity: 0.55; }
+.prep-cal-more { border: 0; background: none; font: inherit; font-size: 0.75rem; color: var(--primary); cursor: pointer; text-align: left; padding: 0 4px; }
+.prep-cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.prep-cal-weekcol { border: 1px solid #e2e8f0; border-radius: 8px; min-height: 140px; padding: 6px; box-sizing: border-box; min-width: 0; background: #fff; }
+.prep-cal-daylist { margin-top: 14px; border-top: 1px solid #f1f5f9; }
+.prep-cal-daylist h3 { margin: 10px 0 4px; font-size: 1rem; }
+.prep-cal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: flex; justify-content: flex-end; }
+.prep-cal-drawer { background: #fff; width: min(380px, 92vw); height: 100%; overflow-y: auto; padding: 20px; box-sizing: border-box; position: relative; }
+.prep-cal-drawer h3 { margin: 8px 0; }
+.prep-cal-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+@media (max-width: 640px) {
+  .prep-cal-cell { min-height: 52px; padding: 2px; border-radius: 6px; }
+  .prep-cal-chip { padding: 1px 3px; font-size: 0.65rem; justify-content: center; }
+  .prep-cal-chip-text { display: none; }
+  .prep-cal-more { font-size: 0.65rem; padding: 0 2px; }
+  .prep-cal-week { grid-template-columns: minmax(0, 1fr); }
+  .prep-cal-weekcol { min-height: 0; }
+  .prep-cal-chips-week .prep-cal-chip-text { display: inline; }
+  .prep-cal-period { min-width: 0; }
+}
 .prep-doc-policy { border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; margin:10px 0; overflow-wrap:anywhere; }
 .prep-shipping { margin-top: 28px; }
 .prep-shipping ol { padding-left: 20px; }
@@ -3924,7 +4246,7 @@ def render_prep_page(
         <section>
           <h2 class="prep-section-title">{html.escape(ui['prepTimelineTitle'])}</h2>
           <p class="sub-desc">{html.escape(ui['prepTimelineDesc'])}</p>
-          <ul id="prep-timeline" class="prep-timeline"></ul>
+          <div id="prep-timeline" class="prep-calendar"></div>
         </section>
         <section id="prep-common-section" hidden>
           <h2 class="prep-section-title">{html.escape(ui['prepCommonTitle'])}</h2>
