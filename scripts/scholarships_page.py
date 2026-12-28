@@ -8,9 +8,8 @@
         return _build(lang, scholarships_doc, assets_hash, disclaimer_html, updated,
                       topbar_html=topbar_html, auth_script=auth_script,
                       render_article_shell=render_article_shell)
-本模組由 #131 PR 新增；content_pages.py 整檔超過 GitHub API helper 的
-argv 上限無法以 API 整檔上傳，接線 commit 需由有 clone 的一側補上，
-補上前請勿 rebuild（舊模板會覆寫已生成的獎學金頁）。
+本模組由 #131 PR 新增，content_pages.py 已以 shim 接線至本模組
+（build_site.py 既有 import 與呼叫不變），rebuild 會生成本模板的頁面。
 """
 
 from __future__ import annotations
