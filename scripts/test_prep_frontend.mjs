@@ -754,4 +754,52 @@ assert.ok(els['prep-reports-list'].innerHTML.includes('模擬口試'), 'report t
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-view="report-1"'), 'report view button shown');
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-delete="report-1"'), 'report delete button shown');
 
+
+// ---- Issue #130：行事曆倒推節點＋寄送指南 ----
+const cal = sandbox.__prepCalendar;
+assert.ok(cal, 'calendar helpers exposed');
+// 同梯次線上 1/4 + 正本必着 1/8：準備節點只算一次，寄送節點對必着日。
+const kyushu = schoolsDoc.schools.find((x) => x.id === 'kyushu-qbs');
+const kn = cal.buildCalendarNodes(kyushu);
+const byType = (nodes, t) => nodes.filter((n) => n.type === t);
+assert.equal(byType(kn, 'recommendInvite').length, 1, 'same-round invite deduped');
+assert.equal(byType(kn, 'recommendInvite')[0].date, '2026-12-05', 'invite = base 2027-01-04 -30d');
+assert.equal(byType(kn, 'recommendRemind')[0].date, '2026-12-21', 'remind -14d');
+assert.equal(byType(kn, 'transcript')[0].date, '2026-12-14', 'transcript -21d');
+assert.equal(byType(kn, 'draft')[0].date, '2026-12-14', 'draft -21d');
+assert.equal(byType(kn, 'shipSafe')[0].date, '2027-01-01', 'shipSafe = must-arrive 2027-01-08 -7d');
+assert.equal(byType(kn, 'docCheck')[0].date, '2026-12-29', 'docCheck = shipSafe -3d');
+assert.equal(byType(kn, 'uploadCheck')[0].date, '2027-01-02', 'uploadCheck = online -2d');
+assert.equal(byType(kn, 'applicationStart')[0].date, '2026-12-21', 'application start from data');
+assert.equal(byType(kn, 'deadline').map((n) => n.kind).join(','), 'application,documents-arrive', 'deadline kinds distinguished');
+// 純線上截止：無寄送節點，有上傳檢查。
+const onlineOnly = cal.buildCalendarNodes({ id: 'x', deadlineDates: ['2027-02-16'] });
+assert.equal(byType(onlineOnly, 'shipSafe').length, 0, 'online-only has no ship node');
+assert.equal(byType(onlineOnly, 'uploadCheck')[0].date, '2027-02-14', 'online upload check -2d');
+// 國外必着 kind + 非法 kind 視為申請截止。
+assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'overseas-arrive' } }, '2027-01-18'), 'overseas-arrive');
+assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'bogus' } }, '2027-01-18'), 'application');
+assert.equal(cal.addDaysYmd('2027-03-01', -7), '2027-02-22', 'addDays across month');
+// 渲染：未來優先、已過分組收合、節點連結齊全（todayJst stub = 2026-12-11）。
+const timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('寄出保險日'), 'ship-safe node rendered');
+assert.ok(timelineHtml.includes('正本必着'), 'documents-arrive label rendered');
+assert.ok(timelineHtml.includes('申請截止（線上）'), 'application kind label rendered');
+assert.ok(timelineHtml.includes('已過節點（'), 'past nodes grouped in details');
+assert.ok(timelineHtml.indexOf('已過節點（') > timelineHtml.indexOf('寄出保險日'), 'upcoming before past group');
+assert.ok(timelineHtml.includes('/zh-tw/programs/kyushu-qbs/'), 'school page link');
+assert.ok(timelineHtml.includes('招生簡章 PDF'), 'guideline PDF link');
+assert.ok(timelineHtml.includes('data-cal-school="kyushu-qbs"'), 'prep checklist anchor link');
+assert.ok(timelineHtml.includes('#prep-shipping-guide'), 'shipping guide anchor from ship node');
+// 空狀態：無截止日學校不產生假節點。
+assert.equal(cal.buildCalendarNodes({ id: 'y', deadlineDates: [] }).length, 0, 'no deadlines -> no fake nodes');
+// 寄送指南靜態區塊在 dashboard 外（未登入也可見）：查產出 HTML 本體。
+assert.ok(html.includes('id="prep-shipping-guide"'), 'shipping guide section present');
+assert.ok(html.indexOf('id="prep-shipping-guide"') > html.indexOf('id="prep-wrap"'), 'shipping guide outside prep-wrap/dashboard');
+assert.ok(html.includes('依招生簡章確認'), 'address confirm-from-guidelines wording');
+assert.ok(html.includes('EMS（中華郵政國際快捷）') && html.includes('DHL Express') && html.includes('FedEx') && html.includes('順豐速運（台灣）'), 'courier rows present');
+assert.ok(html.includes('查證日 2026-12-28'), 'courier checked date shown');
+const enPrepHtml130 = fs.readFileSync(path.join(ROOT, "prep/index.html"), "utf-8");
+assert.ok(enPrepHtml130.includes("Shipping guide") && enPrepHtml130.includes('safe ship-by date'), 'en shipping guide + calendar labels');
+
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);
