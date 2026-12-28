@@ -802,4 +802,21 @@ assert.ok(html.includes('查證日 2026-12-28'), 'courier checked date shown');
 const enPrepHtml130 = fs.readFileSync(path.join(ROOT, "prep/index.html"), "utf-8");
 assert.ok(enPrepHtml130.includes("Shipping guide") && enPrepHtml130.includes('safe ship-by date'), 'en shipping guide + calendar labels');
 
+// Issue #141：documentPolicies 三情境（期限/明文不限/未明文）＋行事曆效期窗。
+const pol = prepDoc.documentPolicies || {};
+assert.equal(Object.keys(pol).length, 24, 'documentPolicies pilot 24 schools');
+assert.equal(pol['chuo-cbs'].transcriptValidityMonths, 3, 'chuo 3 months');
+assert.equal(pol['meiji-mbs'].transcriptValidityMonths, 0, 'meiji explicit no limit');
+assert.equal(pol['keio-kbs'].transcriptValidityMonths, null, 'keio unspecified null');
+assert.equal(pol['keio-kbs'].electronicAccepted, 'rejected', 'keio electronic rejected');
+assert.equal(pol['yamaguchi-mot'].sealed, 'required', 'yamaguchi sealed required');
+assert.equal(pol['kobe-mba'].sealed, 'not_required', 'kobe do not seal');
+for (const v of Object.values(pol)) { assert.ok(v.sourceUrl && v.checkedAt, 'policy source+checkedAt'); }
+const calPol = (policy) => byType(cal.buildCalendarNodes({ id: 'x', deadlineDates: ['2027-04-01'] }, policy), 'transcript')[0];
+assert.ok(calPol({ transcriptValidityMonths: 3, graduationCertValidityMonths: 3 }).note.includes('2027-01-01'), 'window start base-3mo');
+assert.ok(calPol({ transcriptValidityMonths: 0, graduationCertValidityMonths: 0 }).note.includes('明文不限'), 'no-limit note');
+assert.ok(calPol({ transcriptValidityMonths: null, graduationCertValidityMonths: null }).note.includes('官方未明文'), 'unspecified note');
+assert.ok(html.includes('嚴封例外但書') && html.includes('山口 MOT'), 'shipping sealed exception zh');
+assert.ok(enPrepHtml130.includes('Sealing exception'), 'shipping sealed exception en');
+
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);

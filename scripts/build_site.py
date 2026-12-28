@@ -478,6 +478,17 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "calGuidelinePdf": "Guideline PDF",
         "calChecklist": "Prep checklist",
         "calShippingGuide": "Shipping guide",
+        "docPolicyTitle": "Transcript / graduation certificate policy",
+        "docValidityMonths": "issued within {n} months",
+        "docValidityNone": "no issue-date limit (explicit)",
+        "docValidityUnspecified": "officially unspecified — confirm before applying",
+        "docTranscript": "Transcript", "docGradCert": "Graduation certificate",
+        "docOriginal": "original required", "docOriginalAfter": "scan upload, original after admission",
+        "docSealedRequired": "must be sealed", "docSealedNot": "do not seal / unseal",
+        "docElectronicAccepted": "electronic accepted (see note)", "docElectronicRejected": "electronic/printouts rejected",
+        "docUnspecified": "unspecified", "docSource": "Official source", "docChecked": "checked",
+        "calTranscriptWindow": "validity {n} months — do not request before {d}",
+        "calTranscriptNoLimit": "no issue-date limit",
         "emptyState": "No matching programs found. Please broaden your filters or click Reset Filters.",
         "excludeTitle": "Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
         "resultCount": lambda n: f"Showing {n} / {n} programs",
@@ -898,6 +909,17 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "calGuidelinePdf": "招生簡章 PDF",
         "calChecklist": "prep 清單",
         "calShippingGuide": "寄送指南",
+        "docPolicyTitle": "成績單／畢業證明文件政策",
+        "docValidityMonths": "{n} 個月內發行",
+        "docValidityNone": "明文不限發行日",
+        "docValidityUnspecified": "官方未明文，出願前確認",
+        "docTranscript": "成績單", "docGradCert": "畢業證明",
+        "docOriginal": "須原本", "docOriginalAfter": "上傳掃描、合格後交原本",
+        "docSealedRequired": "必須密封", "docSealedNot": "嚴封不要／須拆封",
+        "docElectronicAccepted": "電子版可（見註）", "docElectronicRejected": "電子版／列印拒絕",
+        "docUnspecified": "未明文", "docSource": "官方來源", "docChecked": "查證日",
+        "calTranscriptWindow": "效期 {n} 個月，勿早於 {d} 申請",
+        "calTranscriptNoLimit": "明文不限發行日",
         "emptyState": "沒有符合篩選條件的學校，請放寬條件或點選「重設篩選」。",
         "excludeTitle": "本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
         "resultCount": lambda n: f"顯示 {n} / {n} 筆課程",
@@ -1224,6 +1246,7 @@ PREP_JS = r"""
   var schoolsById = {};
   var targetSchools = [];
   var prepBySchool = {};
+  var documentPolicies = {}; // Issue #141
   var facultyBySchool = {};
   var facultyDataAsOf = null;
   // Issue #40：面試題目（Phase 3 interview.json 直讀，與 prep.json 同模式；
@@ -1296,7 +1319,7 @@ PREP_JS = r"""
   }
   // 同梯次去重：線上截止後 14 天內緊接必着日視為同一梯次（例：線上 1/4、
   // 正本必着 1/8），準備節點以梯次最早截止日倒推一次，不重複產生。
-  function buildCalendarNodes(school) {
+  function buildCalendarNodes(school, policy) {
     var dates = (school.deadlineDates || []).filter(function (d) { return parseYmd(d) !== null; }).slice().sort();
     var groups = [];
     dates.forEach(function (d) {
@@ -1321,7 +1344,22 @@ PREP_JS = r"""
       [["prepStart", CAL_OFFSETS.prepStart], ["recommendInvite", CAL_OFFSETS.recommendInvite],
        ["transcript", CAL_OFFSETS.transcript], ["draft", CAL_OFFSETS.draft],
        ["recommendRemind", CAL_OFFSETS.recommendRemind]].forEach(function (pair) {
-        nodes.push({ date: addDaysYmd(base, pair[1]), type: pair[0], base: base });
+        var node = { date: addDaysYmd(base, pair[1]), type: pair[0], base: base };
+        if (pair[0] === "transcript" && policy) {
+          // Issue #141：效期窗倒推（null=未明文、0=明文不限、正整數=月數）。
+          var months = [policy.transcriptValidityMonths, policy.graduationCertValidityMonths]
+            .filter(function (v) { return typeof v === "number" && v > 0; });
+          if (months.length) {
+            var m = Math.min.apply(null, months);
+            var dt = new Date(parseYmd(base)); dt.setUTCMonth(dt.getUTCMonth() - m);
+            function pad2(n) { return (n < 10 ? "0" : "") + n; }
+            node.note = fmt(STR.calTranscriptWindow, { n: m,
+              d: dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate()) });
+          } else if (policy.transcriptValidityMonths === 0 && policy.graduationCertValidityMonths === 0) {
+            node.note = STR.calTranscriptNoLimit;
+          } else { node.note = STR.docValidityUnspecified; }
+        }
+        nodes.push(node);
       });
       arriveDates.forEach(function (d) {
         var ship = addDaysYmd(d, CAL_OFFSETS.shipSafe);
@@ -1496,13 +1534,40 @@ PREP_JS = r"""
       + '<ul class="prep-topics">' + coursesHtml + "</ul>" + srcHtml;
   }
 
+  // Issue #141：成績單/畢業證明政策框（期限 null=未明文、0=明文不限）。
+  function docPolicyHtml(school) {
+    var pol = documentPolicies[school.id];
+    if (!pol) return "";
+    function validity(v) {
+      if (v === null || v === undefined) return STR.docValidityUnspecified;
+      if (v === 0) return STR.docValidityNone;
+      return fmt(STR.docValidityMonths, { n: v });
+    }
+    var bits = [STR.docTranscript + ": " + validity(pol.transcriptValidityMonths),
+      STR.docGradCert + ": " + validity(pol.graduationCertValidityMonths)];
+    if (pol.originalRequirement === "original") bits.push(STR.docOriginal);
+    else if (pol.originalRequirement === "original_after_upload") bits.push(STR.docOriginalAfter);
+    if (pol.sealed === "required") bits.push(STR.docSealedRequired);
+    else if (pol.sealed === "not_required") bits.push(STR.docSealedNot);
+    if (pol.electronicAccepted === "accepted") bits.push(STR.docElectronicAccepted);
+    else if (pol.electronicAccepted === "rejected") bits.push(STR.docElectronicRejected);
+    var note = pickLang(pol.validityNote, pol.validityNoteEn);
+    var trans = pickLang(pol.translationNote, pol.translationNoteEn);
+    var src = isSafeHttpUrl(pol.sourceUrl)
+      ? ' <a href="' + esc(pol.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.docSource) + " ↗</a>" : "";
+    return '<div class="prep-doc-policy"><strong>' + esc(STR.docPolicyTitle) + "</strong><br />"
+      + esc(bits.join(" · "))
+      + (note ? "<br />" + esc(note) : "") + (trans ? "<br />" + esc(trans) : "")
+      + src + (pol.checkedAt ? " · " + esc(STR.docChecked) + " " + esc(pol.checkedAt) : "") + "</div>";
+  }
+
   // 單校待辦清單分頁：材料三態按鈕（PUT /api/prep/progress 持久化，行為不變）。
   function renderMaterials(school) {
     var entry = prepBySchool[school.id];
     var mats = entry ? (entry.materials || []) : null;
     if (!mats || mats.length === 0) {
-      // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校。
-      return '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
+      // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校（政策框仍顯示）。
+      return docPolicyHtml(school) + '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
     }
     var done = mats.filter(function (m) { return statusOf(school.id, m.itemId) === "done"; }).length;
     var pct = Math.round((done / mats.length) * 100);
@@ -1517,7 +1582,7 @@ PREP_JS = r"""
         + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "")
         + "</div></li>";
     }).join("");
-    return '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
+    return docPolicyHtml(school) + '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
       + '<span class="prep-progress-text">' + esc(fmt(STR.progressTemplate, { d: done, t: mats.length })) + "</span></div>"
       + (next ? '<p class="prep-next">' + esc(STR.nextTodo) + "： " + esc(pickLang(next.name, next.nameEn)) + "</p>" : "")
       + '<ul class="prep-materials">' + items + "</ul>";
@@ -2318,7 +2383,7 @@ PREP_JS = r"""
       : '<span class="badge b-blue">' + esc(daysLabel(n.days)) + "</span>";
     return '<li class="prep-cal-node' + (n.days !== null && n.days < 0 ? " prep-cal-past" : "") + '">'
       + "<strong>" + esc(n.date) + "</strong> " + when + " · " + esc(schoolName(school))
-      + " · " + esc(calNodeLabel(n))
+      + " · " + esc(calNodeLabel(n)) + (n.note ? "（" + esc(n.note) + "）" : "")
       + '<div class="prep-cal-links">' + links.join(" · ") + "</div></li>";
   }
   function renderTimeline() {
@@ -2326,7 +2391,7 @@ PREP_JS = r"""
     if (!host) return;
     var nodes = [];
     targetSchools.forEach(function (school) {
-      buildCalendarNodes(school).forEach(function (n) {
+      buildCalendarNodes(school, documentPolicies[school.id]).forEach(function (n) {
         n.school = school;
         n.days = todayJst ? diffDays(n.date, todayJst) : null;
         nodes.push(n);
@@ -3062,6 +3127,7 @@ PREP_JS = r"""
         fillResearchSchools(schools);
         updateResearchCharCount();
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
+        documentPolicies = prepDoc.documentPolicies || {};
         if (prog) {
           todayJst = prog.todayJst || null;
           (prog.items || []).forEach(function (it) { progress[it.schoolId + "|" + it.itemId] = it.status; });
@@ -3226,6 +3292,14 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "calGuidelinePdf": ui["calGuidelinePdf"],
         "calChecklist": ui["calChecklist"],
         "calShippingGuide": ui["calShippingGuide"],
+        "docPolicyTitle": ui["docPolicyTitle"], "docValidityMonths": ui["docValidityMonths"],
+        "docValidityNone": ui["docValidityNone"], "docValidityUnspecified": ui["docValidityUnspecified"],
+        "docTranscript": ui["docTranscript"], "docGradCert": ui["docGradCert"],
+        "docOriginal": ui["docOriginal"], "docOriginalAfter": ui["docOriginalAfter"],
+        "docSealedRequired": ui["docSealedRequired"], "docSealedNot": ui["docSealedNot"],
+        "docElectronicAccepted": ui["docElectronicAccepted"], "docElectronicRejected": ui["docElectronicRejected"],
+        "docUnspecified": ui["docUnspecified"], "docSource": ui["docSource"], "docChecked": ui["docChecked"],
+        "calTranscriptWindow": ui["calTranscriptWindow"], "calTranscriptNoLimit": ui["calTranscriptNoLimit"],
         "materialsLabel": ui["prepMaterialsLabel"],
         "targetSchoolsLabel": ui["prepSchoolsTitle"],
         "removeSchool": ui["prepRemoveSchool"],
@@ -3484,6 +3558,7 @@ PREP_PAGE_CSS = """
 .prep-cal-past { color: var(--muted); }
 .prep-cal-links { font-size: 0.85rem; margin-top: 2px; overflow-wrap: anywhere; }
 .prep-cal-past-group summary { cursor: pointer; padding: 6px 0; }
+.prep-doc-policy { border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; margin:10px 0; overflow-wrap:anywhere; }
 .prep-shipping { margin-top: 28px; }
 .prep-shipping ol { padding-left: 20px; }
 .prep-shipping li { margin: 6px 0; overflow-wrap: anywhere; }
@@ -3713,6 +3788,7 @@ SHIPPING_STEPS = {
         "確認收件地址：郵遞區號（〒）、都道府縣・市區町村・番地、建物名/室號，逐字照招生簡章的寄送地址抄寫；本站無各校官方地址資料，請依招生簡章確認，並從行事曆的簡章 PDF/官方申請連結核對。",
         "確認收件者/單位：研究科・入試課等單位名稱照簡章原文（不要自行翻譯或縮寫），並確認收件電話（學校代表號或入試課電話，照簡章）。",
         "文件逐項核對：對照簡章清單與 prep 清單，確認正本/影本份數、證明文件效期、推薦信是否需彌封、照片規格等。",
+        "嚴封例外但書：成績單/畢業證明逐校不同——山口 MOT、小樽 OBS 必須密封（無嚴封印不受理）；神戶、中央、立教、青山嚴封不要/須拆封掃描；其餘依 prep 文件政策框與簡章確認，不要自行密封或拆封。",
         "影本與掃描留存：寄出前把全部文件影印並掃描存檔，封口前拍照記錄內容物。",
         "包裝與標示：文件放防水袋/硬紙板防折，信封外清楚寫收件地址、收件者與寄件人聯絡方式；快遞單的收件電話必填。",
         "寄出時機：必着日前 7 天寄出為保險線（EMS 日本約 2–3 天＋通關/假日緩衝）；剩 3 天內只剩 DHL/FedEx 等急件且不保證必着。",
@@ -3723,6 +3799,7 @@ SHIPPING_STEPS = {
         "Confirm the recipient address: postal code, prefecture/city/ward, street address, building name/room — copy it exactly from the admission guidelines. This site does not hold official school addresses; confirm from the guidelines via the calendar's guideline PDF / official link.",
         "Confirm the recipient/unit: write the graduate school / admissions office name exactly as printed in the guidelines (do not translate or abbreviate), plus the phone number shown there.",
         "Check every document against the guideline list and your prep checklist: originals vs copies, certificate validity, sealed recommendation letters, photo specs.",
+        "Sealing exception: transcripts/graduation certificates differ by school — Yamaguchi MOT and Otaru OBS must be sealed (unsealed not accepted); Kobe, Chuo, Rikkyo and Aoyama say do not seal / unseal to scan. For others follow the prep document-policy box and guidelines; do not seal or unseal on your own.",
         "Keep copies: photocopy and scan everything before sending, and photograph the contents before sealing the envelope.",
         "Pack and label: use a waterproof sleeve/cardboard against bending; write the recipient address, recipient name and your contact clearly; the courier waybill phone number is required.",
         "Timing: ship 7 days before the must-arrive date as a safety line (EMS to Japan approx. 2-3 days plus customs/holiday buffer); within 3 days only urgent couriers remain and arrival is not guaranteed.",
