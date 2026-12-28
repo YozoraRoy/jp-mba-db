@@ -20,7 +20,7 @@
     return {
       mode: "filters", schoolIds: [],
       lang: "all", applicantTrack: "all", exam: "all", coe: "all", designated: "all",
-      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true, openT3: true, admissionEvents: true }
+      notifyEvents: { deadlineT30: true, deadlineT7: true, deadlineT1: true, newSchool: true, deadlineChanged: true, openT3: true, admissionEvents: true, scholarships: true }
     };
   }
 
@@ -51,7 +51,7 @@
       exam: fv("sub-exam", "all"), coe: fv("sub-coe", "all"), designated: fv("sub-designated", "all"),
       notifyEvents: {
         deadlineT30: cv("sub-ev-t30"), deadlineT7: cv("sub-ev-t7"), deadlineT1: cv("sub-ev-t1"),
-        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed"), openT3: cv("sub-ev-open-t3"), admissionEvents: cv("sub-ev-events")
+        newSchool: cv("sub-ev-new"), deadlineChanged: cv("sub-ev-changed"), openT3: cv("sub-ev-open-t3"), admissionEvents: cv("sub-ev-events"), scholarships: cv("sub-ev-scholarships")
       }
     };
   }
@@ -88,6 +88,7 @@
     sc("sub-ev-changed", ev.deadlineChanged);
     sc("sub-ev-open-t3", ev.openT3);
     sc("sub-ev-events", ev.admissionEvents);
+    sc("sub-ev-scholarships", ev.scholarships);
   }
 
   function setMsg(text, isError) {

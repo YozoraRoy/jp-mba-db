@@ -468,3 +468,60 @@ test('#110 排程：events.json 說明會 T-7 併入 digest 並寫 log；抓取�
   assert.equal(r3.digestsSent, 1);
   assert.ok(!bodies2[0].html.includes('近期說明會'));
 });
+
+test('#127 排程：每月 1 日獎學金月度獨立成信寫 log、備援班不重寄；抓取失敗不擋 digest', async () => {
+  const schoolsPayload = {
+    lastUpdated: '2026-12-25',
+    schools: fillerSchools(16),
+  };
+  const scholarshipsPayload = { updatedAt: '2026-12-25', scholarships: [{
+    id: 'jasso-shoreihi', applicabilityTier: 'general-mba', eligibleSchoolIds: [],
+    name: 'JASSO 學習獎勵費', amount: '48,000 日圓/月', restrictions: '私費留學生',
+    cadenceText: '透過學校申請', nextDeadlineDate: null, deadlineEstimated: true,
+    status: 'annual', officialUrl: 'https://www.jasso.go.jp/example', lastVerified: '2026-12-25',
+  }] };
+  const db = makeFakeDb();
+  db.state.subscriptions.push(activeSub());
+  for (const x of schoolsPayload.schools) {
+    db.state.snapshots.push({ school_id: x.id, deadline_dates: '["2027-06-01"]', status: 'open_spring' });
+  }
+  const bodies = [];
+  const mockFetch = async (url, opts) => {
+    if (String(url).includes('scholarships.json')) return { ok: true, json: async () => scholarshipsPayload };
+    if (String(url).includes('events.json')) return { ok: true, json: async () => ({ schools: [] }) };
+    if (String(url).includes('schools.json')) return { ok: true, json: async () => schoolsPayload };
+    if (String(url).includes('api.resend.com')) {
+      bodies.push(JSON.parse(opts.body));
+      return { ok: true, json: async () => ({ id: 're_sch' }) };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  // 2027-01-01 00:00 UTC = JST 09:00 → today 2027-01-01（月度觸發日）
+  const jan1 = new Date('2027-01-01T00:00:00Z');
+  const r = await runScheduled(makeEnv(db), { fetchImpl: mockFetch, now: jan1 });
+  assert.equal(r.digestsSent, 1);
+  assert.ok(bodies[0].subject.includes('獎學金提示'));
+  assert.ok(bodies[0].html.includes('可能適用的獎學金'));
+  assert.ok(db.state.logs.some((l) => l.event_type === 'SCHOLARSHIP_MONTHLY'
+    && l.school_id === 'scholarship:monthly' && l.target_date === '2027-01-01' && l.status === 'sent'));
+  // 備援班同日重跑去重不重寄
+  const r2 = await runScheduled(makeEnv(db), { fetchImpl: mockFetch, now: jan1 });
+  assert.equal(r2.digestsSent, 0);
+
+  // scholarships.json 抓取失敗：月度不寄但流程不中止
+  const db2 = makeFakeDb();
+  db2.state.subscriptions.push(activeSub());
+  for (const x of schoolsPayload.schools) {
+    db2.state.snapshots.push({ school_id: x.id, deadline_dates: '["2027-06-01"]', status: 'open_spring' });
+  }
+  const failFetch = async (url, opts) => {
+    if (String(url).includes('scholarships.json')) throw new Error('network down');
+    if (String(url).includes('events.json')) return { ok: true, json: async () => ({ schools: [] }) };
+    if (String(url).includes('schools.json')) return { ok: true, json: async () => schoolsPayload };
+    if (String(url).includes('api.resend.com')) return { ok: true, json: async () => ({ id: 're_x' }) };
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+  const r3 = await runScheduled(makeEnv(db2), { fetchImpl: failFetch, now: jan1 });
+  assert.equal(r3.aborted, undefined);
+  assert.equal(r3.digestsSent, 0);
+});

@@ -25,6 +25,12 @@ export const SCHOOLS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/schools
 export const EVENTS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/events.json';
 /** 說明會資料新鮮度上限（天）：checkedAt 超過此天數不推送（AGY 規格：lastVerified 有效期內）。 */
 export const ADMISSION_EVENT_FRESH_DAYS = 30;
+/** Issue #127 Phase 2：獎學金資料（data/scholarships.json）公開 URL。 */
+export const SCHOLARSHIPS_JSON_URL_DEFAULT = 'https://mba.vestential.com/data/scholarships.json';
+/** 精確截止提醒的 lastVerified 新鮮門檻（天，AGY 裁決 180；月度提示不套用）。 */
+export const SCHOLARSHIP_FRESH_DAYS = 180;
+/** 月度卡片「資料可能過時」提示門檻（天，AGY nit）。 */
+export const SCHOLARSHIP_STALE_DAYS = 365;
 
 /** Resend 免費額度：100 封/天、3,000 封/月。見規格 §六。 */
 export const RESEND_DAILY_LIMIT = 100;
@@ -75,7 +81,7 @@ export function validatePrepProgress(input) {
   return { ok: true, value: { schoolId: input.schoolId, itemId: input.itemId, status: input.status } };
 }
 
-export const EVENT_TYPES = ['T30', 'T7', 'T1', 'OPEN_T3', 'NEW_SCHOOL', 'DEADLINE_CHANGED', 'EVENT_T7', 'EVENT_T1'];
+export const EVENT_TYPES = ['T30', 'T7', 'T1', 'OPEN_T3', 'NEW_SCHOOL', 'DEADLINE_CHANGED', 'EVENT_T7', 'EVENT_T1', 'SCHOLARSHIP_T30', 'SCHOLARSHIP_T7', 'SCHOLARSHIP_MONTHLY'];
 
 // ---------------------------------------------------------------------------
 // Issue #125：AI prompt 使用者輸入邊界（mock／research／professor-match 共用）
@@ -329,7 +335,7 @@ export function groundProfessorMatches(llmMatches, facultyData) {
   return out;
 }
 /** Daily Digest 內排序：T1 → T7 → T30 → DEADLINE_CHANGED → NEW_SCHOOL（規格 §六）。 */
-export const EVENT_PRIORITY = { T1: 0, EVENT_T1: 1, T7: 2, EVENT_T7: 3, OPEN_T3: 4, T30: 5, DEADLINE_CHANGED: 6, NEW_SCHOOL: 7};
+export const EVENT_PRIORITY = { T1: 0, EVENT_T1: 1, T7: 2, EVENT_T7: 3, OPEN_T3: 4, T30: 5, DEADLINE_CHANGED: 6, NEW_SCHOOL: 7, SCHOLARSHIP_T7: 8, SCHOLARSHIP_T30: 9, SCHOLARSHIP_MONTHLY: 10};
 /** 超量降級時同樣以此緊急度排序（T1 最優先）。 */
 export const EVENT_URGENCY = EVENT_PRIORITY;
 
@@ -441,6 +447,7 @@ newSchool: true,
 deadlineChanged: true,
 openT3: true,
 admissionEvents: true,
+scholarships: true,
 },
 };
 }
@@ -488,7 +495,7 @@ if (input.notifyEvents!== undefined) {
 if (!input.notifyEvents || typeof input.notifyEvents!== 'object') {
 return { ok: false, error: 'notifyEvents must be an object'};
 }
-for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged', 'openT3', 'admissionEvents']) {
+for (const key of ['deadlineT30', 'deadlineT7', 'deadlineT1', 'newSchool', 'deadlineChanged', 'openT3', 'admissionEvents', 'scholarships']) {
 if (input.notifyEvents[key]!== undefined) {
 if (typeof input.notifyEvents[key]!== 'boolean') {
 return { ok: false, error: `notifyEvents.${key} must be a boolean`};
@@ -555,7 +562,7 @@ return true;
 * event = { schoolId, eventType, targetDate, daysLeft|null}
 * newSnapshots = 寫回 school_snapshots 用的全量快照（呼叫端於全部處理完成後寫入）
 */
-export function buildEvents({ schools, lastUpdated, subscriptions, snapshots, today, admissionEvents = null}) {
+export function buildEvents({ schools, lastUpdated, subscriptions, snapshots, today, admissionEvents = null, scholarships = null}) {
 const isFirstRun = snapshots.size === 0;
 const perSubscription = [];
 const newSnapshots = [];
@@ -661,6 +668,69 @@ eventType: daysLeft === 7? 'EVENT_T7': 'EVENT_T1',
 targetDate: `${date}#${ev.eventId}`,
 daysLeft,
 admissionEvent: ev,
+});
+}
+}
+}
+
+// Issue #127 Phase 2：獎學金 digest。混合觸發（AGY thr_c5439e771fe6 核准）：
+// (a) 精確截止 SCHOLARSHIP_T30/T7：僅 nextDeadlineDate 非 null 且
+//     deadlineEstimated=false 且 lastVerified ≤180 天新鮮時觸發，
+//     estimated 日期永不觸發（不捏造截止日）。
+// (b) 月度 SCHOLARSHIP_MONTHLY：每月 1 日（JST today）整批一列事件，
+//     列 general+conditional；mostly-ineligible 不入適用清單，僅作
+//     caveat 附在事件上醒目提示。無適用獎學金不產生事件（不硬塞）。
+// 適用判定：eligibleSchoolIds=[] 為通用，須至少命中 1 所訂閱學校；
+// 非空須與命中學校交集非空。closed/listed 學校不計入命中（AGY 裁決）。
+// school_id 用 sentinel 'scholarship:<id>'（月度整批 'scholarship:monthly'），
+// 非真校 id，查詢端不得當學校處理。
+if (scholarships && filters.notifyEvents?.scholarships !== false) {
+const matchedSchools = schools.filter((x) => x.status !== 'closed' && x.status !== 'listed' && matchesFilters(x, filters));
+const items = (Array.isArray(scholarships.scholarships) ? scholarships.scholarships : [])
+.filter((it) => it && typeof it.id === 'string' && it.id && it.status !== 'closed' && it.status !== 'expired');
+const applicable = (it) => {
+const eligible = Array.isArray(it.eligibleSchoolIds) ? it.eligibleSchoolIds : [];
+const hit = eligible.length === 0 ? matchedSchools : matchedSchools.filter((x) => eligible.includes(x.id));
+return hit.map((x) => x.id);
+};
+// (a) 精確截止提醒（含 mostly-ineligible，呈現端醒目警告）。
+for (const it of items) {
+if (it.deadlineEstimated !== false || parseYmd(it.nextDeadlineDate) === null) continue;
+const age = diffDays(today, it.lastVerified);
+if (age === null || age < 0 || age > SCHOLARSHIP_FRESH_DAYS) continue;
+const daysLeft = diffDays(it.nextDeadlineDate, today);
+if (daysLeft !== 30 && daysLeft !== 7) continue;
+const matchedSchoolIds = applicable(it);
+if (matchedSchoolIds.length === 0) continue;
+events.push({
+schoolId: `scholarship:${it.id}`,
+eventType: daysLeft === 7 ? 'SCHOLARSHIP_T7' : 'SCHOLARSHIP_T30',
+targetDate: it.nextDeadlineDate,
+daysLeft,
+scholarship: it,
+matchedSchoolIds,
+});
+}
+// (b) 月度提示（整批一列，AGY 核准之簡化版去重）。
+if (typeof today === 'string' && today.slice(8, 10) === '01') {
+const monthly = [];
+const caveats = [];
+for (const it of items) {
+const matchedSchoolIds = applicable(it);
+if (matchedSchoolIds.length === 0) continue;
+const age = diffDays(today, it.lastVerified);
+const entry = { scholarship: it, matchedSchoolIds, stale: age !== null && age > SCHOLARSHIP_STALE_DAYS };
+if (it.applicabilityTier === 'mostly-ineligible') caveats.push(entry);
+else monthly.push(entry);
+}
+if (monthly.length > 0) {
+events.push({
+schoolId: 'scholarship:monthly',
+eventType: 'SCHOLARSHIP_MONTHLY',
+targetDate: today,
+daysLeft: null,
+scholarshipItems: monthly,
+scholarshipCaveats: caveats,
 });
 }
 }
@@ -882,6 +952,23 @@ admissionEventAt: '舉行時間',
 admissionEventRegister: '報名頁',
 admissionEventSource: '官方說明會頁',
 eventsOnlySubject: (n) => `說明會提醒：${n} 所學校有近期場次`,
+scholarshipsHeading: '可能適用的獎學金',
+scholarshipsOnlySubject: '獎學金提示：訂閱學校可能適用的獎學金',
+scholarshipMonthlyIntro: '依您訂閱的學校，以下獎學金可能適用（資格與期限以官方公告為準）：',
+scholarshipT30: '獎學金 30 天後截止',
+scholarshipT7: '獎學金 7 天後截止',
+scholarshipAmount: '金額',
+scholarshipRestrictions: '資格／限制',
+scholarshipTiming: '申請節奏',
+scholarshipDeadline: '申請截止',
+scholarshipChecked: '查證日',
+scholarshipOfficial: '官方頁',
+scholarshipPage: '獎學金整理頁',
+scholarshipSchools: '適用訂閱學校',
+scholarshipMoreSchools: (n) => `等 ${n} 所`,
+scholarshipStale: '資料可能過時，請至官方確認。',
+scholarshipCaveatHeading: '多數情況不適用，請勿誤認',
+scholarshipCaveatMext: 'MEXT 國費留學須具與日本有邦交國國籍，台灣籍一般改走日本台灣交流協會獎學金。',
 formatOnline: '線上',
 formatInPerson: '對面',
 formatHybrid: '混合（線上＋對面）',
@@ -933,6 +1020,23 @@ admissionEventAt: 'Starts',
 admissionEventRegister: 'Registration',
 admissionEventSource: 'Official event page',
 eventsOnlySubject: (n) => `[Japan MBA DB] Admission events from ${n} school(s)`,
+scholarshipsHeading: 'Scholarships that may apply',
+scholarshipsOnlySubject: '[Japan MBA DB] Scholarships that may apply to your subscribed schools',
+scholarshipMonthlyIntro: 'Based on your subscribed schools, these scholarships may apply (confirm eligibility and deadlines on the official page):',
+scholarshipT30: 'Scholarship deadline in 30 days',
+scholarshipT7: 'Scholarship deadline in 7 days',
+scholarshipAmount: 'Amount',
+scholarshipRestrictions: 'Eligibility / restrictions',
+scholarshipTiming: 'Timing',
+scholarshipDeadline: 'Application deadline',
+scholarshipChecked: 'Checked',
+scholarshipOfficial: 'Official page',
+scholarshipPage: 'Scholarships overview',
+scholarshipSchools: 'Subscribed schools',
+scholarshipMoreSchools: (n) => `and ${n} more`,
+scholarshipStale: 'This information may be outdated; please confirm on the official page.',
+scholarshipCaveatHeading: 'Mostly ineligible in most cases — please do not assume eligibility',
+scholarshipCaveatMext: 'MEXT government scholarships require nationality of a country with diplomatic relations with Japan; Taiwan applicants generally use the Japan–Taiwan Exchange Association route instead.',
 formatOnline: 'Online',
 formatInPerson: 'In person',
 formatHybrid: 'Hybrid (online + in person)',
@@ -971,7 +1075,7 @@ footer: 'Japan MBA DB · From Vestential Japan MBA <notify@mba.vestential.com>',
 
 export function eventLabel(eventType, locale) {
 const t = I18N[locale] || I18N['zh-Hant'];
-return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool, EVENT_T7: t.eventT7, EVENT_T1: t.eventT1}[eventType] || eventType;
+return { T1: t.t1, T7: t.t7, T30: t.t30, OPEN_T3: t.openT3, DEADLINE_CHANGED: t.deadlineChanged, NEW_SCHOOL: t.newSchool, EVENT_T7: t.eventT7, EVENT_T1: t.eventT1, SCHOLARSHIP_T30: t.scholarshipT30, SCHOLARSHIP_T7: t.scholarshipT7, SCHOLARSHIP_MONTHLY: t.scholarshipsHeading}[eventType] || eventType;
 }
 
 // Issue #108：deadline 性質標籤。deadlineKinds 為平行 map（日期 → 性質），
@@ -1120,6 +1224,108 @@ if (isSafeHttpUrl(ev.sourceUrl)) lines.push(`${t.admissionEventSource}: ${ev.sou
 return lines.join('\n');
 }
 
+
+export function isScholarshipEvent(event) {
+return typeof event.eventType === 'string' && event.eventType.startsWith('SCHOLARSHIP_');
+}
+
+function scholarshipFields(it, locale) {
+const en = locale === 'en' ? (it.en || {}) : {};
+return {
+name: en.name || it.name || '',
+amount: en.amount || it.amount || '',
+restrictions: en.restrictions || it.restrictions || '',
+cadenceText: en.cadenceText || it.cadenceText || '',
+};
+}
+
+function scholarshipSchoolNames(matchedSchoolIds, schoolsById, locale, t) {
+const ids = Array.isArray(matchedSchoolIds) ? matchedSchoolIds : [];
+const names = ids.slice(0, 5).map((id) => {
+const school = schoolsById.get(id);
+return school ? (locale === 'en' && school.en?.name ? school.en.name : school.name) : id;
+});
+if (ids.length > 5) names.push(t.scholarshipMoreSchools(ids.length - 5));
+return names.join('、');
+}
+
+function scholarshipCardHtml(entry, event, schoolsById, locale, t) {
+const it = entry.scholarship || {};
+const f = scholarshipFields(it, locale);
+const warn = it.applicabilityTier === 'mostly-ineligible';
+const style = warn
+? 'border:1px solid #ddd;border-left:4px solid #b45309;border-radius:8px;padding:12px;margin:12px 0;'
+: 'border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0;';
+const badge = event.eventType === 'SCHOLARSHIP_MONTHLY' ? '' : `[${escapeHtml(eventLabel(event.eventType, locale))}] `;
+const deadline = event.eventType === 'SCHOLARSHIP_MONTHLY' ? ''
+: `<p style="margin:0 0 6px;">${t.scholarshipDeadline}：${escapeHtml(event.targetDate)}</p>`;
+const schools = scholarshipSchoolNames(entry.matchedSchoolIds, schoolsById, locale, t);
+const link = isSafeHttpUrl(it.officialUrl)
+? `<a href="${escapeHtml(it.officialUrl)}">${t.scholarshipOfficial}</a>` : '';
+return `<div style="${style}">
+<p style="margin:0 0 6px;"><strong>${badge}${escapeHtml(f.name)}</strong></p>
+${deadline}
+${f.amount ? `<p style="margin:0 0 6px;">${t.scholarshipAmount}：${escapeHtml(f.amount)}</p>` : ''}
+${f.restrictions ? `<p style="margin:0 0 6px;">${t.scholarshipRestrictions}：${escapeHtml(f.restrictions)}</p>` : ''}
+${f.cadenceText ? `<p style="margin:0 0 6px;">${t.scholarshipTiming}：${escapeHtml(f.cadenceText)}</p>` : ''}
+${schools ? `<p style="margin:0 0 6px;">${t.scholarshipSchools}：${escapeHtml(schools)}</p>` : ''}
+${entry.stale ? `<p style="margin:0 0 6px;"><strong>${t.scholarshipStale}</strong></p>` : ''}
+<p style="margin:0;">${link}${link ? ' · ' : ''}${t.scholarshipChecked} ${escapeHtml(String(it.lastVerified || ''))}</p>
+</div>`;
+}
+
+function scholarshipCardText(entry, event, schoolsById, locale, t) {
+const it = entry.scholarship || {};
+const f = scholarshipFields(it, locale);
+const badge = event.eventType === 'SCHOLARSHIP_MONTHLY' ? '' : `[${eventLabel(event.eventType, locale)}] `;
+const lines = [`${badge}${f.name}`];
+if (event.eventType !== 'SCHOLARSHIP_MONTHLY') lines.push(`${t.scholarshipDeadline}: ${event.targetDate}`);
+if (f.amount) lines.push(`${t.scholarshipAmount}: ${f.amount}`);
+if (f.restrictions) lines.push(`${t.scholarshipRestrictions}: ${f.restrictions}`);
+if (f.cadenceText) lines.push(`${t.scholarshipTiming}: ${f.cadenceText}`);
+const schools = scholarshipSchoolNames(entry.matchedSchoolIds, schoolsById, locale, t);
+if (schools) lines.push(`${t.scholarshipSchools}: ${schools}`);
+if (entry.stale) lines.push(t.scholarshipStale);
+if (isSafeHttpUrl(it.officialUrl)) lines.push(`${t.scholarshipOfficial}: ${it.officialUrl}`);
+lines.push(`${t.scholarshipChecked}: ${String(it.lastVerified || '')}`);
+return lines.join('\n');
+}
+
+function scholarshipsSection(events, schoolsById, locale, t, siteOrigin) {
+if (!events.length) return { html: '', text: '' };
+const pageUrl = `${siteOrigin}${locale === 'zh-Hant' ? '/zh-tw/scholarships/' : '/scholarships/'}`;
+const htmlParts = [`<h3 style="margin:18px 0 4px;">${t.scholarshipsHeading}</h3>`];
+const textParts = [t.scholarshipsHeading];
+for (const event of events) {
+if (event.eventType === 'SCHOLARSHIP_MONTHLY') {
+htmlParts.push(`<p>${t.scholarshipMonthlyIntro}</p>`);
+textParts.push(t.scholarshipMonthlyIntro);
+for (const entry of event.scholarshipItems || []) {
+htmlParts.push(scholarshipCardHtml(entry, event, schoolsById, locale, t));
+textParts.push(scholarshipCardText(entry, event, schoolsById, locale, t));
+}
+const caveats = event.scholarshipCaveats || [];
+if (caveats.length) {
+htmlParts.push(`<p style="border-left:4px solid #b45309;padding-left:12px;"><strong>${t.scholarshipCaveatHeading}</strong></p>`);
+textParts.push(t.scholarshipCaveatHeading);
+for (const entry of caveats) {
+htmlParts.push(scholarshipCardHtml(entry, event, schoolsById, locale, t));
+textParts.push(scholarshipCardText(entry, event, schoolsById, locale, t));
+}
+}
+htmlParts.push(`<p style="border-left:4px solid #b45309;padding-left:12px;">${t.scholarshipCaveatMext}</p>`);
+textParts.push(t.scholarshipCaveatMext);
+} else {
+const entry = { scholarship: event.scholarship || {}, matchedSchoolIds: event.matchedSchoolIds || [], stale: false };
+htmlParts.push(scholarshipCardHtml(entry, event, schoolsById, locale, t));
+textParts.push(scholarshipCardText(entry, event, schoolsById, locale, t));
+}
+}
+htmlParts.push(`<p><a href="${escapeHtml(pageUrl)}">${t.scholarshipPage}</a></p>`);
+textParts.push(`${t.scholarshipPage}: ${pageUrl}`);
+return { html: htmlParts.join('\n'), text: `\n\n${textParts.join('\n\n')}` };
+}
+
 /**
 * Daily Digest 信件。events 已按 sortDigestEvents 排好序；schoolsById 為 id → school。
 * 回傳 { subject, html, text, headers}，headers 供 Resend `headers` 欄位
@@ -1130,13 +1336,16 @@ const locale = subscription.locale === 'en'? 'en': 'zh-Hant';
 const { t, manageUrl, unsubUrl} = emailFooter({
 locale, siteOrigin, apiOrigin, unsubscribeToken: subscription.unsubscribe_token,
 });
-const schoolIds = [...new Set(events.map((e) => e.schoolId))];
+const schoolIds = [...new Set(events.map((e) => e.schoolId).filter((id) => !String(id).startsWith('scholarship:')))];
 // Issue #110 第二期：說明會獨立區塊，與截止提醒分開呈現。
-const deadlineEvents = events.filter((e) => !isAdmissionEvent(e));
+const deadlineEvents = events.filter((e) => !isAdmissionEvent(e) && !isScholarshipEvent(e));
 const admissionEvents = events.filter(isAdmissionEvent);
-const subject = deadlineEvents.length === 0 && admissionEvents.length > 0
+const scholarshipEvents = events.filter(isScholarshipEvent);
+const subject = deadlineEvents.length > 0
+? t.digestSubject(schoolIds.length)
+: admissionEvents.length > 0
 ? t.eventsOnlySubject(schoolIds.length)
-: t.digestSubject(schoolIds.length);
+: t.scholarshipsOnlySubject;
 const cardsHtml = deadlineEvents.map((e) => {
 const school = schoolsById.get(e.schoolId);
 return school? schoolCardHtml(school, e, locale, t): '';
@@ -1157,13 +1366,14 @@ const eventsHtml = admissionEvents.length
 ? `<h3 style="margin:18px 0 4px;">${t.admissionEventsHeading}</h3>${eventCardsHtml}` : '';
 const eventsText = admissionEvents.length
 ? `\n\n${t.admissionEventsHeading}\n\n${eventCardsText}` : '';
+const scholarshipsSec = scholarshipsSection(scholarshipEvents, schoolsById, locale, t, siteOrigin);
 const introHtml = deadlineEvents.length? `<p>${t.digestIntro}</p>`: '';
 const introText = deadlineEvents.length? `${t.digestIntro}\n\n`: '';
-const html = `<p>${t.greeting}</p>${introHtml}${cardsHtml}${eventsHtml}
+const html = `<p>${t.greeting}</p>${introHtml}${cardsHtml}${eventsHtml}${scholarshipsSec.html}
 <p>${t.disclaimer}</p>
 <p><a href="${manageUrl}">${t.manage}</a> · <a href="${unsubUrl}">${t.unsubscribe}</a></p>
 <p style="color:#888;font-size:12px;">${t.footer}</p>`;
-const text = `${t.greeting}\n\n${introText}${cardsText}${eventsText}\n\n${t.disclaimer}\n\n${t.manage}: ${manageUrl}\n${t.unsubscribe}: ${unsubUrl}\n\n${t.footer}`;
+const text = `${t.greeting}\n\n${introText}${cardsText}${eventsText}${scholarshipsSec.text}\n\n${t.disclaimer}\n\n${t.manage}: ${manageUrl}\n${t.unsubscribe}: ${unsubUrl}\n\n${t.footer}`;
 return {
 subject,
 html,
