@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-28",
+  "phase": 1,
+  "note": "Pilot 9 schools. Summaries are original paraphrases with links to originals; no copied article text or images. isct-mot replaced by ritsumeikan-mot in phase 1 due to scarce public alumni articles (AGY-approved substitution).",
+  "periodicReview": {
+    "cadence": "monthly",
+    "admissionsSeason": "increase frequency during admissions season",
+    "workflow": [
+      "search public alumni/student articles per school",
+      "analyse choice-reason themes and update schoolFeatures",
+      "dedupe by normalized URL + title/author, process only new/changed articles",
+      "check existing links for breakage each cycle",
+      "AGY review for copyright, school match and summary originality before publishing",
+      "report additions, coverage, broken links and pending confirmations"
+    ],
+    "scheduleRegistry": "ai.vestential.com/schedules (converged schedule registry; this site only presents data)"
+  },
+  "schools": [
+    {
+      "schoolId": "globis-english",
+      "schoolFeatures": {
+        "zh": [
+          "一年制全日制英文 MBA，於東京校區密集修讀，招收來自世界各地的國際學生。",
+          "課程以討論與個案法為核心，強調把知識轉化為可落地的決策與成果。",
+          "獨特學科包含 Technovate 與經營哲學，並以 kokorozashi（志／個人使命）貫穿學習。",
+          "設 Integrated Learning Program，學生可在教師指導下到企業實習累積實務經驗。"
+        ],
+        "en": [
+          "One-year full-time MBA in English on the Tokyo campus, with an international student intake.",
+          "Discussion-based classes framed by the case method, aimed at turning knowledge into decisions and tangible results.",
+          "Distinctive disciplines include Technovate and Management Philosophy, organised around kokorozashi (personal mission).",
+          "Integrated Learning Program lets Full-time MBA students intern at a company under faculty mentorship."
+        ],
+        "sources": [
+          "https://www.globis.ac.jp/about/organization-and-policies/full-time-mba-policies/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "case_method",
+        "entrepreneurship",
+        "tech_management"
+      ],
+      "referenceArticles": [
+        {
+          "id": "globis-english-ad4dd583",
+          "title": "不為排名，為了「志」：從台灣新創 BD 到東京 GLOBIS 在職 MBA──Jen 的職涯選擇",
+          "author": null,
+          "sourceName": "日本職活 Worklife in Japan",
+          "publishedAt": "2026-12-19",
+          "url": "https://www.worklifeinjapan.net/2026/12/globis-mba-jen.html",
+          "lang": "zh-TW",
+          "programNote": {
+            "zh": "此文為 GLOBIS 在職 MBA 經驗，與本站收錄的全日制英文 MBA 學制不同；適合看學校文化與創業生態，不代表全日制修課型態。",
+            "en": "This article describes GLOBIS part-time MBA experience, not the full-time English MBA listed here; use it for culture and startup ecosystem, not full-time format."
+          },
+          "summary": {
+            "zh": "台灣新創 BD 背景的 Jen 說明為何不追排名、改選重視實作與新創生態的 GLOBIS。適合評估：你是否更看重創業資源、亞洲人脈與使命探索，而非傳統學術聲望。注意她念的是在職制。",
+            "en": "Jen, a Taiwanese startup business-development professional, explains choosing GLOBIS for practical learning, startup resources, and purpose rather than rankings. Useful for weighing entrepreneurship ecosystem and Asia-rooted networks against prestige. Note: she is in the part-time, not full-time, MBA."
+          },
+          "reasonTags": [
+            "international",
+            "case_method",
+            "entrepreneurship",
+            "tech_management"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "globis-english-c5ace0ad",
+          "title": "Growing the GLOBIS Community Together",
+          "author": null,
+          "sourceName": "GLOBIS University",
+          "publishedAt": null,
+          "url": "https://www.globis.ac.jp/news/growing-our-community-together-with-our-students-and-alumni/",
+          "lang": "en",
+          "summary": {
+            "zh": "兩位全日制校友／學生從一年制英文課程、獎學金、多國同學與使命課程談選擇理由。適合評估：國際同儕、社群氛圍與畢業後留日求職，是否正是你想要的一年制體驗。",
+            "en": "Two Full-time MBA voices cite the one-year English format, scholarships, multinational classmates, and personal-mission curriculum. Useful for judging whether community, international peers, and a fast route toward working in Japan match what you want from a one-year MBA."
+          },
+          "reasonTags": [
+            "international",
+            "case_method",
+            "entrepreneurship",
+            "tech_management"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "globis-english-a9618a15",
+          "title": "Hear How our Students Help Grow our Community",
+          "author": null,
+          "sourceName": "GLOBIS University",
+          "publishedAt": "2021-02-25",
+          "url": "https://www.globis.ac.jp/news/hear-how-our-students-help-grow-our-community/",
+          "lang": "en",
+          "summary": {
+            "zh": "全日制校友以時間投資報酬、個案討論與使命探索說明推薦 GLOBIS 的原因。適合評估：一年密集學習的機會成本，是否換得你需要的領導視野與跨文化社群。",
+            "en": "A Full-time MBA alumnus frames GLOBIS around return on time, case discussions, and discovering personal mission. Useful for weighing whether one intensive year away from work buys the leadership perspective and cross-cultural community you actually need."
+          },
+          "reasonTags": [
+            "international",
+            "case_method",
+            "entrepreneurship",
+            "tech_management"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "hitotsubashi-ics",
+      "schoolFeatures": {
+        "zh": [
+          "2000 年創立，為日本首個全英文全球 MBA，師生組成高度國際化。",
+          "以「Best of Two Worlds」為使命，連結日本與世界、理論與實務等對立面。",
+          "小班制，師生比約 5:1，學生隸屬教師帶領的 seminar 小組討論。",
+          "校區位於東京商業區、皇居附近，鄰近企業總部與交通樞紐。"
+        ],
+        "en": [
+          "Founded in 2000 as Japan's first global, all-English MBA, with international faculty and students.",
+          "Mission of achieving the 'Best of Two Worlds', bridging Japan and the world, theory and practice.",
+          "Small entering classes with a 5:1 student-faculty ratio and faculty-led seminar groups.",
+          "Located in Tokyo's business district near the Imperial Palace, corporate headquarters, and transit."
+        ],
+        "sources": [
+          "https://www.ics.hub.hit-u.ac.jp/aboutus"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "alumni_network",
+        "faculty",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "hitotsubashi-ics-de1bd65b",
+          "title": "From Canada to Japan for my MBA | Student Voice",
+          "author": "Shoko Gervais",
+          "sourceName": "Byline ICS (Hitotsubashi ICS blog)",
+          "publishedAt": "2021-11-17",
+          "url": "https://blog.ics.hub.hit-u.ac.jp/blog/student-story-shoko",
+          "lang": "en",
+          "summary": {
+            "zh": "銀行業背景的 Shoko 在職涯中段休假一年回東京念 ICS，重視校友網絡與跨文化同儕。適合評估：資深工作者是否願意用一年時間更新技能，並連結日本與全球商業。",
+            "en": "Banking professional Shoko took a one-year sabbatical from Canada to study at ICS, valuing its alumni network and multicultural peers. Useful for mid-career applicants weighing skill renewal and Japan-global business understanding against a year away from work."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "hitotsubashi-ics-a23f9621",
+          "title": "Yoshimasa | MBA Alumni Interview",
+          "author": null,
+          "sourceName": "Byline ICS (Hitotsubashi ICS blog)",
+          "publishedAt": "2021-01-20",
+          "url": "https://blog.ics.hub.hit-u.ac.jp/blog/alumni-interview-yoshimasa",
+          "lang": "en",
+          "summary": {
+            "zh": "企業派遣校友談為何選西式全球課程：英文授課、多元同學與兼具學術實務的教授。適合評估：你是否想在日本環境中，用全球視角重整經營知識並回到原企業發揮。",
+            "en": "A company-sponsored alumnus explains choosing ICS for its Western-style global program, English curriculum, diverse classmates, and professors blending theory with practice. Useful if you plan to return to your employer with a holistic, global management perspective."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "hitotsubashi-ics-af598282",
+          "title": "Alumni Interview | Olivier",
+          "author": null,
+          "sourceName": "Byline ICS (Hitotsubashi ICS blog)",
+          "publishedAt": "2022-03-13",
+          "url": "https://blog.ics.hub.hit-u.ac.jp/blog/alumni-interview-olivier",
+          "lang": "en",
+          "summary": {
+            "zh": "創業校友回顧 38 歲選 ICS 的決策，以及多元文化經驗如何形塑公司價值觀。適合評估：你是否把 MBA 視為亞洲布局與自我反思的轉折，而不只是職稱升級。",
+            "en": "Founder Olivier Le Lann recalls choosing ICS at 38 after comparing Asian programs, and how its diversity shaped his company's values. Useful for applicants treating the MBA as an Asia pivot and period of introspection, not merely a credential."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "waseda-wbs",
+      "schoolFeatures": {
+        "zh": [
+          "日語授課的一年制全日制綜合課程，目標培養具分析、判斷與執行力的通才型經理人。",
+          "入學後加入 seminar（ゼミ），以研究論文深化專長領域，如創業或經營戰略。",
+          "課程涵蓋學術到實務取向，並透過個案討論與小組作業向跨產業同學學習。",
+          "同儕包含企業派遣者與不同產業背景學生，課外活動與人脈連結活躍。"
+        ],
+        "en": [
+          "One-year, full-time, Japanese-taught generalist program building analytical, judgement, and execution skills.",
+          "Students join a faculty seminar (zemi) and deepen a specialism, such as entrepreneurship or strategy, through a research thesis.",
+          "Courses range from academic to practice-oriented, with case discussions and group work across industries.",
+          "Peers include company-sponsored students from varied industries, with active extracurricular and alumni-style networks."
+        ],
+        "sources": [
+          "https://www.waseda.jp/fcom/wbs/other/16717",
+          "https://www.waseda.jp/fcom/wbs/other/14344",
+          "https://www.waseda.jp/fcom/wbs/other/854"
+        ]
+      },
+      "choiceReasons": [
+        "industry_network",
+        "alumni_network",
+        "entrepreneurship",
+        "case_method"
+      ],
+      "referenceArticles": [
+        {
+          "id": "waseda-wbs-7f062079",
+          "title": "相馬 智帆さん 1年制総合 – 答えのない問いに向き合い 考え抜いた経験を糧に実務での挑戦を重ねたい",
+          "author": null,
+          "sourceName": "早稲田大学 大学院経営管理研究科 (Waseda WBS official)",
+          "publishedAt": "2025-07",
+          "url": "https://www.waseda.jp/fcom/wbs/other/16717",
+          "lang": "ja",
+          "summary": {
+            "zh": "顧問背景、育兒中的修了生說明為何選一年集中制，以及ゼミ論文如何訓練面對無標準答案的問題。適合評估：時間受限時，密集一年與研究訓練是否符合你的需求。",
+            "en": "A consultant and parent explains choosing WBS's condensed one-year format and how seminar thesis work trained her to tackle open-ended problems. Useful for time-constrained applicants weighing intensity, research training, and peer support during a demanding year."
+          },
+          "reasonTags": [
+            "industry_network",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "waseda-wbs-2060d7e7",
+          "title": "瀧北 朋紀さん 1年制総合 – 短期集中でのMBA修了は大きな自信に。学びを活かし実践での成果につなげたい",
+          "author": null,
+          "sourceName": "早稲田大学 大学院経営管理研究科 (Waseda WBS official)",
+          "publishedAt": "2026-07",
+          "url": "https://www.waseda.jp/fcom/wbs/other/14344",
+          "lang": "ja",
+          "summary": {
+            "zh": "政策金融背景的企業派遣修了生談創業ゼミ、定量研究與個案討論如何直接用於新創融資評估。適合評估：你是否想把一年所學立刻轉化為現職的判斷力與自信。",
+            "en": "A company-sponsored policy-finance graduate shows how an entrepreneurship seminar, quantitative research, and case discussions feed directly into startup lending decisions. Useful if you want one intensive year to convert immediately into sharper judgement in your current role."
+          },
+          "reasonTags": [
+            "industry_network",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "waseda-wbs-d88d8d1c",
+          "title": "猿渡 いつかさん 1年制総合 – 物事を俯瞰的・多面的に捉える能力を",
+          "author": null,
+          "sourceName": "早稲田大学 大学院経営管理研究科 (Waseda WBS official)",
+          "publishedAt": "2014-09",
+          "url": "https://www.waseda.jp/fcom/wbs/other/854",
+          "lang": "ja",
+          "summary": {
+            "zh": "保險業學生明確說明選 WBS 的理由：一年制降低離開職場的機會成本，課程兼具學術與實務。適合評估：你是否更重視快速補齊通才視野，而非長期深耕單一專長。",
+            "en": "An insurance professional explicitly explains choosing WBS for its one-year format, limiting time away from work, and its mix of academic and practical courses. Useful for weighing speed and generalist breadth against longer, more specialised study."
+          },
+          "reasonTags": [
+            "industry_network",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "waseda-imba",
+      "schoolFeatures": {
+        "zh": [
+          "兩年全日制英文授課，每年約50名來自世界各地的學生，是日本規模較大的英文MBA之一",
+          "須修4學分雙語課程，可用英文或日文參與，促進與日文授課學生的交流",
+          "獨特的Zemi（研討班）制度：小組跟隨專長教授討論研究，並完成MBA Project Paper",
+          "師資結合學術背景與顧問、企業實務經驗，並有龐大的早稻田校友與企業網絡及東京地利"
+        ],
+        "en": [
+          "Two-year full-time program taught in English, admitting about 50 students a year from around the world",
+          "Four required credits of bilingual courses, usable in English or Japanese, mixing English- and Japanese-track students",
+          "Distinctive Zemi seminar system: small groups research with a specialist professor and complete an MBA Project Paper",
+          "Faculty mixing academics with consulting and corporate practitioners, backed by Waseda's large alumni and corporate networks in central Tokyo"
+        ],
+        "sources": [
+          "https://www.waseda.jp/fcom/wbs/en/applicants/why/imba"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "alumni_network",
+        "faculty",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "waseda-imba-e4206090",
+          "title": "Building a Holistic Business Foundation at Waseda Business School",
+          "author": "Janine Isabel L. VISTRO",
+          "sourceName": "Waseda Business School (Graduate School of Business and Finance)",
+          "publishedAt": "2025-07",
+          "url": "https://www.waseda.jp/fcom/wbs/news/14355",
+          "lang": "en",
+          "summary": {
+            "zh": "菲律賓MEXT獎學金生分享選擇英文授課IMBA的理由，重點在學術與實務並重的師資、多元同學及Zemi專攻，適合評估自己是否想在日本文化中建立全面商業基礎與人脈。",
+            "en": "A Filipino MEXT scholar explains choosing Waseda's English-taught IMBA for its mix of academic and practitioner faculty, diverse classmates and focused Zemi seminars. Useful for judging whether studying in Japan, inside Japanese culture, would build the broad business foundation and network you want."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "waseda-imba-3e96257b",
+          "title": "Expanding Horizons, Empowering Africa, Embracing Japan",
+          "author": "Brian Thafale ANAFI",
+          "sourceName": "Waseda Business School (Graduate School of Business and Finance)",
+          "publishedAt": "2025-07",
+          "url": "https://www.waseda.jp/fcom/wbs/news/14459",
+          "lang": "en",
+          "summary": {
+            "zh": "馬拉威學生談IMBA的國際多樣性、實作課程與Zemi如何推動他擴展家鄉事業並在日本共同創業，適合評估創業取向者能否把課堂學習轉化為跨國實際行動。",
+            "en": "A student from Malawi describes how the IMBA's international diversity, practical coursework, faculty mentoring and Zemi work on real challenges led him to expand a food business at home and co-found a company in Japan. Helpful for aspiring founders weighing classroom-to-venture transfer."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "waseda-imba-b7462622",
+          "title": "Foster Growth, Connect the Talent, Enable the Opportunity",
+          "author": "Nomin-Erdene BAYARMAGNAI",
+          "sourceName": "Waseda Business School (Graduate School of Business and Finance)",
+          "publishedAt": "2024-07",
+          "url": "https://www.waseda.jp/fcom/wbs/news/12463",
+          "lang": "en",
+          "summary": {
+            "zh": "蒙古學生說明看重WBS聲譽、兼具學術與企業經驗的教授、真實商業個案，以及Zemi連結產業專家與自訂課表，適合評估個案學習與小班研討是否符合你的學習方式。",
+            "en": "A Mongolian student chose WBS for its reputation, professors experienced in both academia and business, and work on real business cases, with Zemi seminars linking students to industry experts. Useful for deciding whether case-based discussion and small-group seminars match how you learn best."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "keio-kbs",
+      "schoolFeatures": {
+        "zh": [
+          "以個案教學法為核心：課前研讀真實企業課題，課堂在教授帶領下分析、決策並辯論，每年開發約100個原創個案",
+          "全日制MBA以平日白天上課為主，刻意留出整天預習、討論與複習；另有週六上課的EMBA",
+          "國際連結強：截至2023年9月與48所海外商學院交換，並與3所學校有雙聯學位",
+          "八大領域個案課程結合專門科目與碩士論文研討，培養通才加專長的T型人才"
+        ],
+        "en": [
+          "Case-method centred: students prepare real company issues in advance and debate analyses and decisions under faculty leadership; KBS develops about 100 original cases a year",
+          "Full-time MBA classes run mainly on weekday daytimes, reserving whole days for preparation, discussion and review; a Saturday-based EMBA also exists",
+          "Strong international links: exchange partnerships with 48 overseas business schools as of September 2023, plus double degrees with three schools",
+          "Case courses across eight management areas combine with specialised subjects and thesis seminars to build T-shaped generalists with expertise"
+        ],
+        "sources": [
+          "https://www.kbs.keio.ac.jp/en/about/casemethod.html",
+          "https://www.kbs.keio.ac.jp/en/about/message.html"
+        ]
+      },
+      "choiceReasons": [
+        "case_method",
+        "international",
+        "faculty"
+      ],
+      "referenceArticles": [
+        {
+          "id": "keio-kbs-c4cc128f",
+          "title": "小泉 洋子 | 学位プログラム | KBS　慶應義塾大学大学院経営管理研究科 ｜ 慶應義塾大学ビジネス・スクール",
+          "author": "小泉 洋子",
+          "sourceName": "KBS 慶應義塾大学大学院経営管理研究科（慶應義塾大学ビジネス・スクール）",
+          "publishedAt": null,
+          "url": "https://www.kbs.keio.ac.jp/graduate/mba/voices/mba-046.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "原從事公關與經營企劃的畢業生談為何選KBS的個案教學、兩年讀逾200個個案的負荷、師生與同學交流及赴IE交換，適合評估自己能否適應高強度討論式學習。",
+            "en": "A graduate from corporate communications and planning explains choosing KBS for case-method learning, the load of over 200 cases in two years, faculty and peer discussion, and an IE exchange. Valuable for judging whether intensive discussion-based study suits you."
+          },
+          "reasonTags": [
+            "case_method",
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "keio-kbs-4d4d548f",
+          "title": "Opening up a new world with both technology and business skills",
+          "author": "Kenji Tanaka",
+          "sourceName": "KBS Keio Business School",
+          "publishedAt": "2022-05-11",
+          "url": "https://www.kbs.keio.ac.jp/en/news/2022/0511-103100.html",
+          "lang": "en",
+          "programNote": {
+            "zh": "此文人物為 EMBA 背景，與本站收錄的 MBA 學制不同；適合看個案教學與科技經營視角。",
+            "en": "The interviewee is from the EMBA, not the MBA listed here; use it for case-method and technology-management perspective."
+          },
+          "summary": {
+            "zh": "在Sony工作22年的技術背景校友談矽谷經驗如何促使他讀KBS EMBA、拓展多元人脈並赴華頓交換，適合評估資深技術人才是否需要用MBA補上商業與國際視野。",
+            "en": "A Sony technologist with 22 years' experience recounts how Silicon Valley work pushed him into the KBS EMBA, a diverse cohort and a Wharton exchange. Helpful for senior technical professionals deciding whether an MBA can add business judgement and an international network."
+          },
+          "reasonTags": [
+            "case_method",
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "keio-kbs-08f44e0f",
+          "title": "徳永 紗良 | 学位プログラム | KBS　慶應義塾大学大学院経営管理研究科 ｜ 慶應義塾大学ビジネス・スクール",
+          "author": "徳永 紗良",
+          "sourceName": "KBS 慶應義塾大学大学院経営管理研究科（慶應義塾大学ビジネス・スクール）",
+          "publishedAt": null,
+          "url": "https://www.kbs.keio.ac.jp/graduate/mba/voices/mba-050.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "製造業出身、轉入外資顧問的在學生談經營知識與策略思考的缺口、印象深刻的新事業個案討論，及想在二年級研究建立專長，適合評估顧問職涯者讀MBA的投資邏輯。",
+            "en": "A student who moved from manufacturing into a global consulting firm discusses gaps in management knowledge and strategic thinking, a memorable new-business case, and building expertise through second-year research. Useful for consultants weighing the return on a full-time MBA."
+          },
+          "reasonTags": [
+            "case_method",
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "kyoto-gsm",
+      "schoolFeatures": {
+        "zh": [
+          "2025年起英文授課的i-MBA（取代i-BA）為兩年制，涵蓋領導、服務與款待管理、財務與會計等廣泛英文課程",
+          "服務與款待、日本經營等獨特課程是強項，並邀請日本與國際企業高層擔任講師，連結理論與實務",
+          "入學即分配指導教授，協助選課與個人研究；兩年須透過講座、實習、工作坊累積課外活動點數",
+          "國際網絡包括海外交換，以及與國立臺灣大學、漢堡大學的雙聯學位機會"
+        ],
+        "en": [
+          "The English-taught i-MBA, launched in 2025 replacing i-BA, is a two-year program spanning leadership, service and hospitality management, finance and accounting",
+          "Distinctive courses in service and hospitality and Japanese business, with executives from Japanese and international companies as lecturers linking theory and practice",
+          "A supervisor is assigned on enrolment for course and research guidance; students also collect extracurricular points from seminars, internships and workshops over two years",
+          "International network includes exchange agreements and double-degree opportunities with National Taiwan University and the University of Hamburg"
+        ],
+        "sources": [
+          "https://www.gsm.kyoto-u.ac.jp/en/education/mba/international-mba-programs/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "entrepreneurship",
+        "location",
+        "industry_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kyoto-gsm-c7d41d26",
+          "title": "木原 将吾 さん | 京都大学経営管理大学院",
+          "author": "木原 将吾",
+          "sourceName": "京都大学経営管理大学院 (GSM)",
+          "publishedAt": null,
+          "url": "https://www.gsm.kyoto-u.ac.jp/interview_students/138836/",
+          "lang": "ja",
+          "summary": {
+            "zh": "製造業研發出身的2025年修了生談離職全日制專心學習、文理融合如何活用理工背景、自由選課與深科技新創實習，適合評估技術背景者是否適合京大式自主學習環境。",
+            "en": "A 2025 graduate from manufacturing R&D describes leaving work for full-time study, using a science background in GSM's arts-science blend, flexible electives and a deep-tech startup internship. Useful for technical professionals judging Kyoto's self-directed learning environment."
+          },
+          "reasonTags": [
+            "international",
+            "entrepreneurship",
+            "location",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "kyoto-gsm-030b0b1f",
+          "title": "山本 健人 さん | 京都大学経営管理大学院",
+          "author": "山本 健人",
+          "sourceName": "京都大学経営管理大学院 (GSM)",
+          "publishedAt": null,
+          "url": "https://www.gsm.kyoto-u.ac.jp/interview_students/56609/",
+          "lang": "ja",
+          "summary": {
+            "zh": "比較首都圈與海外學校後選擇在觀光都市京都學旅遊經營的2024年修了生，談多元校園如何培養創業精神並促成開設旅宿，適合評估地點與產業結合的價值。",
+            "en": "A 2024 tourism-management graduate who compared Tokyo-area and overseas schools chose to study tourism in Kyoto itself, crediting the diverse campus for entrepreneurial confidence and later opening an inn. Helpful for weighing how much place-industry fit should drive school choice."
+          },
+          "reasonTags": [
+            "international",
+            "entrepreneurship",
+            "location",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "kyoto-gsm-f93b4be8",
+          "title": "Satoshi UNAGAMI | Graduate School of Management, Kyoto University",
+          "author": "Satoshi UNAGAMI",
+          "sourceName": "Graduate School of Management, Kyoto University",
+          "publishedAt": null,
+          "url": "https://www.gsm.kyoto-u.ac.jp/en/interview_students/94354/",
+          "lang": "en",
+          "summary": {
+            "zh": "航空業出身的2022年旅遊款待MBA校友談說明會與教授魅力、京都作為世界級觀光城市的吸引力，及基礎科目與跨產業同學的收穫，適合評估專門領域MBA是否值得。",
+            "en": "A Class of 2022 tourism and hospitality MBA alumnus from the airline industry explains how an information session, distinctive professors and Kyoto as a world-class tourism city shaped his choice, plus gains from foundation courses and cross-industry peers. Useful for judging a specialised MBA."
+          },
+          "reasonTags": [
+            "international",
+            "entrepreneurship",
+            "location",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "nucb-english",
+      "schoolFeatures": {
+        "zh": [
+          "日本首間取得 AACSB、AMBA、EQUIS 三重認證的商學院，英文學位課程全程以英語授課",
+          "MBA 有兩年週末制與一年密集制，適合邊工作邊就讀",
+          "以個案教學為核心，並營運 Case Center Japan 個案平台",
+          "與 61 國 188 間夥伴校交流，每年迎來近 60 國約 200 名國際學生"
+        ],
+        "en": [
+          "First business school in Japan with Triple Crown accreditation (AACSB, AMBA, EQUIS); international degrees taught fully in English",
+          "MBA offered as a two-year weekend program and a one-year intensive variant",
+          "Case-method centred teaching, operating the Case Center Japan platform",
+          "Exchange links with 188 partners in 61 countries and about 200 international students from nearly 60 countries yearly"
+        ],
+        "sources": [
+          "https://mba.nucba.ac.jp/en/facts-and-figures/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "case_method",
+        "part_time_flex",
+        "alumni_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "nucb-english-ccf2575e",
+          "title": "Voices | International MBA | NUCB Business School - MBA Japan",
+          "author": null,
+          "sourceName": "NUCB Business School",
+          "publishedAt": "2026-11-13",
+          "url": "https://mba.nucba.ac.jp/en/program/mba/student/",
+          "lang": "en",
+          "summary": {
+            "zh": "彙集多國 MBA 在學生短評，聚焦個案討論與跨文化同儕如何改變思考方式。適合評估自己是否喜歡高互動、需頻繁發言的英語課堂，而非單向講授的學習型態。",
+            "en": "A collection of short comments from MBA students of many nationalities, centred on case discussion and cross-cultural peers. Useful for judging whether you would thrive in a highly interactive English classroom requiring frequent speaking, rather than passive lectures."
+          },
+          "reasonTags": [
+            "international",
+            "case_method",
+            "part_time_flex",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "nucb-english-709a1282",
+          "title": "Fresher Interview Series II.《Global MBA》 | ニュース | 名商大ビジネススクール - 国際認証MBA",
+          "author": "Guven Bircan",
+          "sourceName": "NUCB Business School",
+          "publishedAt": null,
+          "url": "https://mba.nucba.ac.jp/news/entry-1666.html",
+          "lang": "en",
+          "summary": {
+            "zh": "土耳其全職 MBA 新生談選擇理由：國際認證、名古屋地點與具實務經驗的講師。適合工程背景申請者評估轉入商管課程的適應壓力與城市生活期待是否相符。",
+            "en": "A Turkish full-time MBA entrant explains choosing NUCB for its accreditation, Nagoya location and lecturers with real business experience. Helpful for engineering-background applicants weighing the adjustment to business coursework and whether city life in Nagoya fits their expectations."
+          },
+          "reasonTags": [
+            "international",
+            "case_method",
+            "part_time_flex",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "iuj-gsim",
+      "schoolFeatures": {
+        "zh": [
+          "AACSB 認證 MBA，定位為連結國際與日本商界、活用新興市場的課程",
+          "第一年核心、第二年七大專長選修，含創新與創業、數據分析等方向",
+          "免費日語課程支援國際學生在日本求職與融入",
+          "校友故事強調 60 多國學生共學與日常小組、個案討論"
+        ],
+        "en": [
+          "AACSB-accredited MBA positioned as a bridge between international and Japanese business, leveraging emerging markets",
+          "Year-one core followed by electives and seven specializations including innovation and entrepreneurship and data analytics",
+          "Free Japanese language programs support international students seeking careers in Japan",
+          "Alumni stories stress learning with students from over 60 countries through daily group work and case discussions"
+        ],
+        "sources": [
+          "https://www.iuj.ac.jp/academics/gsim/programs/mba/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "alumni_network",
+        "entrepreneurship",
+        "case_method"
+      ],
+      "referenceArticles": [
+        {
+          "id": "iuj-gsim-1586e649",
+          "title": "MBA Program | International University of Japan",
+          "author": null,
+          "sourceName": "International University of Japan (IUJ)",
+          "publishedAt": null,
+          "url": "https://www.iuj.ac.jp/academics/gsim/programs/mba/",
+          "lang": "en",
+          "summary": {
+            "zh": "官方課程頁附三位校友故事，分別談多元共學、實務技能與行銷專長形成。適合評估住校型國際環境與小組個案學習，是否符合自己想培養的跨文化協作能力。",
+            "en": "The official program page carries three alumni stories on diverse co-learning, practical skills and discovering a marketing specialization. Useful for judging whether a residential international environment built around group work and cases matches the cross-cultural collaboration skills you want to develop."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "iuj-gsim-03069080",
+          "title": "IUJ Holds Virtual Open Campus, Offering Prospective Students Insights into Academic Life and the Student Experience",
+          "author": null,
+          "sourceName": "International University of Japan (IUJ)",
+          "publishedAt": "2026-11-25",
+          "url": "https://www.iuj.ac.jp/news/news/20261125/804/",
+          "lang": "en",
+          "summary": {
+            "zh": "2026 年線上開放校園報導，GSIM 在學生分享選校理由、校園生活、獎學金與日本就職支援。適合評估南魚沼住校生活與遠離東京的學習節奏是否適合自己。",
+            "en": "A report on the 2026 virtual open campus where a GSIM student discussed choosing IUJ, campus life, scholarships and career support in Japan. Helpful for weighing residential life in Minami-Uonuma and a study rhythm far from Tokyo against your own preferences."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "iuj-gsim-97b4524d",
+          "title": "Voice From Alumni",
+          "author": "Swagat Bannick",
+          "sourceName": "The University of Tokyo INDIA OFFICE",
+          "publishedAt": null,
+          "url": "https://www.u-tokyo.ac.jp/adm/utindia/en/whyjapan/fromalumni/alumni_094.html",
+          "lang": "en",
+          "summary": {
+            "zh": "印度顧問業背景學生談因日本客戶推薦、校友口碑、師資與就職支援而選 IUJ。適合評估校友網絡與獎學金、實習支援在選校決策中應占多少權重。",
+            "en": "An Indian student with consulting experience describes choosing IUJ after a Japanese client's recommendation and positive alumni feedback, citing faculty, scholarships and internship support. Useful for weighing how much alumni networks and career support should count in your own school choice."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network",
+            "entrepreneurship",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "ritsumeikan-mot",
+      "schoolFeatures": {
+        "zh": [
+          "課題解決型長期企業實習「プラクティカム」為正規科目，直接對企業課題提出解法",
+          "未來先導系科目群培養構想未來、而非僅預測未來的能力",
+          "理工、資訊、生命、經濟、經營、設計等多元背景學生共學"
+        ],
+        "en": [
+          "The practicum, a long-term problem-solving placement with companies, is a regular credited course",
+          "Future-leading course group builds ability to envision and lead the future, not only forecast it",
+          "Students from science, information, life science, economics, management, design and other fields learn together"
+        ],
+        "sources": [
+          "https://www.ritsumei.ac.jp/mot/voice/minato/",
+          "https://www.isas.jaxa.jp/home/research-portal/people/2022/0303/"
+        ]
+      },
+      "choiceReasons": [
+        "tech_management",
+        "industry_network",
+        "entrepreneurship",
+        "faculty"
+      ],
+      "referenceArticles": [
+        {
+          "id": "ritsumeikan-mot-64000f30",
+          "title": "人文社会科学×宇宙の邂逅 ～立命館大学MOT大学院プラクティカムを終えて～ インタビュー",
+          "author": null,
+          "sourceName": "JAXA 宇宙科学研究所 あいさすGATE",
+          "publishedAt": "2022-03-03",
+          "url": "https://www.isas.jaxa.jp/home/research-portal/people/2022/0303/",
+          "lang": "ja",
+          "summary": {
+            "zh": "兩位 MOT 研究生在 JAXA 做半年課題解決型實習，談資料分析挑戰與向實務方提案的壓力。適合評估自己是否想透過真實企業課題，而非課堂案例，累積實作信心。",
+            "en": "Two MOT students recount a half-year problem-solving practicum at JAXA, including data-analysis challenges and presenting proposals to practitioners. Useful for judging whether you want confidence built through real organisational problems rather than classroom cases alone."
+          },
+          "reasonTags": [
+            "tech_management",
+            "industry_network",
+            "entrepreneurship",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "id": "ritsumeikan-mot-4932e075",
+          "title": "湊 宣明 研究科長 | 立命館大学MOT大学院 テクノロジー・マネジメント研究科",
+          "author": "湊 宣明",
+          "sourceName": "立命館大学MOT大学院",
+          "publishedAt": "2025-07",
+          "url": "https://www.ritsumei.ac.jp/mot/voice/minato/",
+          "lang": "ja",
+          "summary": {
+            "zh": "研究科長從太空開發經驗談 MOT 為何需要整合技術、市場、制度與組織。適合評估自己想學的是單一管理技能，還是把技術推向社會實作的跨領域設計能力。",
+            "en": "The dean draws on space-development experience to explain why MOT must integrate technology, markets, institutions and organisations. Useful for judging whether you seek a single management skill or cross-disciplinary design ability to bring technology into social implementation."
+          },
+          "reasonTags": [
+            "tech_management",
+            "industry_network",
+            "entrepreneurship",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}
