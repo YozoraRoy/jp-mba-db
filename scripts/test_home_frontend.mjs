@@ -28,7 +28,7 @@ const schoolsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "data/schools.json
 assert.equal(Object.keys(livingDoc.schools).length, schoolsDoc.schools.length);
 assert.deepEqual(
   Object.fromEntries(Object.entries(livingDoc.regions).map(([k, v]) => [k, v.monthlyYen])),
-  { tokyo: 130000, kanto: 123000, kinki: 101000, hokkaido: 94000, chubu: 89000, chugoku: 83000, tohoku: 82000, kyushu: 82000, shikoku: 80000 },
+  { tokyo: 130000, kanto: 123000, kinki: 101000, hokkaido: 94000, chubu: 89000, chugoku: 84000, tohoku: 82000, kyushu: 82000, shikoku: 80000 },
 );
 assert.equal(livingDoc.checkedAt, "2026-12-29");
 assert.ok(livingDoc.sourceUrl.includes("studyinjapan.go.jp") && livingDoc.sourceUrl.includes("cost-of-living"));
