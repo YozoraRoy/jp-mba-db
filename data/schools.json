@@ -337,6 +337,10 @@
       "name": "山口大學 MOT（技術經營研究科）",
       "meta": "國立・宇部／福岡・廣島教室｜2027年4月一般選拔（福岡／廣島教室，日語授課）；2027年10月一般選拔（宇部教室，全英語授課）",
       "lang": "日語",
+      "langs": [
+        "日語",
+        "全英語"
+      ],
       "status": "open_spring",
       "statusLabel": "2027年4月第2回可申請",
       "deadline": "2027/4 第2回：2027年1月18日～1月22日（事前資格審查：2026年12月7日～12月9日）",
@@ -1797,6 +1801,10 @@
       "name": "至善館大學 創新經營專攻 MBA",
       "meta": "私立・東京（日本橋）｜日語／英語雙軌（在職 part-time）",
       "lang": "日語／英語",
+      "langs": [
+        "日語",
+        "全英語"
+      ],
       "status": "open_fall",
       "statusLabel": "2027/8 入學受理中",
       "deadline": "第 1 期 2026/11/30（已截止）／第 2 期 2027/3/31／第 3 期 2027/5/31（2027 年 8 月入學，採隨到隨審）",
@@ -1831,9 +1839,11 @@
         "tuitionText": "2-yr total ¥5.0M (Enrollment ¥200k + Tuition ¥2.4M/yr × 2; ¥35k application fee separate; scholarships up to ¥4.8M)",
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Leadership & innovation MBA (Japanese or English track, Nihonbashi Tokyo, 2-yr professional degree)"
+        "focus": "Leadership & innovation MBA (Japanese or English track, Nihonbashi Tokyo, 2-yr professional degree)",
+        "langText": "Japanese/English tracks (part-time, while working)"
       },
-      "applicationUrl": "https://shizenkan.ac.jp/en/admission_process_en/"
+      "applicationUrl": "https://shizenkan.ac.jp/en/admission_process_en/",
+      "langText": "日語／英語雙軌（在職 part-time）"
     },
     {
       "id": "utokyo-management",

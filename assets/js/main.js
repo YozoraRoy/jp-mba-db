@@ -183,7 +183,9 @@
     const sort = document.getElementById("sort").value;
 
     let filtered = schools.filter((s) => {
-      if (lang !== "all" && s.lang !== lang) return false;
+      // #134 雙語／多梯次語言：有 langs（值域僅「日語」「全英語」）以包含比對，
+      // 未設 langs 時 fallback 原 lang 精確比對（單語學校行為不變）。
+      if (lang !== "all" && !(Array.isArray(s.langs) && s.langs.length ? s.langs.includes(lang) : s.lang === lang)) return false;
       if (status !== "all" && s.status !== status) return false;
       if (track === "general" && s.applicantTrack === "working_only") return false;
       if (exam !== "all") {

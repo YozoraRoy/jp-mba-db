@@ -1685,7 +1685,7 @@ def build_program_page(
     last_verified = school.get("lastVerified") or "2026-11-29"
     teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
     # jp-mba-crawler #95：人工查證 langText（入學梯次別授課語言）優先於 lang 推導顯示；
-    # lang 本身仍為篩選欄位（日語／全英語），不因 langText 改變。
+    # 篩選欄位為 langs（雙語／多梯次，#134）或 lang（單語 fallback），不因 langText 改變。
     _lang_text = (school.get("en") or {}).get("langText") if lang == "en" else school.get("langText")
     if isinstance(_lang_text, str) and _lang_text.strip():
         teach_lang = _lang_text.strip()
