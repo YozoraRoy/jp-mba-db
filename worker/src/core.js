@@ -959,6 +959,8 @@ scholarshipT30: '獎學金 30 天後截止',
 scholarshipT7: '獎學金 7 天後截止',
 scholarshipAmount: '金額',
 scholarshipRestrictions: '資格／限制',
+scholarshipMbaApplicability: 'MBA/MOT 適用性',
+scholarshipWarning: '注意',
 scholarshipTiming: '申請節奏',
 scholarshipDeadline: '申請截止',
 scholarshipChecked: '查證日',
@@ -1027,6 +1029,8 @@ scholarshipT30: 'Scholarship deadline in 30 days',
 scholarshipT7: 'Scholarship deadline in 7 days',
 scholarshipAmount: 'Amount',
 scholarshipRestrictions: 'Eligibility / restrictions',
+scholarshipMbaApplicability: 'MBA/MOT applicability',
+scholarshipWarning: 'Please note',
 scholarshipTiming: 'Timing',
 scholarshipDeadline: 'Application deadline',
 scholarshipChecked: 'Checked',
@@ -1231,11 +1235,19 @@ return typeof event.eventType === 'string' && event.eventType.startsWith('SCHOLA
 
 function scholarshipFields(it, locale) {
 const en = locale === 'en' ? (it.en || {}) : {};
+// Issue #131：digest 與獎學金頁篩選器共用 data/scholarships.json 的
+// structured 判定資料（limits.mbaApplicability / warnings），不另寫一套邏輯；
+// digest 無使用者年齡/國籍/課程輸入，觸發判定仍沿用 applicabilityTier，不回歸。
+const structured = it.structured || {};
+const langKey = locale === 'en' ? 'en' : 'zh';
 return {
 name: en.name || it.name || '',
 amount: en.amount || it.amount || '',
 restrictions: en.restrictions || it.restrictions || '',
 cadenceText: en.cadenceText || it.cadenceText || '',
+mbaApplicability: structured.limits?.mbaApplicability?.[langKey] || '',
+warnings: (Array.isArray(structured.warnings) ? structured.warnings : [])
+.map((w) => (w && typeof w === 'object' ? w[langKey] : '')).filter(Boolean),
 };
 }
 
@@ -1267,6 +1279,8 @@ return `<div style="${style}">
 ${deadline}
 ${f.amount ? `<p style="margin:0 0 6px;">${t.scholarshipAmount}：${escapeHtml(f.amount)}</p>` : ''}
 ${f.restrictions ? `<p style="margin:0 0 6px;">${t.scholarshipRestrictions}：${escapeHtml(f.restrictions)}</p>` : ''}
+${f.mbaApplicability ? `<p style="margin:0 0 6px;">${t.scholarshipMbaApplicability}：${escapeHtml(f.mbaApplicability)}</p>` : ''}
+${f.warnings.map((w) => `<p style="margin:0 0 6px;border-left:4px solid #b45309;padding-left:8px;"><strong>${t.scholarshipWarning}：</strong>${escapeHtml(w)}</p>`).join('')}
 ${f.cadenceText ? `<p style="margin:0 0 6px;">${t.scholarshipTiming}：${escapeHtml(f.cadenceText)}</p>` : ''}
 ${schools ? `<p style="margin:0 0 6px;">${t.scholarshipSchools}：${escapeHtml(schools)}</p>` : ''}
 ${entry.stale ? `<p style="margin:0 0 6px;"><strong>${t.scholarshipStale}</strong></p>` : ''}
@@ -1282,6 +1296,8 @@ const lines = [`${badge}${f.name}`];
 if (event.eventType !== 'SCHOLARSHIP_MONTHLY') lines.push(`${t.scholarshipDeadline}: ${event.targetDate}`);
 if (f.amount) lines.push(`${t.scholarshipAmount}: ${f.amount}`);
 if (f.restrictions) lines.push(`${t.scholarshipRestrictions}: ${f.restrictions}`);
+if (f.mbaApplicability) lines.push(`${t.scholarshipMbaApplicability}: ${f.mbaApplicability}`);
+for (const w of f.warnings) lines.push(`${t.scholarshipWarning}: ${w}`);
 if (f.cadenceText) lines.push(`${t.scholarshipTiming}: ${f.cadenceText}`);
 const schools = scholarshipSchoolNames(entry.matchedSchoolIds, schoolsById, locale, t);
 if (schools) lines.push(`${t.scholarshipSchools}: ${schools}`);

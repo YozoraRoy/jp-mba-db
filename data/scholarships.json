@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-28",
   "scholarships": [
     {
       "id": "koryu-taiwan",
@@ -15,12 +15,109 @@
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.koryu.or.jp/tw/business/scholarship/longterm/",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "Japan–Taiwan Exchange Association Scholarship (Master's/Doctoral)",
         "amount": "¥144,000/month for master's/professional + tuition etc. + airfare",
         "restrictions": "Taiwan nationality (excluding dual Japanese), under 35, EJU Taipei screening",
         "cadenceText": "Annual; 2027 intake closed"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.koryu.or.jp/Portals/0/taipei/2026/0202/CH_guideline_2027.pdf",
+          "zh": "2027 年度募集要項 PDF（頁碼待補登，先以章節引用）",
+          "en": "2027 guideline PDF (page numbers pending; cited by section for now)"
+        },
+        "limits": {
+          "age": {
+            "zh": "2027/4/1 未滿 35 歲（1992/4/2 後出生）",
+            "en": "Under 35 as of 1 Apr 2027 (born after 2 Apr 1992)",
+            "ref": "§1(3)"
+          },
+          "nationality": {
+            "zh": "台灣籍，雙重日本籍除外",
+            "en": "Taiwan nationality; dual Japanese nationality excluded",
+            "ref": "§1(1)"
+          },
+          "region": {
+            "zh": "2026/4/1 起至留學開始居住以台灣為主；已在日留學者改國內採用",
+            "en": "Mainly resident in Taiwan from 1 Apr 2026 until departure; those already studying in Japan use the domestic route",
+            "ref": "§1(1)"
+          },
+          "schoolCourse": {
+            "zh": "國公私立大學研究所正規課程，專門職研究所課程明文包含；夜間／週末／通信未明文",
+            "en": "Regular graduate programmes at national/public/private universities; professional graduate programmes expressly included; evening/weekend/correspondence not stated",
+            "ref": "§1(4)"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "§1"
+          },
+          "degree": {
+            "zh": "碩士／博士／專門職，2027 年 4、9、10 月入學或先任研究生；攻讀領域須與大學專修相關",
+            "en": "Master's / doctoral / professional; Apr/Sep/Oct 2027 entry or research student first; field must relate to undergraduate major",
+            "ref": "§1(2)(4)"
+          },
+          "language": {
+            "zh": "無 JLPT 門檻；初試 EJU 台北考場（文組日本語＋綜合＋數學 I），面試原則日語，英語面試須證明＋指導教授同意",
+            "en": "No JLPT threshold; EJU screening in Taipei (Japanese + Japan & World + Maths I); interview in Japanese in principle, English requires proof and supervisor consent",
+            "ref": "§3"
+          },
+          "application": {
+            "zh": "直接申請（EJU 初試→面試）",
+            "en": "Direct application (EJU screening, then interview)",
+            "ref": "§3–4"
+          },
+          "mbaApplicability": {
+            "zh": "專門職明文包含，日間正規 MBA/MOT 原則適用；門檻為 35 歲、台灣居住、EJU、領域相關、私立學費差額",
+            "en": "Professional programmes expressly included, so daytime regular MBA/MOT generally eligible; hurdles are age 35, Taiwan residence, EJU, related field, and private-university tuition gap",
+            "ref": "§1–2"
+          }
+        },
+        "warnings": [
+          {
+            "zh": "交流協會要項頁碼待補登，目前以章節（§）引用，複核列入待辦。",
+            "en": "Guideline page numbers are pending; citations use section (§) references for now, with re-check on the to-do list."
+          }
+        ],
+        "filter": {
+          "age": {
+            "rule": "under-35",
+            "zh": "未滿 35 歲（2027/4/1 基準）",
+            "en": "Under 35 (as of 1 Apr 2027)"
+          },
+          "nationality": {
+            "taiwan": "eligible",
+            "dualJapan": "ineligible",
+            "asiaOther": "ineligible",
+            "nonAsia": "ineligible",
+            "zh": "限台灣籍，雙重日本籍除外",
+            "en": "Taiwan nationality only; dual Japanese excluded"
+          },
+          "course": {
+            "professional": {
+              "verdict": "eligible",
+              "zh": "專門職研究所課程明文包含",
+              "en": "Professional graduate programmes expressly included"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "碩士正規課程包含（領域須相關）",
+              "en": "Regular master's included (related field required)"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間／週末／通信未明文，官方未公布請確認",
+              "en": "Evening/weekend/correspondence not stated — please confirm"
+            },
+            "doctoral": {
+              "verdict": "eligible",
+              "zh": "博士課程包含",
+              "en": "Doctoral programmes included"
+            }
+          }
+        }
       }
     },
     {
@@ -37,12 +134,104 @@
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/about.html",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "JASSO Honors Scholarship",
         "amount": "¥48,000/month for graduate students, 12 or 6 months",
         "restrictions": "Privately financed, apply via enrolled school, language/GPA requirements",
         "cadenceText": "Via school"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.mie-u.ac.jp/international/news/item/2026applicationguideline.pdf",
+          "zh": "2026 年度要項 PDF（JASSO 原文，大學轉載；秋季版見慶應轉載）",
+          "en": "2026 guideline PDF (JASSO original via university repost; autumn edition via Keio)"
+        },
+        "limits": {
+          "age": {
+            "zh": "官方未公布／未明文，請向官方確認",
+            "en": "Not stated in official guidelines — please confirm with the provider",
+            "ref": "p.1–4"
+          },
+          "nationality": {
+            "zh": "私費外國人留學生、「留學」在留資格；國籍清單官方未公布",
+            "en": "Privately financed international students on a Student visa; no nationality list published",
+            "ref": "p.1"
+          },
+          "region": {
+            "zh": "入學後在日，經在籍學校申請；每月在籍確認簽名",
+            "en": "Apply in Japan via enrolled school; monthly enrolment confirmation signature",
+            "ref": "p.3–4"
+          },
+          "schoolCourse": {
+            "zh": "大學院正規生或研究生；專門職、夜間／週末／通信未明文，須向在籍校確認",
+            "en": "Regular graduate students or research students; professional / evening / weekend / correspondence not stated — confirm with your school",
+            "ref": "p.1"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "p.1"
+          },
+          "degree": {
+            "zh": "大學院正規生或研究生（學部畢業以上）",
+            "en": "Graduate regular or research students (bachelor's degree or above)",
+            "ref": "p.1"
+          },
+          "language": {
+            "zh": "成績評價係數 2.30 以上；JLPT N2／EJU 日本語 200+／CEFR B2 其一；匯款月均 90,000 日圓以下等經濟條件",
+            "en": "Grade coefficient 2.30+; one of JLPT N2 / EJU Japanese 200+ / CEFR B2; economic conditions incl. remittances averaging ≤¥90,000/month",
+            "ref": "p.2–3"
+          },
+          "application": {
+            "zh": "學校推薦，個人不可直接申請",
+            "en": "School recommendation only; no direct individual application",
+            "ref": "p.3"
+          },
+          "mbaApplicability": {
+            "zh": "在學正規生原則適用，門檻為推薦名額＋成績／語言／經濟條件",
+            "en": "Enrolled regular students generally eligible; hurdles are recommendation slots plus grade/language/economic conditions",
+            "ref": "p.1–3"
+          }
+        },
+        "warnings": [],
+        "filter": {
+          "age": {
+            "rule": "unknown",
+            "zh": "年齡官方未公布，需確認",
+            "en": "Age limit not published — needs confirmation"
+          },
+          "nationality": {
+            "taiwan": "unknown",
+            "dualJapan": "unknown",
+            "asiaOther": "unknown",
+            "nonAsia": "unknown",
+            "zh": "國籍清單官方未公布（私費外國人留學生），需確認",
+            "en": "No nationality list published (privately financed international students) — needs confirmation"
+          },
+          "course": {
+            "professional": {
+              "verdict": "unknown",
+              "zh": "專門職未明文，官方未公布請向在籍校確認",
+              "en": "Professional programmes not stated — confirm with your school"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "大學院正規生包含",
+              "en": "Regular graduate students included"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間／週末／通信未明文，官方未公布請確認",
+              "en": "Evening/weekend/correspondence not stated — please confirm"
+            },
+            "doctoral": {
+              "verdict": "eligible",
+              "zh": "大學院正規生包含",
+              "en": "Regular graduate students included"
+            }
+          }
+        }
       }
     },
     {
@@ -52,19 +241,111 @@
       "scope": "school-recommended",
       "eligibleSchoolIds": [],
       "name": "JASSO 渡日前預約制度",
-      "amount": "48,000 日圓/月，12個月",
+      "amount": "48,000 日圓/月，春季12個月／秋季6個月",
       "restrictions": "赴日前經預定入學學校申請、研究所正規生，不接受個人直接申請",
       "cadenceText": "赴日前，經預定入學學校",
       "nextDeadlineDate": null,
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/shoreihi/yoyaku_tonichimae.html",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "JASSO Pre-arrival Reservation",
-        "amount": "¥48,000/month, 12 months",
+        "amount": "¥48,000/month, 12 months (spring) / 6 months (autumn)",
         "restrictions": "Apply before arrival via planned school; no direct individual application",
         "cadenceText": "Before arrival via school"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.jasso.go.jp/ryugaku/scholarship_j/shoreihi/yoyaku_tonichimae.html",
+          "zh": "制度頁＋每期認定名單 PDF（graduate_2026s／2026f，無獨立要項 PDF）",
+          "en": "Scheme page + per-intake approved list PDFs (graduate_2026s/2026f; no standalone guideline PDF)"
+        },
+        "limits": {
+          "age": {
+            "zh": "官方未公布／未明文，請向官方確認",
+            "en": "Not stated in official guidelines — please confirm with the provider",
+            "ref": "制度頁"
+          },
+          "nationality": {
+            "zh": "海外直接應募者；國籍清單官方未公布",
+            "en": "Applicants applying from overseas; no nationality list published",
+            "ref": "制度頁"
+          },
+          "region": {
+            "zh": "渡日前取得入學許可，經預定入學學校辦理",
+            "en": "Admission secured before arrival; processed via planned school",
+            "ref": "制度頁"
+          },
+          "schoolCourse": {
+            "zh": "大學院正規生（研究生等不含），且研究科須列入當期認定名單；專門職、夜間／週末未明文",
+            "en": "Regular graduate students only (research students excluded) in a graduate school on the current approved list; professional / evening / weekend not stated",
+            "ref": "制度頁＋名單 p.3、p.8"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "制度頁"
+          },
+          "degree": {
+            "zh": "大學院正規生",
+            "en": "Regular graduate students",
+            "ref": "制度頁"
+          },
+          "language": {
+            "zh": "制度頁未公布，併讀學習獎勵費要項（成績 2.30／JLPT N2 等）",
+            "en": "Not stated on scheme page; read with Honors Scholarship guideline (2.30 / N2 etc.)",
+            "ref": "制度頁"
+          },
+          "application": {
+            "zh": "入學預定學校辦理，個人不受理",
+            "en": "Via planned school only; no individual application",
+            "ref": "制度頁"
+          },
+          "mbaApplicability": {
+            "zh": "僅限當期名單課程（實例：京大 i-MBA、一橋 ICS MBA、早大／同志社 Global MBA／APU），逐校逐期確認",
+            "en": "Only programmes on the current list (e.g. Kyoto i-MBA, Hitotsubashi ICS MBA, Waseda/Doshisha Global MBA, APU); confirm per school and intake",
+            "ref": "名單 2026 春 p.3、2026 秋 p.3、p.8"
+          }
+        },
+        "warnings": [],
+        "filter": {
+          "age": {
+            "rule": "unknown",
+            "zh": "年齡官方未公布，需確認",
+            "en": "Age limit not published — needs confirmation"
+          },
+          "nationality": {
+            "taiwan": "unknown",
+            "dualJapan": "unknown",
+            "asiaOther": "unknown",
+            "nonAsia": "unknown",
+            "zh": "國籍清單官方未公布，需確認",
+            "en": "No nationality list published — needs confirmation"
+          },
+          "course": {
+            "professional": {
+              "verdict": "unknown",
+              "zh": "專門職未明文，且須列入當期認定名單，需確認",
+              "en": "Professional programmes not stated and must be on the current approved list — needs confirmation"
+            },
+            "generalMaster": {
+              "verdict": "unknown",
+              "zh": "須列入當期認定名單，逐校逐期確認",
+              "en": "Must be on the current approved list; confirm per school/intake"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間／週末未明文，官方未公布請確認",
+              "en": "Evening/weekend not stated — please confirm"
+            },
+            "doctoral": {
+              "verdict": "unknown",
+              "zh": "須列入當期認定名單，逐校逐期確認",
+              "en": "Must be on the current approved list; confirm per school/intake"
+            }
+          }
+        }
       }
     },
     {
@@ -81,12 +362,104 @@
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.rotary-yoneyama.or.jp/content/uploads/pdf-data/201.pdf",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "Rotary Yoneyama Memorial Scholarship",
         "amount": "¥140,000/month for master's, up to 2 years",
         "restrictions": "Under 45, school recommendation, Japanese interview; weekday-evening/weekend-only/correspondence excluded",
         "cadenceText": "School recommendation"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.rotary-yoneyama.or.jp/content/uploads/pdf-data/201.pdf",
+          "zh": "2027 学年度要項 PDF（27 頁，頁碼為 PDF 頁序）",
+          "en": "2027 guideline PDF (27 pages; page numbers are PDF order)"
+        },
+        "limits": {
+          "age": {
+            "zh": "45 歲未滿（1982/4/2 後出生）",
+            "en": "Under 45 (born after 2 Apr 1982)",
+            "ref": "p.5"
+          },
+          "nationality": {
+            "zh": "日本以外國籍、「留學」在留資格",
+            "en": "Non-Japanese nationality, Student visa",
+            "ref": "p.4"
+          },
+          "region": {
+            "zh": "在日指定校在籍，經學校推薦",
+            "en": "Enrolled at a designated school in Japan, school recommendation",
+            "ref": "p.4–5"
+          },
+          "schoolCourse": {
+            "zh": "指定校（約 600 校區）正規學生；專門職大學院明文在對象內（最終 2 年）；平日夜間・週末僅有授業、通信制、長期履修明文排除",
+            "en": "Regular students at designated schools (~600 campuses); professional graduate schools expressly included (final 2 years); weekday-evening/weekend-only, correspondence and long-term enrolment expressly excluded",
+            "ref": "p.4–5、p.18"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "p.4"
+          },
+          "degree": {
+            "zh": "修士／博士（專門職含最終 2 年）",
+            "en": "Master's / doctoral (professional: final 2 years)",
+            "ref": "p.5、p.7"
+          },
+          "language": {
+            "zh": "無量化門檻；面試原則日語、申請書日語手寫",
+            "en": "No quantified threshold; interview in Japanese in principle, handwritten Japanese application",
+            "ref": "p.8、p.10"
+          },
+          "application": {
+            "zh": "指定校學校推薦（學校 Web 登錄，2026/10/15 締切）",
+            "en": "Designated-school recommendation (school web registration, closed 15 Oct 2026)",
+            "ref": "p.9–10"
+          },
+          "mbaApplicability": {
+            "zh": "日間正規＋指定校可；社會人夜間週末型明文排除，為關鍵分界；與 JASSO 學習獎勵費不得併給",
+            "en": "Daytime regular programmes at designated schools eligible; evening/weekend working-adult format expressly excluded — the key dividing line; cannot combine with JASSO Honors",
+            "ref": "p.4–6"
+          }
+        },
+        "warnings": [],
+        "filter": {
+          "age": {
+            "rule": "under-45",
+            "zh": "45 歲未滿",
+            "en": "Under 45"
+          },
+          "nationality": {
+            "taiwan": "eligible",
+            "dualJapan": "unknown",
+            "asiaOther": "eligible",
+            "nonAsia": "eligible",
+            "zh": "日本以外國籍（雙重日本籍未明文，需確認）",
+            "en": "Non-Japanese nationality (dual Japanese not stated — needs confirmation)"
+          },
+          "course": {
+            "professional": {
+              "verdict": "eligible",
+              "zh": "專門職大學院明文在對象內（最終 2 年、指定校）",
+              "en": "Professional graduate schools expressly included (final 2 years, designated schools)"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "修士正規生包含（指定校推薦）",
+              "en": "Regular master's included (designated-school recommendation)"
+            },
+            "eveningWeekend": {
+              "verdict": "ineligible",
+              "zh": "平日夜間・週末僅有授業明文排除",
+              "en": "Weekday-evening/weekend-only expressly excluded"
+            },
+            "doctoral": {
+              "verdict": "eligible",
+              "zh": "博士正規生包含（指定校推薦）",
+              "en": "Regular doctoral included (designated-school recommendation)"
+            }
+          }
+        }
       }
     },
     {
@@ -102,13 +475,105 @@
       "nextDeadlineDate": null,
       "deadlineEstimated": true,
       "status": "annual",
-      "officialUrl": "https://www.kif-org.com/activity/scholarship_zaidan.html",
-      "lastVerified": "2026-12-25",
+      "officialUrl": "https://kif-org.com/scholarship/application.html",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "Kyoritsu International Foundation Scholarship",
         "amount": "¥110,000/month for graduate students, 1 year",
         "restrictions": "Asian privately-financed regular students (confirm eligible countries in official guidelines), school recommendation, very limited slots",
         "cadenceText": "School deadline around Dec–Jan"
+      },
+      "structured": {
+        "source": {
+          "url": "https://kif-org.com/scholarship/application.html",
+          "zh": "財團官網要項＋財團製應募要項 1 頁（岩手大學轉載）",
+          "en": "Foundation guideline page + 1-page foundation application guideline (via Iwate University)"
+        },
+        "limits": {
+          "age": {
+            "zh": "官方未公布／未明文，請向官方確認",
+            "en": "Not stated in official guidelines — please confirm with the provider",
+            "ref": "要項 p.1"
+          },
+          "nationality": {
+            "zh": "亞洲各國含台灣、「留學」私費",
+            "en": "Asian countries including Taiwan; privately financed on Student visa",
+            "ref": "要項 p.1"
+          },
+          "region": {
+            "zh": "對象校在籍，經學校推薦",
+            "en": "Enrolled at a target school, school recommendation",
+            "ref": "要項 p.1"
+          },
+          "schoolCourse": {
+            "zh": "對象校 195 校在籍、大學院每校推薦 1 名，2027/4 起同一課程殘 1 年以上；研究生／別科除外；專門職、夜間／週末／通信未明文",
+            "en": "Enrolled at one of 195 target schools, 1 graduate nominee per school, ≥1 year remaining from Apr 2027; research students/bekka excluded; professional / evening / weekend / correspondence not stated",
+            "ref": "要項 p.1"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "要項 p.1"
+          },
+          "degree": {
+            "zh": "大學院在籍正規生（研究生／別科除外）",
+            "en": "Graduate regular students (research students/bekka excluded)",
+            "ref": "要項 p.1"
+          },
+          "language": {
+            "zh": "無 JLPT／GPA 門檻",
+            "en": "No JLPT/GPA threshold",
+            "ref": "要項 p.1"
+          },
+          "application": {
+            "zh": "學校推薦，2027/1/29 財團必着（校內更早）；他獎併給不可",
+            "en": "School recommendation, must reach foundation by 29 Jan 2027 (earlier internal deadline); no combining with other scholarships",
+            "ref": "要項 p.1"
+          },
+          "mbaApplicability": {
+            "zh": "有條件適用，前提對象校＋校內推薦名額；專門職認定未明文",
+            "en": "Conditionally applicable given target school + internal nomination; professional-programme treatment not stated",
+            "ref": "要項 p.1"
+          }
+        },
+        "warnings": [],
+        "filter": {
+          "age": {
+            "rule": "unknown",
+            "zh": "年齡官方未公布，需確認",
+            "en": "Age limit not published — needs confirmation"
+          },
+          "nationality": {
+            "taiwan": "eligible",
+            "dualJapan": "unknown",
+            "asiaOther": "eligible",
+            "nonAsia": "ineligible",
+            "zh": "亞洲各國含台灣（雙重日本籍未明文，需確認）",
+            "en": "Asian countries incl. Taiwan (dual Japanese not stated — needs confirmation)"
+          },
+          "course": {
+            "professional": {
+              "verdict": "unknown",
+              "zh": "專門職未明文，官方未公布請確認",
+              "en": "Professional programmes not stated — please confirm"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "大學院正規生包含（對象校＋推薦名額另計）",
+              "en": "Graduate regular students included (target school/nomination aside)"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間／週末／通信未明文，官方未公布請確認",
+              "en": "Evening/weekend/correspondence not stated — please confirm"
+            },
+            "doctoral": {
+              "verdict": "unknown",
+              "zh": "大學院學位別未明文，需確認",
+              "en": "Graduate degree level not specified — needs confirmation"
+            }
+          }
+        }
       }
     },
     {
@@ -119,18 +584,115 @@
       "eligibleSchoolIds": [],
       "name": "似鳥國際獎學金",
       "amount": "修士 60,000–80,000 日圓/月",
-      "restrictions": "26歲以下、2年制全日制修士正規生；專業職大學院除外——多數 MBA/MOT 不適用",
+      "restrictions": "26歲以下（2026官方PDF已確認）、2年制全日制修士正規生、夜間／通信除外；專門職大學院不含（2027轉引，待官方PDF複核）——多數 MBA/MOT 不適用",
       "cadenceText": "直接申請，約1–4月",
       "nextDeadlineDate": null,
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.nitori-shougakuzaidan.com/application/",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "Nitori International Scholarship",
         "amount": "¥60,000–80,000/month for master's",
-        "restrictions": "Age 26 or under, full-time 2-year master's; professional graduate schools excluded — most MBA/MOT ineligible",
+        "restrictions": "Age 26 or under (confirmed in 2026 official PDF), full-time 2-year master's, evening/correspondence excluded; professional graduate schools not included (2027 secondary sources, pending official PDF re-check) — most MBA/MOT ineligible",
         "cadenceText": "Direct application, approx Jan–Apr"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.nitori-shougakuzaidan.com/application/",
+          "zh": "官網＋2026 要項 PDF（筑波轉載）已確認；2027 官方 PDF 待複核（本機下載 404）",
+          "en": "Official site + 2026 guideline PDF (via Tsukuba) confirmed; 2027 official PDF pending re-check (local download returned 404)"
+        },
+        "limits": {
+          "age": {
+            "zh": "修士生 26 歲以下（2027/4 時點；2026 官方 PDF 已確認，2027 轉引一致）",
+            "en": "Master's students age 26 or under (as of Apr 2027; confirmed in 2026 official PDF, 2027 secondary sources agree)",
+            "ref": "2026 PDF p.1＋2027 轉引"
+          },
+          "nationality": {
+            "zh": "日本國內在籍「留學」私費、日本國內居住；國籍清單未明文",
+            "en": "Enrolled in Japan, privately financed on Student visa, resident in Japan; no nationality list stated",
+            "ref": "2026 PDF p.1"
+          },
+          "region": {
+            "zh": "日本國內居住、在籍後申請",
+            "en": "Resident in Japan; apply after enrolment",
+            "ref": "2026 PDF p.1"
+          },
+          "schoolCourse": {
+            "zh": "2 年制全日制修士／博士前期正規生；通信・夜間・研究生除外（2026 官方 PDF 已確認）；專門職大學院不含（2027 轉引明文，待官方 PDF 複核）",
+            "en": "2-year full-time master's regular students; correspondence/evening/research students excluded (confirmed in 2026 official PDF); professional graduate schools not included (2027 secondary sources state this — pending official PDF re-check)",
+            "ref": "2026 PDF p.1；2027 轉引待複核"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "2026 PDF p.1"
+          },
+          "degree": {
+            "zh": "修士／博士前期正規生",
+            "en": "Master's (incl. doctoral first-stage) regular students",
+            "ref": "2026 PDF p.1"
+          },
+          "language": {
+            "zh": "GPA 2.5 目安、JLPT N3 目安，未達仍可應募",
+            "en": "GPA 2.5 and JLPT N3 as guidelines; below-target applicants may still apply",
+            "ref": "2026 PDF p.1–2"
+          },
+          "application": {
+            "zh": "直接申請；2027 登錄 2/17–4/20（官網）；他給付型獎學金併給不可",
+            "en": "Direct application; 2027 registration 17 Feb–20 Apr (official site); cannot combine with other grant scholarships",
+            "ref": "官網；2026 PDF p.1"
+          },
+          "mbaApplicability": {
+            "zh": "專門職型不適用（2027 轉引，待官方 PDF 複核）；一般修士型可但 26 歲上限實質排除社會人",
+            "en": "Professional-format MBA ineligible (2027 secondary sources, pending official PDF re-check); general master's possible but age-26 cap effectively excludes working adults",
+            "ref": "2026 PDF p.1；2027 轉引待複核"
+          }
+        },
+        "warnings": [
+          {
+            "zh": "似鳥 2027 官方 PDF 尚未取得逐頁核對：「專門職大學院不含」目前依 2027 轉引，待官方 PDF 複核，不可視為 2027 已核對。26 歲以下、夜間／通信除外則已由 2026 官方 PDF 確認。",
+            "en": "The 2027 official PDF has not yet been checked page by page: 'professional graduate schools not included' currently rests on 2027 secondary sources pending official-PDF re-check — do not treat 2027 as verified. Age ≤26 and evening/correspondence exclusion are confirmed in the 2026 official PDF."
+          }
+        ],
+        "filter": {
+          "age": {
+            "rule": "at-most-26",
+            "zh": "26 歲以下（2026 官方 PDF 已確認；2027 待複核）",
+            "en": "Age 26 or under (confirmed in 2026 official PDF; 2027 pending re-check)"
+          },
+          "nationality": {
+            "taiwan": "unknown",
+            "dualJapan": "unknown",
+            "asiaOther": "unknown",
+            "nonAsia": "unknown",
+            "zh": "國籍清單未明文，需確認",
+            "en": "No nationality list stated — needs confirmation"
+          },
+          "course": {
+            "professional": {
+              "verdict": "ineligible",
+              "zh": "專門職大學院不含（2027 轉引，待官方 PDF 複核）——不適用警示",
+              "en": "Professional graduate schools not included (2027 secondary sources, pending official PDF re-check) — ineligibility warning"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "2 年制全日制修士正規生包含（2026 官方 PDF）",
+              "en": "2-year full-time master's regular students included (2026 official PDF)"
+            },
+            "eveningWeekend": {
+              "verdict": "ineligible",
+              "zh": "夜間・通信除外（2026 官方 PDF 已確認）",
+              "en": "Evening/correspondence excluded (confirmed in 2026 official PDF)"
+            },
+            "doctoral": {
+              "verdict": "ineligible",
+              "zh": "僅修士／博士前期，博士後期不含（2026 官方 PDF）",
+              "en": "Master's/first-stage only; doctoral second-stage not included (2026 official PDF)"
+            }
+          }
+        }
       }
     },
     {
@@ -141,18 +703,115 @@
       "eligibleSchoolIds": [],
       "name": "杜萬全日本碩士獎學金",
       "amount": "新台幣 50,000 元（一次）",
-      "restrictions": "中華民國籍、30歲以下、已取得日本碩博士入學許可（台日文化經濟領域為主）",
+      "restrictions": "中華民國籍、30歲以下、已取得日本碩博士入學許可（台日文化經濟領域為主）；本文公私立 vs 附件國立矛盾，私立錄取者先確認",
       "cadenceText": "年度招募，約秋季至11月底",
       "nextDeadlineDate": null,
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.tjcea.org.tw/blank-15",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "Tu Wan-chuan Japan Master's Scholarship",
         "amount": "NT$50,000 one-time",
-        "restrictions": "ROC nationality, age 30 or under, admission offer required",
+        "restrictions": "ROC nationality, age 30 or under, admission offer required; main text (public/private) contradicts appendix (national only) — private-university admits confirm first",
         "cadenceText": "Annual, autumn to late Nov"
+      },
+      "structured": {
+        "source": {
+          "url": "https://www.tjcea.org.tw/_files/ugd/e2d70b_d71cd53ee0794af8a9205c15867d5bd7.pdf",
+          "zh": "2026 年度要項 PDF（8 頁）",
+          "en": "2026 guideline PDF (8 pages)"
+        },
+        "limits": {
+          "age": {
+            "zh": "30 歲以下（基準日未公布）",
+            "en": "Age 30 or under (reference date not published)",
+            "ref": "p.1"
+          },
+          "nationality": {
+            "zh": "中華民國籍、國內大專畢業",
+            "en": "ROC nationality, graduated from a domestic (Taiwan) college/university",
+            "ref": "p.1"
+          },
+          "region": {
+            "zh": "已取得日本入學許可後申請",
+            "en": "Apply after receiving admission offer from a Japanese university",
+            "ref": "p.1"
+          },
+          "schoolCourse": {
+            "zh": "已取得日本公私立碩／博士入學許可，科系以台日文化經濟領域為主；短期／交換不符；專門職、夜間等未公布。注意：附件表寫「國立大學院」，與本文「公私立」矛盾",
+            "en": "Admission offer for a Japanese public/private master's/doctoral programme, mainly Taiwan–Japan culture/economics fields; short-term/exchange excluded; professional/evening not published. Note: appendix says 'national graduate schools', contradicting 'public/private' in the main text",
+            "ref": "p.1、p.3–4"
+          },
+          "country": {
+            "zh": "赴日就學限定",
+            "en": "Study in Japan only",
+            "ref": "p.1"
+          },
+          "degree": {
+            "zh": "碩士／博士",
+            "en": "Master's / doctoral",
+            "ref": "p.1"
+          },
+          "language": {
+            "zh": "無門檻明文；繳成績＋研究計畫（中文 1000 字＋日文摘要 1500 字）＋推薦函",
+            "en": "No stated threshold; submit transcripts, research plan (1,000 Chinese characters + 1,500-character Japanese summary) and recommendation",
+            "ref": "p.1–2、p.7"
+          },
+          "application": {
+            "zh": "直接申請；2026 至 11/30 已截止",
+            "en": "Direct application; 2026 round closed 30 Nov",
+            "ref": "p.1"
+          },
+          "mbaApplicability": {
+            "zh": "有條件適用（經營可主張台日文化經濟相關），30 歲＋已取得許可為門檻；私立錄取者須先確認附件矛盾",
+            "en": "Conditionally applicable (business can argue Taiwan–Japan relevance); hurdles are age 30 + admission offer; private-university admits must first confirm the appendix contradiction",
+            "ref": "p.1、p.3–4"
+          }
+        },
+        "warnings": [
+          {
+            "zh": "杜萬全要項本文寫「公私立」碩／博士、附件表卻寫「國立大學院」，兩處矛盾。私立大學錄取者申請前務必先向主辦單位確認資格。",
+            "en": "The Tu Wan-chuan guideline main text says public/private master's/doctoral, but its appendix table says 'national graduate schools' — a contradiction. Applicants admitted to private universities must confirm eligibility with the organiser before applying."
+          }
+        ],
+        "filter": {
+          "age": {
+            "rule": "at-most-30",
+            "zh": "30 歲以下（基準日未公布）",
+            "en": "Age 30 or under (reference date not published)"
+          },
+          "nationality": {
+            "taiwan": "eligible",
+            "dualJapan": "unknown",
+            "asiaOther": "ineligible",
+            "nonAsia": "ineligible",
+            "zh": "限中華民國籍（雙重日本籍未明文，需確認）",
+            "en": "ROC nationality only (dual Japanese not stated — needs confirmation)"
+          },
+          "course": {
+            "professional": {
+              "verdict": "unknown",
+              "zh": "專門職未公布，官方未公布請確認",
+              "en": "Professional programmes not published — please confirm"
+            },
+            "generalMaster": {
+              "verdict": "eligible",
+              "zh": "碩士入學許可包含（領域／公私立矛盾另見警示）",
+              "en": "Master's admission included (see field and public/private contradiction warning)"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間／週末未公布，官方未公布請確認",
+              "en": "Evening/weekend not published — please confirm"
+            },
+            "doctoral": {
+              "verdict": "eligible",
+              "zh": "博士入學許可包含（公私立矛盾另見警示）",
+              "en": "Doctoral admission included (see public/private contradiction warning)"
+            }
+          }
+        }
       }
     },
     {
@@ -169,12 +828,104 @@
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://depart.moe.edu.tw/ed2500/News_Content.aspx?n=79D4CEEC271FCB57&s=325424AB29A7DA0A",
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-28",
       "en": {
         "name": "MOE Study Abroad Scholarship",
         "amount": "US$16,000/year, up to 2 years",
         "restrictions": "Mainly doctoral only — most MBA applicants ineligible; admission offer required",
         "cadenceText": "Annual, approx Jan–Feb"
+      },
+      "structured": {
+        "source": {
+          "url": "https://depart.moe.edu.tw/ED2500/News.aspx?n=C4199356E3388C7E&sms=3565DBA474509F79",
+          "zh": "116 年簡章 PDF（56 頁，頁碼為 PDF 頁）",
+          "en": "2027 (ROC 116) guideline PDF (56 pages; PDF pagination)"
+        },
+        "limits": {
+          "age": {
+            "zh": "45 歲以下（1982/1/1 後出生，生育每胎延 2 年）",
+            "en": "Age 45 or under (born after 1 Jan 1982; +2 years per childbirth)",
+            "ref": "p.7"
+          },
+          "nationality": {
+            "zh": "台灣設籍中華民國國民",
+            "en": "ROC nationals with household registration in Taiwan",
+            "ref": "p.6"
+          },
+          "region": {
+            "zh": "線上報名 2027/1/11–2/3",
+            "en": "Online application 11 Jan–3 Feb 2027",
+            "ref": "p.3、p.8"
+          },
+          "schoolCourse": {
+            "zh": "一般生限博士，碩士例外僅藝術／建築規劃設計學群及新南向國家；特殊生四類不限學群可碩士；遠距／函授／通信不得；專門職、夜間未明文",
+            "en": "General category: doctoral only; master's exceptions only for arts/architecture-planning groups and New Southbound countries; four special categories may take master's in any group; distance/correspondence prohibited; professional/evening not stated",
+            "ref": "p.4、p.7"
+          },
+          "country": {
+            "zh": "留學國不限（不含陸港澳），日本屬一般學群",
+            "en": "Any destination except mainland China/Hong Kong/Macau; Japan is in the general group",
+            "ref": "p.4"
+          },
+          "degree": {
+            "zh": "一般生博士；特殊生可碩士",
+            "en": "Doctoral for general category; master's for special categories",
+            "ref": "p.4"
+          },
+          "language": {
+            "zh": "無檢定門檻，書面審查配分；管理與經濟學群含企管／科技管理等",
+            "en": "No test threshold; document-review scoring; management/economics group includes business administration and technology management",
+            "ref": "p.12–13、p.17"
+          },
+          "application": {
+            "zh": "直接線上申請",
+            "en": "Direct online application",
+            "ref": "p.3、p.8"
+          },
+          "mbaApplicability": {
+            "zh": "日本碩士一般生不適用，僅特殊生或博士課程",
+            "en": "Japanese master's ineligible for general category; special categories or doctoral programmes only",
+            "ref": "p.4"
+          }
+        },
+        "warnings": [],
+        "filter": {
+          "age": {
+            "rule": "at-most-45-childbirth",
+            "zh": "45 歲以下（生育每胎延 2 年，超過者需確認延長期）",
+            "en": "Age 45 or under (+2 years per childbirth; above 45 needs confirmation of extension)"
+          },
+          "nationality": {
+            "taiwan": "eligible",
+            "dualJapan": "unknown",
+            "asiaOther": "ineligible",
+            "nonAsia": "ineligible",
+            "zh": "限台灣設籍中華民國國民（雙重日本籍未明文，需確認）",
+            "en": "ROC nationals registered in Taiwan only (dual Japanese not stated — needs confirmation)"
+          },
+          "course": {
+            "professional": {
+              "verdict": "ineligible",
+              "zh": "一般生限博士，專門職碩士不適用（特殊生另計）",
+              "en": "General category doctoral only; professional master's ineligible (special categories aside)"
+            },
+            "generalMaster": {
+              "verdict": "ineligible",
+              "zh": "一般生限博士，日本碩士不適用（特殊生另計）",
+              "en": "General category doctoral only; Japanese master's ineligible (special categories aside)"
+            },
+            "eveningWeekend": {
+              "verdict": "unknown",
+              "zh": "夜間未明文，官方未公布請確認（遠距／函授／通信明文不得）",
+              "en": "Evening not stated — please confirm (distance/correspondence expressly prohibited)"
+            },
+            "doctoral": {
+              "verdict": "eligible",
+              "zh": "博士課程包含（一般生）",
+              "en": "Doctoral programmes included (general category)"
+            }
+          }
+        }
       }
     }
   ]

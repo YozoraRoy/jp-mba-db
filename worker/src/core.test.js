@@ -868,6 +868,16 @@ test('#127 digest 呈現：月度雙語區塊、caveat 醒目、MEXT 改交流�
   assert.ok(zh.html.includes('/zh-tw/scholarships/'));
   assert.ok(!zh.html.includes('javascript:'));
   assert.ok(zh.text.includes('可能適用的獎學金'));
+  // Issue #131：structured mbaApplicability/warnings 與獎學金頁共用同一資料基準
+  const structuredDoc = scholarshipDoc([scholarshipItem({ structured: {
+    limits: { mbaApplicability: { zh: '專門職明文包含', en: 'Professional programmes expressly included' } },
+    warnings: [{ zh: '本文公私立與附件國立矛盾，私立先確認', en: 'Public/private vs national-only contradiction' }],
+  } })]);
+  const structuredMail = buildDigestEmail({ subscription: { locale: 'zh-Hant', unsubscribe_token: 'tok' },
+    events: runScholarships({ doc: structuredDoc }), schoolsById: new Map([['test-school', s]]) });
+  assert.ok(structuredMail.html.includes('MBA/MOT 適用性'));
+  assert.ok(structuredMail.html.includes('專門職明文包含'));
+  assert.ok(structuredMail.text.includes('本文公私立與附件國立矛盾'));
   const en = buildDigestEmail({ subscription: { locale: 'en', unsubscribe_token: 'tok' },
     events: evs, schoolsById: new Map([['test-school', s]]) });
   assert.ok(en.subject.includes('Scholarships that may apply'));
