@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "scholarships": [
     {
       "id": "koryu-taiwan",
@@ -15,7 +15,7 @@
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.koryu.or.jp/tw/business/scholarship/longterm/",
-      "lastVerified": "2026-12-28",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Japan–Taiwan Exchange Association Scholarship (Master's/Doctoral)",
         "amount": "¥144,000/month for master's/professional + tuition etc. + airfare",
@@ -25,8 +25,8 @@
       "structured": {
         "source": {
           "url": "https://www.koryu.or.jp/Portals/0/taipei/2026/0202/CH_guideline_2027.pdf",
-          "zh": "2027 年度募集要項 PDF（頁碼待補登，先以章節引用）",
-          "en": "2027 guideline PDF (page numbers pending; cited by section for now)"
+          "zh": "2027 年度募集要項 PDF（原文已核對 2026-12-29；官方站 Akamai 403 無法下載定頁碼，以章節 § 引用）",
+          "en": "2027 guideline PDF (text verified 29 Dec 2026; official site returns Akamai 403 so page numbers could not be obtained — cited by section §)"
         },
         "limits": {
           "age": {
@@ -77,8 +77,8 @@
         },
         "warnings": [
           {
-            "zh": "交流協會要項頁碼待補登，目前以章節（§）引用，複核列入待辦。",
-            "en": "Guideline page numbers are pending; citations use section (§) references for now, with re-check on the to-do list."
+            "zh": "交流協會 2027 要項原文已核對（2026-12-29）；官方站 Akamai 403 無法下載 PDF 定頁碼，引用以章節（§）為準，不推測頁碼。",
+            "en": "The 2027 guideline text was verified on 29 Dec 2026; the official site returns Akamai 403 so the PDF could not be downloaded to obtain page numbers — citations use section (§) references, with no page numbers inferred."
           }
         ],
         "filter": {
@@ -584,83 +584,83 @@
       "eligibleSchoolIds": [],
       "name": "似鳥國際獎學金",
       "amount": "修士 60,000–80,000 日圓/月",
-      "restrictions": "26歲以下（2026官方PDF已確認）、2年制全日制修士正規生、夜間／通信除外；專門職大學院不含（2027轉引，待官方PDF複核）——多數 MBA/MOT 不適用",
-      "cadenceText": "直接申請，約1–4月",
+      "restrictions": "26歲以下（2027官方PDF p.1）、2年制全日制修士正規生、夜間／通信除外；專門職大學院不含（2027官方PDF p.1明文）——多數 MBA/MOT 不適用",
+      "cadenceText": "直接申請，2027/2/17–4/20",
       "nextDeadlineDate": null,
       "deadlineEstimated": true,
       "status": "annual",
       "officialUrl": "https://www.nitori-shougakuzaidan.com/application/",
-      "lastVerified": "2026-12-28",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Nitori International Scholarship",
         "amount": "¥60,000–80,000/month for master's",
-        "restrictions": "Age 26 or under (confirmed in 2026 official PDF), full-time 2-year master's, evening/correspondence excluded; professional graduate schools not included (2027 secondary sources, pending official PDF re-check) — most MBA/MOT ineligible",
-        "cadenceText": "Direct application, approx Jan–Apr"
+        "restrictions": "Age 26 or under (2027 official PDF p.1), full-time 2-year master’s regular students, evening/correspondence excluded; professional graduate schools not included (2027 official PDF p.1) — most MBA/MOT ineligible",
+        "cadenceText": "Direct application, 17 Feb–20 Apr 2027"
       },
       "structured": {
         "source": {
-          "url": "https://www.nitori-shougakuzaidan.com/application/",
-          "zh": "官網＋2026 要項 PDF（筑波轉載）已確認；2027 官方 PDF 待複核（本機下載 404）",
-          "en": "Official site + 2026 guideline PDF (via Tsukuba) confirmed; 2027 official PDF pending re-check (local download returned 404)"
+          "url": "https://www.nitori-shougakuzaidan.com/wp-content/themes/shougakuzidan/pdf/application/2027internationalstudents.pdf",
+          "zh": "2027 年度募集要項官方 PDF（2 頁，p.1 要項／p.2 FAQ，2026-12-29 逐頁核對）",
+          "en": "2027 official guideline PDF (2 pages; p.1 guideline / p.2 FAQ, checked page by page on 29 Dec 2026)"
         },
         "limits": {
           "age": {
-            "zh": "修士生 26 歲以下（2027/4 時點；2026 官方 PDF 已確認，2027 轉引一致）",
-            "en": "Master's students age 26 or under (as of Apr 2027; confirmed in 2026 official PDF, 2027 secondary sources agree)",
-            "ref": "2026 PDF p.1＋2027 轉引"
+            "zh": "修士生 26 歲以下（2027/4 時點）",
+            "en": "Master’s students age 26 or under (as of Apr 2027)",
+            "ref": "2027 PDF p.1 §2③"
           },
           "nationality": {
-            "zh": "日本國內在籍「留學」私費、日本國內居住；國籍清單未明文",
-            "en": "Enrolled in Japan, privately financed on Student visa, resident in Japan; no nationality list stated",
-            "ref": "2026 PDF p.1"
+            "zh": "日本國內大學・大學院在籍「留學」私費留學生（國費留學生対象外）；國籍清單未明文",
+            "en": "Privately financed students on a Student visa enrolled at a Japanese university/graduate school (government-sponsored students excluded); no nationality list stated",
+            "ref": "2027 PDF p.1 §1①、§2①"
           },
           "region": {
             "zh": "日本國內居住、在籍後申請",
             "en": "Resident in Japan; apply after enrolment",
-            "ref": "2026 PDF p.1"
+            "ref": "2027 PDF p.1 §1⑧(b)、§2①"
           },
           "schoolCourse": {
-            "zh": "2 年制全日制修士／博士前期正規生；通信・夜間・研究生除外（2026 官方 PDF 已確認）；專門職大學院不含（2027 轉引明文，待官方 PDF 複核）",
-            "en": "2-year full-time master's regular students; correspondence/evening/research students excluded (confirmed in 2026 official PDF); professional graduate schools not included (2027 secondary sources state this — pending official PDF re-check)",
-            "ref": "2026 PDF p.1；2027 轉引待複核"
+            "zh": "2 年制全日制修士／區分制博士前期正規生；專門職大學、專門職大學院及一貫制博士課程明文不含；通信・夜間・研究生等対象外",
+            "en": "2-year full-time master’s / divided doctoral first-stage regular students; professional universities, professional graduate schools and integrated doctoral programmes expressly not included; correspondence/evening/research students excluded",
+            "ref": "2027 PDF p.1 §2②・補足"
           },
           "country": {
             "zh": "赴日就學限定",
             "en": "Study in Japan only",
-            "ref": "2026 PDF p.1"
+            "ref": "2027 PDF p.1 §2①"
           },
           "degree": {
-            "zh": "修士／博士前期正規生",
-            "en": "Master's (incl. doctoral first-stage) regular students",
-            "ref": "2026 PDF p.1"
+            "zh": "修士／區分制博士前期正規生（一貫制博士不含）",
+            "en": "Master’s / divided doctoral first-stage regular students (integrated doctoral excluded)",
+            "ref": "2027 PDF p.1 §2②"
           },
           "language": {
-            "zh": "GPA 2.5 目安、JLPT N3 目安，未達仍可應募",
+            "zh": "GPA 2.5 目安、JLPT N3 目安，未達目安仍可應募",
             "en": "GPA 2.5 and JLPT N3 as guidelines; below-target applicants may still apply",
-            "ref": "2026 PDF p.1–2"
+            "ref": "2027 PDF p.1 §2④、p.2 FAQ"
           },
           "application": {
-            "zh": "直接申請；2027 登錄 2/17–4/20（官網）；他給付型獎學金併給不可",
-            "en": "Direct application; 2027 registration 17 Feb–20 Apr (official site); cannot combine with other grant scholarships",
-            "ref": "官網；2026 PDF p.1"
+            "zh": "本人直接申請（學校推薦不要）；2027 登錄 2/17–4/20；他給付型獎學金（含 JASSO 學習獎勵費）併給不可，貸與型／學費減免可",
+            "en": "Direct application by the student (no school recommendation); 2027 registration 17 Feb–20 Apr; cannot combine with other grant scholarships (incl. JASSO Honors), loans/tuition waivers allowed",
+            "ref": "2027 PDF p.1 §1③④⑧(a)、p.2 FAQ"
           },
           "mbaApplicability": {
-            "zh": "專門職型不適用（2027 轉引，待官方 PDF 複核）；一般修士型可但 26 歲上限實質排除社會人",
-            "en": "Professional-format MBA ineligible (2027 secondary sources, pending official PDF re-check); general master's possible but age-26 cap effectively excludes working adults",
-            "ref": "2026 PDF p.1；2027 轉引待複核"
+            "zh": "專門職型不適用（2027 官方 PDF p.1 明文不含專門職大學院）；一般修士型可但 26 歲上限實質排除社會人",
+            "en": "Professional-format MBA ineligible (2027 official PDF p.1 expressly excludes professional graduate schools); general master’s possible but age-26 cap effectively excludes working adults",
+            "ref": "2027 PDF p.1 §2②③"
           }
         },
         "warnings": [
           {
-            "zh": "似鳥 2027 官方 PDF 尚未取得逐頁核對：「專門職大學院不含」目前依 2027 轉引，待官方 PDF 複核，不可視為 2027 已核對。26 歲以下、夜間／通信除外則已由 2026 官方 PDF 確認。",
-            "en": "The 2027 official PDF has not yet been checked page by page: 'professional graduate schools not included' currently rests on 2027 secondary sources pending official-PDF re-check — do not treat 2027 as verified. Age ≤26 and evening/correspondence exclusion are confirmed in the 2026 official PDF."
+            "zh": "似鳥 2027 官方 PDF p.1 明文：專門職大學、專門職大學院及一貫制博士課程不含——專門職型 MBA/MOT 不適用。26 歲以下、夜間／通信除外同見 p.1。",
+            "en": "2027 official PDF p.1 expressly excludes professional universities, professional graduate schools and integrated doctoral programmes — professional-format MBA/MOT ineligible. Age ≤26 and evening/correspondence exclusion are also on p.1."
           }
         ],
         "filter": {
           "age": {
             "rule": "at-most-26",
-            "zh": "26 歲以下（2026 官方 PDF 已確認；2027 待複核）",
-            "en": "Age 26 or under (confirmed in 2026 official PDF; 2027 pending re-check)"
+            "zh": "26 歲以下（2027 官方 PDF p.1）",
+            "en": "Age 26 or under (2027 official PDF p.1)"
           },
           "nationality": {
             "taiwan": "unknown",
@@ -673,23 +673,23 @@
           "course": {
             "professional": {
               "verdict": "ineligible",
-              "zh": "專門職大學院不含（2027 轉引，待官方 PDF 複核）——不適用警示",
-              "en": "Professional graduate schools not included (2027 secondary sources, pending official PDF re-check) — ineligibility warning"
+              "zh": "專門職大學院不含（2027 官方 PDF p.1 明文）——不適用警示",
+              "en": "Professional graduate schools not included (2027 official PDF p.1) — ineligibility warning"
             },
             "generalMaster": {
               "verdict": "eligible",
-              "zh": "2 年制全日制修士正規生包含（2026 官方 PDF）",
-              "en": "2-year full-time master's regular students included (2026 official PDF)"
+              "zh": "2 年制全日制修士正規生包含（2027 官方 PDF p.1）",
+              "en": "2-year full-time master’s regular students included (2027 official PDF p.1)"
             },
             "eveningWeekend": {
               "verdict": "ineligible",
-              "zh": "夜間・通信除外（2026 官方 PDF 已確認）",
-              "en": "Evening/correspondence excluded (confirmed in 2026 official PDF)"
+              "zh": "夜間・通信除外（2027 官方 PDF p.1）",
+              "en": "Evening/correspondence excluded (2027 official PDF p.1)"
             },
             "doctoral": {
               "verdict": "ineligible",
-              "zh": "僅修士／博士前期，博士後期不含（2026 官方 PDF）",
-              "en": "Master's/first-stage only; doctoral second-stage not included (2026 official PDF)"
+              "zh": "僅修士／區分制博士前期，一貫制博士不含（2027 官方 PDF p.1）",
+              "en": "Master’s/divided first-stage only; integrated doctoral not included (2027 official PDF p.1)"
             }
           }
         }
