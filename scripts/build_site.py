@@ -4810,13 +4810,14 @@ def render_highlight_bar(lang: str, updates_doc: dict[str, Any] | None) -> str:
 
 def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc: dict[str, Any] | None) -> str:
     """Issue #146：首頁學校特色精選卡（A 桌面 3 欄＋C 手機單欄），build 期靜態渲染。
-    資料重用 data/school_insights.json；無 insights／無特色摘要的學校不顯示，不杜撰。"""
+    資料重用 data/school_insights.json；無 insights／無特色摘要的學校不顯示，不杜撰。
+    Issue #151：覆蓋擴至 21 校後首頁精選上限 9 張（資料順序前 9 校），其餘學校由專頁區塊呈現。"""
     if not insights_doc:
         return ""
     is_en = lang == "en"
     by_id = {s.get("id"): s for s in schools}
     cards = []
-    for entry in insights_doc.get("schools") or []:
+    for entry in (insights_doc.get("schools") or [])[:9]:
         sid = entry.get("schoolId")
         school = by_id.get(sid)
         if not sid or not school:
@@ -4843,8 +4844,11 @@ def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc:
     if not cards:
         return ""
     title = "School Highlights: Why Students Choose These Programs" if is_en else "學校特色精選：為什麼選這所"
-    intro = ("Short highlights from our pilot school-insight pages, with links to student stories and reference articles."
-             if is_en else "試點學校特色摘要，點卡片看完整特色、選擇理由與參考文章。")
+    total = len(insights_doc.get("schools") or [])
+    intro = (f"Featured 9 of {total} school-insight pages, with student stories and reference articles on each program page. "
+             f'<a href="#homeTable">Browse all programs in the table above</a> for the rest.'
+             if is_en else f"精選 9 校（共 {total} 校學校特色頁），點卡片看完整特色、選擇理由與參考文章；"
+             f'其餘學校請由<a href="#homeTable">上方主表查看全部學校</a>點入專頁。')
     return (f'<section class="home-insights" id="home-insights"><h2>{title}</h2><p>{intro}</p>'
             f'<div class="home-insights-grid">{"".join(cards)}</div></section>\n')
 
