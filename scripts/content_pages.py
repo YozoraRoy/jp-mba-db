@@ -1669,6 +1669,7 @@ _REASON_LABELS = {
     "tuition_value": ("Tuition value", "學費性價比"),
     "tech_management": ("Technology management", "技術與科技管理"),
 }
+REASON_LABELS = _REASON_LABELS
 _LANG_LABELS = {"zh-TW": ("Traditional Chinese", "繁體中文"), "zh": ("Chinese", "中文"), "en": ("English", "英文"), "ja": ("Japanese", "日文")}
 
 def _render_insights_section(entry, lang):
@@ -1708,11 +1709,11 @@ def _render_insights_section(entry, lang):
             f' · {"Checked" if is_en else "查證日"} {html.escape(str(a.get("verifiedAt") or ""))}</p></section>')
     intro = ("Original short summaries by Japan MBA DB, linking to the source articles. Read the original for the full story."
              if is_en else "以下為本站自寫短摘要並引導至原文，完整內容請閱讀原文。")
-    return (f"<h2>{title}</h2><p>{intro}</p>"
+    return (f'<section id="school-insights" style="scroll-margin-top:80px"><h2>{title}</h2><p>{intro}</p>'
             + (f"<ul>{feat_html}</ul>" if feat_html else "")
             + (f"<p>{badges}</p>" if badges else "")
             + (f"<p><small>{src_links}</small></p>" if src_links else "")
-            + "".join(cards) + "\n")
+            + "".join(cards) + "</section>\n")
 
 
 def build_program_page(

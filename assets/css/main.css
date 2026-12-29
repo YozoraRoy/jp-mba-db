@@ -604,3 +604,29 @@ footer.disclaimer a:hover { text-decoration: underline; }
   .living-note-table td::before { content: none; }
   .col-toggle { min-height: 44px; }
 }
+
+/* Issue #146：首頁學校特色精選卡（A 桌面 3 欄＋C 手機單欄）。 */
+.home-insights { margin: 22px 0 6px; }
+.home-insights h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.home-insights > p { margin: 0 0 12px; color: #475569; }
+.home-insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-insight-card {
+  display: flex; flex-direction: column; gap: 8px;
+  box-sizing: border-box; min-width: 0; max-width: 100%;
+  padding: 14px 16px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); text-decoration: none; overflow-wrap: anywhere;
+}
+.home-insight-card:hover { border-color: var(--primary); }
+.home-insight-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.home-insight-card strong { color: var(--primary); line-height: 1.4; }
+.home-insight-summary { color: #334155; font-size: 0.92rem; line-height: 1.6; }
+.home-insight-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-insight-meta { margin-top: auto; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+@media (max-width: 900px) {
+  .home-insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .home-insights-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-insight-card { min-height: 44px; }
+}

@@ -237,4 +237,26 @@ async function runHome({ mobile = false, stored = null } = {}) {
   assert.deepEqual(h.storageCalls, [], "stored preference not rewritten on load");
 }
 
-console.log("HOME_FRONTEND_TESTS_PASSED: columns default/storage/popover, header+dropdown sort, missing-last, living data");
+
+// Issue #146：首頁學校特色精選卡（build 期靜態渲染，A 桌面 3 欄＋C 手機單欄）。
+{
+  const insightsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "data/school_insights.json"), "utf-8"));
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/main.css"), "utf-8");
+  assert.ok(css.includes("grid-template-columns: repeat(3, minmax(0, 1fr))"), "desktop 3-col grid");
+  assert.ok(css.includes(".home-insights-grid { grid-template-columns: minmax(0, 1fr); }"), "mobile 1-col grid");
+  for (const [file, prefix] of [["index.html", "/programs/"], ["zh-tw/index.html", "/zh-tw/programs/"]]) {
+    const htmlText = fs.readFileSync(path.join(ROOT, file), "utf-8");
+    const cards = [...htmlText.matchAll(/class="home-insight-card" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(cards.length, insightsDoc.schools.length, `${file} insight card count`);
+    for (const entry of insightsDoc.schools) {
+      assert.ok(cards.includes(`${prefix}${entry.schoolId}/#school-insights`), `${file} card ${entry.schoolId}`);
+      const programHtml = fs.readFileSync(path.join(ROOT, prefix.slice(1), entry.schoolId, "index.html"), "utf-8");
+      assert.ok(programHtml.includes('id="school-insights"'), `${entry.schoolId} anchor`);
+      assert.ok(programHtml.includes("scroll-margin-top"), `${entry.schoolId} scroll margin`);
+    }
+    assert.ok(htmlText.indexOf('class="table-wrap"') < htmlText.indexOf('id="home-insights"'), `${file} after table`);
+    assert.ok(htmlText.indexOf('id="home-insights"') < htmlText.indexOf('id="home-register"'), `${file} before register`);
+  }
+}
+
+console.log("HOME_FRONTEND_TESTS_PASSED: columns default/storage/popover, header+dropdown sort, missing-last, living data, home insight cards");
