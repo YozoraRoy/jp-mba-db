@@ -28,6 +28,7 @@ from typing import Any
 
 from content_pages import (
     PROGRAM_PAGE_IDS,
+    REASON_LABELS,
     build_about_page,
     build_coe_guide,
     build_coe_student_visa_guide,
@@ -4752,6 +4753,48 @@ def render_highlight_bar(lang: str, updates_doc: dict[str, Any] | None) -> str:
     )
 
 
+
+def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc: dict[str, Any] | None) -> str:
+    """Issue #146：首頁學校特色精選卡（A 桌面 3 欄＋C 手機單欄），build 期靜態渲染。
+    資料重用 data/school_insights.json；無 insights／無特色摘要的學校不顯示，不杜撰。"""
+    if not insights_doc:
+        return ""
+    is_en = lang == "en"
+    by_id = {s.get("id"): s for s in schools}
+    cards = []
+    for entry in insights_doc.get("schools") or []:
+        sid = entry.get("schoolId")
+        school = by_id.get(sid)
+        if not sid or not school:
+            continue
+        feats = ((entry.get("schoolFeatures") or {}).get("en" if is_en else "zh")) or []
+        summary = str(feats[0]).strip() if feats else ""
+        if not summary:
+            continue
+        name = get_field(school, "name", lang, sid)
+        badges = " ".join(
+            f'<span class="badge b-gray">{html.escape(REASON_LABELS[r][0 if is_en else 1])}</span>'
+            for r in (entry.get("choiceReasons") or []) if r in REASON_LABELS)
+        article_count = len([a for a in (entry.get("referenceArticles") or [])
+                             if str(a.get("url") or "").startswith(("http://", "https://"))])
+        href = f"{'/programs/' if is_en else '/zh-tw/programs/'}{sid}/#school-insights"
+        meta = (f"{article_count} reference articles" if is_en else f"參考文章 {article_count} 篇") if article_count else ""
+        cta = "School highlights →" if is_en else "看學校特色 →"
+        cards.append(
+            f'<a class="home-insight-card" href="{html.escape(href)}">'
+            f'<strong>{html.escape(name)}</strong>'
+            f'<span class="home-insight-summary">{html.escape(summary)}</span>'
+            + (f'<span class="home-insight-badges">{badges}</span>' if badges else "")
+            + f'<span class="home-insight-meta">{html.escape(meta)}{" · " if meta else ""}{cta}</span></a>')
+    if not cards:
+        return ""
+    title = "School Highlights: Why Students Choose These Programs" if is_en else "學校特色精選：為什麼選這所"
+    intro = ("Short highlights from our pilot school-insight pages, with links to student stories and reference articles."
+             if is_en else "試點學校特色摘要，點卡片看完整特色、選擇理由與參考文章。")
+    return (f'<section class="home-insights" id="home-insights"><h2>{title}</h2><p>{intro}</p>'
+            f'<div class="home-insights-grid">{"".join(cards)}</div></section>\n')
+
+
 def render_page(
     lang: str,
     schools_doc: dict[str, Any],
@@ -4762,6 +4805,7 @@ def render_page(
     updates_doc: dict[str, Any] | None = None,
     interaction_by_id: dict[str, dict[str, Any]] | None = None,
     living_doc: dict[str, Any] | None = None,
+    insights_doc: dict[str, Any] | None = None,
 ) -> str:
     ui = I18N_UI[lang]
     schools = schools_doc.get("schools", [])
@@ -4950,7 +4994,7 @@ def render_page(
 
   <p class="coe-note">{html.escape(ui['coeNotice'])}</p>
 {render_living_note(lang, ui, living_doc)}
-
+{render_home_insights(lang, schools, insights_doc)}
   <section class="home-register" id="home-register">
     <h2>{html.escape(ui['regTitle'])}</h2>
     <p>{html.escape(ui['regDesc'])}</p>
@@ -5086,15 +5130,18 @@ def main() -> None:
             if entry.get("schoolId"):
                 interaction_by_id[entry["schoolId"]] = entry
 
+    insights_path = DATA_DIR / "school_insights.json"
+    insights_doc = json.loads(insights_path.read_text(encoding="utf-8")) if insights_path.exists() else None
+
     (ROOT / "index.html").write_text(
-        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc),
+        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc, insights_doc),
         encoding="utf-8",
     )
 
     zh_dir = ROOT / "zh-tw"
     zh_dir.mkdir(parents=True, exist_ok=True)
     (zh_dir / "index.html").write_text(
-        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc),
+        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc, insights_doc),
         encoding="utf-8",
     )
 
@@ -5111,7 +5158,6 @@ def main() -> None:
     faculty_doc = _load_doc("faculty_papers.json")
     events_doc = _load_doc("events.json")
     scholarships_doc = _load_doc("scholarships.json")
-    insights_doc = _load_doc("school_insights.json")
 
     # Phase 3: 兩篇雙語指南 + About / Methodology
     en_disc = I18N_UI["en"]["footerHtml"](updated_str)
