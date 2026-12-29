@@ -7,6 +7,9 @@ Vestential MBA 靜態網站產生器 (SSG)
 - 嚴格遵守 Unknown ≠ No、HSP/永住 2026-10-01 規則版本與 CNAME 保護
 - Issue #19 Phase 4：首頁訂閱按鈕 + 確認 Modal、雙語 /manage/ 訂閱管理頁
   （noindex、不列入 sitemap.xml）；全站產出 HTML 嚴禁 localStorage / Date.now()
+- Issue #145：首頁學費／生活成本（JASSO 2023 地區月額×修業月數，data/living_costs.json）
+  ／總成本三欄＋表頭排序＋欄位設定 popover；欄位偏好是全站唯一 localStorage 例外
+  （key mba-home-columns-v1，僅使用者修改後寫入，見 assets/js/main.js）
 - Issue #23 Phase 1：雙語 /prep/ 申請準備工作台（noindex、不列入 sitemap.xml；
   倒數用 Worker 回傳的 todayJst 計算，嚴禁 localStorage / Date.now()）
 - Issue #49：首頁新功能公告條＋雙語 /updates/ 更新日誌（公開可索引、列入 sitemap.xml；
@@ -136,6 +139,10 @@ I18N_UI: dict[str, dict[str, Any]] = {
             ("deadlineAsc", "Deadline: Soonest First"),
             ("tuitionAsc", "Tuition: Low to High"),
             ("tuitionDesc", "Tuition: High to Low"),
+            ("livingAsc", "Living Cost: Low to High"),
+            ("livingDesc", "Living Cost: High to Low"),
+            ("totalAsc", "Total Cost: Low to High"),
+            ("totalDesc", "Total Cost: High to Low"),
             ("hspDesc", "HSP Points: High to Low"),
         ],
         "resetBtn": "Reset Filters",
@@ -429,6 +436,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "thExam": "Screening & Exams",
         "thCoe": "Student Visa (COE)",
         "thTuition": "Est. Total Tuition",
+        "thLiving": "Living Cost (Program)",
+        "thTotal": "Total Cost",
         "thHsp": "HSP Academic Pts<br>(incl. Designated)",
         "thFocus": "Competition & Core Focus",
         "dlSchool": "University & Program",
@@ -436,7 +445,20 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "dlExam": "Screening & Exams",
         "dlCoe": "Student Visa (COE)",
         "dlTuition": "Est. Total Tuition",
+        "dlLiving": "Living Cost (Program)",
+        "dlTotal": "Total Cost",
         "dlHsp": "HSP Academic Pts",
+        # Issue #145：欄位設定 popover＋生活成本口徑
+        "columnsBtn": "Columns",
+        "columnsReset": "Reset to default",
+        "columnsAlwaysShown": "always shown",
+        "sortByLabel": lambda label: f"Sort by {label}",
+        "livingSub": lambda region, monthly, months: f"{region} · ¥{monthly:,}/mo × {months} mo",
+        "totalSub": "Tuition + living cost",
+        "livingNoteTitle": "Living-cost basis (JASSO 2023) & regional breakdown",
+        "livingBreakdownHeaders": ["Region", "Monthly", "Housing", "Food", "Commuting", "Utilities", "Insurance/medical", "Hobbies", "Other"],
+        "livingSourceLabel": "Source: Study in Japan (JASSO) — Living Costs and Expenses ↗",
+        "livingCheckedLabel": lambda d: f"Checked {d}",
         "dlFocus": "Competition & Core Focus",
         "unknown": "Not confirmed",
         "officialLink": "Official Admissions ↗",
@@ -575,6 +597,10 @@ I18N_UI: dict[str, dict[str, Any]] = {
             ("deadlineAsc", "截止時間：最近優先"),
             ("tuitionAsc", "學費：由低到高"),
             ("tuitionDesc", "學費：由高到低"),
+            ("livingAsc", "生活成本：由低到高"),
+            ("livingDesc", "生活成本：由高到低"),
+            ("totalAsc", "總成本：由低到高"),
+            ("totalDesc", "總成本：由高到低"),
             ("hspDesc", "學歷加分：由高到低"),
         ],
         "resetBtn": "重設篩選",
@@ -868,6 +894,8 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "thExam": "選考方式與筆試",
         "thCoe": "COE 簽證狀態",
         "thTuition": "預估總學費",
+        "thLiving": "生活成本（修業期間）",
+        "thTotal": "總成本",
         "thHsp": "HSP 學歷分<br>(含指定校)",
         "thFocus": "估計倍率與核心課程",
         "dlSchool": "學校與專攻",
@@ -875,7 +903,20 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "dlExam": "選考方式與筆試",
         "dlCoe": "COE 簽證狀態",
         "dlTuition": "預估總學費",
+        "dlLiving": "生活成本（修業期間）",
+        "dlTotal": "總成本",
         "dlHsp": "HSP 學歷分 (含指定校)",
+        # Issue #145：欄位設定 popover＋生活成本口徑
+        "columnsBtn": "欄位設定",
+        "columnsReset": "恢復預設",
+        "columnsAlwaysShown": "固定顯示",
+        "sortByLabel": lambda label: f"依{label}排序",
+        "livingSub": lambda region, monthly, months: f"{region} · 月額 ¥{monthly:,} × {months} 個月",
+        "totalSub": "學費＋生活成本",
+        "livingNoteTitle": "生活成本口徑（JASSO 2023）與地區明細",
+        "livingBreakdownHeaders": ["地區", "月額", "住居", "食費", "通學", "光熱水道", "保險醫療", "趣味娛樂", "其他"],
+        "livingSourceLabel": "來源：Study in Japan（JASSO）生活費頁 ↗",
+        "livingCheckedLabel": lambda d: f"查證日期 {d}",
         "dlFocus": "估計倍率與核心課程",
         "unknown": "未確認",
         "officialLink": "官方招生頁 ↗",
@@ -1005,7 +1046,139 @@ def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int, str]
     return "closed", 9999, "application"
 
 
-def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date, interaction_entry: dict[str, Any] | None = None) -> str:
+# ---------------------------------------------------------------------------
+# Issue #145：生活成本（data/living_costs.json，JASSO 2023 地區月額）
+# - 每校 regionCode + durationMonths（與 tuitionNum 學制對齊）；生活成本＝月額×月數，
+#   總成本＝tuitionNum（萬日圓）＋生活成本。缺資料回 None，排序時一律最後。
+# - 欄位 key 與 assets/js/main.js 的 HOME_COLUMNS 必須一致（學校欄固定顯示）。
+# ---------------------------------------------------------------------------
+HOME_COLUMNS: list[tuple[str, str]] = [
+    ("school", "dlSchool"),
+    ("deadline", "dlDeadline"),
+    ("exam", "dlExam"),
+    ("coe", "dlCoe"),
+    ("tuition", "dlTuition"),
+    ("living", "dlLiving"),
+    ("total", "dlTotal"),
+    ("hsp", "dlHsp"),
+    ("focus", "dlFocus"),
+]
+
+LIVING_BREAKDOWN_KEYS = ["housing", "food", "commuting", "utilities", "insuranceMedical", "hobbies", "other"]
+
+
+def living_cost_yen(school: dict[str, Any], living_doc: dict[str, Any] | None) -> int | None:
+    """修業期間生活成本（日圓）；缺地區／月數資料回 None（Unknown，不估算）。"""
+    if not isinstance(living_doc, dict):
+        return None
+    entry = (living_doc.get("schools") or {}).get(school.get("id"))
+    if not isinstance(entry, dict):
+        return None
+    region = (living_doc.get("regions") or {}).get(entry.get("regionCode"))
+    months = entry.get("durationMonths")
+    if not isinstance(region, dict) or not isinstance(months, (int, float)) or months <= 0:
+        return None
+    monthly = region.get("monthlyYen")
+    if not isinstance(monthly, (int, float)) or monthly <= 0:
+        return None
+    return int(monthly * months)
+
+
+def total_cost_yen(school: dict[str, Any], living_doc: dict[str, Any] | None) -> int | None:
+    living = living_cost_yen(school, living_doc)
+    tuition_num = school.get("tuitionNum")
+    if living is None or not isinstance(tuition_num, (int, float)):
+        return None
+    return int(round(tuition_num * 10000)) + living
+
+
+def format_yen_amount(yen: int | None, lang: str, unknown_text: str) -> str:
+    """zh：¥123.4 萬；en：¥1.234M（與 assets/js/main.js formatYenAmount 同步）。"""
+    if yen is None:
+        return unknown_text
+    if lang == "en":
+        text = f"{yen / 1_000_000:.3f}".rstrip("0").rstrip(".")
+        return f"¥{text}M"
+    return f"¥{yen / 10000:.1f} 萬"
+
+
+def render_living_cells(
+    school: dict[str, Any], lang: str, ui: dict[str, Any], living_doc: dict[str, Any] | None
+) -> tuple[str, str]:
+    """回傳 (living_td, total_td)；缺資料顯示未確認，不捏造數字。"""
+    living = living_cost_yen(school, living_doc)
+    total = total_cost_yen(school, living_doc)
+    living_html = f"<strong>{html.escape(format_yen_amount(living, lang, ui['unknown']))}</strong>"
+    if living is not None and isinstance(living_doc, dict):
+        entry = (living_doc.get("schools") or {}).get(school.get("id")) or {}
+        region = (living_doc.get("regions") or {}).get(entry.get("regionCode")) or {}
+        region_label = region.get("labelEn") if lang == "en" else region.get("labelZh")
+        sub = ui["livingSub"](region_label or "", int(region.get("monthlyYen") or 0), int(entry.get("durationMonths") or 0))
+        living_html += f'<div style="margin-top:4px;font-size:0.8rem;color:#475569;">{html.escape(sub)}</div>'
+        note = entry.get("regionNoteEn") if lang == "en" else entry.get("regionNoteZh")
+        if note:
+            living_html += f'<div style="margin-top:2px;font-size:0.8rem;color:#475569;">{html.escape(note)}</div>'
+    total_html = f"<strong>{html.escape(format_yen_amount(total, lang, ui['unknown']))}</strong>"
+    if total is not None:
+        total_html += f'<div style="margin-top:4px;font-size:0.8rem;color:#475569;">{html.escape(ui["totalSub"])}</div>'
+    return (
+        f'<td data-col="living" data-label="{html.escape(ui["dlLiving"])}">{living_html}</td>',
+        f'<td data-col="total" data-label="{html.escape(ui["dlTotal"])}">{total_html}</td>',
+    )
+
+
+def render_living_note(lang: str, ui: dict[str, Any], living_doc: dict[str, Any] | None) -> str:
+    """生活成本口徑＋各地區月額明細（details 收合，SSG 靜態輸出供 SEO／無 JS 閱讀）。"""
+    if not isinstance(living_doc, dict) or not living_doc.get("regions"):
+        return ""
+    methodology = (living_doc.get("methodology") or {}).get("en" if lang == "en" else "zh") or ""
+    headers = "".join(f"<th>{html.escape(h)}</th>" for h in ui["livingBreakdownHeaders"])
+    rows = []
+    for region in living_doc["regions"].values():
+        label = region.get("labelEn") if lang == "en" else region.get("labelZh")
+        breakdown = region.get("breakdownYen") or {}
+        cells = [f"<td>{html.escape(str(label or ''))}</td>", f"<td>¥{int(region.get('monthlyYen') or 0):,}</td>"]
+        cells += [f"<td>¥{int(breakdown.get(k) or 0):,}</td>" for k in LIVING_BREAKDOWN_KEYS]
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    source_url = str(living_doc.get("sourceUrl") or "")
+    source_html = (
+        f'<a href="{html.escape(source_url)}" target="_blank" rel="noopener noreferrer">{html.escape(ui["livingSourceLabel"])}</a>'
+        if source_url.startswith("https://")
+        else ""
+    )
+    checked = living_doc.get("checkedAt") or ""
+    checked_html = html.escape(ui["livingCheckedLabel"](checked)) if checked else ""
+    meta = " · ".join(x for x in [source_html, checked_html] if x)
+    return f"""  <details class="living-note">
+    <summary>{html.escape(ui['livingNoteTitle'])}</summary>
+    <p>{html.escape(methodology)}</p>
+    <div class="living-note-table-wrap"><table class="living-note-table"><thead><tr>{headers}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+    <p class="living-note-meta">{meta}</p>
+  </details>
+"""
+
+
+def render_columns_popover(ui: dict[str, Any]) -> str:
+    """欄位設定 popover（checkbox 由 SSG 輸出，JS 只負責開關／套用／localStorage）。"""
+    items = []
+    for key, label_key in HOME_COLUMNS:
+        fixed = key == "school"
+        suffix = f' <span class="col-fixed-note">({html.escape(ui["columnsAlwaysShown"])})</span>' if fixed else ""
+        items.append(
+            f'<label class="col-toggle"><input type="checkbox" data-col-toggle="{key}"'
+            f'{" checked disabled" if fixed else " checked"} /> {html.escape(ui[label_key])}{suffix}</label>'
+        )
+    return f"""      <span class="columns-control">
+        <button type="button" class="btn-ghost" id="columnsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="columnsPopover">{html.escape(ui['columnsBtn'])}</button>
+        <span class="columns-popover" id="columnsPopover" role="group" aria-label="{html.escape(ui['columnsBtn'])}" hidden>
+          {''.join(items)}
+          <button type="button" class="btn-ghost columns-reset" id="columnsResetBtn">{html.escape(ui['columnsReset'])}</button>
+        </span>
+      </span>"""
+
+
+
+def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date, interaction_entry: dict[str, Any] | None = None, living_doc: dict[str, Any] | None = None) -> str:
     sid = html.escape(str(school.get("id") or ""))
     status = school.get("status")
     status_label = html.escape(get_field(school, "statusLabel", lang, ui["unknown"]))
@@ -1099,18 +1272,21 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
         int_cls = "b-amber" if int_level == "high" else ("b-blue" if int_level == "medium" else "b-green")
         int_badge = f'<div style="margin-top:4px;"><span class="badge {int_cls}">{html.escape(ui["badgeInteraction" + int_level.capitalize()])}</span></div>'
 
+    living_td, total_td = render_living_cells(school, lang, ui, living_doc)
     return f"""        <tr data-school-id="{sid}" data-interaction="{html.escape(int_level)}">
-          <td data-label="{html.escape(ui['dlSchool'])}">
+          <td data-col="school" data-label="{html.escape(ui['dlSchool'])}">
             <div class="school-name">{name_html}</div>
             <div class="school-meta">{meta}</div>
             {source_link}
           </td>
-          <td data-label="{html.escape(ui['dlDeadline'])}">{status_badge}{urgency_slot}<div style="margin-top:4px;">{deadline}</div></td>
-          <td data-label="{html.escape(ui['dlExam'])}">{working_badge}{general_badge}<div style="margin-top:4px;">{exam_text}</div></td>
-          <td data-label="{html.escape(ui['dlCoe'])}">{coe_badge}<div style="margin-top:4px;">{coe_text}</div></td>
-          <td data-label="{html.escape(ui['dlTuition'])}"><strong>{tuition_text}</strong></td>
-          <td data-label="{html.escape(ui['dlHsp'])}">{desig_badge}<div style="margin-top:4px;font-size:0.8rem;">{hsp_detail}</div></td>
-          <td data-label="{html.escape(ui['dlFocus'])}">
+          <td data-col="deadline" data-label="{html.escape(ui['dlDeadline'])}">{status_badge}{urgency_slot}<div style="margin-top:4px;">{deadline}</div></td>
+          <td data-col="exam" data-label="{html.escape(ui['dlExam'])}">{working_badge}{general_badge}<div style="margin-top:4px;">{exam_text}</div></td>
+          <td data-col="coe" data-label="{html.escape(ui['dlCoe'])}">{coe_badge}<div style="margin-top:4px;">{coe_text}</div></td>
+          <td data-col="tuition" data-label="{html.escape(ui['dlTuition'])}"><strong>{tuition_text}</strong></td>
+          {living_td}
+          {total_td}
+          <td data-col="hsp" data-label="{html.escape(ui['dlHsp'])}">{desig_badge}<div style="margin-top:4px;font-size:0.8rem;">{hsp_detail}</div></td>
+          <td data-col="focus" data-label="{html.escape(ui['dlFocus'])}">
             <div style="font-weight:600;color:#334155;">{html.escape(ui['ratioPrefix'])}{ratio}</div>
             <div style="margin-top:4px;font-size:0.8rem;color:#475569;">{focus}</div>{int_badge}
           </td>
@@ -4585,6 +4761,7 @@ def render_page(
     today: date,
     updates_doc: dict[str, Any] | None = None,
     interaction_by_id: dict[str, dict[str, Any]] | None = None,
+    living_doc: dict[str, Any] | None = None,
 ) -> str:
     ui = I18N_UI[lang]
     schools = schools_doc.get("schools", [])
@@ -4612,7 +4789,7 @@ def render_page(
             schools_doc.get("excludedNoteEn") if lang == "en" else schools_doc.get("excludedNote", "")
         )
 
-    rows_html = "\n".join(render_school_row(s, lang, ui, today, (interaction_by_id or {}).get(s.get("id"))) for s in schools)
+    rows_html = "\n".join(render_school_row(s, lang, ui, today, (interaction_by_id or {}).get(s.get("id")), living_doc) for s in schools)
 
     legacy_redirect = ""
     if lang == "en":
@@ -4740,6 +4917,7 @@ def render_page(
     <div class="action-bar-left">
       <span id="resultCount">{html.escape(ui['resultCount'](len(schools)))}</span>
       <button type="button" class="btn-ghost" id="resetBtn">{html.escape(ui['resetBtn'])}</button>
+{render_columns_popover(ui)}
     </div>
     <div class="action-bar-right">
       <button type="button" class="btn-primary" id="subscribe-btn">{html.escape(ui['subscribeBtnLogin'])}</button>
@@ -4749,16 +4927,18 @@ def render_page(
   </div>
 
   <div class="table-wrap">
-    <table>
+    <table class="home-table" id="homeTable">
       <thead>
         <tr>
-          <th style="width:19%;">{html.escape(ui['thSchool'])}</th>
-          <th style="width:15%;">{html.escape(ui['thDeadline'])}</th>
-          <th style="width:16%;">{html.escape(ui['thExam'])}</th>
-          <th style="width:15%;">{html.escape(ui['thCoe'])}</th>
-          <th style="width:10%;">{html.escape(ui['thTuition'])}</th>
-          <th style="width:11%;">{ui['thHsp']}</th>
-          <th style="width:14%;">{html.escape(ui['thFocus'])}</th>
+          <th data-col="school" style="width:16%;">{html.escape(ui['thSchool'])}</th>
+          <th data-col="deadline" style="width:13%;">{html.escape(ui['thDeadline'])}</th>
+          <th data-col="exam" style="width:13%;">{html.escape(ui['thExam'])}</th>
+          <th data-col="coe" style="width:12%;">{html.escape(ui['thCoe'])}</th>
+          <th data-col="tuition" style="width:10%;"><button type="button" class="th-sort" data-sort-col="tuition" aria-label="{html.escape(ui['sortByLabel'](ui['dlTuition']))}">{html.escape(ui['thTuition'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="living" style="width:10%;"><button type="button" class="th-sort" data-sort-col="living" aria-label="{html.escape(ui['sortByLabel'](ui['dlLiving']))}">{html.escape(ui['thLiving'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="total" style="width:9%;"><button type="button" class="th-sort" data-sort-col="total" aria-label="{html.escape(ui['sortByLabel'](ui['dlTotal']))}">{html.escape(ui['thTotal'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="hsp" style="width:9%;">{ui['thHsp']}</th>
+          <th data-col="focus" style="width:8%;">{html.escape(ui['thFocus'])}</th>
         </tr>
       </thead>
       <tbody id="tableBody">
@@ -4769,6 +4949,7 @@ def render_page(
   </div>
 
   <p class="coe-note">{html.escape(ui['coeNotice'])}</p>
+{render_living_note(lang, ui, living_doc)}
 
   <section class="home-register" id="home-register">
     <h2>{html.escape(ui['regTitle'])}</h2>
@@ -4867,7 +5048,11 @@ def build_sitemap(
 def main() -> None:
     schools_raw = SCHOOLS_PATH.read_bytes()
     schools_doc = json.loads(schools_raw.decode("utf-8"))
-    schools_hash = hashlib.sha256(schools_raw).hexdigest()[:8]
+    # Issue #145：生活成本資料（缺檔安全降級為未確認）；納入 hash 讓前端 fetch 換版。
+    living_path = DATA_DIR / "living_costs.json"
+    living_raw = living_path.read_bytes() if living_path.exists() else b""
+    living_doc = json.loads(living_raw.decode("utf-8")) if living_raw else None
+    schools_hash = hashlib.sha256(schools_raw + living_raw).hexdigest()[:8]
 
     css_bytes = (ROOT / "assets" / "css" / "main.css").read_bytes()
     js_bytes = (ROOT / "assets" / "js" / "main.js").read_bytes()
@@ -4902,14 +5087,14 @@ def main() -> None:
                 interaction_by_id[entry["schoolId"]] = entry
 
     (ROOT / "index.html").write_text(
-        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id),
+        render_page("en", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc),
         encoding="utf-8",
     )
 
     zh_dir = ROOT / "zh-tw"
     zh_dir.mkdir(parents=True, exist_ok=True)
     (zh_dir / "index.html").write_text(
-        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id),
+        render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc),
         encoding="utf-8",
     )
 

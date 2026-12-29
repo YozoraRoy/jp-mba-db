@@ -197,7 +197,8 @@ jp-mba-db/
 │   ├── build_site.py        # 靜態網站產生器（SSG）
 │   ├── content_pages.py     # 指南／About／專頁模板模組
 │   ├── verify_seo.py        # SEO 與部署安全驗證
-│   └── test_prep_frontend.mjs  # /prep/ 前端 smoke 測試（stub DOM）
+│   ├── test_prep_frontend.mjs  # /prep/ 前端 smoke 測試（stub DOM）
+│   └── test_home_frontend.mjs  # 首頁生活成本欄位 smoke 測試（stub DOM）
 ├── worker/                  # Cloudflare Worker API（見 worker/README.md）
 │   ├── wrangler.toml        # Worker 設定：網域、D1 binding、排程
 │   ├── migrations/          # D1 遷移 0001–0006，依序套用
@@ -249,6 +250,9 @@ python3 scripts/verify_seo.py
 
 # /prep/ 前端 smoke 測試（先跑 build，測的是產出頁）
 node scripts/test_prep_frontend.mjs
+
+# 首頁生活成本三欄／排序／欄位設定 smoke 測試（#145）
+node scripts/test_home_frontend.mjs
 
 # Worker 單元測試（不需 wrangler／D1／Resend／Google 帳號）
 cd worker
