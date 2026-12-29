@@ -829,7 +829,15 @@ assert.ok(enPrepHtml130.includes("Shipping guide") && enPrepHtml130.includes('sa
 
 // Issue #141：documentPolicies 三情境（期限/明文不限/未明文）＋行事曆效期窗。
 const pol = prepDoc.documentPolicies || {};
-assert.equal(Object.keys(pol).length, 24, 'documentPolicies pilot 24 schools');
+assert.equal(Object.keys(pol).length, 44, 'documentPolicies all 44 schools (#141 pilot 24 + #152 rest 20)');
+assert.equal(pol['nagano-si'].sealed, 'required', 'nagano sealed required');
+assert.equal(pol['nagano-si'].transcriptValidityMonths, 3, 'nagano 3 months');
+assert.equal(pol['kagawa-gsm'].sealed, 'required', 'kagawa transcript sealed');
+assert.equal(pol['kwansei-iba-imc'].transcriptValidityMonths, 0, 'kwansei explicit no limit');
+assert.equal(pol['shizenkan-mba'].transcriptValidityMonths, 12, 'shizenkan 12 months');
+assert.equal(pol['tsukuba-mba'].sealed, 'not_required', 'tsukuba do not seal');
+assert.equal(pol['isct-mot'].electronicAccepted, 'rejected', 'isct download/print rejected');
+for (const s of schoolsDoc.schools) { assert.ok(pol[s.id], 'policy for ' + s.id); }
 assert.equal(pol['chuo-cbs'].transcriptValidityMonths, 3, 'chuo 3 months');
 assert.equal(pol['meiji-mbs'].transcriptValidityMonths, 0, 'meiji explicit no limit');
 assert.equal(pol['keio-kbs'].transcriptValidityMonths, null, 'keio unspecified null');
@@ -837,6 +845,14 @@ assert.equal(pol['keio-kbs'].electronicAccepted, 'rejected', 'keio electronic re
 assert.equal(pol['yamaguchi-mot'].sealed, 'required', 'yamaguchi sealed required');
 assert.equal(pol['kobe-mba'].sealed, 'not_required', 'kobe do not seal');
 for (const v of Object.values(pol)) { assert.ok(v.sourceUrl && v.checkedAt, 'policy source+checkedAt'); }
+for (const v of Object.values(pol)) {
+  assert.ok(['original','original_after_upload','unspecified'].includes(v.originalRequirement), 'originalRequirement enum');
+  assert.ok(['required','not_required','unspecified'].includes(v.sealed), 'sealed enum');
+  assert.ok(['accepted','rejected','unspecified'].includes(v.electronicAccepted), 'electronicAccepted enum');
+  assert.ok(v.sourceUrl.startsWith('http'), 'policy sourceUrl http');
+}
+assert.ok(pol['isct-mot'] && pol['waseda-imba'] && pol['tuat-mot'], 'no-materials schools have policies (#152)');
+assert.ok(html.includes('docPolicyHtml'), 'policy box renderer present for no-materials branch');
 const calPol = (policy) => byType(cal.buildCalendarNodes({ id: 'x', deadlineDates: ['2027-04-01'] }, policy), 'transcript')[0];
 assert.ok(calPol({ transcriptValidityMonths: 3, graduationCertValidityMonths: 3 }).note.includes('2027-01-01'), 'window start base-3mo');
 assert.ok(calPol({ transcriptValidityMonths: 0, graduationCertValidityMonths: 0 }).note.includes('明文不限'), 'no-limit note');
