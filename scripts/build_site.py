@@ -3537,7 +3537,7 @@ PREP_JS = r"""
   }
   function loadReports() {
     if (!loggedIn) return;
-    fetch(API_BASE + "/api/prep/reports", { credentials: "include" })
+    fetch(API_BASE + "/api/prep/reports", { credentials: "include", cache: "no-store" })
       .then(function (res) { if (!res.ok) throw new Error("reports:" + res.status); return res.json(); })
       .then(function (json) { myReports = json.reports || []; renderReports(); })
       .catch(function () {
@@ -3546,7 +3546,7 @@ PREP_JS = r"""
       });
   }
   function viewReport(id) {
-    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), { credentials: "include" })
+    fetch(API_BASE + "/api/prep/reports/" + encodeURIComponent(id), { credentials: "include", cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) { setMsg(STR.reportNotFound, true); throw new Error("report:404"); }
         if (!res.ok) throw new Error("report:" + res.status);

@@ -89,10 +89,12 @@ function makeEl(id) {
 const els = {};
 const documentStub = { getElementById(id) { return (els[id] ||= makeEl(id)); } };
 const fetchCalls = [];
+const fetchOpts = [];
 const putCalls = [];
 const postCalls = [];
 async function fetchStub(url, opts = {}) {
   fetchCalls.push(String(url));
+  fetchOpts.push({ url: String(url), opts });
   if (opts.method === 'PUT') putCalls.push({ url: String(url), body: JSON.parse(opts.body) });
   if (opts.method === 'POST') postCalls.push({ url: String(url), body: JSON.parse(opts.body) });
   const ok = (data) => ({ ok: true, status: 200, json: async () => data });
@@ -750,6 +752,8 @@ assert.ok(els['research-remaining'].textContent.includes('今日剩餘 0 次'), 
 
 // Issue #103：我的 AI 報告列表已載入渲染；mock 開始表單含預設勾選寄信 checkbox。
 assert.ok(fetchCalls.some((u) => u.includes('/api/prep/reports')), 'reports list fetched');
+// Issue #159：報告清單 fetch 必須 no-store，完成 AI 功能後重抓不可拿到快取舊清單。
+assert.ok(fetchOpts.some((c) => c.url.endsWith('/api/prep/reports') && c.opts.cache === 'no-store'), 'reports list fetch uses cache no-store');
 assert.ok(els['prep-reports-list'].innerHTML.includes('模擬口試'), 'report type label shown');
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-view="report-1"'), 'report view button shown');
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-delete="report-1"'), 'report delete button shown');
