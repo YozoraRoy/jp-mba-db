@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28",
-  "phase": 1,
-  "note": "Pilot 9 schools. Summaries are original paraphrases with links to originals; no copied article text or images. isct-mot replaced by ritsumeikan-mot in phase 1 due to scarce public alumni articles (AGY-approved substitution).",
+  "generatedAt": "2026-12-29",
+  "phase": 2,
+  "note": "Phase 2: pilot 9 + 12 schools = 21/44, 50 reference articles. Summaries are original paraphrases with links to originals; no copied article text or images. Program-format differences (evening course, i-BA track, consultant track) are flagged in programNote.",
   "periodicReview": {
     "cadence": "monthly",
     "admissionsSeason": "increase frequency during admissions season",
@@ -772,6 +772,815 @@
             "faculty"
           ],
           "verifiedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "schoolId": "kobe-mba",
+      "schoolFeatures": {
+        "zh": [
+          "社會人專用 MBA，最短一年半修畢，週六集中與平日晚間授課，不必離職。",
+          "獨創「專案方式」：小組共同研究真實經營課題，從提問設定開始競逐。",
+          "三大支柱為專案方式、在職學習（BJL）與研究為本的教育（RBE）。",
+          "國立大學學費水準，核心科目以講義加個案討論系統化打底。"
+        ],
+        "en": [
+          "A working-adult MBA completable in as little as 1.5 years, centred on Saturdays and weekday evenings.",
+          "Signature project method: small teams jointly research real management problems, competing on question-setting.",
+          "Built on three pillars: project research, by-the-job learning, and research-based education.",
+          "National-university tuition, with core subjects combining lectures and case discussion."
+        ],
+        "sources": [
+          "https://mba.kobe-u.ac.jp/kobemba_wp/wp-content/uploads/2022/03/4634d586c4ed15da28a84d81365cab4e.pdf"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "faculty",
+        "tuition_value",
+        "case_method"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kobe-mba-eac194e8",
+          "title": "藤原弘明 さん | 神戸大学MBA",
+          "author": null,
+          "sourceName": "神戸大学MBA（官方）",
+          "publishedAt": null,
+          "url": "https://mba.kobe-u.ac.jp/voice_alumni/22501/",
+          "lang": "ja",
+          "summary": {
+            "zh": "製藥業主管升任課長後，發現個人經驗不足以帶團隊，選擇能在職往返理論與實務的神戶。適合評估：你是否想把組織運作的直覺，換成可與他人共享的判斷框架。",
+            "en": "A pharma manager promoted to section chief found personal experience insufficient for leading a team, and chose Kobe for moving between theory and practice while working. Useful if you want to turn intuition about organisations into a shareable decision framework."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kobe-mba-8d6e9c32",
+          "title": "巣之内 聡裕さん | 神戸大学MBA",
+          "author": null,
+          "sourceName": "神戸大学MBA（官方）",
+          "publishedAt": null,
+          "url": "https://mba.kobe-u.ac.jp/voice_alumni/20779/",
+          "lang": "ja",
+          "summary": {
+            "zh": "B2B 技術背景的修了生談為何需要「說明的能力」，並看重神戶的教授陣容與理論實務連結。適合評估：你是否想用經營學的思考工具，向不同立場的人說清複雜問題。",
+            "en": "A B2B engineering graduate explains needing stronger explanatory power, valuing Kobe's faculty and theory-practice link. Useful if you want management frameworks to communicate complex issues across different standpoints."
+          },
+          "reasonTags": [
+            "faculty",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kobe-mba-98f49bea",
+          "title": "相澤卓也 さん | 神戸大学MBA",
+          "author": null,
+          "sourceName": "神戸大学MBA（官方）",
+          "publishedAt": "2009-11-02",
+          "url": "https://mba.kobe-u.ac.jp/voice_alumni/6895/",
+          "lang": "ja",
+          "summary": {
+            "zh": "商社人事主管比較多校後選神戶：一年半可修畢、專案方式與ゼミ、學費合理。適合評估：在職進修時，修業長度、課程透明度與成本如何一起權衡。",
+            "en": "A trading-company HR manager compared schools and picked Kobe for its 1.5-year format, project method, seminars, and reasonable cost. Useful for weighing duration, curriculum transparency, and price when studying while working."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "kyoto-imba",
+      "schoolFeatures": {
+        "zh": [
+          "京都大學經營管理大學院的全英語國際 MBA，含商業領導、服務款待、金融會計等方向。",
+          "學術研究底蘊深厚，課程選擇豐富，可跨修大學其他研究科科目。",
+          "國際學生與多元背景同儕組成，位於京都文化古都。",
+          "與企業及研究中心的產學合作與創業生態連結活躍。"
+        ],
+        "en": [
+          "Kyoto University GSM's all-English international MBA, spanning business leadership, service and hospitality, and finance and accounting.",
+          "Deep academic research base with a wide course catalogue, including subjects beyond GSM.",
+          "International, diverse cohort based in the historic city of Kyoto.",
+          "Active industry collaboration and entrepreneurship ecosystem links with companies and research centres."
+        ],
+        "sources": [
+          "https://www.gsm.kyoto-u.ac.jp/en/admissions/guidelines/international/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "faculty",
+        "industry_network",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kyoto-imba-7e58cfab",
+          "title": "Lim Sing Yee | Graduate School of Management, Kyoto University",
+          "author": null,
+          "sourceName": "Kyoto University GSM (official)",
+          "publishedAt": null,
+          "url": "https://www.gsm.kyoto-u.ac.jp/en/interview_students/442934/",
+          "lang": "en",
+          "programNote": {
+            "zh": "此文為 i-BA（國際經營）課程校友，屬本站收錄 i-MBA 國際課程群；修課方向請以官方最新課程表為準。",
+            "en": "This alumnus is from the i-BA track within the international MBA family listed here; check the official curriculum for current tracks."
+          },
+          "summary": {
+            "zh": "馬來西亞金融業背景的校友談為何選京都英文 MBA：研究機會、課程多樣與城市吸引力，畢業後續攻博士。適合評估：你是否想保留學術研究這條路，而非只走企業職涯。",
+            "en": "A Malaysian finance professional explains choosing Kyoto's English MBA for research opportunities, course breadth, and the city, then continuing to a PhD. Useful if you want to keep an academic path open, not only a corporate one."
+          },
+          "reasonTags": [
+            "international",
+            "location",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kyoto-imba-6bb70728",
+          "title": "Ozan Omurlu さん | 京都大学経営管理大学院",
+          "author": null,
+          "sourceName": "京都大学経営管理大学院（官方）",
+          "publishedAt": null,
+          "url": "https://www.gsm.kyoto-u.ac.jp/interview_students/52529/",
+          "lang": "en",
+          "programNote": {
+            "zh": "此文為 i-BA 課程在校生，屬本站收錄 i-MBA 國際課程群。",
+            "en": "This student is in the i-BA track within the international MBA family listed here."
+          },
+          "summary": {
+            "zh": "十年製造業經驗的機械工程師，想從公司內部視角擴大到產業與組織層次，並對行銷與款待業有興趣。適合評估：工程背景轉管理時，課程廣度與大學聲望如何取捨。",
+            "en": "A mechanical engineer with a decade in manufacturing wanted to move from an internal company view to industry and organisational scale, with interests in marketing and hospitality. Useful for engineers weighing curriculum breadth against university prestige."
+          },
+          "reasonTags": [
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "doshisha-gmba",
+      "schoolFeatures": {
+        "zh": [
+          "全英語全日制 Global MBA，九月入學，位於京都同志社校園。",
+          "三大焦點領域：永續與綠色經營、文化與創意、亞洲經營。",
+          "學生與教授來自多國，校友網絡遍及約 70 個國家（官方口徑）。",
+          "核心科目打底後可自選進階選修，並有實習與職涯支援。"
+        ],
+        "en": [
+          "All-English, full-time Global MBA with September entry on Doshisha's Kyoto campus.",
+          "Three focus areas: sustainability and green business, culture and creativity, and business in Asia.",
+          "Multinational students and faculty, with an alumni network spanning some 70 countries (official figure).",
+          "Core subjects first, then self-designed electives, plus internships and career support."
+        ],
+        "sources": [
+          "https://gmba.doshisha.ac.jp/en/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "alumni_network",
+        "location",
+        "faculty"
+      ],
+      "referenceArticles": [
+        {
+          "id": "doshisha-gmba-779c404f",
+          "title": "Alumni Voices | Careers | Doshisha Business School",
+          "author": null,
+          "sourceName": "Doshisha Business School (official)",
+          "publishedAt": null,
+          "url": "https://gmba.doshisha.ac.jp/gmba/en/careers/alumni-voice.html",
+          "lang": "en",
+          "summary": {
+            "zh": "多位校友回顧為何來同志社：拓展職涯選項、多元師生、永續與創意課程。適合評估：你是否把價值觀與課程主題，放在排名之前來選校。",
+            "en": "Several alumni recall why they came to Doshisha: wider career options, diverse faculty and peers, and sustainability and creativity courses. Useful if you rank values and curriculum themes ahead of league tables."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "doshisha-gmba-9a97cf5d",
+          "title": "Our Students | Student Life | Doshisha Business School",
+          "author": null,
+          "sourceName": "Doshisha Business School (official)",
+          "publishedAt": null,
+          "url": "https://gmba.doshisha.ac.jp/gmba/en/student_life/our_students.html",
+          "lang": "en",
+          "summary": {
+            "zh": "在校生自述選擇理由：社會影響、KAIZEN 與責任經營、多元同儕與投資報酬。適合評估：京都生活與國際教室的組合，是否符合你想要的兩年。",
+            "en": "Current students describe choosing DBS for social impact, kaizen and responsible business, diverse peers, and return on investment. Useful for judging whether Kyoto life plus an international classroom is the two years you want."
+          },
+          "reasonTags": [
+            "international",
+            "location",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "apu-mba",
+      "schoolFeatures": {
+        "zh": [
+          "位於大分別府的全英語 MBA，亞太視角與高度國際化校園為招牌。",
+          "AACSB 與 AMBA 雙認證；專攻含日本經營、會計財務、行銷、創業創新營運。",
+          "兩年制（可加速一年半），四月與九月入學，定員約 40 名。",
+          "可選修日語課程，並透過企業網絡實習與獨立研究。"
+        ],
+        "en": [
+          "All-English MBA in Beppu, Oita, known for its Asia-Pacific outlook and highly international campus.",
+          "AACSB and AMBA accredited, with specialisations in Japanese management, accounting and finance, marketing, and innovation and operations.",
+          "Two years (1.5-year acceleration possible), April and September intakes, about 40 places.",
+          "Japanese language electives, internships through business networks, and independent research."
+        ],
+        "sources": [
+          "https://admissions.apu.ac.jp/graduate/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "alumni_network",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "apu-mba-3125453f",
+          "title": "BGS Gives Back: APU chapter of Beta Gamma Sigma holds talk",
+          "author": null,
+          "sourceName": "Ritsumeikan Asia Pacific University (official)",
+          "publishedAt": null,
+          "url": "https://en.apu.ac.jp/home/news/article/?storyid=3120",
+          "lang": "en",
+          "summary": {
+            "zh": "APU 大學部畢業、工作後回校念 MBA 的學生向學弟妹分享尋找自身優勢的經驗。適合評估：你是否看重國際校園社群與回流深造的歸屬感。",
+            "en": "An APU undergraduate alumnus who returned for the MBA after working shares advice on finding and using one's strengths. Useful if an international campus community and sense of belonging matter to you."
+          },
+          "reasonTags": [
+            "international",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "apu-mba-b0ec2a3e",
+          "title": "MBA Special: Ritsumeikan Asia Pacific University",
+          "author": null,
+          "sourceName": "The Japan Times (MBA Special)",
+          "publishedAt": null,
+          "url": "https://info.japantimes.co.jp/works/mba/201609/ritsumeikan.html",
+          "lang": "en",
+          "summary": {
+            "zh": "校方專訪說明 APU 英文 MBA 的國際組成、認證與專攻方向。適合評估：別府的國際化環境與都會校區相比，哪個更符合你的學習與生活想像。",
+            "en": "A school interview outlines APU's international English MBA, accreditation, and specialisations. Useful for comparing a highly international Beppu campus with metropolitan alternatives."
+          },
+          "reasonTags": [
+            "international",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "shizenkan-mba",
+      "schoolFeatures": {
+        "zh": [
+          "東京日本橋的全人經營領導 MBA，日語與英語雙軌、兩年制在職可兼顧。",
+          "以博雅教育、內省與領導力之旅為核心，追問經營的目的與意義。",
+          "融入東洋思想、禪與冥想等科目，結合西方商學院的理性訓練。",
+          "學生跨國籍與跨部門，獎學金制度多元（含國際協力、社會創新等）。"
+        ],
+        "en": [
+          "Whole-person management leadership MBA in Nihonbashi, Tokyo, with Japanese and English tracks over two years alongside work.",
+          "Centred on liberal arts, introspection, and a leadership journey that asks about purpose and meaning.",
+          "Blends Eastern thought, Zen, and meditation with Western business-school rigour.",
+          "Cross-national, cross-sector cohort with varied scholarships, including international cooperation and social innovation."
+        ],
+        "sources": [
+          "https://shizenkan.ac.jp/en/admission_process_en/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "entrepreneurship",
+        "part_time_flex",
+        "faculty"
+      ],
+      "referenceArticles": [
+        {
+          "id": "shizenkan-mba-58f095c6",
+          "title": "協力隊からMBAへ｜国際協力人材奨学生インタビュー｜至善館",
+          "author": null,
+          "sourceName": "至善館大学（官方）",
+          "publishedAt": null,
+          "url": "https://shizenkan.ac.jp/ja/20261021jp/",
+          "lang": "ja",
+          "summary": {
+            "zh": "兩位海外協力隊出身的獎學生談為何不比較其他 MBA 就選至善館：社會事業志向、討論式課堂與獎學金。適合評估：你是否想把現場的社會課題，轉成經營的語言與事業。",
+            "en": "Two former Japan Overseas Cooperation Volunteers on scholarships explain choosing Shizenkan without comparing other MBAs: social-business aims, discussion classes, and funding. Useful if you want to turn field-level social issues into business language and ventures."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "international"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "shizenkan-mba-d7020c0b",
+          "title": "MBA in Japan from Taiwan: Scholar Interview with Ta-Wei TING",
+          "author": null,
+          "sourceName": "Shizenkan University (official)",
+          "publishedAt": null,
+          "url": "https://shizenkan.ac.jp/en/20261118_jp_en/",
+          "lang": "en",
+          "summary": {
+            "zh": "台灣教育創業者赴日念英文 MBA，談全人教育理念、AI 教育事業與在日發展計畫。適合評估：台灣申請者如何把既有事業與日本學習連結，並善用獎學金與 COE 支援。",
+            "en": "A Taiwanese education entrepreneur in the English MBA discusses whole-person education, his AI education venture, and plans in Japan. Useful for Taiwanese applicants linking an existing business with study in Japan, scholarships, and COE support."
+          },
+          "reasonTags": [
+            "international",
+            "entrepreneurship"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "kwansei-iba-imc",
+      "schoolFeatures": {
+        "zh": [
+          "關西學院 IBA 的全英語國際經營課程（IMC），位於西宮上原校園。",
+          "以「Mastery for Service」為校訓精神，重視倫理與服務型領導。",
+          "國際教授與留學生組成，含個別研究與國際經營等科目。",
+          "兩年制 MBA，可同時學習日語與日本職場文化。"
+        ],
+        "en": [
+          "Kwansei Gakuin IBA's all-English International Management Course (IMC) on the Nishinomiya Uegahara campus.",
+          "Guided by the 'Mastery for Service' ethos, emphasising ethics and service-oriented leadership.",
+          "International faculty and students, including individual research and international management subjects.",
+          "Two-year MBA with scope to learn Japanese language and workplace culture alongside."
+        ],
+        "sources": [
+          "https://iba.kwansei.ac.jp/admission/"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "faculty",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kwansei-iba-imc-4da5106a",
+          "title": "Message | Kwansei Gakuin University IBA",
+          "author": null,
+          "sourceName": "Kwansei Gakuin University IBA (official)",
+          "publishedAt": null,
+          "url": "https://iba.kwansei.ac.jp/en/imce/message/detail/",
+          "lang": "en",
+          "summary": {
+            "zh": "中國留學生回顧 IMC 兩年：個案討論、主動發言的訓練與跨國人脈。適合評估：你是否想在英文課程中，同時補上日語與在地生活能力。",
+            "en": "A Chinese student looks back on two IMC years: case discussions, learning to speak up, and a multinational network. Useful if you want an English program while also building Japanese and local-life skills."
+          },
+          "reasonTags": [
+            "international",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kwansei-iba-imc-8347398d",
+          "title": "A Journey Worth Taking - Developing leadership mindset with IMC",
+          "author": null,
+          "sourceName": "関学IBAナレッジ（官方）",
+          "publishedAt": "2022-10-31",
+          "url": "http://iba.kwansei.ac.jp/knowledge/message/16597/",
+          "lang": "en",
+          "summary": {
+            "zh": "獎學金留學生談在關學的領導心態養成、國際教授與社區交流。適合評估：校訓式的價值教育與小規模國際課程，是否正是你尋找的氛圍。",
+            "en": "A scholarship student describes developing a leadership mindset at IBA, with international faculty and community exchange. Useful if values-based education in a small international cohort is the atmosphere you seek."
+          },
+          "reasonTags": [
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "ritsumeikan-rbs",
+      "schoolFeatures": {
+        "zh": [
+          "大阪梅田校園的社會人 MBA，平日晚間與週末授課，近大阪站。",
+          "實務家教員與研究者教員並重，討論與小組作業為主的活潑學習。",
+          "課題研究為兩年集大成，可帶入自家企業或產業的真實主題。",
+          "年齡與業種跨度大的同儕網絡，修了後仍持續交流。"
+        ],
+        "en": [
+          "Working-adult MBA at the Osaka Umeda campus, evenings and weekends, near Osaka Station.",
+          "Practitioner and researcher faculty together, with discussion and group work at the centre.",
+          "A capstone research project on a real theme from your own company or industry.",
+          "Peers spanning ages and industries, with a network that continues after graduation."
+        ],
+        "sources": [
+          "https://www.ritsumei.ac.jp/mba/bam/"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "industry_network",
+        "alumni_network",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "ritsumeikan-rbs-838a9120",
+          "title": "立命館大学ビジネススクール（RBS）修了生の座談会を開催",
+          "author": null,
+          "sourceName": "立命館大学（官方）",
+          "publishedAt": "2022-03-20",
+          "url": "https://www.ritsumei.ac.jp/news/detail/?id=2614",
+          "lang": "ja",
+          "summary": {
+            "zh": "五位修了生座談選校理由：實學與學術兼備、平日週末皆可修、梅田地點與小組實作。適合評估：在職與育兒並行時，時間表彈性有多關鍵。",
+            "en": "Five graduates discuss choosing RBS: practical yet academic learning, weekday and weekend options, the Umeda location, and hands-on group work. Useful for judging timetable flexibility when balancing work and childcare."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "location",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "ritsumeikan-rbs-1994e5cc",
+          "title": "在学生・修了生の声 | 立命館大学ビジネススクール",
+          "author": null,
+          "sourceName": "立命館大学（官方）",
+          "publishedAt": null,
+          "url": "https://www.ritsumei.ac.jp/mba/introduce/voice-students/?Category=%E7%B5%8C%E5%96%B6%E7%AE%A1%E7%90%86%E5%B0%82%E6%94%BB",
+          "lang": "ja",
+          "summary": {
+            "zh": "在校與修了生短篇心聲集：工作家庭學業三立、創業者補強決策力等。適合評估：不同人生階段的人，如何在同一教室互相刺激。",
+            "en": "Short voices from current students and graduates: balancing work, family, and study, and founders sharpening decision-making. Useful for seeing how people at different life stages stimulate each other in one classroom."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "aoyama-abs",
+      "schoolFeatures": {
+        "zh": [
+          "1990 年設立的私立大學早期商學院，位於東京青山、表參道步行圈。",
+          "使命為培養具社會責任與地球市民視野的創造性領導者。",
+          "約 120 科目分階段修讀，集大成為實作型「青山行動學習」，免碩士論文。",
+          "EFMD Accredited MBA 國際認證，修了生逾三千人。"
+        ],
+        "en": [
+          "One of Japan's early private-university business schools (1990), in Aoyama, Tokyo, near Omotesando.",
+          "Mission to develop creative leaders with social responsibility and a global-citizen outlook.",
+          "About 120 staged subjects culminating in hands-on Aoyama Action Learning, with no master's thesis.",
+          "EFMD-accredited MBA with more than 3,000 graduates."
+        ],
+        "sources": [
+          "https://www.aoyama.ac.jp/faculty/graduate_abs/greet.html"
+        ]
+      },
+      "choiceReasons": [
+        "location",
+        "alumni_network",
+        "international",
+        "industry_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "aoyama-abs-b6f7ef6d",
+          "title": "Be the Difference VUCA時代 - 未知の世界への挑戦 青山学院大学大学院 国際マネジメント研究科",
+          "author": null,
+          "sourceName": "Elephant Career",
+          "publishedAt": "2022-11-20",
+          "url": "https://ele-careers.com/2022/11/20/yanasemitsuya/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此文為晚間課程經驗，與本站收錄的日間全日制學制不同；適合看課程與文化，不代表日間修課型態。",
+            "en": "This describes the evening course, not the daytime full-time format listed here; use it for curriculum and culture."
+          },
+          "summary": {
+            "zh": "社內 SE 十年後念青學、修了後轉職 FinTech 的修了生談行動學習與國際同儕。適合評估：技術背景者如何用 MBA 跨到事業設計，並善用青山地點與校友活動。",
+            "en": "A former in-house systems engineer who moved into fintech after ABS discusses action learning and international peers. Useful for technical professionals crossing into business design, using the Aoyama location and alumni activity."
+          },
+          "reasonTags": [
+            "location",
+            "alumni_network",
+            "international"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "aoyama-abs-620a3ffb",
+          "title": "宮崎 誠さん（2021年度イブニングコース入学）マネジメントゲーム履修記",
+          "author": null,
+          "sourceName": "青山学院大学 ABS（官方）",
+          "publishedAt": null,
+          "url": "https://www.aoyamabs.jp/curriculum/iframe/mg_27.html",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此文為晚間課程學生的單科履修記，與本站收錄的日間全日制學制不同。",
+            "en": "A single-subject account from an evening-course student, not the daytime full-time format listed here."
+          },
+          "summary": {
+            "zh": "製藥業學生記錄與海外商學院競逐的經營模擬課：團隊分工、報告與整合的實作學習。適合評估：你是否偏好體驗型科目，而非只聽講義學經營。",
+            "en": "A pharma student records the management-simulation course competing with overseas business schools: team roles, reporting, and integration. Useful if you prefer experiential subjects over lecture-only learning."
+          },
+          "reasonTags": [
+            "industry_network",
+            "international"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "meiji-mbs",
+      "schoolFeatures": {
+        "zh": [
+          "平日晚間與週六的在職 MBA，位於東京御茶之水一帶。",
+          "五大專業領域：管理、行銷、財務不動產、商事法、會計。",
+          "跨領域雙集群：家族企業與新創事業，適合接班與創業者。",
+          "科目逾 170 門，含約 60 門英語授課科目與海外研修。"
+        ],
+        "en": [
+          "Working-adult MBA on weekday evenings and Saturdays, near Ochanomizu, Tokyo.",
+          "Five fields: management, marketing, finance and real estate, business law, and accounting.",
+          "Two cross-field clusters, family business and startup business, for successors and founders.",
+          "More than 170 subjects, including some 60 taught in English and overseas study tours."
+        ],
+        "sources": [
+          "https://www.meiji.ac.jp/mbs/curriculum/curriculum.html"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "entrepreneurship",
+        "alumni_network",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "meiji-mbs-89bc93b8",
+          "title": "近藤慎吾さん（2017年3月修了）| 明治大学",
+          "author": null,
+          "sourceName": "明治大学 MBS（官方）",
+          "publishedAt": null,
+          "url": "https://www.meiji.ac.jp/mbs/KONDO_Shingo.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "從證券業轉到運動員經紀的修了生談選明治的理由：母校情感與課表契合工作。適合評估：轉換到小組織時，經營基礎與人脈如何支撐你與決策者對等對話。",
+            "en": "A graduate who moved from securities to athlete management chose Meiji for alma-mater ties and a timetable fitting work. Useful if moving to a small organisation and needing business foundations and peers to talk as an equal with decision-makers."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "meiji-mbs-67cb9eb6",
+          "title": "MBSの人脈が、起業したばかりのスタートアップを支えた",
+          "author": null,
+          "sourceName": "JBpress",
+          "publishedAt": null,
+          "url": "https://jbpress.ismedia.jp/articles/-/66227",
+          "lang": "ja",
+          "summary": {
+            "zh": "農業支援創業者談明治農學背景、修了生人脈與晚間課表如何支撐起業。適合評估：你是否想用校友網絡與跨領域資源，為新事業找夥伴與客戶。",
+            "en": "An agriculture-support founder describes Meiji's agriculture links, graduate network, and evening timetable supporting his startup. Useful if you want alumni networks and cross-field resources to find partners and clients for a new venture."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "alumni_network",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "hosei-im",
+      "schoolFeatures": {
+        "zh": [
+          "以培養「商業創新者」為使命，設一年制、兩年制 MBA 與中小企業診斷士養成課程。",
+          "核心為專案方法：以自身事業課題取代傳統碩士論文，實作與研究並進。",
+          "診斷實習一年走訪五家企業，半數以上修了生成為獨立診斷士（官方口徑）。",
+          "另有全英語 GMBA 課程，國際學生交流活躍。"
+        ],
+        "en": [
+          "Mission to develop business innovators, with one- and two-year MBAs plus a small-business consultant (SMEC) track.",
+          "Core project method: your own business challenge replaces a conventional thesis, joining practice and research.",
+          "Diagnostic practicums visit five companies in a year; over half of graduates become independent consultants (official figure).",
+          "An all-English GMBA course adds international exchange."
+        ],
+        "sources": [
+          "https://www.im.i.hosei.ac.jp/smec/"
+        ]
+      },
+      "choiceReasons": [
+        "entrepreneurship",
+        "industry_network",
+        "part_time_flex"
+      ],
+      "referenceArticles": [
+        {
+          "id": "hosei-im-6e881e13",
+          "title": "修了生紹介 | 法政大学ビジネススクール",
+          "author": null,
+          "sourceName": "法政大学ビジネススクール（官方）",
+          "publishedAt": null,
+          "url": "https://www.im.i.hosei.ac.jp/graduate-intro/",
+          "lang": "ja",
+          "summary": {
+            "zh": "多位修了生自述：企業役員用數據分析看組織、醫療者用診斷實習學經營、創業者驗證新模式。適合評估：你是否想把自己的真實課題，直接變成一年的研究專案。",
+            "en": "Graduates describe an executive using data analysis on organisations, a clinician learning management through diagnostic practicums, and a founder testing new models. Useful if you want your real challenge to become a year-long research project."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "hosei-im-a16b14dd",
+          "title": "中小企業診断士登録養成課程 | 法政大学ビジネススクール",
+          "author": null,
+          "sourceName": "法政大学ビジネススクール（官方）",
+          "publishedAt": null,
+          "url": "https://www.im.i.hosei.ac.jp/smec/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此頁為中小企業診斷士養成課程（MBA 特別課程），與一般 MBA 課程的修業設計不同。",
+            "en": "This page covers the consultant-training track (MBA special program), whose design differs from the regular MBA course."
+          },
+          "summary": {
+            "zh": "官方說明一年同時取得 MBA 與診斷士養成課程修了的設計與五家企業實習。適合評估：你是否想把資格、實務診斷經驗與學位一次打包。",
+            "en": "The official page explains earning the MBA and consultant-track completion in one year, with practicums at five companies. Useful if you want the qualification, hands-on diagnostics, and degree in one package."
+          },
+          "reasonTags": [
+            "industry_network",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "tus-mot",
+      "schoolFeatures": {
+        "zh": [
+          "東京神樂坂的技術經營專攻，平日晚間與週六上課，兩年取得技術經營碩士。",
+          "以創新為中心，融合科學技術與經營，培養創業者與 CXO 人材。",
+          "八大 CXO 知識領域分科，個案討論強調思考力與「妄想力」。",
+          "畢業論文（Graduation Paper）與ゼミ指導落實個人課題。"
+        ],
+        "en": [
+          "Technology-management program in Kagurazaka, Tokyo, weekday evenings and Saturdays, two years to the MOT degree.",
+          "Innovation-centred fusion of science, technology, and management, developing founders and CXOs.",
+          "Eight CXO knowledge domains; case discussions stress thinking power and imaginative 'delusion power'.",
+          "Seminars and a graduation paper turn personal challenges into final output."
+        ],
+        "sources": [
+          "https://www.tus.ac.jp/assets/tus-mot_guidebook2025.pdf"
+        ]
+      },
+      "choiceReasons": [
+        "tech_management",
+        "part_time_flex",
+        "entrepreneurship",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "tus-mot-10f54196",
+          "title": "渡辺 順子｜修了生・在校生の声｜東京理科大学 MOT",
+          "author": null,
+          "sourceName": "東京理科大学 MOT（官方）",
+          "publishedAt": null,
+          "url": "https://dept.tus.ac.jp/mot/interview/junkowatanabe/",
+          "lang": "ja",
+          "summary": {
+            "zh": "製藥業在校生談為經驗找理論證據，並被課程政策中的「妄想力」吸引。適合評估：你是否想把直覺與想像，配上可驗證的經營理論與跨業同儕討論。",
+            "en": "A pharma student seeks theoretical evidence for her experience and was drawn by the curriculum's 'delusion power'. Useful if you want to pair intuition and imagination with testable management theory and cross-industry discussion."
+          },
+          "reasonTags": [
+            "tech_management",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "tus-mot-81f53021",
+          "title": "鵜木 晴奈｜修了生・在校生の声｜東京理科大学 MOT",
+          "author": null,
+          "sourceName": "東京理科大学 MOT（官方）",
+          "publishedAt": null,
+          "url": "https://dept.tus.ac.jp/mot/interview/harunaunoki/",
+          "lang": "ja",
+          "summary": {
+            "zh": "住宅業學生從技術轉行銷品牌，談技術與傳播的橋接、秋入學彈性與育兒工作並行。適合評估：理工背景轉品牌經營時，MOT 的跨界課程如何幫忙。",
+            "en": "A housing-industry student moving from engineering to marketing and branding discusses bridging technology and communication, autumn-entry flexibility, and balancing childcare and work. Useful for engineers crossing into brand management."
+          },
+          "reasonTags": [
+            "tech_management",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "kyushu-qbs",
+      "schoolFeatures": {
+        "zh": [
+          "福岡的社會人 MBA，平日晚間博多、週六伊都校園，兩年修畢。",
+          "以亞洲商業與技術經營（MOT）為雙主軸，培養國際商業專業人才。",
+          "設計×商業×創業的 DBEX 專修軌道，跨藝術工學府與創業中心。",
+          "亞洲夥伴校交換與海外研習，專案演習為必修。"
+        ],
+        "en": [
+          "Working-adult MBA in Fukuoka, weekday evenings in Hakata and Saturdays at Ito campus, over two years.",
+          "Twin pillars of Asian business and management of technology (MOT) for international business professionals.",
+          "DBEX track fusing design, business, and entrepreneurship across art-engineering and the entrepreneurship centre.",
+          "Asian partner-school exchange, overseas study tours, and a compulsory project seminar."
+        ],
+        "sources": [
+          "https://qbs.kyushu-u.ac.jp/"
+        ]
+      },
+      "choiceReasons": [
+        "tech_management",
+        "international",
+        "entrepreneurship",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kyushu-qbs-b1788275",
+          "title": "学生の声 | LIVE QBS 女性×QBS 特別座談会（1）",
+          "author": null,
+          "sourceName": "九州大学ビジネス・スクール（官方）",
+          "publishedAt": null,
+          "url": "https://qbs.kyushu-u.ac.jp/students-voice/live-qbs-02/live-qbs01/",
+          "lang": "ja",
+          "summary": {
+            "zh": "三位女性修了生談入學動機：體系化經營學、設計視角的 DBEX 與組織管理需求。適合評估：你是否願意為獨特軌道移居福岡，並在多元背景同儕中學習。",
+            "en": "Three women graduates discuss enrolling for systematic management study, the design-oriented DBEX track, and organisational management needs. Useful if you would relocate to Fukuoka for a distinctive track and diverse peers."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "location",
+            "international"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kyushu-qbs-712e6302",
+          "title": "学生の声 | LIVE QBS 女性×QBS 特別座談会（2）",
+          "author": null,
+          "sourceName": "九州大学ビジネス・スクール（官方）",
+          "publishedAt": null,
+          "url": "https://qbs.kyushu-u.ac.jp/students-voice/live-qbs-02/live-qbs02/",
+          "lang": "ja",
+          "summary": {
+            "zh": "座談續篇深入 DBEX：與藝術工學研究生和企業參加者組隊做服務企劃與海外 PBL。適合評估：你是否想用設計思考，處理沒有標準答案的社會課題。",
+            "en": "The roundtable continues into DBEX: teaming with art-engineering graduate students and company participants on service design and overseas PBL. Useful if you want design thinking for social problems without standard answers."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "tech_management"
+          ],
+          "verifiedAt": "2026-12-29"
         }
       ]
     }

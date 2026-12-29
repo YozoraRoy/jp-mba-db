@@ -310,9 +310,12 @@ async function runHome({ mobile = false, stored = null } = {}) {
   for (const [file, prefix] of [["index.html", "/programs/"], ["zh-tw/index.html", "/zh-tw/programs/"]]) {
     const htmlText = fs.readFileSync(path.join(ROOT, file), "utf-8");
     const cards = [...htmlText.matchAll(/class="home-insight-card" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(cards.length, insightsDoc.schools.length, `${file} insight card count`);
-    for (const entry of insightsDoc.schools) {
+    // Issue #151：首頁精選上限 9 張；全部 insights 校仍須有專頁 anchor。
+    assert.equal(cards.length, Math.min(9, insightsDoc.schools.length), `${file} insight card count`);
+    for (const entry of insightsDoc.schools.slice(0, 9)) {
       assert.ok(cards.includes(`${prefix}${entry.schoolId}/#school-insights`), `${file} card ${entry.schoolId}`);
+    }
+    for (const entry of insightsDoc.schools) {
       const programHtml = fs.readFileSync(path.join(ROOT, prefix.slice(1), entry.schoolId, "index.html"), "utf-8");
       assert.ok(programHtml.includes('id="school-insights"'), `${entry.schoolId} anchor`);
       assert.ok(programHtml.includes("scroll-margin-top"), `${entry.schoolId} scroll margin`);
