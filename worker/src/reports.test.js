@@ -161,7 +161,7 @@ async function reportsFetch(env, method, path, token, { origin = true } = {}) {
   if (token) headers.Cookie = `mba_session=${token}`;
   if (origin && method === 'DELETE') headers.Origin = SITE_ORIGIN;
   const res = await worker.fetch(new Request(`${API_ORIGIN}${path}`, { method, headers }), env);
-  return { status: res.status, json: await res.json().catch(() => ({})) };
+  return { status: res.status, headers: res.headers, json: await res.json().catch(() => ({})) };
 }
 
 test('列表：只回自己的未到期報告，新到舊，不含 payload', async () => {
@@ -173,8 +173,10 @@ test('列表：只回自己的未到期報告，新到舊，不含 payload', asy
       reportRow({ id: 'r-expired', expires_at: '2026-12-01T00:00:00Z' }),
     ],
   });
-  const { status, json } = await reportsFetch(makeEnv(db), 'GET', '/api/prep/reports', await tokenFor());
+  const { status, headers, json } = await reportsFetch(makeEnv(db), 'GET', '/api/prep/reports', await tokenFor());
   assert.equal(status, 200);
+  // Issue #159：清單禁止快取，完成 AI 功能後重抓不可拿到舊清單。
+  assert.equal(headers.get('Cache-Control'), 'no-store');
   assert.deepEqual(json.reports.map((r) => r.id), ['r-new', 'r-old']);
   assert.equal(json.reports[0].payload, undefined);
   assert.equal(json.reports[0].schoolId, 'kyushu-qbs');
@@ -192,6 +194,7 @@ test('單筆：本人可看含 payload；他人／不存在／到期一律 404�
   const mine = await reportsFetch(env, 'GET', '/api/prep/reports/report-1', await tokenFor());
   assert.equal(mine.status, 200);
   assert.equal(mine.json.report.payload.summary, '總結內容');
+  assert.equal(mine.headers.get('Cache-Control'), 'no-store');
 
   const other = await reportsFetch(env, 'GET', '/api/prep/reports/report-1', await tokenFor('google-2'));
   assert.equal(other.status, 404);
@@ -213,6 +216,7 @@ test('刪除：本人可刪；他人 404 不刪；缺 Origin 403', async () => {
   assert.equal(db.state.reports.length, 1);
   const mine = await reportsFetch(env, 'DELETE', '/api/prep/reports/report-1', await tokenFor());
   assert.equal(mine.status, 200);
+  assert.equal(mine.headers.get('Cache-Control'), 'no-store');
   assert.equal(db.state.reports.length, 0);
 });
 

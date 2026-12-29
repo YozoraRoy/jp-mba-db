@@ -51,7 +51,8 @@ function envOr(env, key, fallback) {
 function jsonResponse(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
+    // Issue #159：個人報告清單禁止快取，避免完成 AI 功能後重抓拿到舊清單、需 reload 才刷新。
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders },
   });
 }
 
