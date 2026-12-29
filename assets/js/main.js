@@ -41,6 +41,13 @@
       badgeInteractionHigh: "Interaction: High",
       badgeInteractionMedium: "Interaction: Medium",
       badgeInteractionLow: "Interaction: Low",
+      dlSchedule: "Class Schedule",
+      badgeScheduleDaytime: "Weekday Daytime",
+      badgeScheduleEveningWeekend: "Evenings / Weekends",
+      badgeScheduleMixed: "Daytime + Evenings/Weekends",
+      badgeScheduleOnline: "Mostly Online",
+      badgeScheduleUnknown: "Schedule Not Stated",
+      scheduleSourceLabel: "Official schedule source ↗",
     },
     "zh-Hant": {
       unknown: "未確認",
@@ -81,6 +88,13 @@
       badgeInteractionHigh: "互動：高",
       badgeInteractionMedium: "互動：中",
       badgeInteractionLow: "互動：低",
+      dlSchedule: "上課時段",
+      badgeScheduleDaytime: "平日白天",
+      badgeScheduleEveningWeekend: "夜間／週末",
+      badgeScheduleMixed: "白天＋夜間週末",
+      badgeScheduleOnline: "線上為主",
+      badgeScheduleUnknown: "時段未明文",
+      scheduleSourceLabel: "官方時段來源 ↗",
     },
   }[pageLang];
 
@@ -235,6 +249,34 @@
     });
   }
 
+  // Issue #149：上課時段（方案 A 互斥主值）；非法／缺失一律 unknown，不推測。
+  const SCHEDULE_BADGES = {
+    daytime: ["b-blue", "badgeScheduleDaytime"],
+    evening_weekend: ["b-amber", "badgeScheduleEveningWeekend"],
+    mixed: ["b-green", "badgeScheduleMixed"],
+    online: ["b-green", "badgeScheduleOnline"],
+    unknown: ["b-gray", "badgeScheduleUnknown"],
+  };
+  // 關鍵字搜尋類別詞（中英並列，搜「夜間」「週六」「weekend」皆可命中對應類別）。
+  const SCHEDULE_KEYWORDS = {
+    daytime: "平日白天 白天 daytime weekday",
+    evening_weekend: "夜間 週末 週六 evening evenings weekend weekends saturday",
+    mixed: "白天 夜間 週末 週六 daytime evening weekend saturday",
+    online: "線上 online",
+    unknown: "",
+  };
+  function scheduleValue(school) {
+    return Object.prototype.hasOwnProperty.call(SCHEDULE_BADGES, school.schedule) ? school.schedule : "unknown";
+  }
+  function scheduleCellHtml(school) {
+    const val = scheduleValue(school);
+    const [cls, labelKey] = SCHEDULE_BADGES[val];
+    const src = typeof school.scheduleSourceUrl === "string" && /^https?:\/\//.test(school.scheduleSourceUrl)
+      ? `<div style="margin-top:4px;"><a class="source-link" href="${escapeHtml(school.scheduleSourceUrl)}" target="_blank" rel="noopener noreferrer">${LABELS.scheduleSourceLabel}</a></div>`
+      : "";
+    return `<td data-col="schedule" data-label="${escapeHtml(LABELS.dlSchedule)}"><span class="badge ${cls}">${escapeHtml(LABELS[labelKey])}</span><div style="margin-top:4px;">${escapeHtml(getField(school, "scheduleNote"))}</div>${src}</td>`;
+  }
+
   function renderTable() {
     if (!schools.length) return;
     const q = document.getElementById("search").value.trim().toLowerCase();
@@ -246,6 +288,8 @@
     const coe = document.getElementById("coe").value;
     const interactionEl = document.getElementById("interaction");
     const interaction = interactionEl ? interactionEl.value : "all";
+    const scheduleEl = document.getElementById("schedule");
+    const schedule = scheduleEl ? scheduleEl.value : "all";
     const sort = document.getElementById("sort").value;
 
     let filtered = schools.filter((s) => {
@@ -266,11 +310,13 @@
       if (designated !== "all" && s.designated !== designated) return false;
       if (coe !== "all" && s.coe !== coe) return false;
       if (interaction !== "all" && ((interactionById.get(s.id) || {}).interactionLevel || "unknown") !== interaction) return false;
+      if (schedule !== "all" && scheduleValue(s) !== schedule) return false;
       if (q) {
         const en = s.en || {};
         const hay = [
-          s.name, s.meta, s.deadline, s.examText, s.coeText, s.focus,
-          en.name, en.meta, en.deadline, en.examText, en.coeText, en.focus,
+          s.name, s.meta, s.deadline, s.examText, s.coeText, s.focus, s.scheduleNote,
+          en.name, en.meta, en.deadline, en.examText, en.coeText, en.focus, en.scheduleNote,
+          SCHEDULE_KEYWORDS[scheduleValue(s)],
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -356,6 +402,7 @@
             ${sourceLinkHtml}
           </td>
           <td data-col="deadline" data-label="${escapeHtml(LABELS.dlDeadline)}">${statusBadge}${urgencyBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "deadline"))}</div></td>
+          ${scheduleCellHtml(s)}
           <td data-col="exam" data-label="${escapeHtml(LABELS.dlExam)}">${workingBadge}${generalBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "examText"))}</div></td>
           <td data-col="coe" data-label="${escapeHtml(LABELS.dlCoe)}">${coeBadge}<div style="margin-top:4px;">${escapeHtml(getField(s, "coeText"))}</div></td>
           <td data-col="tuition" data-label="${escapeHtml(LABELS.dlTuition)}"><strong>${escapeHtml(getField(s, "tuitionText"))}</strong></td>
@@ -399,10 +446,11 @@
     });
   });
 
-  // Issue #145：欄位設定。學校欄固定；桌面預設收合 focus，手機（≤768px，含 375px）
-  // 預設學校／期限／總成本／COE。偏好存 localStorage（全站唯一例外），
+  // Issue #145/#149：欄位設定。學校欄固定；桌面預設收合 focus（schedule 預設展開），
+  // 手機（≤768px，含 375px）預設學校／期限／總成本／COE（schedule 預設收合、可手動勾選）。
+  // 已存舊偏好（無 schedule）維持原樣不覆蓋。偏好存 localStorage（全站唯一例外），
   // 僅使用者實際修改後才寫入；恢復預設移除該鍵並回到裝置預設。
-  const HOME_COLUMNS = ["school", "deadline", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
+  const HOME_COLUMNS = ["school", "deadline", "schedule", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
   const COLUMNS_STORAGE_KEY = "mba-home-columns-v1";
   function defaultColumns() {
     return window.matchMedia("(max-width: 768px)").matches
@@ -492,7 +540,7 @@
     }
   });
 
-  ["search", "lang", "status", "track", "exam", "designated", "coe", "interaction", "sort"].forEach((id) => {
+  ["search", "lang", "status", "track", "exam", "designated", "coe", "interaction", "schedule", "sort"].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", renderTable);
@@ -501,7 +549,7 @@
 
   document.getElementById("resetBtn").addEventListener("click", () => {
     document.getElementById("search").value = "";
-    ["lang", "status", "track", "exam", "designated", "coe", "interaction", "sort"].forEach((id) => {
+    ["lang", "status", "track", "exam", "designated", "coe", "interaction", "schedule", "sort"].forEach((id) => {
       document.getElementById(id).value = id === "sort" ? "default" : "all";
     });
     renderTable();

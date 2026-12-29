@@ -554,6 +554,7 @@ footer.disclaimer a:hover { text-decoration: underline; }
 /* Issue #145：首頁學費／生活成本／總成本三欄＋表頭排序＋欄位設定。
    欄位顯隱由 main.js 在 table 上切換 hide-col-* class（學校欄固定，無此規則）。 */
 .home-table.hide-col-deadline [data-col="deadline"],
+.home-table.hide-col-schedule [data-col="schedule"],
 .home-table.hide-col-exam [data-col="exam"],
 .home-table.hide-col-coe [data-col="coe"],
 .home-table.hide-col-tuition [data-col="tuition"],
