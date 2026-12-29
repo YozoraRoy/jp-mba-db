@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generatedAt": "2026-12-29",
-  "phase": 2,
-  "note": "Phase 2: pilot 9 + 12 schools = 21/44, 50 reference articles. Summaries are original paraphrases with links to originals; no copied article text or images. Program-format differences (evening course, i-BA track, consultant track) are flagged in programNote.",
+  "phase": 3,
+  "note": "Phase 3: pilot 9 + 12 + 12 schools = 33/44, 74 reference articles. Summaries are original paraphrases with links to originals; no copied article text or images. Research-master's and other program-format differences are flagged in programNote.",
   "periodicReview": {
     "cadence": "monthly",
     "admissionsSeason": "increase frequency during admissions season",
@@ -1579,6 +1579,832 @@
           "reasonTags": [
             "entrepreneurship",
             "tech_management"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "doshisha-dbs",
+      "schoolFeatures": {
+        "zh": [
+          "京都的社會人向 MBA，企業策略、創新、行銷、財務會計與組織領導並重。",
+          "中小企業與京都傳統產業課題是課程亮點，不只談大企業經營。",
+          "可選修全英語 Global MBA 科目並計入學分，在國內接觸國際課堂。",
+          "修了生可回校旁聽的制度讓畢業後學習與人脈延續。"
+        ],
+        "en": [
+          "Kyoto working-adult MBA spanning strategy, innovation, marketing, finance/accounting and leadership.",
+          "SME and Kyoto traditional-industry topics are a curricular strength, not only large-company management.",
+          "English-taught Global MBA subjects can be taken for credit, adding an international classroom at home.",
+          "Alumni can return to sit in on lectures, keeping learning and networks alive after graduation."
+        ],
+        "sources": [
+          "https://bs.doshisha.ac.jp/bs/admission/",
+          "https://bs.doshisha.ac.jp/bs/outline/interview/22.html"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "entrepreneurship",
+        "international",
+        "alumni_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "doshisha-dbs-6b04a85c",
+          "title": "修了生インタビュー vol.22｜DBSで得た、企業支援の実践知と生涯学習の姿勢",
+          "author": "西山 裕子",
+          "sourceName": "同志社大学大学院ビジネス研究科（官方）",
+          "publishedAt": null,
+          "url": "https://bs.doshisha.ac.jp/bs/outline/interview/22.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "P&G 行銷與新創經驗後獨立的修了生，談為何選重視中小企業／傳統產業、又能修英語 Global MBA 科目的 DBS。適合評估：你是否想在京都把創業支援與國際視野一起補齊。",
+            "en": "A P&G marketing and startup alumna who went independent explains choosing DBS for SME/traditional-industry depth plus English Global MBA subjects. Useful if you want venture support and an international lens from Kyoto."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "international",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "doshisha-dbs-dd8d96d1",
+          "title": "修了生インタビュー vol.5｜「生きた学び」を実感。研究を経営戦略に生かし、業績が大躍進！",
+          "author": "山手 和幸",
+          "sourceName": "同志社大学大学院ビジネス研究科（官方）",
+          "publishedAt": null,
+          "url": "https://bs.doshisha.ac.jp/bs/outline/interview/05.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "製藥業主管談 DBS 理論與實務平衡、彈性修業年限與修了生回校制度，如何連到公司中長期策略。適合評估：在職進修時，學校支援與畢業後延續學習是否重要。",
+            "en": "A pharma executive links DBS's theory-practice balance, flexible completion period and alumni lecture access to mid-term corporate strategy. Useful for weighing support and post-graduation continuity while working."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "alumni_network",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "kitakyushu-k2bs",
+      "schoolFeatures": {
+        "zh": [
+          "北九州公立大學的專門職 MBA，平日晚間小倉站前＋週六校區授課。",
+          "革新事業創造、組織變革、區域產業振興與中小企業經營並重。",
+          "同學橫跨企業、公務、醫療與非營利，公共／非營利管理是特色。",
+          "公立學費水準，在職進修的總成本相對可控。"
+        ],
+        "en": [
+          "Public-university professional MBA in Kitakyushu: weekday evenings by Kokura Station, Saturdays on campus.",
+          "New-business creation, organisational change, regional industry and SME management in one curriculum.",
+          "Classmates span business, government, healthcare and nonprofits; public/nonprofit management is a strength.",
+          "Public tuition keeps the total cost of studying while working comparatively contained."
+        ],
+        "sources": [
+          "https://k2bs.kitakyu-u.ac.jp/?page_id=86"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "tuition_value",
+        "location",
+        "entrepreneurship"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kitakyushu-k2bs-1e54b951",
+          "title": "在学生の紹介",
+          "author": "K²BS 在學生",
+          "sourceName": "北九州市立大学大学院マネジメント研究科（官方）",
+          "publishedAt": null,
+          "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=86",
+          "lang": "ja",
+          "summary": {
+            "zh": "官方在學生介紹集，橫跨建設、醫療、鐵道、製造與地方團體，呈現 K²BS 同學組成與各自的學習目的。適合評估：你是否想在北九州與公共／醫療／企業混合的同學一起學。",
+            "en": "Official student profiles across construction, healthcare, rail, manufacturing and local groups show who studies at K²BS and why. Useful for judging a mixed public-healthcare-business cohort in Kitakyushu."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "location",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kitakyushu-k2bs-44b98546",
+          "title": "在学生によるMBAのススメ",
+          "author": "K²BS 在學生",
+          "sourceName": "北九州市立大学大学院マネジメント研究科（官方）",
+          "publishedAt": null,
+          "url": "https://k2bs.kitakyu-u.ac.jp/?page_id=214",
+          "lang": "ja",
+          "summary": {
+            "zh": "在學生以日記式短文談同學多樣性、學費與通學、50 代進修與時間管理。適合評估：在職加家庭之下，夜間＋週六的實際負荷與收穫是否成比例。",
+            "en": "Student diary-style posts cover cohort diversity, tuition and commuting, studying in one's fifties, and time management. Useful for weighing evening-plus-Saturday workload against payoff with a job and family."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "tuition_value",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "otaru-obs",
+      "schoolFeatures": {
+        "zh": [
+          "北海道國立商科大學的創業專攻 MBA，2004 年起提供專門職學位。",
+          "「創業」廣義包含新事業開發、組織革新與非營利改革。",
+          "小組討論、發表與事後報告反覆訓練溝通與事業計畫能力。",
+          "札幌／小樽在職通學，地方創生與中小企業課題貼近現場。"
+        ],
+        "en": [
+          "Entrepreneurship MBA at Hokkaido's national commerce university, professional degree since 2004.",
+          "Entrepreneurship broadly covers new-business development, organisational reform and nonprofit change.",
+          "Group discussion, presentations and follow-up reports repeatedly train communication and business planning.",
+          "Working-adult commuting in Sapporo/Otaru, close to regional-revitalisation and SME issues."
+        ],
+        "sources": [
+          "https://obs.otaru-uc.ac.jp/voice/"
+        ]
+      },
+      "choiceReasons": [
+        "entrepreneurship",
+        "part_time_flex",
+        "location",
+        "tuition_value"
+      ],
+      "referenceArticles": [
+        {
+          "id": "otaru-obs-bc9a36e6",
+          "title": "修了生の声",
+          "author": "OBS 修了生",
+          "sourceName": "小樽商科大学アントレプレナーシップ専攻（官方）",
+          "publishedAt": null,
+          "url": "https://obs.otaru-uc.ac.jp/voice/",
+          "lang": "ja",
+          "summary": {
+            "zh": "官方修了生聲音集（至 2022 年 3 月修了），談同期羈絆、自社課題的系統學習與地域貢獻。適合評估：你是否想把自己公司／地方課題直接當教材。",
+            "en": "Official alumni voices (through March 2022 graduates) on cohort bonds, studying one's own company systematically, and regional contribution. Useful if you want your company or region as the textbook."
+          },
+          "reasonTags": [
+            "entrepreneurship",
+            "alumni_network",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "otaru-obs-fb3dd588",
+          "title": "病院経営アドミニストレーター育成プログラム（HUHMA）受講生の声",
+          "author": "小島 伸枝／坂田 敦",
+          "sourceName": "小樽商科大学アントレプレナーシップ専攻（官方）",
+          "publishedAt": null,
+          "url": "https://obs.otaru-uc.ac.jp/huhma_program/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此文為 OBS 的醫院經營履修證明課程（HUHMA），非 MBA 專門職課程本體；適合看醫療經營連結，不代表 MBA 修課型態。",
+            "en": "This is OBS's hospital-management certificate (HUHMA), not the MBA itself; use it for healthcare-management links, not MBA format."
+          },
+          "summary": {
+            "zh": "醫療經營履修證明課程受講生談框架分析如何用回醫院方向說明與政策判讀。適合評估 OBS 的醫療／公共經營連結；注意此為履修證明課程，非 MBA 本體。",
+            "en": "Hospital-management certificate participants describe applying frameworks to hospital direction and policy reading. Useful for OBS's healthcare/public-management links; note this is a certificate program, not the MBA itself."
+          },
+          "reasonTags": [
+            "industry_network",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "hitotsubashi-sba",
+      "schoolFeatures": {
+        "zh": [
+          "一橋 SBA 經營分析：平日白天國立校區全日制，日語授課、定員約 40 名。",
+          "不要求實務經驗，新卒與社會人、留學生混合，平均年齡約 27 歲。",
+          "高度分析能力與學位論文並重，理論與現實往復是一橋傳統。",
+          "國立學費＋國際認證環境，另有與東京科學大學連携的醫療經濟等跨域課程。"
+        ],
+        "en": [
+          "Hitotsubashi SBA Business Analysis: full-time weekdays at Kunitachi, Japanese-taught, about 40 seats.",
+          "No work-experience requirement; new graduates, working adults and international students mix, average age about 27.",
+          "Advanced analytical training with a degree thesis; theory-practice iteration is the Hitotsubashi tradition.",
+          "National tuition with international accreditation, plus cross-field options such as health economics with Science Tokyo."
+        ],
+        "sources": [
+          "https://www.sba.hub.hit-u.ac.jp/ma/",
+          "https://www.ma.hub.hit-u.ac.jp/column/?filter=4"
+        ]
+      },
+      "choiceReasons": [
+        "faculty",
+        "tuition_value",
+        "international",
+        "alumni_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "hitotsubashi-sba-153329e0",
+          "title": "看護師から大学院へ―大志を持ってMBA取得を目指す",
+          "author": "大森 賢人",
+          "sourceName": "一橋ビジネススクール HUB-SBA MAGAZINE（官方）",
+          "publishedAt": "2025-05-26",
+          "url": "https://www.ma.hub.hit-u.ac.jp/column/2025/05/mba-8.php",
+          "lang": "ja",
+          "summary": {
+            "zh": "護理師背景修了生談選一橋的學費、國際認證與醫療經濟連携課程，以及護理師幸福度研究。適合評估：跨領域背景如何在一橋轉成研究主題與職涯。",
+            "en": "A nurse-turned-graduate explains choosing Hitotsubashi for tuition, accreditation and the health-economics link, and researching nurse well-being. Useful for turning a non-business background into a research theme and career."
+          },
+          "reasonTags": [
+            "faculty",
+            "tuition_value",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "hitotsubashi-sba-86404ece",
+          "title": "ミスミ・ベトナム人留学生奨学金受給 経営分析プログラム修了者グエン ティベットチンさんに聞く",
+          "author": "グエン ティベットチン",
+          "sourceName": "一橋ビジネススクール HUB-SBA MAGAZINE（官方）",
+          "publishedAt": "2024-12",
+          "url": "https://www.ma.hub.hit-u.ac.jp/column/2024/12/post-51.php",
+          "lang": "ja",
+          "summary": {
+            "zh": "越南留學生修了生談獎學金讓她專心研究、日語報告與小組討論的負荷，以及戰略思考如何用回工作。適合評估：留學生全日制日語 MBA 的語言與研究強度。",
+            "en": "A Vietnamese alumna describes scholarship support, Japanese report-writing and group-work intensity, and using strategic thinking at work. Useful for gauging language and research demands of a full-time Japanese MBA."
+          },
+          "reasonTags": [
+            "international",
+            "faculty",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "fukui-gcm",
+      "schoolFeatures": {
+        "zh": [
+          "福井大學國際地域管理專攻，定員 7 名的小規模專門職課程。",
+          "平日夜間＋週六在職進修，地方企業與自治體全球化課題為核心。",
+          "英語學習與海外實地研修並行，地域理解與國際視野一起培養。",
+          "同學年齡職種分散，辯論與討論是主要學習方式。"
+        ],
+        "en": [
+          "University of Fukui Global & Community Management: a small professional program, 7 seats.",
+          "Evenings plus Saturdays while working, centred on globalisation issues for local firms and municipalities.",
+          "English study with overseas field training builds regional understanding and global perspective together.",
+          "Mixed ages and occupations; debate and discussion drive the learning."
+        ],
+        "sources": [
+          "https://www.gcs.u-fukui.ac.jp/gcm/",
+          "https://www.gcs.u-fukui.ac.jp/gcm/voice/index.html"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "international",
+        "location",
+        "tuition_value"
+      ],
+      "referenceArticles": [
+        {
+          "id": "fukui-gcm-2d6a5b65",
+          "title": "クロストーク - 院生・修了生の声",
+          "author": "内田 治良／黒川 武志／芦澤 咲／吉田 祐記",
+          "sourceName": "福井大学国際地域マネジメント研究科（官方）",
+          "publishedAt": null,
+          "url": "https://www.gcs.u-fukui.ac.jp/gcm/voice/cross-talk.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "修了生與在院生座談，談兩年在職學習的益處與難處、海外研修後對福井的重新認識。適合評估：小規模課程的同學密度與地域連結是否合你。",
+            "en": "Alumni-current student roundtable on benefits and hurdles of two working years and rediscovering Fukui after overseas training. Useful for judging small-cohort density and regional ties."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "international",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "fukui-gcm-1e3683b3",
+          "title": "02 座談会 - 院生・修了生の声",
+          "author": "福井大学 GCM 院生・修了生",
+          "sourceName": "福井大学国際地域マネジメント研究科（官方）",
+          "publishedAt": null,
+          "url": "https://www.gcs.u-fukui.ac.jp/gcm/voice/02_senior.html",
+          "lang": "ja",
+          "summary": {
+            "zh": "座談談選校理由、行銷／組織／風險與國際關係等印象課程，以及學用如何連到組織改革與海外交易。適合評估：地方在職者把學習直接帶回公司的路徑。",
+            "en": "Roundtable on choosing Fukui, memorable marketing/organisation/risk and international-relations classes, and applying learning to reform and overseas deals. Useful for local professionals taking study straight back to work."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "international",
+            "industry_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "kagawa-gsm",
+      "schoolFeatures": {
+        "zh": [
+          "香川大學地域管理專攻 MBA，定員 30 名，平日夜間＋週六。",
+          "經營系科目外可修地域公共系科目，民間與自治體同學混合。",
+          "專案研究連結地域現場，畢業後人脈延伸至行政、NPO 與企業。",
+          "國立學費，在四國在職進修的成本相對低。"
+        ],
+        "en": [
+          "Kagawa Regional Management MBA: 30 seats, weekday evenings plus Saturdays.",
+          "Regional-public subjects alongside business subjects; private-sector and municipal classmates mix.",
+          "Project research connects to regional sites; networks extend to government, NPOs and firms.",
+          "National tuition keeps working-adult study in Shikoku comparatively affordable."
+        ],
+        "sources": [
+          "https://www.recarin.kagawa-u.ac.jp/introduction/tiiki/"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "location",
+        "tuition_value",
+        "alumni_network"
+      ],
+      "referenceArticles": [
+        {
+          "id": "kagawa-gsm-b4db4cdb",
+          "title": "地域マネジメント研究科 – 学生の声",
+          "author": "谷澤 彰彦／大美 光代",
+          "sourceName": "香川大学リキャリスキル（官方）",
+          "publishedAt": null,
+          "url": "https://www.recarin.kagawa-u.ac.jp/introduction/tiiki/",
+          "lang": "ja",
+          "summary": {
+            "zh": "官方頁以學生聲音說明地マネ與其他商學院的差異：經營加地域公共科目、討論多、同學背景廣。適合評估：你是否想同時學企業經營與地域公共。",
+            "en": "Official page uses student voices to show the difference: business plus regional-public subjects, heavy discussion, wide backgrounds. Useful if you want company management and regional public policy together."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "location",
+            "case_method"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "kagawa-gsm-92ec479d",
+          "title": "大人の学び：香川大学大学院地域マネジメント研究科・社会人MBAラジオ",
+          "author": "香川大学 MBA 学生・修了生",
+          "sourceName": "RNC 西日本放送",
+          "publishedAt": null,
+          "url": "https://www.rnc.co.jp/radio/mba/",
+          "lang": "ja",
+          "summary": {
+            "zh": "地方放送局的社會人 MBA 廣播專頁，歷屆學生／修了生訪談集，呈現地域同學的學習動機。適合評估：四國在地人脈與在職學習氛圍。",
+            "en": "Regional broadcaster's working-adult MBA radio page collecting student/alumni interviews and motivations. Useful for sensing Shikoku networks and the study-while-working atmosphere."
+          },
+          "reasonTags": [
+            "location",
+            "alumni_network",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "tmu-mba",
+      "schoolFeatures": {
+        "zh": [
+          "東京都立大學 MBA：丸之內衛星校區，平日夜間＋週六，約 30 名。",
+          "教員一人平均約 3 名學生，小規模密度高的討論與論文指導。",
+          "修士論文（或課題論文）是核心，理論原典到實務應用一起讀。",
+          "公立學費＋都心立地，同學橫跨企業、行政與專業職。"
+        ],
+        "en": [
+          "Tokyo Metropolitan University MBA: Marunouchi satellite campus, evenings plus Saturdays, about 30 seats.",
+          "About three students per faculty member; dense small-group discussion and thesis supervision.",
+          "Master's (or project) thesis at the core, reading theory from originals to practice.",
+          "Public tuition and central location; classmates span business, government and professions."
+        ],
+        "sources": [
+          "https://www.biz.tmu.ac.jp/gs/mba/",
+          "https://www.biz.tmu.ac.jp/gs/mba/entrance_pr/"
+        ]
+      },
+      "choiceReasons": [
+        "location",
+        "tuition_value",
+        "faculty",
+        "part_time_flex"
+      ],
+      "referenceArticles": [
+        {
+          "id": "tmu-mba-684c247a",
+          "title": "在学生の声",
+          "author": "三輪 祐／吉備 則子",
+          "sourceName": "東京都立大学 経営学研究科（官方）",
+          "publishedAt": null,
+          "url": "https://www.biz.tmu.ac.jp/gs/mba/voice/",
+          "lang": "ja",
+          "summary": {
+            "zh": "2025 年度入學的銀行員與地方公務員談可攜帶能力、公共部門經營知與小規模討論。適合評估：都心在職進修與論文導向學習是否合你。",
+            "en": "2025 entrants from banking and local government discuss portable skills, public-sector management knowledge and small-group debate. Useful for judging central-Tokyo, thesis-oriented study while working."
+          },
+          "reasonTags": [
+            "location",
+            "faculty",
+            "part_time_flex"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "tmu-mba-5f58b80a",
+          "title": "修了生の声",
+          "author": "高橋 友輔／池田 晋平／本田 亮／近藤 倫子",
+          "sourceName": "東京都立大学 経営学研究科（官方）",
+          "publishedAt": null,
+          "url": "https://www.biz.tmu.ac.jp/gs/mba/voice02/",
+          "lang": "ja",
+          "summary": {
+            "zh": "修了生集談理論回返、論文寫作訓練與 ESG／治理等研究主題如何用回實務。適合評估：你是否想要「寫出一篇論文」型的 MBA 收穫。",
+            "en": "Alumni collection on returning to theory, thesis-writing training and topics such as ESG/governance applied at work. Useful if you want an MBA whose payoff is a written thesis."
+          },
+          "reasonTags": [
+            "faculty",
+            "tuition_value",
+            "alumni_network"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "osaka-mba",
+      "schoolFeatures": {
+        "zh": [
+          "大阪大學經營學系專攻研究型碩士，經營研究與商務兩課程共 28 名。",
+          "平日白天全日制、須寫修士論文，非夜間社會人課程。",
+          "經濟學研究科的理論與實證傳統，少人數研究指導。",
+          "國立學費，但全日制意味著需離職／休職規劃。"
+        ],
+        "en": [
+          "Osaka University Business Administration research master's: research and business courses, 28 seats total.",
+          "Full-time weekdays with a master's thesis, not an evening working-adult program.",
+          "Theory-and-evidence tradition of the Graduate School of Economics, small-cohort supervision.",
+          "National tuition, but full-time format means planning leave or resignation."
+        ],
+        "sources": [
+          "https://www.econ.osaka-u.ac.jp/admission/g-notice/"
+        ]
+      },
+      "choiceReasons": [
+        "faculty",
+        "tuition_value",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "osaka-mba-34c22e15",
+          "title": "大阪大学MBAとは？社会人でも通える？学費・難易度・入試対策を解説！",
+          "author": "アガルート公式 MBA",
+          "sourceName": "note（アガルート）",
+          "publishedAt": null,
+          "url": "https://note.com/agaroot_mba/n/neb872eb99428",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "解說文釐清大阪「MBA」實為經營學系專攻商務課程、全日制與在職不可兩立、學費與入試。適合評估：你是否接受研究型全日制而非夜間 MBA。",
+            "en": "Explainer clarifying Osaka's 'MBA' as the Business Administration business course, full-time and incompatible with a job, plus tuition and admissions. Useful for deciding on research full-time versus evening MBA."
+          },
+          "reasonTags": [
+            "faculty",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "osaka-mba-8928e858",
+          "title": "関西でMBAが取得できる大学院まとめ！人気ビジネススクール8選",
+          "author": "アガルート",
+          "sourceName": "国内MBAコラム",
+          "publishedAt": null,
+          "url": "https://www.agaroot.jp/domestic_mba/column/kansai/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "關西 MBA 比較文中大阪大學段落，定位其研究型、28 名少人數與論文必須。適合評估：與關西夜間專門職 MBA 並排比較時的取捨。",
+            "en": "Kansai MBA comparison's Osaka section positions its research focus, 28-seat cohort and required thesis. Useful for trade-offs against Kansai evening professional MBAs."
+          },
+          "reasonTags": [
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "utokyo-management",
+      "schoolFeatures": {
+        "zh": [
+          "東京大學經濟學研究科マネジメント専攻經營學コース，研究型碩士。",
+          "官方明示本研究科無 MBA 課程；學位為修士（經營學）。",
+          "組織、戰略、行銷、創新、人資、國際經營、經營史與會計並列。",
+          "平日全日制、修士論文必須；留學生與日本人同一入試、日語 N1 要求。"
+        ],
+        "en": [
+          "University of Tokyo Management major, Business Administration course: a research master's.",
+          "The graduate school states it has no MBA program; the degree is Master of Business Administration (research).",
+          "Organisation, strategy, marketing, innovation, HR, international business, business history and accounting side by side.",
+          "Full-time weekdays, thesis required; international applicants take the same exam, JLPT N1 required."
+        ],
+        "sources": [
+          "https://www.e.u-tokyo.ac.jp/fservice/program/course05.html",
+          "https://www.student.e.u-tokyo.ac.jp/grad/m-nyushi.html"
+        ]
+      },
+      "choiceReasons": [
+        "faculty",
+        "tuition_value",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "utokyo-management-b2c6de7c",
+          "title": "マネジメント専攻 経営学コース",
+          "author": "東京大学大学院経済学研究科",
+          "sourceName": "東京大学（官方）",
+          "publishedAt": null,
+          "url": "https://www.e.u-tokyo.ac.jp/fservice/program/course05.html",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "官方課程頁說明經營學的培養目標、科目群與教員研究分野。適合評估：你想跟的教授與研究主題是否在此，而不是找社會人 MBA。",
+            "en": "Official course page on aims, subject groups and faculty research fields. Useful for checking whether your target supervisor and theme are here, rather than seeking a working-adult MBA."
+          },
+          "reasonTags": [
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "utokyo-management-780fcf18",
+          "title": "大学院経済学研究科修士入試案内",
+          "author": "東京大学大学院経済学研究科",
+          "sourceName": "東京大学（官方）",
+          "publishedAt": null,
+          "url": "https://www.student.e.u-tokyo.ac.jp/grad/m-nyushi.html",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "官方入試案內明示無 MBA 課程、留學生同一試驗與 N1 要求、論文修了要件。適合評估：申請門檻與研究型學制的現實成本。",
+            "en": "Official admissions guide stating no MBA program, same exam for international applicants, N1 requirement and thesis completion. Useful for application thresholds and research-format costs."
+          },
+          "reasonTags": [
+            "faculty",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "hokudai-mba",
+      "schoolFeatures": {
+        "zh": [
+          "北海道大學經濟學院專修課程經營管理（MBA）コース，札幌校區。",
+          "官方明示非歐美個案討論中心，演習與研究成果報告書為軸。",
+          "出願前須取得指導希望教員事前內諾，研究計畫是關鍵。",
+          "國立學費；平日白天為主，社會人需長期履修等規劃。"
+        ],
+        "en": [
+          "Hokkaido University Business Management (MBA) Course in the specialised track, Sapporo campus.",
+          "Officially not a Western case-discussion curriculum; seminars and a research report are the axis.",
+          "Prior consent from a prospective supervisor is required before applying; the research plan is key.",
+          "National tuition; mainly weekday daytime, working adults need long-term enrolment planning."
+        ],
+        "sources": [
+          "https://www.econ.hokudai.ac.jp/g_course/overview/"
+        ]
+      },
+      "choiceReasons": [
+        "faculty",
+        "tuition_value",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "hokudai-mba-4764fe1c",
+          "title": "概要 – 北海道大学大学院経済学研究院・経済学院・経済学部",
+          "author": "北海道大学経済学院",
+          "sourceName": "北海道大学（官方）",
+          "publishedAt": null,
+          "url": "https://www.econ.hokudai.ac.jp/g_course/overview/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "官方概要說明專修課程定位、研究成果報告書與修了後出路。適合評估：研究導向 MBA 與個案型商學院的差異是否合你。",
+            "en": "Official overview of the specialised track, research report and graduate paths. Useful for judging research-led MBA versus case-based business school fit."
+          },
+          "reasonTags": [
+            "faculty",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "hokudai-mba-bd0b2d8e",
+          "title": "北海道大学のMBA(経済学院経営管理コース)を徹底解説",
+          "author": "スプリング・オンライン家庭教師",
+          "sourceName": "スプリング・オンライン家庭教師",
+          "publishedAt": null,
+          "url": "https://spring-online.jp/column/17292/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "解說文整理事前內諾流程、一般／社會人入試、學費與長期履修。適合評估：申請前要先鎖定教員與研究主題的時間成本。",
+            "en": "Explainer on prior-consent process, general/working-adult admissions, tuition and long-term enrolment. Useful for the time cost of locking a supervisor and theme before applying."
+          },
+          "reasonTags": [
+            "faculty",
+            "tuition_value"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "tohoku-econ-mgmt",
+      "schoolFeatures": {
+        "zh": [
+          "東北大學經濟經營學専攻研究型碩士，仙台川內校區。",
+          "經濟學與經營學融合，經濟經營研究與高度全球人才（GPEM）等路徑。",
+          "GPEM 以英語修經濟經營並含海外研鑽，與日語研究路徑不同。",
+          "留學生上位約三分之一有授業料全額／半額相當獎學金制度。"
+        ],
+        "en": [
+          "Tohoku Economics and Management research master's, Kawauchi campus, Sendai.",
+          "Economics-management integration, with research and Global Program in Economics & Management (GPEM) paths.",
+          "GPEM studies economics/management in English with overseas training, distinct from the Japanese research path.",
+          "Top roughly one-third of international entrants can receive full/half tuition-equivalent scholarships."
+        ],
+        "sources": [
+          "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2025/04/web-guide2026.pdf"
+        ]
+      },
+      "choiceReasons": [
+        "international",
+        "faculty",
+        "tuition_value",
+        "location"
+      ],
+      "referenceArticles": [
+        {
+          "id": "tohoku-econ-mgmt-6a03ce39",
+          "title": "東北大学経済学部・大学院経済学研究科 学部・研究科案内 2026",
+          "author": "東北大学経済学研究科",
+          "sourceName": "東北大学（官方）",
+          "publishedAt": "2025-04",
+          "url": "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2025/04/web-guide2026.pdf",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "官方案內含大學院課程構成、GPEM 修了生聲音與留學生數據。適合評估：英語 GPEM 與日語研究路徑哪條合你的語言與職涯。",
+            "en": "Official guide with graduate structure, a GPEM graduate voice and international-student data. Useful for choosing English GPEM versus Japanese research path by language and career."
+          },
+          "reasonTags": [
+            "international",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "tohoku-econ-mgmt-fccbdbab",
+          "title": "留学生に聞く東北大学での学び ―門戸開放の理念のなかで―",
+          "author": "東北大学広報室",
+          "sourceName": "東北大学特設サイト（官方）",
+          "publishedAt": null,
+          "url": "https://www.tohoku.ac.jp/tohokuuni_women/chapter10/",
+          "lang": "ja",
+          "programNote": {
+            "zh": "本站收錄為研究型碩士（非專門職 MBA 課程）；此文為官方／解說資料，適合看學制與研究環境，不代表社會人 MBA 的修課型態。",
+            "en": "Listed here as a research master's, not a professional MBA; this official/explainer source shows format and research environment, not a working-adult MBA timetable."
+          },
+          "summary": {
+            "zh": "經濟學研究科碩士留學生談選 GPEM 與仙台的理由、英語論文與日語學習並行。適合評估：留學生在仙台的生活與研究環境。",
+            "en": "A master's international student explains choosing GPEM and Sendai, writing in English while learning Japanese. Useful for international-student life and research environment in Sendai."
+          },
+          "reasonTags": [
+            "international",
+            "location"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "schoolId": "hiroshima-econ-mgmt",
+      "schoolFeatures": {
+        "zh": [
+          "廣島大學經濟・マネジメント課程，東千田校區夜間中心。",
+          "2027 年 4 月起經濟學與マネジメント統合，設マネジメント與ファイナンス分野。",
+          "理論與實務融合傳統，社會人院生多、須寫修士論文。",
+          "國立學費，中國地方在職進修的研究型選項。"
+        ],
+        "en": [
+          "Hiroshima Economics and Management course, evening-centred at Higashi-Senda campus.",
+          "From April 2027 economics and management integrate, with management and finance fields.",
+          "Theory-practice tradition, many working-adult students, master's thesis required.",
+          "National tuition; a research-format option for working adults in the Chugoku region."
+        ],
+        "sources": [
+          "https://www.hiroshima-u.ac.jp/node/53111"
+        ]
+      },
+      "choiceReasons": [
+        "part_time_flex",
+        "tuition_value",
+        "location",
+        "faculty"
+      ],
+      "referenceArticles": [
+        {
+          "id": "hiroshima-econ-mgmt-4c2b8c99",
+          "title": "＜在学生からのメッセージ＞土屋 光",
+          "author": "土屋 光",
+          "sourceName": "広島大学マネジメントプログラム（官方）",
+          "publishedAt": null,
+          "url": "https://www.hiroshima-u.ac.jp/mgt/message/students/m201502",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此文為 2027 年統合前マネジメント専攻／プログラム的經驗；本站收錄為統合後經濟・マネジメント課程，學制細節以官方最新簡章為準。",
+            "en": "Pre-2027-integration Management major experience; listed here is the integrated Economics and Management course, check the latest official guide for format details."
+          },
+          "summary": {
+            "zh": "博士前期在學生談理論與實務融合、會計經營課程與社會人學習環境。適合評估：夜間研究型課程與工作的相容性；注意為統合前マネジメント専攻經驗。",
+            "en": "Master's student on theory-practice fusion, accounting/management curriculum and working-adult environment. Useful for evening research-format compatibility; note pre-integration Management major experience."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "faculty"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "id": "hiroshima-econ-mgmt-e3535cfe",
+          "title": "＜在学生からのメッセージ＞北尾 勇",
+          "author": "北尾 勇",
+          "sourceName": "広島大学マネジメントプログラム（官方）",
+          "publishedAt": null,
+          "url": "https://www.hiroshima-u.ac.jp/mgt/message/students/m201503",
+          "lang": "ja",
+          "programNote": {
+            "zh": "此文為 2027 年統合前マネジメント専攻／プログラム的經驗；本站收錄為統合後經濟・マネジメント課程，學制細節以官方最新簡章為準。",
+            "en": "Pre-2027-integration Management major experience; listed here is the integrated Economics and Management course, check the latest official guide for format details."
+          },
+          "summary": {
+            "zh": "在學生談經驗不足以解題時如何用學術方法論補強、社會人友善課表。適合評估：你是否想用研究方法處理實務問題；同為統合前經驗。",
+            "en": "Student on using academic methodology when experience alone cannot solve problems, and a working-adult-friendly timetable. Useful for research-method problem solving; also pre-integration experience."
+          },
+          "reasonTags": [
+            "part_time_flex",
+            "location"
           ],
           "verifiedAt": "2026-12-29"
         }
