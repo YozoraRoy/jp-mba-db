@@ -34,7 +34,8 @@
         "tuitionText": "1-yr ¥3.321M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.8x (2026 actual: 3.84x)",
-        "focus": "General management, corporate strategy, finance, leadership (intensive 1-yr)"
+        "focus": "General management, corporate strategy, finance, leadership (intensive 1-yr)",
+        "scheduleNote": "Daytime (one-year full-time)"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -44,7 +45,11 @@
       ],
       "guidelinePdfUrls": [
         "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/06/2e65d1473290e5513d2bae1067791411.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "白天（1 年全日制）",
+      "scheduleSourceUrl": "https://www.waseda.jp/fcom/wbs/admission",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kyushu-qbs",
@@ -77,7 +82,8 @@
         "tuitionText": "2-yr approx. ¥1.354M (Admission fee ¥282k + tuition ¥535.8k/yr × 2)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.7–2.4x (est.)",
-        "focus": "Management of Technology (MOT), Asian business, corporate transformation, and new venture creation"
+        "focus": "Management of Technology (MOT), Asian business, corporate transformation, and new venture creation",
+        "scheduleNote": "Weekday evenings + Saturdays (Sundays for intensive/make-up classes only)"
       },
       "applicantTrack": "both",
       "examWorking": "no",
@@ -95,7 +101,11 @@
       ],
       "applicationStartDates": [
         "2026-12-21"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間＋週六（週日僅集中／補課）",
+      "scheduleSourceUrl": "https://qbs.kyushu-u.ac.jp/enrolled-student/schedule",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "aoyama-abs",
@@ -134,7 +144,8 @@
         "tuitionText": "Total approx. JPY 3,496,000 for 2 years (including JPY 290,000 admission fee, tuition, facility fees, and student association dues).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.5–4.7x (est.)",
-        "focus": "Global management, socially responsible leadership, corporate strategy, marketing, and financial innovation."
+        "focus": "Global management, socially responsible leadership, corporate strategy, marketing, and financial innovation.",
+        "scheduleNote": "Weekday daytime (Daytime Course)"
       },
       "guidelinePdfUrls": [
         "https://www.aoyamabs.jp/admissions/files/mba/download/2027_mba_youkou_zentai.pdf",
@@ -142,7 +153,11 @@
       ],
       "applicationStartDates": [
         "2027-01-08"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "平日白天（日間課程）",
+      "scheduleSourceUrl": "https://www.aoyama.ac.jp/lecture_info/2026/event_20260528",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "meiji-mbs",
@@ -175,7 +190,8 @@
         "tuitionText": "2-yr approx. ¥3.366M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0–2.5x (2025 actual: 2.47x)",
-        "focus": "Practical management, digital & organizational innovation, finance & leadership"
+        "focus": "Practical management, digital & organizational innovation, finance & leadership",
+        "scheduleNote": "Weekday evenings + Saturdays"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -188,7 +204,11 @@
       ],
       "applicationStartDates": [
         "2027-01-08"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間＋週六",
+      "scheduleSourceUrl": "https://www.meiji.ac.jp/mbs/6t5h7p0000227nih-att/mbs_guidebook_jp_2026.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "doshisha-dbs",
@@ -221,7 +241,8 @@
         "tuitionText": "2-yr approx. ¥2.978M (¥1.489M/yr × 2 + ¥25k alumni fee)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.1x (2025 actual: 2.05x)",
-        "focus": "Corporate strategy, innovation management, marketing, finance & leadership"
+        "focus": "Corporate strategy, innovation management, marketing, finance & leadership",
+        "scheduleNote": "Weekday evenings + Saturdays"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -235,7 +256,11 @@
       ],
       "applicationStartDates": [
         "2027-01-06"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間＋週六",
+      "scheduleSourceUrl": "https://bs.doshisha.ac.jp/bs/outline/purpose.html",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "chuo-cbs",
@@ -268,7 +293,8 @@
         "tuitionText": "2-yr ¥3.40M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0x (2026 actual: 2.04x)",
-        "focus": "Strategic management, accounting & finance, marketing, HR & organization"
+        "focus": "Strategic management, accounting & finance, marketing, HR & organization",
+        "scheduleNote": "Weekday evenings (online in principle) + in-person weekends"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -283,7 +309,11 @@
       "applicationStartDates": [
         "2026-12-18",
         "2027-01-22"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間（原則線上）＋週六日實體",
+      "scheduleSourceUrl": "https://www.chuo-u.ac.jp/uploads/2025/09/academics_pro_graduateschool_business_outlin_link06_2023.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kitakyushu-k2bs",
@@ -316,7 +346,8 @@
         "tuitionText": "2 years approx. ¥1.495M (Non-resident admission fee ¥423,000 + annual tuition ¥535,800; approx. ¥1.354M for Kitakyushu residents)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.2x (2026 actual: 1.17x)",
-        "focus": "Innovative business creation, organizational change, regional revitalization, SME management, and public/non-profit management (K²BS Professional MBA)"
+        "focus": "Innovative business creation, organizational change, regional revitalization, SME management, and public/non-profit management (K²BS Professional MBA)",
+        "scheduleNote": "Weekday evenings + all-day Saturdays"
       },
       "applicantTrack": "both",
       "examWorking": "no",
@@ -333,7 +364,11 @@
       ],
       "applicationStartDates": [
         "2026-12-21"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間＋週六全日",
+      "scheduleSourceUrl": "https://k2bs.kitakyu-u.ac.jp/wordpress/wp-content/uploads/2026/03/%E6%A7%98%E5%BC%8F%EF%BC%92%E3%80%80%E7%B5%8C%E5%96%B6%E7%B3%BB%E5%B0%82%E9%96%80%E8%81%B7%E5%A4%A7%E5%AD%A6%E9%99%A2%E7%82%B9%E6%A4%9C%E3%83%BB%E8%A9%95%E4%BE%A1%E5%A0%B1%E5%91%8A%E6%9B%B8%EF%BC%88%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E7%AB%8B%E5%A4%A7%E5%AD%A6%EF%BC%89.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "yamaguchi-mot",
@@ -376,7 +411,8 @@
         "tuitionText": "2-yr approx. ¥1.568M (Admission ¥282k + ¥642.96k/yr × 2)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.2x (official: enrollment/quota averaged 1.15x in 2020-2024; applicant ratio not published)",
-        "focus": "MOT: R&D management, IP strategy, open innovation, tech marketing & TRIZ"
+        "focus": "MOT: R&D management, IP strategy, open innovation, tech marketing & TRIZ",
+        "scheduleNote": "Saturdays mainly (Fukuoka/Hiroshima classes; excl. summer intensive)"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -391,7 +427,11 @@
       ],
       "applicationStartDates": [
         "2027-01-18"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "週六為主（福岡・廣島教室，夏季集中除外）",
+      "scheduleSourceUrl": "https://mot.yamaguchi-u.ac.jp/images/boshuu2026.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hosei-im",
@@ -431,7 +471,8 @@
         "tuitionText": "1-Year MBA: ¥2,924,000 (SME Consultant track: ¥3,124,000); 2-Year MBA total: ¥3,124,000 (Yr 1: ¥1,697,000, Yr 2: ¥1,427,000).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5x (est.)",
-        "focus": "Innovation management, SME management consultant training, corporate transformation, and strategic business practice (1-Year and 2-Year professional MBA tracks)."
+        "focus": "Innovation management, SME management consultant training, corporate transformation, and strategic business practice (1-Year and 2-Year professional MBA tracks).",
+        "scheduleNote": "Daytime, evening and Saturday classes available"
       },
       "guidelinePdfUrls": [
         "https://www.im.i.hosei.ac.jp/wp-content/uploads/2026/08/2027nyushiyoukou.pdf",
@@ -440,7 +481,11 @@
       "applicationStartDates": [
         "2027-01-13",
         "2027-02-03"
-      ]
+      ],
+      "schedule": "mixed",
+      "scheduleNote": "白天、夜間與週六皆可修",
+      "scheduleSourceUrl": "https://www.im.i.hosei.ac.jp/wp-content/uploads/2025/06/IM2024tenken_hyokahokokusyo.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "rikkyo-mba",
@@ -473,7 +518,8 @@
         "tuitionText": "2-yr approx. ¥2.318M",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.6x (2026 actual: 1.60x)",
-        "focus": "Business design, organizational strategy & practical corporate management"
+        "focus": "Business design, organizational strategy & practical corporate management",
+        "scheduleNote": "Completable with evening + Saturday classes (day/evening system)"
       },
       "applicantTrack": "both",
       "examWorking": "no",
@@ -486,7 +532,11 @@
       ],
       "applicationStartDates": [
         "2027-01-08"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "夜間＋週六可修畢（制度為晝夜開講制）",
+      "scheduleSourceUrl": "https://english.rikkyo.ac.jp/academics/graduate/business_administration.html",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "otaru-obs",
@@ -519,7 +569,8 @@
         "tuitionText": "2-yr approx. ¥1.354M (Admission ¥282k + ¥535.8k/yr × 2)",
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Overall 1.08–1.28x (Late working track ~2.5x)",
-        "focus": "Entrepreneurship, new venture creation, organizational renewal & regional revitalization"
+        "focus": "Entrepreneurship, new venture creation, organizational renewal & regional revitalization",
+        "scheduleNote": "Weekday evenings + Saturdays"
       },
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -533,7 +584,11 @@
       "guidelinePdfUrls": [
         "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/entre_youkou2027.pdf",
         "https://nyushi.otaru-uc.ac.jp/wp-content/uploads/sites/2/2026/05/2027nitteihyo_daigakuin.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間＋週六",
+      "scheduleSourceUrl": "https://obs.otaru-uc.ac.jp/wp-content/uploads/sites/4/2025/03/R7jikanwari.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "ritsumeikan-rbs",
@@ -566,7 +621,8 @@
         "tuitionText": "2-yr approx. ¥3.041M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.59x (2026 ref.)",
-        "focus": "Practical management, financial analysis, innovation, business succession & strategy"
+        "focus": "Practical management, financial analysis, innovation, business succession & strategy",
+        "scheduleNote": "Weekday evenings and weekends at Osaka Umeda (online up to half); weekday daytime at Osaka Ibaraki"
       },
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -577,7 +633,11 @@
       ],
       "guidelinePdfUrls": [
         "https://www.ritsumei.ac.jp/gr/April2027EntranceExaminationforInternationalStudentsRJMethod.pdf"
-      ]
+      ],
+      "schedule": "mixed",
+      "scheduleNote": "大阪梅田平日夜間與週末（線上不超過半數）；大阪茨木平日白天",
+      "scheduleSourceUrl": "https://www.ritsumei.ac.jp/gr/file/MBA_Brochure.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "ritsumeikan-mot",
@@ -616,11 +676,16 @@
         "tuitionText": "Approx. JPY 2.0–2.2M for the standard 2-year curriculum (subject to official annual fees; long-term study system available).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Varies by round",
-        "focus": "Management of Technology (MOT): R&D strategy, technology commercialization, AI & DX innovation implementation, and tech venture management."
+        "focus": "Management of Technology (MOT): R&D strategy, technology commercialization, AI & DX innovation implementation, and tech venture management.",
+        "scheduleNote": "Most lectures/seminars on weekday evenings and Saturdays (some online HyFlex)"
       },
       "guidelinePdfUrls": [
         "https://www.ritsumei.ac.jp/file.jsp?id=651871"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "多數講義與研討配置於平日夜間與週六（部分可線上）",
+      "scheduleSourceUrl": "https://www.ritsumei.ac.jp/mot/admission/request/file/2027examinationguide.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kyoto-gsm",
@@ -653,7 +718,8 @@
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top-tier)",
-        "focus": "Corporate management, finance, project management & global business"
+        "focus": "Corporate management, finance, project management & global business",
+        "scheduleNote": "Daytime Mon–Sat 8:45–18:00; cannot be completed on Saturdays/evenings only"
       },
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -664,7 +730,11 @@
       ],
       "guidelinePdfUrls": [
         "https://www.gsm.kyoto-u.ac.jp/wp-content/uploads/e5c0ae5c352a6b2140e2fa6253cce09e.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "週一至週六 8:45–18:00 白天開講，僅靠週六與夜間無法修畢",
+      "scheduleSourceUrl": "https://www.gsm.kyoto-u.ac.jp/about/outline/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kobe-mba",
@@ -697,7 +767,8 @@
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top Kansai National)",
-        "focus": "Project-based research, corporate strategy & organizational management"
+        "focus": "Project-based research, corporate strategy & organizational management",
+        "scheduleNote": "Saturdays in person at Rokkodai; weekday evenings online (18:20–21:30)"
       },
       "applicantTrack": "working_only",
       "examWorking": "yes",
@@ -707,7 +778,11 @@
       ],
       "guidelinePdfUrls": [
         "https://mba.kobe-u.ac.jp/kobemba_wp/wp-content/uploads/2026/06/1.R9MBA_application_procedure.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "週六六甲台實體、平日夜間（18:20–21:30）線上",
+      "scheduleSourceUrl": "https://mba.kobe-u.ac.jp/kobemba_wp/wp-content/uploads/2026/04/24718f2073e95d7ab9ba00571e6e23ff.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tsukuba-mba",
@@ -740,7 +815,8 @@
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "Medium-High",
-        "focus": "Strategy, organization & Business Project (ICP, BPD, IRR, OI/JI internships)"
+        "focus": "Strategy, organization & Business Project (ICP, BPD, IRR, OI/JI internships)",
+        "scheduleNote": "Tokyo Campus: weekday evenings and Saturdays (daytime and evening)"
       },
       "applicantTrack": "both",
       "examWorking": "no",
@@ -751,7 +827,11 @@
       "guidelinePdfUrls": [
         "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/03/06-1_Essay-Guideline.pdf",
         "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/08/06-2_How-to-Submit-Essay_rev1.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "東京校區：平日夜間、週六晝夜間",
+      "scheduleSourceUrl": "https://www.office.otsuka.tsukuba.ac.jp/program/business_master/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hitotsubashi-ics",
@@ -784,14 +864,19 @@
         "tuitionText": "1-yr approx. ¥930k / 2-yr approx. ¥1.568M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Premier National)",
-        "focus": "International corporate strategy, global leadership & Japanese business models"
+        "focus": "International corporate strategy, global leadership & Japanese business models",
+        "scheduleNote": "Weekday daytime (full-time English-taught MBA)"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
       "deadlineDates": [
         "2027-02-04"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "平日白天開講（全日制英語 MBA）",
+      "scheduleSourceUrl": "https://www.hub.hit-u.ac.jp/faq/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "iuj-gsim",
@@ -824,7 +909,8 @@
         "tuitionText": "Approx. ¥6.70M for 2-year programs (Admission fee ¥300k + Tuition ¥3.2M/yr; ¥4.20M for 1-year track)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Reviewed per round",
-        "focus": "100% English instruction, global management, leadership, multinational business & digital transformation (DX)"
+        "focus": "100% English instruction, global management, leadership, multinational business & digital transformation (DX)",
+        "scheduleNote": "Mainly weekday daytime 8:50–17:50 (a few seminars after 18:00)"
       },
       "applicantTrack": "both",
       "examWorking": "no",
@@ -836,7 +922,11 @@
       ],
       "guidelinePdfUrls": [
         "https://www2.iuj.ac.jp/admission/pdf/2027/Instructions_M_E.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "主要平日白天 8:50–17:50（少數研討 18:00 後）",
+      "scheduleSourceUrl": "https://www.iuj.ac.jp/assets/img/tt2026Fall.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "nucb-english",
@@ -869,14 +959,19 @@
         "tuitionText": "1-yr ¥2.88M / 2-yr ¥3.45M",
         "hspDetail": "30–35 pts (Non-designated; confirm if Immigration counts degree as 20 or 25 pts)",
         "ratio": "Approx. 1.3x (ref.)",
-        "focus": "100% Harvard Case Method, global strategy & leadership"
+        "focus": "100% Harvard Case Method, global strategy & leadership",
+        "scheduleNote": "Taught over weekends (weekday teaching is for MSc, not the MBA)"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
       "examGeneral": "na",
       "deadlineDates": [
         "2026-12-12"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "週末授課（平日授課為 MSc，非 MBA）",
+      "scheduleSourceUrl": "https://mba.nucba.ac.jp/en/event/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "globis-english",
@@ -909,7 +1004,8 @@
         "tuitionText": "1-yr ¥4.725M",
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Reviewed per round",
-        "focus": "Practical management, Technovate (Tech + Innovation) & leadership"
+        "focus": "Practical management, Technovate (Tech + Innovation) & leadership",
+        "scheduleNote": "Daytime on weekdays; weekends and Wednesdays typically off"
       },
       "applicantTrack": "working_only",
       "examWorking": "no",
@@ -920,7 +1016,11 @@
       ],
       "guidelinePdfUrls": [
         "https://school.globis.ac.jp/public/files/English/S01_t05_admission_guide_ft.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "平日白天上課，週末與週三通常休課",
+      "scheduleSourceUrl": "https://www.globis.ac.jp/programs/full-time-mba/faq/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "keio-kbs",
@@ -956,7 +1056,8 @@
         "tuitionText": "Approx. ¥4.45M for 2 years (based on 2026 schedule: 1st yr ¥2,227,600, 2nd yr ~¥2,226,000)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 3.0–4.0x (ref.)",
-        "focus": "Full-time Case Method education, general management leadership, international exchange, and corporate strategy"
+        "focus": "Full-time Case Method education, general management leadership, international exchange, and corporate strategy",
+        "scheduleNote": "Year 1 Mon–Fri 9:00–16:30; some Year 2 electives in evenings/on weekends"
       },
       "deadlineDates": [
         "2027-01-12"
@@ -967,7 +1068,11 @@
       ],
       "applicationStartDates": [
         "2026-12-25"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "一年級週一至週五 9:00–16:30；二年級部分科目夜間／週末",
+      "scheduleSourceUrl": "https://www.kbs.keio.ac.jp/graduate/mba/faq.html",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "isct-mot",
@@ -1003,12 +1108,17 @@
         "tuitionText": "National standard (2-yr approx. ¥1.354M)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top National Tech)",
-        "focus": "Management of Technology (MOT): R&D commercialization, IP & tech innovation"
+        "focus": "Management of Technology (MOT): R&D commercialization, IP & tech innovation",
+        "scheduleNote": "Mostly weekday evenings after 18:00 and Saturday daytime"
       },
       "deadlineDates": [
         "2026-06-10",
         "2026-10-29"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "多在平日 18 時後與週六白天開課",
+      "scheduleSourceUrl": "https://www.titech.ac.jp/planning-evaluation/pdf/199-2024tenken-hyoka-houkoku.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kwansei-iba-imc",
@@ -1044,7 +1154,8 @@
         "tuitionText": "2-yr total approx. ¥3.53M (Admission fee ¥200k + Tuition ¥720k/sem + Educational Development fee ¥112.5k/sem, misc. fees excluded).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (est.)",
-        "focus": "All-English professional MBA program designed to develop global business leaders equipped with scientific management acumen and strong ethical values."
+        "focus": "All-English professional MBA program designed to develop global business leaders equipped with scientific management acumen and strong ethical values.",
+        "scheduleNote": "Mainly daytime, Monday through Saturday, depending on courses taken"
       },
       "deadlineDates": [
         "2027-01-20"
@@ -1055,7 +1166,11 @@
       ],
       "applicationStartDates": [
         "2027-01-13"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "主要週一至週六白天開課（依修課而定）",
+      "scheduleSourceUrl": "https://iba.kwansei.ac.jp/imc/faq/students/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tus-mot",
@@ -1095,7 +1210,8 @@
         "tuitionText": "2-year total approx. ¥3.14M (Year 1: ¥1,672,740 [admission fee ¥200k, tuition ¥1.17M, education facilities fee ¥300k, mutual aid insurance ¥2,740]; Year 2: approx. ¥1.47M).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 1.5–2.0x (ref.)",
-        "focus": "Management of Technology (MOT): Integrating science/technology and management, business innovation, R&D & IP management, DX strategy, and governance."
+        "focus": "Management of Technology (MOT): Integrating science/technology and management, business innovation, R&D & IP management, DX strategy, and governance.",
+        "scheduleNote": "Weekday evenings (from 18:50) and all-day Saturdays"
       },
       "guidelinePdfUrls": [
         "https://www.tus.ac.jp/today/archive/2026/TOEFLiBT_GraduateAdmission_20260803.pdf",
@@ -1109,7 +1225,11 @@
       "deadlineKinds": {
         "2027-01-18": "overseas-arrive",
         "2027-02-22": "overseas-arrive"
-      }
+      },
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間（18:50 起）與週六全天",
+      "scheduleSourceUrl": "https://www.tus.ac.jp/assets/tus-mot_guidebook2026.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tsukuba-mba-ib",
@@ -1145,7 +1265,8 @@
         "tuitionText": "National university standard (approx. ¥1.354M for 2 years)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "Approx. 2.0x (ref.)",
-        "focus": "English-taught global business management, multinational corporate strategy, and Japanese business practices; capstone includes ICP, BPD, IRR, or internships (Professional Degree)"
+        "focus": "English-taught global business management, multinational corporate strategy, and Japanese business practices; capstone includes ICP, BPD, IRR, or internships (Professional Degree)",
+        "scheduleNote": "Weekday evenings 18:20–21:00 and all-day Saturdays 8:55–21:00"
       },
       "deadlineDates": [
         "2026-09-11"
@@ -1153,7 +1274,11 @@
       "guidelinePdfUrls": [
         "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/03/06-1_Essay-Guideline.pdf",
         "https://www.office.otsuka.tsukuba.ac.jp/wp/wp-content/uploads/2026/08/06-2_How-to-Submit-Essay_rev1.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間 18:20–21:00 與週六全天 8:55–21:00",
+      "scheduleSourceUrl": "https://www.mbaib.gsbs.tsukuba.ac.jp/academics/learning-model/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kyoto-imba",
@@ -1189,7 +1314,8 @@
         "tuitionText": "National university standard (Admission fee ¥282,000 + Tuition ¥535,800/year; approx. ¥1.354M for 2 years).",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top-tier)",
-        "focus": "Business Leadership, Service & Hospitality Management, Finance & Accounting, Sustainability."
+        "focus": "Business Leadership, Service & Hospitality Management, Finance & Accounting, Sustainability.",
+        "scheduleNote": "Daytime Mon–Sat (approx. 8:45–18:00); cannot be completed on Saturdays/evenings only"
       },
       "deadlineDates": [
         "2026-08-28"
@@ -1197,7 +1323,11 @@
       "guidelinePdfUrls": [
         "https://www.gsm.kyoto-u.ac.jp/en/wp-content/uploads/AY2027_Admission-Guidelines_2027.pdf",
         "https://www.gsm.kyoto-u.ac.jp/en/wp-content/uploads/iMBA_QA_2027.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "週一至週六白天（約 8:45–18:00），無法只靠週六與夜間修畢",
+      "scheduleSourceUrl": "https://www.gsm.kyoto-u.ac.jp/en/education/mba/curriculum/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "waseda-imba",
@@ -1233,12 +1363,17 @@
         "tuitionText": "2-yr approx. ¥3.98M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Popular English MBA)",
-        "focus": "2-year English global management, Asia-Pacific strategy & cross-cultural leadership"
+        "focus": "2-year English global management, Asia-Pacific strategy & cross-cultural leadership",
+        "scheduleNote": "Daytime two-year MBA program"
       },
       "deadlineDates": [
         "2027-01-20",
         "2027-03-31"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "白天上課的 2 年制課程",
+      "scheduleSourceUrl": "https://www.waseda.jp/fcom/wbs/en/about/program",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hitotsubashi-sba",
@@ -1274,14 +1409,19 @@
         "tuitionText": "Approx. ¥1.568M for 2 years (admission ¥282k, tuition ¥643k/yr)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Premier National)",
-        "focus": "Business analysis and empirical management research; intake 40, MBA, 2 years"
+        "focus": "Business analysis and empirical management research; intake 40, MBA, 2 years",
+        "scheduleNote": "Classes held during weekday daytime"
       },
       "deadlineDates": [
         "2026-07-10"
       ],
       "guidelinePdfUrls": [
         "https://www.sba.hub.hit-u.ac.jp/admission/guidebook/asset/3-1_2027.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "平日白天開課",
+      "scheduleSourceUrl": "https://www.sba.hub.hit-u.ac.jp/ma/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tuat-mot",
@@ -1320,14 +1460,19 @@
         "tuitionText": "Total approx. 1,568,000 JPY for 2 years (Admission fee: 282,000 JPY; Annual tuition: 642,960 JPY).",
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "Approx. 1.5x (2026 official figures: 59 applicants / 40 places)",
-        "focus": "Management of Technology (MOT): Integrating cutting-edge science and engineering fields (Life Science, Chemistry, Mechanics, and Information Science) with management strategy to develop innovative leaders, researchers, and project managers (STEM-oriented, lab-based system)."
+        "focus": "Management of Technology (MOT): Integrating cutting-edge science and engineering fields (Life Science, Chemistry, Mechanics, and Information Science) with management strategy to develop innovative leaders, researchers, and project managers (STEM-oriented, lab-based system).",
+        "scheduleNote": "Weekday-evening online lectures plus Saturday hybrid classes (student-status daytime lab-guidance condition in COE note)"
       },
       "guidelinePdfUrls": [
         "https://mot.tuat.ac.jp/_files/ugd/63740b_05b672be02fa403c82c559de89cbb43f.pdf"
       ],
       "applicationStartDates": [
         "2027-02-15"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間線上講義＋週六混合授課（留學身分平日白天研究室指導條件見 COE 備註）",
+      "scheduleSourceUrl": "https://mot.tuat.ac.jp/for-working-adults",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "fukui-gcm",
@@ -1364,11 +1509,16 @@
         "tuitionText": "Approx. ¥1.354M for 2 years (admission ¥282k, tuition ¥535.8k/yr; overseas training extra)",
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Management leaders tackling globalization challenges for regional firms and municipalities; intake 7, Master of Global and Community Management (professional), 2 years"
+        "focus": "Management leaders tackling globalization challenges for regional firms and municipalities; intake 7, Master of Global and Community Management (professional), 2 years",
+        "scheduleNote": "Mainly weekday (Tue/Thu) evenings and Saturdays"
       },
       "guidelinePdfUrls": [
         "https://www.u-fukui.ac.jp/wp/wp-content/uploads/bsy27_gcm_boshuyoko_m.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "以平日（週二、週四）夜間與週六開課為主",
+      "scheduleSourceUrl": "https://www.gcs.u-fukui.ac.jp/gcm/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kagawa-gsm",
@@ -1409,7 +1559,8 @@
         "tuitionText": "Approx. JPY 1.354M for 2 years (Admission fee JPY 282,000, Annual tuition JPY 535,800)",
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Developing regional business leaders and public sector innovators; total enrollment 30, Master of Business Administration (Professional), 2 years"
+        "focus": "Developing regional business leaders and public sector innovators; total enrollment 30, Master of Business Administration (Professional), 2 years",
+        "scheduleNote": "Weekday evenings 18:20–21:30 and Saturdays 8:50–19:30"
       },
       "applicationStartDates": [
         "2026-06-15",
@@ -1420,7 +1571,11 @@
       "guidelinePdfUrls": [
         "http://www.gsm.kagawa-u.ac.jp/pdf/2026bosyuyoukou.pdf",
         "https://www.kagawa-u.ac.jp/files/3017/7967/0091/2026.4.17.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間 18:20–21:30 與週六 8:50–19:30",
+      "scheduleSourceUrl": "http://www.gsm.kagawa-u.ac.jp/pdf/2024timetable_0516.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "nagano-si",
@@ -1464,11 +1619,16 @@
         "tuitionText": "Approx. ¥1.354M for 2 years (admission ¥282k, tuition ¥535.8k/yr)",
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Social innovation through collaboration across business, government, and NPOs; intake 10, MBA (professional), 2 years"
+        "focus": "Social innovation through collaboration across business, government, and NPOs; intake 10, MBA (professional), 2 years",
+        "scheduleNote": "Mon–Thu evenings online; Saturdays alternate in-person/online (biweekly on-campus in Year 1)"
       },
       "guidelinePdfUrls": [
         "https://www.u-nagano.ac.jp/media/SI_2027bosyuuyoukou_260529.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "週一至週四夜間線上，週六實體與線上交替（1 年級隔週週六到校）",
+      "scheduleSourceUrl": "https://www.u-nagano.ac.jp/si/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "kaishi-mba",
@@ -1505,11 +1665,16 @@
         "tuitionText": "¥3,200,000 total for 2 years (Admission fee: ¥200,000; Annual tuition: ¥1,250,000; Annual facility fee: ¥250,000; Tuition reduction available for international students).",
         "hspDetail": "35 pts (Professional 25 + JP Grad 10 + Non-designated 0)",
         "ratio": "See official announcement",
-        "focus": "Fosters entrepreneurial leadership for startup ventures and corporate innovation. Offers 5 core domains: business strategy, finance, technology, entrepreneurship, and business environment, conferring an MBA (Professional) degree."
+        "focus": "Fosters entrepreneurial leadership for startup ventures and corporate innovation. Offers 5 core domains: business strategy, finance, technology, entrepreneurship, and business environment, conferring an MBA (Professional) degree.",
+        "scheduleNote": "Weekday daytime and evenings, and some Saturday daytime"
       },
       "guidelinePdfUrls": [
         "https://kaishi.ac.jp/graduate-school/pdf/2027/application/y_ja2027-4.pdf"
-      ]
+      ],
+      "schedule": "mixed",
+      "scheduleNote": "平日白天與夜間、及部分週六白天開課",
+      "scheduleSourceUrl": "https://kaishi.ac.jp/graduate-school/about/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "apu-mba",
@@ -1552,11 +1717,16 @@
         "tuitionText": "¥4.4M total for 2 years (admission ¥200k, tuition ¥4.2M; 30–100% tuition-reduction scholarships at application; application fee ¥5,500 for overseas applicants by card)",
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "AACSB + AMBA accredited, Asia-Pacific multicultural campus; intake 40/yr, MBA, 2 years (1.5-year accelerated possible), April/September intakes; specializations: Japanese Management, Accounting & Finance, Marketing & Management, Entrepreneurship, Innovation & Operations"
+        "focus": "AACSB + AMBA accredited, Asia-Pacific multicultural campus; intake 40/yr, MBA, 2 years (1.5-year accelerated possible), April/September intakes; specializations: Japanese Management, Accounting & Finance, Marketing & Management, Entrepreneurship, Innovation & Operations",
+        "scheduleNote": "Mon–Fri periods 1–6, 08:45–19:40 (period 6: 18:00–19:40)"
       },
       "guidelinePdfUrls": [
         "https://s3-ap-northeast-1.amazonaws.com/apumate-doc/international/application_handbook_GR_27.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "週一至週五第 1–6 限 08:45–19:40（第 6 限 18:00–19:40）",
+      "scheduleSourceUrl": "https://en.apu.ac.jp/gradinfo/class_info/timetable/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tmu-mba",
@@ -1596,11 +1766,16 @@
         "tuitionText": "¥1.324M total for 2 years (non-Tokyo residents: admission ¥282k, tuition ¥520.8k/yr; Tokyo residents admission ¥141k)",
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Working-professional MBA at Marunouchi satellite campus; intake ~30, Master of Business Administration, 2 years, thesis (30 credits) or project paper (36 credits)"
+        "focus": "Working-professional MBA at Marunouchi satellite campus; intake ~30, Master of Business Administration, 2 years, thesis (30 credits) or project paper (36 credits)",
+        "scheduleNote": "Weekday evenings and Saturdays at Marunouchi Satellite Campus"
       },
       "guidelinePdfUrls": [
         "https://www.biz.tmu.ac.jp/wp-content/uploads/sites/19/2026/06/MBA2027zenki_adguide.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "平日夜間及週六於丸之內衛星校區上課",
+      "scheduleSourceUrl": "https://www.biz.tmu.ac.jp/?p=422",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "ynu-mba",
@@ -1643,11 +1818,16 @@
         "tuitionText": "¥1.354M total for 2 years (admission ¥282k, tuition ¥535.8k/yr)",
         "hspDetail": "40 pts (Academic Master 20 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Research-oriented Master of Business Administration, not a working-professional MBA; intake 30 (round 1), 2 years, master's thesis. Note: the YBS working-professional course cannot sponsor a student visa and is not listed"
+        "focus": "Research-oriented Master of Business Administration, not a working-professional MBA; intake 30 (round 1), 2 years, master's thesis. Note: the YBS working-professional course cannot sponsor a student visa and is not listed",
+        "scheduleNote": "Daytime master's: lectures and seminars basically on weekday daytime (YBS working-professional course is weekday evenings + Saturdays, not listed)"
       },
       "guidelinePdfUrls": [
         "https://www.b.ynu.ac.jp/admission/master/202704/guidelines.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "晝間通學博士前期基本平日白天講義與演習（YBS 社會人專修為平日夜間＋週六，未收錄）",
+      "scheduleSourceUrl": "https://www.b.ynu.ac.jp/admission/faq23.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hyogo-mba",
@@ -1688,11 +1868,16 @@
         "tuitionText": "Approx. ¥1.086–1.354M (admission ¥282k, tuition ¥535.8k/yr; second-year billing for the 1.5-year course to confirm; enrichment fee extra)",
         "hspDetail": "45 pts (Professional 25 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Regional innovation / healthcare / nursing-care management; intake 45, Master of Business Administration (professional), 1.5 years, Saturday classes"
+        "focus": "Regional innovation / healthcare / nursing-care management; intake 45, Master of Business Administration (professional), 1.5 years, Saturday classes",
+        "scheduleNote": "Saturdays in principle, with some exceptions"
       },
       "guidelinePdfUrls": [
         "https://www.u-hyogo.ac.jp/mba/pdf/mba_2027.pdf"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "以每週週六上課為原則（部分科目例外）",
+      "scheduleSourceUrl": "https://www.u-hyogo.ac.jp/mba/pdf/mba_timetable_tebiki2026.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "doshisha-gmba",
@@ -1744,12 +1929,17 @@
         "tuitionText": "¥1.836M total for 2 years (admission ¥200k, tuition ¥586k in Year 1 / ¥786k in Year 2, facilities ¥132k/yr)",
         "hspDetail": "45 pts (Professional 25 + Japan degree 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Full-time English-taught MBA (Global Business and Management Studies); intake 45, 2 years, 46 credits + thesis or research report, September entry; sustainability and global management"
+        "focus": "Full-time English-taught MBA (Global Business and Management Studies); intake 45, 2 years, 46 credits + thesis or research report, September entry; sustainability and global management",
+        "scheduleNote": "Daytime on weekdays (stated in official brochure)"
       },
       "applicationUrl": "https://gmba.doshisha.ac.jp/gmba/en/admissions_and_scholarships/how-to-apply.html",
       "guidelinePdfUrls": [
         "https://gmba.doshisha.ac.jp/files/gmba/page/2026_Admissions_Guide_(GENERAL_COMPANY).pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "平日白天開講（官方手冊明文 Daytime on weekdays）",
+      "scheduleSourceUrl": "https://gmba.doshisha.ac.jp/gmba/attach/page/GMBA-PAGE-EN-98/179305/file/2026_DBS_Bilingual_Brochure.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "osaka-mba",
@@ -1793,11 +1983,16 @@
         "tuitionText": "¥1.354M total for 2 years (Admission fee ¥282,000, Annual tuition ¥535,800; Examination fee ¥30,000 separate).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Academic research master's program in Management / Business Administration (Business Research and Business tracks; total quota 28), 2-year full-time requiring master's thesis."
+        "focus": "Academic research master's program in Management / Business Administration (Business Research and Business tracks; total quota 28), 2-year full-time requiring master's thesis.",
+        "scheduleNote": "2026 master's timetable: management subjects mainly weekday periods 1-5 (8:50-18:20)"
       },
       "guidelinePdfUrls": [
         "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/05/01_2027%E5%B9%B4%E5%BA%A6-%E5%8D%9A%E5%A3%AB%E5%89%8D%E6%9C%9F%E8%AA%B2%E7%A8%8B%EF%BC%88%E5%A4%8F%E5%AD%A3%E5%86%AC%E5%AD%A3%EF%BC%89%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "2026 前期課程時間割：經營學系科目集中平日第 1–5 限（8:50–18:20）",
+      "scheduleSourceUrl": "https://www.econ.osaka-u.ac.jp/wp-content/uploads/2026/02/2026-ｍ-1.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "shizenkan-mba",
@@ -1843,10 +2038,15 @@
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
         "focus": "Leadership & innovation MBA (Japanese or English track, Nihonbashi Tokyo, 2-yr professional degree)",
-        "langText": "Japanese/English tracks (part-time, while working)"
+        "langText": "Japanese/English tracks (part-time, while working)",
+        "scheduleNote": "About twice a week: one weekday evening and one full weekend day"
       },
       "applicationUrl": "https://shizenkan.ac.jp/en/admission_process_en/",
-      "langText": "日語／英語雙軌（在職 part-time）"
+      "langText": "日語／英語雙軌（在職 part-time）",
+      "schedule": "evening_weekend",
+      "scheduleNote": "每週約兩次：平日夜間一次、週末全天一次",
+      "scheduleSourceUrl": "https://shizenkan.ac.jp/en/admission_en/",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "utokyo-management",
@@ -1885,12 +2085,17 @@
         "tuitionText": "¥1.354M total for 2 years (admission fee ¥282,000, annual tuition ¥535,800).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Academic Research Master's degree (Master of Economics in Management; MBA professional program is explicitly not offered). Fields include management (strategy, organization, marketing, innovation, HR, international business, business history) and accounting (financial/management accounting). 2-year full-time daytime program requiring a master's thesis. Total quota for the Division of Management is 50."
+        "focus": "Academic Research Master's degree (Master of Economics in Management; MBA professional program is explicitly not offered). Fields include management (strategy, organization, marketing, innovation, HR, international business, business history) and accounting (financial/management accounting). 2-year full-time daytime program requiring a master's thesis. Total quota for the Division of Management is 50.",
+        "scheduleNote": "2026 S1 timetable: mainly weekday daytime periods, incl. Management Workshop"
       },
       "guidelinePdfUrls": [
         "https://www.student.e.u-tokyo.ac.jp/grad/2027M_youkou.pdf",
         "https://www.student.e.u-tokyo.ac.jp/grad/2027M_hosokusetsumeisyo.pdf"
-      ]
+      ],
+      "schedule": "daytime",
+      "scheduleNote": "2026 S1 時間割：平日開講為主，經營學工作坊等於平日白天時段",
+      "scheduleSourceUrl": "https://www.student.e.u-tokyo.ac.jp/S1.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hokudai-mba",
@@ -1930,7 +2135,8 @@
         "tuitionText": "Approx. ¥1.354M total for 2 years (admission fee ¥282,000, annual tuition ¥535,800).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Business Management (MBA) Course within the Professional Master's Program of Modern Economics and Business. Focuses on nurturing highly skilled professionals with strong research foundations, seminars, and master's thesis guidance. The guidelines explicitly note that this is not a conventional Western-style business school primarily driven by case discussions. Total quota for the Professional Master's program is approx. 30 students (including Economic Policy course; working-professional quota is a few)."
+        "focus": "Business Management (MBA) Course within the Professional Master's Program of Modern Economics and Business. Focuses on nurturing highly skilled professionals with strong research foundations, seminars, and master's thesis guidance. The guidelines explicitly note that this is not a conventional Western-style business school primarily driven by case discussions. Total quota for the Professional Master's program is approx. 30 students (including Economic Policy course; working-professional quota is a few).",
+        "scheduleNote": "2026 timetable: master's subjects mainly weekday periods 1-5 (8:45-18:00)"
       },
       "guidelinePdfUrls": [
         "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/04/09MCippan_revised20260423.pdf",
@@ -1939,7 +2145,11 @@
       "deadlineKinds": {
         "2026-07-10": "documents-arrive",
         "2026-12-08": "documents-arrive"
-      }
+      },
+      "schedule": "daytime",
+      "scheduleNote": "2026 時間割：修士科目平日第 1–5 限（8:45–18:00）為主",
+      "scheduleSourceUrl": "https://www.econ.hokudai.ac.jp/wp-content/uploads/2026/09/jikanwari_20260930.pdf",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "tohoku-econ-mgmt",
@@ -1979,7 +2189,8 @@
         "tuitionText": "International students: approx. ¥2.082M total for 2 years (admission fee ¥282,000, tuition ¥900,000/year starting AY2027; domestic students ¥535,800/year)",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Research-oriented master's degree (first 2-year doctoral stage, daytime full-time, master's thesis). Top one-third of admitted international students receive a scholarship equivalent to full or half tuition waiver"
+        "focus": "Research-oriented master's degree (first 2-year doctoral stage, daytime full-time, master's thesis). Top one-third of admitted international students receive a scholarship equivalent to full or half tuition waiver",
+        "scheduleNote": "Class schedule not stated in official admissions guidelines or graduate school pages (current timetable not published)"
       },
       "guidelinePdfUrls": [
         "https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2026/04/MC202704yoko.pdf"
@@ -1987,7 +2198,11 @@
       "deadlineKinds": {
         "2026-05-26": "documents-arrive",
         "2026-10-28": "documents-arrive"
-      }
+      },
+      "schedule": "unknown",
+      "scheduleNote": "官方募集要項與研究科頁未明文上課時段（現行時間割未公開）",
+      "scheduleSourceUrl": "",
+      "scheduleCheckedAt": "2026-12-29"
     },
     {
       "id": "hiroshima-econ-mgmt",
@@ -2027,14 +2242,19 @@
         "tuitionText": "Approx. ¥1,354,000 total for 2 years (admission fee ¥282,000, tuition fee ¥535,800/year).",
         "hspDetail": "40 pts (Academic Master 20 + JP Grad 10 + Designated 10)",
         "ratio": "See official announcement",
-        "focus": "Newly reorganized from April 2027 by integrating the Economics and Management programs into Economics & Management Course (Management and Finance fields). Primarily based at Higashi-Senda Campus with evening classes, training highly specialized professionals; 2-year duration requiring a master's thesis."
+        "focus": "Newly reorganized from April 2027 by integrating the Economics and Management programs into Economics & Management Course (Management and Finance fields). Primarily based at Higashi-Senda Campus with evening classes, training highly specialized professionals; 2-year duration requiring a master's thesis.",
+        "scheduleNote": "Tue–Fri 18:00–21:10 and Sat 11:00–18:25"
       },
       "guidelinePdfUrls": [
         "https://www.hiroshima-u.ac.jp/system/files/307255/%EF%BC%88%E6%8E%B2%E8%BC%89%E7%94%A8%EF%BC%89%E7%B5%8C%E6%B8%88%E3%83%BB%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_R9.2%EF%BC%88M%EF%BC%94%E6%9C%88%E5%85%A5%E5%AD%A6%EF%BC%89.pdf"
       ],
       "applicationStartDates": [
         "2027-01-05"
-      ]
+      ],
+      "schedule": "evening_weekend",
+      "scheduleNote": "週二至週五 18:00–21:10、週六 11:00–18:25",
+      "scheduleSourceUrl": "https://www.hiroshima-u.ac.jp/node/32577",
+      "scheduleCheckedAt": "2026-12-29"
     }
   ],
   "referencePeriodEn": "2027 Academic Year Intake (Auto-updated)",

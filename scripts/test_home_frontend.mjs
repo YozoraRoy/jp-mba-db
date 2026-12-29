@@ -38,13 +38,13 @@ assert.ok(livingDoc.sourceUrl.includes("studyinjapan.go.jp") && livingDoc.source
 
 const COLUMNS = ["school", "deadline", "schedule", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
 
-// Issue #149 資料口徑：44 校全覆蓋、值域互斥、checkedAt 一致、非 unknown 必有官方來源。
+// Issue #149/#155 資料口徑：44 校全覆蓋、值域互斥、checkedAt 日期格式、非 unknown 必有官方來源。
 {
   const counts = {};
   for (const s of schoolsDoc.schools) {
     assert.ok(["daytime", "evening_weekend", "mixed", "online", "unknown"].includes(s.schedule), `${s.id} schedule value`);
     counts[s.schedule] = (counts[s.schedule] || 0) + 1;
-    assert.equal(s.scheduleCheckedAt, "2026-12-29", `${s.id} scheduleCheckedAt`);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(s.scheduleCheckedAt || ""), `${s.id} scheduleCheckedAt`);
     assert.ok(s.scheduleNote && s.en && s.en.scheduleNote, `${s.id} scheduleNote zh/en`);
     if (s.schedule === "unknown") {
       assert.ok(s.scheduleNote.includes("未明文"), `${s.id} unknown note`);
@@ -52,7 +52,7 @@ const COLUMNS = ["school", "deadline", "schedule", "exam", "coe", "tuition", "li
       assert.ok(/^https?:\/\//.test(s.scheduleSourceUrl || ""), `${s.id} scheduleSourceUrl`);
     }
   }
-  assert.deepEqual(counts, { daytime: 12, evening_weekend: 22, mixed: 3, unknown: 7 });
+  assert.deepEqual(counts, { daytime: 17, evening_weekend: 23, mixed: 3, unknown: 1 });
   const css = fs.readFileSync(path.join(ROOT, "assets/css/main.css"), "utf-8");
   assert.ok(css.includes('.home-table.hide-col-schedule [data-col="schedule"]'), "hide-col-schedule css");
 }
