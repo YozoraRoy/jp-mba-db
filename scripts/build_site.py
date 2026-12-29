@@ -134,6 +134,15 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "badgeInteractionHigh": "Interaction: High",
         "badgeInteractionMedium": "Interaction: Medium",
         "badgeInteractionLow": "Interaction: Low",
+        "lblSchedule": "Class Schedule",
+        "scheduleOpts": [("all", "All"), ("daytime", "Weekday Daytime"), ("evening_weekend", "Evenings / Weekends"), ("mixed", "Daytime + Evenings/Weekends"), ("online", "Mostly Online"), ("unknown", "Not stated officially")],
+        "badgeScheduleDaytime": "Weekday Daytime",
+        "badgeScheduleEveningWeekend": "Evenings / Weekends",
+        "badgeScheduleMixed": "Daytime + Evenings/Weekends",
+        "badgeScheduleOnline": "Mostly Online",
+        "badgeScheduleUnknown": "Schedule Not Stated",
+        "scheduleSourceLabel": "Official schedule source ↗",
+        "scheduleCheckedLabel": lambda d: f"Checked {d}",
         "lblSort": "Sort By",
         "sortOpts": [
             ("default", "Default Order"),
@@ -434,6 +443,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
+        "thSchedule": "Class Schedule",
         "thExam": "Screening & Exams",
         "thCoe": "Student Visa (COE)",
         "thTuition": "Est. Total Tuition",
@@ -443,6 +453,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "thFocus": "Competition & Core Focus",
         "dlSchool": "University & Program",
         "dlDeadline": "Deadlines & Status",
+        "dlSchedule": "Class Schedule",
         "dlExam": "Screening & Exams",
         "dlCoe": "Student Visa (COE)",
         "dlTuition": "Est. Total Tuition",
@@ -592,6 +603,15 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "badgeInteractionHigh": "互動：高",
         "badgeInteractionMedium": "互動：中",
         "badgeInteractionLow": "互動：低",
+        "lblSchedule": "上課時段",
+        "scheduleOpts": [("all", "全部"), ("daytime", "平日白天"), ("evening_weekend", "夜間／週末"), ("mixed", "白天＋夜間週末"), ("online", "線上為主"), ("unknown", "官方未明文")],
+        "badgeScheduleDaytime": "平日白天",
+        "badgeScheduleEveningWeekend": "夜間／週末",
+        "badgeScheduleMixed": "白天＋夜間週末",
+        "badgeScheduleOnline": "線上為主",
+        "badgeScheduleUnknown": "時段未明文",
+        "scheduleSourceLabel": "官方時段來源 ↗",
+        "scheduleCheckedLabel": lambda d: f"查證日期 {d}",
         "lblSort": "排序方式",
         "sortOpts": [
             ("default", "預設分類排序"),
@@ -892,6 +912,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
+        "thSchedule": "上課時段",
         "thExam": "選考方式與筆試",
         "thCoe": "COE 簽證狀態",
         "thTuition": "預估總學費",
@@ -901,6 +922,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "thFocus": "估計倍率與核心課程",
         "dlSchool": "學校與專攻",
         "dlDeadline": "出願期限與狀態",
+        "dlSchedule": "上課時段",
         "dlExam": "選考方式與筆試",
         "dlCoe": "COE 簽證狀態",
         "dlTuition": "預估總學費",
@@ -1056,6 +1078,7 @@ def compute_urgency(school: dict[str, Any], today: date) -> tuple[str, int, str]
 HOME_COLUMNS: list[tuple[str, str]] = [
     ("school", "dlSchool"),
     ("deadline", "dlDeadline"),
+    ("schedule", "dlSchedule"),
     ("exam", "dlExam"),
     ("coe", "dlCoe"),
     ("tuition", "dlTuition"),
@@ -1179,6 +1202,36 @@ def render_columns_popover(ui: dict[str, Any]) -> str:
 
 
 
+# Issue #149：上課時段結構化欄位（方案 A 互斥主值）。schedule 值域固定，
+# scheduleNote / en.scheduleNote 為簡短事實型說明，scheduleSourceUrl 為官方
+# 來源（非 unknown 必有），scheduleCheckedAt 為查證日；不撞 sourceUrl/lastVerified。
+SCHEDULE_BADGE_KEYS = {
+    "daytime": "badgeScheduleDaytime",
+    "evening_weekend": "badgeScheduleEveningWeekend",
+    "mixed": "badgeScheduleMixed",
+    "online": "badgeScheduleOnline",
+    "unknown": "badgeScheduleUnknown",
+}
+
+
+def schedule_value(school: dict[str, Any]) -> str:
+    val = school.get("schedule")
+    return val if val in SCHEDULE_BADGE_KEYS else "unknown"
+
+
+def render_schedule_cell(school: dict[str, Any], lang: str, ui: dict[str, Any]) -> str:
+    val = schedule_value(school)
+    cls = {"daytime": "b-blue", "evening_weekend": "b-amber", "mixed": "b-green", "online": "b-green"}.get(val, "b-gray")
+    badge = f'<span class="badge {cls}">{html.escape(ui[SCHEDULE_BADGE_KEYS[val]])}</span>'
+    note = html.escape(get_field(school, "scheduleNote", lang, ui["unknown"]))
+    src = str(school.get("scheduleSourceUrl") or "")
+    link = (
+        f'<div style="margin-top:4px;"><a class="source-link" href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(ui["scheduleSourceLabel"])}</a></div>'
+        if src.startswith(("https://", "http://")) else ""
+    )
+    return f'<td data-col="schedule" data-label="{html.escape(ui["dlSchedule"])}">{badge}<div style="margin-top:4px;">{note}</div>{link}</td>'
+
+
 def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], today: date, interaction_entry: dict[str, Any] | None = None, living_doc: dict[str, Any] | None = None) -> str:
     sid = html.escape(str(school.get("id") or ""))
     status = school.get("status")
@@ -1274,13 +1327,14 @@ def render_school_row(school: dict[str, Any], lang: str, ui: dict[str, Any], tod
         int_badge = f'<div style="margin-top:4px;"><span class="badge {int_cls}">{html.escape(ui["badgeInteraction" + int_level.capitalize()])}</span></div>'
 
     living_td, total_td = render_living_cells(school, lang, ui, living_doc)
-    return f"""        <tr data-school-id="{sid}" data-interaction="{html.escape(int_level)}">
+    return f"""        <tr data-school-id="{sid}" data-interaction="{html.escape(int_level)}" data-schedule="{schedule_value(school)}">
           <td data-col="school" data-label="{html.escape(ui['dlSchool'])}">
             <div class="school-name">{name_html}</div>
             <div class="school-meta">{meta}</div>
             {source_link}
           </td>
           <td data-col="deadline" data-label="{html.escape(ui['dlDeadline'])}">{status_badge}{urgency_slot}<div style="margin-top:4px;">{deadline}</div></td>
+          {render_schedule_cell(school, lang, ui)}
           <td data-col="exam" data-label="{html.escape(ui['dlExam'])}">{working_badge}{general_badge}<div style="margin-top:4px;">{exam_text}</div></td>
           <td data-col="coe" data-label="{html.escape(ui['dlCoe'])}">{coe_badge}<div style="margin-top:4px;">{coe_text}</div></td>
           <td data-col="tuition" data-label="{html.escape(ui['dlTuition'])}"><strong>{tuition_text}</strong></td>
@@ -4950,6 +5004,12 @@ def render_page(
       </select>
     </div>
     <div class="control-group">
+      <label for="schedule">{html.escape(ui['lblSchedule'])}</label>
+      <select id="schedule">
+{render_options(ui['scheduleOpts'])}
+      </select>
+    </div>
+    <div class="control-group">
       <label for="sort">{html.escape(ui['lblSort'])}</label>
       <select id="sort">
 {render_options(ui['sortOpts'])}
@@ -4974,15 +5034,16 @@ def render_page(
     <table class="home-table" id="homeTable">
       <thead>
         <tr>
-          <th data-col="school" style="width:16%;">{html.escape(ui['thSchool'])}</th>
-          <th data-col="deadline" style="width:13%;">{html.escape(ui['thDeadline'])}</th>
-          <th data-col="exam" style="width:13%;">{html.escape(ui['thExam'])}</th>
-          <th data-col="coe" style="width:12%;">{html.escape(ui['thCoe'])}</th>
-          <th data-col="tuition" style="width:10%;"><button type="button" class="th-sort" data-sort-col="tuition" aria-label="{html.escape(ui['sortByLabel'](ui['dlTuition']))}">{html.escape(ui['thTuition'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th data-col="living" style="width:10%;"><button type="button" class="th-sort" data-sort-col="living" aria-label="{html.escape(ui['sortByLabel'](ui['dlLiving']))}">{html.escape(ui['thLiving'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th data-col="total" style="width:9%;"><button type="button" class="th-sort" data-sort-col="total" aria-label="{html.escape(ui['sortByLabel'](ui['dlTotal']))}">{html.escape(ui['thTotal'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-          <th data-col="hsp" style="width:9%;">{ui['thHsp']}</th>
-          <th data-col="focus" style="width:8%;">{html.escape(ui['thFocus'])}</th>
+          <th data-col="school" style="width:15%;">{html.escape(ui['thSchool'])}</th>
+          <th data-col="deadline" style="width:12%;">{html.escape(ui['thDeadline'])}</th>
+          <th data-col="schedule" style="width:10%;">{html.escape(ui['thSchedule'])}</th>
+          <th data-col="exam" style="width:12%;">{html.escape(ui['thExam'])}</th>
+          <th data-col="coe" style="width:11%;">{html.escape(ui['thCoe'])}</th>
+          <th data-col="tuition" style="width:9%;"><button type="button" class="th-sort" data-sort-col="tuition" aria-label="{html.escape(ui['sortByLabel'](ui['dlTuition']))}">{html.escape(ui['thTuition'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="living" style="width:9%;"><button type="button" class="th-sort" data-sort-col="living" aria-label="{html.escape(ui['sortByLabel'](ui['dlLiving']))}">{html.escape(ui['thLiving'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="total" style="width:8%;"><button type="button" class="th-sort" data-sort-col="total" aria-label="{html.escape(ui['sortByLabel'](ui['dlTotal']))}">{html.escape(ui['thTotal'])} <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+          <th data-col="hsp" style="width:8%;">{ui['thHsp']}</th>
+          <th data-col="focus" style="width:6%;">{html.escape(ui['thFocus'])}</th>
         </tr>
       </thead>
       <tbody id="tableBody">

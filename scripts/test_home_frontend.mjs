@@ -10,6 +10,9 @@
  * - 表頭排序 button 與下拉同步（aria-sort／▲▼），living/total 升降冪正確，
  *   缺生活成本資料者不分升降冪一律最後。
  * - data/living_costs.json 地區月額與 JASSO 2023 口徑一致（中國 83,000）。
+ * - Issue #149 上課時段：schedule 欄位開關（桌面預設展開、手機預設收合、
+ *   舊偏好不覆蓋）、schedule 篩選、關鍵字搜尋命中 scheduleNote 中英文與類別詞；
+ *   data/schools.json 44 校 schedule 全覆蓋、非 unknown 必有官方來源。
  *
  * 執行：node scripts/test_home_frontend.mjs
  */
@@ -33,7 +36,26 @@ assert.deepEqual(
 assert.equal(livingDoc.checkedAt, "2026-12-29");
 assert.ok(livingDoc.sourceUrl.includes("studyinjapan.go.jp") && livingDoc.sourceUrl.includes("cost-of-living"));
 
-const COLUMNS = ["school", "deadline", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
+const COLUMNS = ["school", "deadline", "schedule", "exam", "coe", "tuition", "living", "total", "hsp", "focus"];
+
+// Issue #149 資料口徑：44 校全覆蓋、值域互斥、checkedAt 一致、非 unknown 必有官方來源。
+{
+  const counts = {};
+  for (const s of schoolsDoc.schools) {
+    assert.ok(["daytime", "evening_weekend", "mixed", "online", "unknown"].includes(s.schedule), `${s.id} schedule value`);
+    counts[s.schedule] = (counts[s.schedule] || 0) + 1;
+    assert.equal(s.scheduleCheckedAt, "2026-12-29", `${s.id} scheduleCheckedAt`);
+    assert.ok(s.scheduleNote && s.en && s.en.scheduleNote, `${s.id} scheduleNote zh/en`);
+    if (s.schedule === "unknown") {
+      assert.ok(s.scheduleNote.includes("未明文"), `${s.id} unknown note`);
+    } else {
+      assert.ok(/^https?:\/\//.test(s.scheduleSourceUrl || ""), `${s.id} scheduleSourceUrl`);
+    }
+  }
+  assert.deepEqual(counts, { daytime: 12, evening_weekend: 22, mixed: 3, unknown: 7 });
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/main.css"), "utf-8");
+  assert.ok(css.includes('.home-table.hide-col-schedule [data-col="schedule"]'), "hide-col-schedule css");
+}
 
 class El {
   constructor(tag = "div") {
@@ -69,17 +91,23 @@ class El {
   focus() { this.focused = true; }
 }
 
-function makeSchool(id, tuitionNum) {
+function makeSchool(id, tuitionNum, schedule, scheduleNote, scheduleNoteEn) {
   return {
     id, name: id, meta: "meta", lang: "日語", status: "closed", statusLabel: "已截止",
     deadline: "期限", exam: "no", examText: "免筆試", coe: "confirmed", coeText: "可辦",
+    schedule, scheduleNote, scheduleSourceUrl: "https://example.com/schedule",
+    scheduleCheckedAt: "2026-12-29", en: { scheduleNote: scheduleNoteEn },
     tuitionNum, tuitionText: `¥${tuitionNum} 萬`, designated: "yes", hspDetail: "45 分",
     ratio: "1 倍", focus: "焦點", sourceUrl: "https://example.com/", deadlineDates: [],
   };
 }
 // a: 學費100萬＋東京130k×12=156萬→總256萬；b: 200萬＋近畿101k×24=242.4萬→總442.4萬；
 // c: 學費50萬、無生活成本資料（缺資料排序最後）。
-const testSchools = [makeSchool("a", 100), makeSchool("b", 200), makeSchool("c", 50)];
+const testSchools = [
+  makeSchool("a", 100, "daytime", "平日白天", "Weekday daytime"),
+  makeSchool("b", 200, "evening_weekend", "平日夜間＋週六", "Weekday evenings + Saturdays"),
+  makeSchool("c", 50, "unknown", "官方未明文上課時段", "Class schedule not stated officially"),
+];
 const testLiving = {
   regions: {
     tokyo: { labelZh: "東京", labelEn: "Tokyo", monthlyYen: 130000 },
@@ -94,7 +122,7 @@ const testLiving = {
 async function runHome({ mobile = false, stored = null } = {}) {
   const byId = {};
   const mk = (id, tag) => (byId[id] = new El(tag));
-  ["search", "lang", "status", "track", "exam", "designated", "coe", "interaction", "sort"]
+  ["search", "lang", "status", "track", "exam", "designated", "coe", "interaction", "schedule", "sort"]
     .forEach((id) => { mk(id, "select").value = id === "sort" ? "default" : "all"; });
   byId.search.value = "";
   mk("tableBody", "tbody"); mk("emptyState"); mk("resultCount", "span");
@@ -171,7 +199,7 @@ async function runHome({ mobile = false, stored = null } = {}) {
   assert.deepEqual(h.hiddenCols().sort(), ["exam", "focus"]);
   assert.equal(h.storageCalls.length, 1);
   assert.equal(h.storageCalls[0][1], "mba-home-columns-v1");
-  assert.deepEqual(JSON.parse(h.storageCalls[0][2]), ["school", "deadline", "coe", "tuition", "living", "total", "hsp"]);
+  assert.deepEqual(JSON.parse(h.storageCalls[0][2]), ["school", "deadline", "schedule", "coe", "tuition", "living", "total", "hsp"]);
   h.columnsResetBtn.dispatch("click");
   assert.deepEqual(h.storageCalls[1], ["remove", "mba-home-columns-v1"]);
   assert.deepEqual(h.hiddenCols(), ["focus"], "reset restores desktop default");
@@ -221,19 +249,54 @@ async function runHome({ mobile = false, stored = null } = {}) {
   sort.dispatch("change");
   assert.equal(livingBtn._closest.attrs["aria-sort"], undefined);
   assert.equal(livingBtn._indicator.textContent, "↕");
+
+  // Issue #149：schedule 篩選（桌面預設展開已由 hiddenCols=["focus"] 驗證）。
+  const scheduleSel = h.byId.schedule;
+  scheduleSel.value = "evening_weekend";
+  scheduleSel.dispatch("change");
+  assert.deepEqual(h.rowOrder(), ["b"], "schedule filter evening_weekend");
+  assert.ok(h.byId.tableBody.innerHTML.includes('data-col="schedule"'));
+  assert.ok(h.byId.tableBody.innerHTML.includes("平日夜間＋週六"));
+  scheduleSel.value = "unknown";
+  scheduleSel.dispatch("change");
+  assert.deepEqual(h.rowOrder(), ["c"], "schedule filter unknown");
+  scheduleSel.value = "all";
+  scheduleSel.dispatch("change");
+  assert.deepEqual(h.rowOrder(), ["a", "b", "c"]);
+
+  // 關鍵字搜尋：scheduleNote 中英文＋類別詞（夜間／週六／weekend／白天）。
+  for (const [q, order] of [["夜間", ["b"]], ["週六", ["b"]], ["weekend", ["b"]], ["白天", ["a"]]]) {
+    h.byId.search.value = q;
+    h.byId.search.dispatch("input");
+    assert.deepEqual(h.rowOrder(), order, `search ${q}`);
+  }
+  h.byId.search.value = "";
+  h.byId.search.dispatch("input");
+  assert.deepEqual(h.rowOrder(), ["a", "b", "c"]);
+
+  // 重設篩選一併重設 schedule。
+  scheduleSel.value = "daytime";
+  h.byId.resetBtn.dispatch("click");
+  assert.equal(scheduleSel.value, "all", "reset clears schedule filter");
 }
 
-// 手機預設（375px 屬 ≤768px）：學校／期限／總成本／COE。
+// 手機預設（375px 屬 ≤768px）：學校／期限／總成本／COE（schedule 預設收合）。
 {
   const h = await runHome({ mobile: true });
-  assert.deepEqual(h.hiddenCols().sort(), ["exam", "focus", "hsp", "living", "tuition"]);
+  assert.deepEqual(h.hiddenCols().sort(), ["exam", "focus", "hsp", "living", "schedule", "tuition"]);
   assert.deepEqual(h.storageCalls, [], "mobile default does not write localStorage");
+  // 手機可手動勾選 schedule 展開。
+  const scheduleBox = h.checkboxes.find((b) => b.attrs["data-col-toggle"] === "schedule");
+  assert.equal(scheduleBox.checked, false);
+  scheduleBox.checked = true;
+  scheduleBox.dispatch("change");
+  assert.ok(!h.hiddenCols().includes("schedule"), "mobile manual schedule toggle");
 }
 
-// 已存偏好優先於裝置預設，載入不覆寫。
+// 已存偏好優先於裝置預設，載入不覆寫；舊偏好（無 schedule）維持收合不被覆蓋。
 {
   const h = await runHome({ mobile: true, stored: JSON.stringify(["school", "tuition", "living"]) });
-  assert.deepEqual(h.hiddenCols().sort(), ["coe", "deadline", "exam", "focus", "hsp", "total"]);
+  assert.deepEqual(h.hiddenCols().sort(), ["coe", "deadline", "exam", "focus", "hsp", "schedule", "total"]);
   assert.deepEqual(h.storageCalls, [], "stored preference not rewritten on load");
 }
 
@@ -259,4 +322,21 @@ async function runHome({ mobile = false, stored = null } = {}) {
   }
 }
 
-console.log("HOME_FRONTEND_TESTS_PASSED: columns default/storage/popover, header+dropdown sort, missing-last, living data, home insight cards");
+// Issue #149 生成頁：雙語首頁 schedule 篩選＋44 校 schedule 欄；學校頁顯示時段＋官方來源。
+{
+  for (const file of ["index.html", "zh-tw/index.html"]) {
+    const htmlText = fs.readFileSync(path.join(ROOT, file), "utf-8");
+    assert.ok(htmlText.includes('<select id="schedule">'), `${file} schedule filter`);
+    assert.ok(htmlText.includes('data-col-toggle="schedule"'), `${file} schedule column toggle`);
+    assert.equal([...htmlText.matchAll(/<td data-col="schedule"/g)].length, 44, `${file} schedule cells`);
+    assert.equal([...htmlText.matchAll(/data-schedule="/g)].length, 44, `${file} data-schedule rows`);
+  }
+  const chuoZh = fs.readFileSync(path.join(ROOT, "zh-tw/programs/chuo-cbs/index.html"), "utf-8");
+  assert.ok(chuoZh.includes("上課時段") && chuoZh.includes("平日夜間（原則線上）＋週六日實體"), "chuo zh schedule");
+  assert.ok(chuoZh.includes("官方時段來源"), "chuo zh schedule source");
+  const chuoEn = fs.readFileSync(path.join(ROOT, "programs/chuo-cbs/index.html"), "utf-8");
+  assert.ok(chuoEn.includes("Class Schedule") && chuoEn.includes("Weekday evenings (online in principle)"), "chuo en schedule");
+  assert.ok(chuoEn.includes("Official schedule source"), "chuo en schedule source");
+}
+
+console.log("HOME_FRONTEND_TESTS_PASSED: columns default/storage/popover, header+dropdown sort, missing-last, living data, home insight cards, schedule column/filter/search");

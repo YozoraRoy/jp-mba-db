@@ -1703,6 +1703,36 @@ def _render_insights_section(entry, lang):
             + "".join(cards) + "</section>\n")
 
 
+# Issue #149：上課時段（方案 A 互斥主值）專頁顯示；與 build_site.py
+# SCHEDULE_BADGE_KEYS／assets/js/main.js SCHEDULE_BADGES 同步。
+_SCHEDULE_LABELS = {
+    "daytime": ("Weekday Daytime", "平日白天"),
+    "evening_weekend": ("Evenings / Weekends", "夜間／週末"),
+    "mixed": ("Daytime + Evenings/Weekends", "白天＋夜間週末"),
+    "online": ("Mostly Online", "線上為主"),
+    "unknown": ("Schedule Not Stated", "時段未明文"),
+}
+
+
+def _schedule_html(school: dict[str, Any], lang: str) -> str:
+    val = school.get("schedule") if school.get("schedule") in _SCHEDULE_LABELS else "unknown"
+    label = _SCHEDULE_LABELS[val][0 if lang == "en" else 1]
+    cls = {"daytime": "b-blue", "evening_weekend": "b-amber", "mixed": "b-green", "online": "b-green"}.get(val, "b-gray")
+    note = _field(school, "scheduleNote", lang)
+    src = str(school.get("scheduleSourceUrl") or "")
+    checked = str(school.get("scheduleCheckedAt") or "")
+    parts = [f'<span class="badge {cls}">{html.escape(label)}</span>']
+    if note:
+        parts.append(html.escape(note))
+    if src.startswith(("https://", "http://")):
+        src_label = "Official schedule source ↗" if lang == "en" else "官方時段來源 ↗"
+        parts.append(f'<a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{src_label}</a>')
+    if checked:
+        parts.append(html.escape(f"Checked {checked}" if lang == "en" else f"查證日期 {checked}"))
+    heading = "Class Schedule" if lang == "en" else "上課時段"
+    return f"<p><strong>{heading}:</strong> " + " · ".join(parts) + "</p>\n"
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1798,8 +1828,9 @@ def build_program_page(
 <h2>4. Examination &amp; Interview Format</h2>
 <p>{html.escape(exam_text)}</p>
 
-<h2>5. Teaching Language</h2>
+<h2>5. Teaching Language &amp; Class Schedule</h2>
 <p>{html.escape(teach_lang)}</p>
+{_schedule_html(school, lang)}
 
 <h2>6. Estimated Total Tuition</h2>
 <p><strong>{html.escape(tuition)}</strong> (verify latest enrollment &amp; facility fees in the official guidelines).</p>
@@ -1863,8 +1894,9 @@ def build_program_page(
 <h2>4. 選考方式與筆試／面試（Examination &amp; Interview）</h2>
 <p>{html.escape(exam_text)}</p>
 
-<h2>5. 授課語言（Teaching Language）</h2>
+<h2>5. 授課語言與上課時段（Teaching Language &amp; Class Schedule）</h2>
 <p>{html.escape(teach_lang)}</p>
+{_schedule_html(school, lang)}
 
 <h2>6. 預估總學費（Tuition）</h2>
 <p><strong>{html.escape(tuition)}</strong>（實際學雜費與入學金請以當年度官方募集要項為準）。</p>
