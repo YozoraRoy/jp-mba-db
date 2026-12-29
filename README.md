@@ -208,7 +208,8 @@ jp-mba-db/
 │   ├── build_site.py        # Static site generator (SSG)
 │   ├── content_pages.py     # Guide / about / program page templates
 │   ├── verify_seo.py        # SEO & deployment-safety checks
-│   └── test_prep_frontend.mjs  # /prep/ frontend smoke test (stub DOM)
+│   ├── test_prep_frontend.mjs  # /prep/ frontend smoke test (stub DOM)
+│   └── test_home_frontend.mjs  # homepage living-cost/columns smoke test (stub DOM)
 ├── worker/                  # Cloudflare Worker API (see worker/README.md)
 │   ├── wrangler.toml        # Worker config: domain, D1 binding, cron
 │   ├── migrations/          # D1 migrations 0001–0006, applied in order
@@ -261,6 +262,9 @@ python3 scripts/verify_seo.py
 
 # /prep/ frontend smoke test (run after a build; tests the generated page)
 node scripts/test_prep_frontend.mjs
+
+# Homepage living-cost columns / sorting / column settings smoke test (#145)
+node scripts/test_home_frontend.mjs
 
 # Worker unit tests (no wrangler / D1 / Resend / Google account needed)
 cd worker

@@ -526,7 +526,9 @@ if (filters.mode === 'schools') {
 return Array.isArray(filters.schoolIds) && filters.schoolIds.includes(school.id);
 }
 // mode === 'filters'：所有非 'all' 條件採 AND 交集。
-if (filters.lang && filters.lang!== 'all' && school.lang!== filters.lang) return false;
+// #134 雙語／多梯次語言：有 langs（值域僅「日語」「全英語」）以包含比對，
+  // 未設 langs 時 fallback 原 lang 精確比對（與前台 main.js 同邏輯）。
+  if (filters.lang && filters.lang!== 'all' && !(Array.isArray(school.langs) && school.langs.length ? school.langs.includes(filters.lang) : school.lang=== filters.lang)) return false;
 if (filters.coe && filters.coe!== 'all' && school.coe!== filters.coe) return false;
 if (filters.designated && filters.designated!== 'all' && school.designated!== filters.designated) return false;
 

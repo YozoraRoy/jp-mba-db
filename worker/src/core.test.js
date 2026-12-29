@@ -130,6 +130,29 @@ test('篩選 mode=schools 只匹配 schoolIds；lang / coe AND 交集', () => {
   assert.equal(matchesFilters(school({ lang: '全英語', coe: 'confirmed' }), f2), true);
 });
 
+test('篩選 lang 雙語／多梯次（#134）：langs 包含比對、未設 fallback lang 精確比對', () => {
+  const jp = { ...defaultFilters(), lang: '日語' };
+  const en = { ...defaultFilters(), lang: '全英語' };
+  const all = { ...defaultFilters(), lang: 'all' };
+  // 雙語／多梯次學校（山口 MOT、至善館型）：兩個篩選都命中。
+  const bilingual = school({ lang: '日語', langs: ['日語', '全英語'] });
+  assert.equal(matchesFilters(bilingual, jp), true);
+  assert.equal(matchesFilters(bilingual, en), true);
+  assert.equal(matchesFilters(bilingual, all), true);
+  // lang 為「日語／英語」但有 langs 時以 langs 為準（至善館型）。
+  const dualTrack = school({ lang: '日語／英語', langs: ['日語', '全英語'] });
+  assert.equal(matchesFilters(dualTrack, jp), true);
+  assert.equal(matchesFilters(dualTrack, en), true);
+  // 單語學校未設 langs：fallback 原精確比對，行為不變。
+  assert.equal(matchesFilters(school({ lang: '日語' }), jp), true);
+  assert.equal(matchesFilters(school({ lang: '日語' }), en), false);
+  assert.equal(matchesFilters(school({ lang: '全英語' }), en), true);
+  assert.equal(matchesFilters(school({ lang: '全英語' }), jp), false);
+  // langs 為空陣列視同未設，fallback lang。
+  assert.equal(matchesFilters(school({ lang: '日語', langs: [] }), jp), true);
+  assert.equal(matchesFilters(school({ lang: '日語', langs: [] }), en), false);
+});
+
 test('validateFilters：schoolIds 上限 30、非法枚舉值拒絕', () => {
   assert.equal(validateFilters({ schoolIds: Array.from({ length: 31 }, (_, i) => `s${i}`) }).ok, false);
   assert.equal(validateFilters({ lang: '法語' }).ok, false);

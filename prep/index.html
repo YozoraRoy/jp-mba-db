@@ -21,7 +21,7 @@
   gtag('js', new Date());
   gtag('config', 'G-4CQC6TWRVX');
 </script>
-<link rel="stylesheet" href="/assets/css/main.css?v=aa32b10f" />
+<link rel="stylesheet" href="/assets/css/main.css?v=f0b7d6f5" />
 
 <style>
 .prep-box { max-width: 860px; }
@@ -86,6 +86,61 @@
 .prep-item-notes { font-size: 0.85rem; color: #475569; margin-top: 2px; }
 .prep-timeline { list-style: none; padding: 0; }
 .prep-timeline li { padding: 6px 0; border-top: 1px solid #f1f5f9; }
+/* Issue #130：行事曆節點＋寄送指南（375px：連結可換行、表格容器橫滑不溢出頁面）。 */
+.prep-cal-node { overflow-wrap: anywhere; }
+.prep-cal-past { color: var(--muted); }
+.prep-cal-links { font-size: 0.85rem; margin-top: 2px; overflow-wrap: anywhere; }
+.prep-cal-past-group summary { cursor: pointer; padding: 6px 0; }
+/* Issue #143：圖形化行事曆（月格/週欄/清單、學校色、手機縮略+當日清單）。 */
+.prep-calendar { min-width: 0; }
+.prep-cal-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.prep-cal-views { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.prep-cal-viewbtn { border: 0; background: #fff; font: inherit; padding: 6px 16px; cursor: pointer; color: var(--muted); }
+.prep-cal-viewbtn[aria-pressed="true"] { background: var(--primary); color: #fff; font-weight: 700; }
+.prep-cal-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.prep-cal-navbtn { border: 1px solid var(--border); background: #fff; border-radius: 999px; font: inherit; padding: 4px 12px; cursor: pointer; }
+.prep-cal-period { min-width: 7em; text-align: center; }
+.prep-cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.prep-cal-legend-chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--border); background: #fff; border-radius: 999px; font: inherit; font-size: 0.85rem; padding: 3px 10px; cursor: pointer; max-width: 100%; }
+.prep-cal-legend-off { opacity: 0.4; text-decoration: line-through; }
+.prep-cal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.prep-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.prep-cal-wd { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 2px 0; }
+.prep-cal-cell { border: 1px solid #e2e8f0; border-radius: 8px; min-height: 92px; padding: 4px; box-sizing: border-box; min-width: 0; background: #fff; }
+.prep-cal-cell-out { background: #f8fafc; color: var(--muted); }
+.prep-cal-cell-today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.prep-cal-cell-sel { background: #eff6ff; }
+.prep-cal-daynum { border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.prep-cal-chips { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; min-width: 0; }
+.prep-cal-chip { display: inline-flex; gap: 4px; align-items: center; border: 0; border-radius: 6px; font: inherit; font-size: 0.75rem; line-height: 1.3; padding: 2px 6px; cursor: pointer; text-align: left; max-width: 100%; box-sizing: border-box; }
+.prep-cal-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prep-cal-chip-past { opacity: 0.55; }
+.prep-cal-more { border: 0; background: none; font: inherit; font-size: 0.75rem; color: var(--primary); cursor: pointer; text-align: left; padding: 0 4px; }
+.prep-cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.prep-cal-weekcol { border: 1px solid #e2e8f0; border-radius: 8px; min-height: 140px; padding: 6px; box-sizing: border-box; min-width: 0; background: #fff; }
+.prep-cal-daylist { margin-top: 14px; border-top: 1px solid #f1f5f9; }
+.prep-cal-daylist h3 { margin: 10px 0 4px; font-size: 1rem; }
+.prep-cal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: flex; justify-content: flex-end; }
+.prep-cal-drawer { background: #fff; width: min(380px, 92vw); height: 100%; overflow-y: auto; padding: 20px; box-sizing: border-box; position: relative; }
+.prep-cal-drawer h3 { margin: 8px 0; }
+.prep-cal-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+@media (max-width: 640px) {
+  .prep-cal-cell { min-height: 52px; padding: 2px; border-radius: 6px; }
+  .prep-cal-chip { padding: 1px 3px; font-size: 0.65rem; justify-content: center; }
+  .prep-cal-chip-text { display: none; }
+  .prep-cal-more { font-size: 0.65rem; padding: 0 2px; }
+  .prep-cal-week { grid-template-columns: minmax(0, 1fr); }
+  .prep-cal-weekcol { min-height: 0; }
+  .prep-cal-chips-week .prep-cal-chip-text { display: inline; }
+  .prep-cal-period { min-width: 0; }
+}
+.prep-doc-policy { border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; margin:10px 0; overflow-wrap:anywhere; }
+.prep-shipping { margin-top: 28px; }
+.prep-shipping ol { padding-left: 20px; }
+.prep-shipping li { margin: 6px 0; overflow-wrap: anywhere; }
+.prep-courier-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prep-courier { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 0.9rem; }
+.prep-courier th, .prep-courier td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .prep-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .prep-filters label { font-size: 0.9rem; color: #334155; }
 .prep-topics { list-style: none; padding: 0; }
@@ -219,8 +274,9 @@
           <p id="prep-overview-note" class="prep-overview-note sub-desc" hidden></p>
         </section>
         <section>
-          <h2 class="prep-section-title">Upcoming deadlines</h2>
-          <ul id="prep-timeline" class="prep-timeline"></ul>
+          <h2 class="prep-section-title">Application calendar (countdown plan)</h2>
+          <p class="sub-desc">Suggested preparation milestones counted back from each target school&#x27;s deadlines. These are planning suggestions, not official dates — always follow the school&#x27;s admission guidelines.</p>
+          <div id="prep-timeline" class="prep-calendar"></div>
         </section>
         <section id="prep-common-section" hidden>
           <h2 class="prep-section-title">Common materials</h2>
@@ -292,6 +348,14 @@
         </section>
       </div>
     </div>
+    <section id="prep-shipping-guide" class="prep-shipping">
+      <h2 class="prep-section-title">Shipping guide: sending application documents from Taiwan to Japan</h2>
+      <p class="sub-desc">For schools with paper must-arrive deadlines, confirm recipient details and documents with this checklist before sending. Addresses are not pre-filled here — always confirm from the admission guidelines.</p>
+      <ol><li>Confirm the recipient address: postal code, prefecture/city/ward, street address, building name/room — copy it exactly from the admission guidelines. This site does not hold official school addresses; confirm from the guidelines via the calendar&#x27;s guideline PDF / official link.</li><li>Confirm the recipient/unit: write the graduate school / admissions office name exactly as printed in the guidelines (do not translate or abbreviate), plus the phone number shown there.</li><li>Check every document against the guideline list and your prep checklist: originals vs copies, certificate validity, sealed recommendation letters, photo specs.</li><li>Sealing exception: transcripts/graduation certificates differ by school — Yamaguchi MOT and Otaru OBS must be sealed (unsealed not accepted); Kobe, Chuo, Rikkyo and Aoyama say do not seal / unseal to scan. For others follow the prep document-policy box and guidelines; do not seal or unseal on your own.</li><li>Keep copies: photocopy and scan everything before sending, and photograph the contents before sealing the envelope.</li><li>Pack and label: use a waterproof sleeve/cardboard against bending; write the recipient address, recipient name and your contact clearly; the courier waybill phone number is required.</li><li>Timing: ship 7 days before the must-arrive date as a safety line (EMS to Japan approx. 2-3 days plus customs/holiday buffer); within 3 days only urgent couriers remain and arrival is not guaranteed.</li><li>Keep the tracking number and receipt, and track on the courier&#x27;s official site; for EMS check both Chunghwa Post and Japan Post.</li><li>Confirm delivery: save a screenshot of the delivery record; if the guidelines offer an application-status check, confirm the school received it.</li></ol>
+      <div class="prep-courier-wrap"><table class="prep-courier"><thead><tr><th>Courier</th><th>Official transit time</th><th>Document fee</th><th>Notes / tracking</th><th>Official link</th></tr></thead><tbody><tr><td><strong>EMS (Chunghwa Post)</strong></td><td>Japan approx. 2-3 days (excluding customs and domestic delivery in Japan)</td><td>Per Chunghwa Post EMS rate table (no unverified price listed here)</td><td>Best value for regular documents; ship 7 days before the must-arrive date. Use EZPost first for electronic customs data to Japan.</td><td><a href="https://www.post.gov.tw/post/internet/U_english2/index.jsp?ID=3514040717" target="_blank" rel="noopener noreferrer">Chunghwa Post EMS delivery days ↗</a><br />Checked 2026-12-28</td></tr><tr><td><strong>DHL Express</strong></td><td>As fast as next business day (estimate shown with quote, varies by lane/service)</td><td>Official online quote (no account needed)</td><td>Urgent option; track with the 10-digit waybill number.</td><td><a href="https://www.dhl.com/tw-zh/home/express/shipping-and-tracking/shipping.html" target="_blank" rel="noopener noreferrer">DHL Taiwan shipping/quote ↗</a><br />Checked 2026-12-28</td></tr><tr><td><strong>FedEx</strong></td><td>Shown by the official Rate Tool (varies by service/postal code)</td><td>Official rates page / Rate Tool (new rates from 2027-01-04)</td><td>Urgent option; envelope/pak weight and packaging limits apply — confirm in the quote.</td><td><a href="https://www.fedex.com/en-tw/shipping/rates.html" target="_blank" rel="noopener noreferrer">FedEx Taiwan rates ↗</a><br />Checked 2026-12-28</td></tr><tr><td><strong>SF Express (Taiwan)</strong></td><td>Per official rates &amp; transit-time lookup (varies by service coverage)</td><td>Official rates &amp; transit-time lookup (international prices adjust from 2027-01-01)</td><td>Use depending on coverage; check the Japanese address is in the delivery area first.</td><td><a href="https://htm.sf-express.com/TW/EN/index.html" target="_blank" rel="noopener noreferrer">SF Express Taiwan (rates &amp; transit/tracking) ↗</a><br />Checked 2026-12-28</td></tr></tbody></table></div>
+      <p class="sub-desc">How to choose: compare EMS first for regular documents; with 3-7 days left compare DHL/FedEx urgent quotes; for SF Express confirm the Japanese address is covered first. Fees and transit times follow each courier&#x27;s official quote/notices — re-check before sending.</p>
+    </section>
+
   </main>
 
   <footer class="disclaimer">
@@ -301,14 +365,14 @@
 <script>
 window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
 </script>
-<script src="/assets/js/subscription.js?v=aa32b10f"></script>
+<script src="/assets/js/subscription.js?v=f0b7d6f5"></script>
 <script>
 
 (function () {
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No upcoming deadlines for your target schools.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockTopicHint": "Max 500 characters", "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.", "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.", "charCountTemplate": "{n} / {m} characters", "charAtLimitTemplate": "You have reached the {m}-character limit; anything beyond it will not be sent.", "charOverLimitTemplate": "You are over the {m}-character limit. Please shorten it before sending.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.", "subQuestionEnHint": "Max 500 characters", "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
+  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No deadlines on record for your target schools yet, so no calendar milestones can be shown. Pick schools with published deadlines, or use the general shipping guide below.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "calKindApplication": "application deadline (online)", "cal_applicationStart": "application opens", "cal_prepStart": "suggested start preparing documents (-30d)", "cal_recommendInvite": "invite recommenders (-30d)", "cal_recommendRemind": "remind recommenders (-14d)", "cal_transcript": "request transcripts / graduation certificate (-21d)", "cal_draft": "first draft of statements (-21d)", "cal_docCheck": "final document check (3 days before safe ship date)", "cal_shipSafe": "safe ship-by date (must-arrive -7d)", "cal_uploadCheck": "online upload check (-2d)", "calPast": "passed", "calPastGroupTemplate": "Past milestones ({n}) — expand", "calSchoolPage": "School page", "calOfficial": "Official application page", "calGuidelinePdf": "Guideline PDF", "calChecklist": "Prep checklist", "calShippingGuide": "Shipping guide", "docPolicyTitle": "Transcript / graduation certificate policy", "docValidityMonths": "issued within {n} months", "docValidityNone": "no issue-date limit (explicit)", "docValidityUnspecified": "officially unspecified — confirm before applying", "docTranscript": "Transcript", "docGradCert": "Graduation certificate", "docOriginal": "original required", "docOriginalAfter": "scan upload, original after admission", "docSealedRequired": "must be sealed", "docSealedNot": "do not seal / unseal", "docElectronicAccepted": "electronic accepted (see note)", "docElectronicRejected": "electronic/printouts rejected", "docUnspecified": "unspecified", "docSource": "Official source", "docChecked": "checked", "calTranscriptWindow": "validity {n} months — do not request before {d}", "calTranscriptNoLimit": "no issue-date limit", "calViewMonth": "Month", "calViewWeek": "Week", "calViewList": "List", "calPrev": "Previous", "calNext": "Next", "calToday": "Today", "calJumpNext": "Next milestone", "calMore": "+{n} more", "calDayEvents": "Milestones on {d}", "calNoDayEvents": "No milestones this day.", "calClose": "Close", "calOpenNewTab": "Open in new tab", "calEventDetail": "Milestone detail", "calLegend": "Schools (tap to filter)", "calOverdue": "overdue", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockTopicHint": "Max 500 characters", "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.", "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.", "charCountTemplate": "{n} / {m} characters", "charAtLimitTemplate": "You have reached the {m}-character limit; anything beyond it will not be sent.", "charOverLimitTemplate": "You are over the {m}-character limit. Please shorten it before sending.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.", "subQuestionEnHint": "Max 500 characters", "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -374,7 +438,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     if (filters.mode === "schools") {
       return Array.isArray(filters.schoolIds) && filters.schoolIds.indexOf(school.id) !== -1;
     }
-    if (filters.lang && filters.lang !== "all" && school.lang !== filters.lang) return false;
+    // #134 雙語／多梯次語言：有 langs 以包含比對，未設 fallback lang 精確比對。
+    if (filters.lang && filters.lang !== "all" && !(Array.isArray(school.langs) && school.langs.length ? school.langs.indexOf(filters.lang) !== -1 : school.lang === filters.lang)) return false;
     if (filters.coe && filters.coe !== "all" && school.coe !== filters.coe) return false;
     if (filters.designated && filters.designated !== "all" && school.designated !== filters.designated) return false;
     var track = filters.applicantTrack || "all";
@@ -398,6 +463,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   var schoolsById = {};
   var targetSchools = [];
   var prepBySchool = {};
+  var documentPolicies = {}; // Issue #141
   var facultyBySchool = {};
   var facultyDataAsOf = null;
   // Issue #40：面試題目（Phase 3 interview.json 直讀，與 prep.json 同模式；
@@ -452,6 +518,83 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     if (k === "documents-arrive") return STR.deadlineKindDocuments;
     if (k === "overseas-arrive") return STR.deadlineKindOverseas;
     return "";
+  }
+  // Issue #130：行事曆倒推節點。deadlineKinds 未標示/非法值 = 申請截止（線上）；
+  // documents-arrive / overseas-arrive 為紙本必着，寄送節點只對必着日產生。
+  var CAL_OFFSETS = { prepStart: -30, recommendInvite: -30, recommendRemind: -14,
+    transcript: -21, draft: -21, shipSafe: -7, docCheckFromShip: -3, uploadCheck: -2 };
+  function deadlineKindOf(school, dateStr) {
+    var k = school && school.deadlineKinds ? school.deadlineKinds[dateStr] : null;
+    return (k === "documents-arrive" || k === "overseas-arrive") ? k : "application";
+  }
+  function addDaysYmd(dateStr, delta) {
+    var ms = parseYmd(dateStr);
+    if (ms === null) return null;
+    var dt = new Date(ms + delta * 86400000);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+  }
+  // 同梯次去重：線上截止後 14 天內緊接必着日視為同一梯次（例：線上 1/4、
+  // 正本必着 1/8），準備節點以梯次最早截止日倒推一次，不重複產生。
+  function buildCalendarNodes(school, policy) {
+    var dates = (school.deadlineDates || []).filter(function (d) { return parseYmd(d) !== null; }).slice().sort();
+    var groups = [];
+    dates.forEach(function (d) {
+      var prev = groups[groups.length - 1];
+      var prevLast = prev ? prev[prev.length - 1] : null;
+      if (prev && deadlineKindOf(school, prevLast) === "application"
+          && deadlineKindOf(school, d) !== "application"
+          && diffDays(d, prevLast) >= 0 && diffDays(d, prevLast) <= 14) {
+        prev.push(d);
+      } else { groups.push([d]); }
+    });
+    var starts = (school.applicationStartDates || []).filter(function (d) { return parseYmd(d) !== null; }).slice().sort();
+    var nodes = [];
+    groups.forEach(function (group) {
+      var base = group[0];
+      var arriveDates = group.filter(function (d) { return deadlineKindOf(school, d) !== "application"; });
+      var onlineDates = group.filter(function (d) { return deadlineKindOf(school, d) === "application"; });
+      // 申請開始：取不晚於梯次首個截止日、且未被前一梯次用掉的最近一個開始日。
+      var start = null;
+      starts.forEach(function (st) { if (diffDays(base, st) >= 0) start = st; });
+      if (start) { nodes.push({ date: start, type: "applicationStart", base: base }); starts = starts.filter(function (x) { return x !== start; }); }
+      [["prepStart", CAL_OFFSETS.prepStart], ["recommendInvite", CAL_OFFSETS.recommendInvite],
+       ["transcript", CAL_OFFSETS.transcript], ["draft", CAL_OFFSETS.draft],
+       ["recommendRemind", CAL_OFFSETS.recommendRemind]].forEach(function (pair) {
+        var node = { date: addDaysYmd(base, pair[1]), type: pair[0], base: base };
+        if (pair[0] === "transcript" && policy) {
+          // Issue #141：效期窗倒推（null=未明文、0=明文不限、正整數=月數）。
+          var months = [policy.transcriptValidityMonths, policy.graduationCertValidityMonths]
+            .filter(function (v) { return typeof v === "number" && v > 0; });
+          if (months.length) {
+            var m = Math.min.apply(null, months);
+            var dt = new Date(parseYmd(base)); dt.setUTCMonth(dt.getUTCMonth() - m);
+            function pad2(n) { return (n < 10 ? "0" : "") + n; }
+            node.note = fmt(STR.calTranscriptWindow, { n: m,
+              d: dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate()) });
+          } else if (policy.transcriptValidityMonths === 0 && policy.graduationCertValidityMonths === 0) {
+            node.note = STR.calTranscriptNoLimit;
+          } else { node.note = STR.docValidityUnspecified; }
+        }
+        nodes.push(node);
+      });
+      arriveDates.forEach(function (d) {
+        var ship = addDaysYmd(d, CAL_OFFSETS.shipSafe);
+        nodes.push({ date: addDaysYmd(ship, CAL_OFFSETS.docCheckFromShip), type: "docCheck", base: d });
+        nodes.push({ date: ship, type: "shipSafe", base: d });
+      });
+      onlineDates.forEach(function (d) {
+        nodes.push({ date: addDaysYmd(d, CAL_OFFSETS.uploadCheck), type: "uploadCheck", base: d });
+      });
+      group.forEach(function (d) {
+        nodes.push({ date: d, type: "deadline", kind: deadlineKindOf(school, d), base: d });
+      });
+    });
+    return nodes.filter(function (n) { return n.date; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__prepCalendar = { buildCalendarNodes: buildCalendarNodes, addDaysYmd: addDaysYmd, deadlineKindOf: deadlineKindOf };
   }
   function nextDeadline(school) {
     if (!todayJst) return null;
@@ -608,13 +751,40 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
       + '<ul class="prep-topics">' + coursesHtml + "</ul>" + srcHtml;
   }
 
+  // Issue #141：成績單/畢業證明政策框（期限 null=未明文、0=明文不限）。
+  function docPolicyHtml(school) {
+    var pol = documentPolicies[school.id];
+    if (!pol) return "";
+    function validity(v) {
+      if (v === null || v === undefined) return STR.docValidityUnspecified;
+      if (v === 0) return STR.docValidityNone;
+      return fmt(STR.docValidityMonths, { n: v });
+    }
+    var bits = [STR.docTranscript + ": " + validity(pol.transcriptValidityMonths),
+      STR.docGradCert + ": " + validity(pol.graduationCertValidityMonths)];
+    if (pol.originalRequirement === "original") bits.push(STR.docOriginal);
+    else if (pol.originalRequirement === "original_after_upload") bits.push(STR.docOriginalAfter);
+    if (pol.sealed === "required") bits.push(STR.docSealedRequired);
+    else if (pol.sealed === "not_required") bits.push(STR.docSealedNot);
+    if (pol.electronicAccepted === "accepted") bits.push(STR.docElectronicAccepted);
+    else if (pol.electronicAccepted === "rejected") bits.push(STR.docElectronicRejected);
+    var note = pickLang(pol.validityNote, pol.validityNoteEn);
+    var trans = pickLang(pol.translationNote, pol.translationNoteEn);
+    var src = isSafeHttpUrl(pol.sourceUrl)
+      ? ' <a href="' + esc(pol.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.docSource) + " ↗</a>" : "";
+    return '<div class="prep-doc-policy"><strong>' + esc(STR.docPolicyTitle) + "</strong><br />"
+      + esc(bits.join(" · "))
+      + (note ? "<br />" + esc(note) : "") + (trans ? "<br />" + esc(trans) : "")
+      + src + (pol.checkedAt ? " · " + esc(STR.docChecked) + " " + esc(pol.checkedAt) : "") + "</div>";
+  }
+
   // 單校待辦清單分頁：材料三態按鈕（PUT /api/prep/progress 持久化，行為不變）。
   function renderMaterials(school) {
     var entry = prepBySchool[school.id];
     var mats = entry ? (entry.materials || []) : null;
     if (!mats || mats.length === 0) {
-      // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校。
-      return '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
+      // prep.json 無此校資料：顯示「資料整理中」，不擋其他學校（政策框仍顯示）。
+      return docPolicyHtml(school) + '<p class="sub-desc">' + esc(STR.pendingData) + "</p>";
     }
     var done = mats.filter(function (m) { return statusOf(school.id, m.itemId) === "done"; }).length;
     var pct = Math.round((done / mats.length) * 100);
@@ -629,7 +799,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         + (notes ? '<div class="prep-item-notes">' + esc(notes) + "</div>" : "")
         + "</div></li>";
     }).join("");
-    return '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
+    return docPolicyHtml(school) + '<div class="prep-progress"><div class="prep-bar"><div class="prep-bar-fill" style="width:' + pct + '%"></div></div>'
       + '<span class="prep-progress-text">' + esc(fmt(STR.progressTemplate, { d: done, t: mats.length })) + "</span></div>"
       + (next ? '<p class="prep-next">' + esc(STR.nextTodo) + "： " + esc(pickLang(next.name, next.nameEn)) + "</p>" : "")
       + '<ul class="prep-materials">' + items + "</ul>";
@@ -1405,25 +1575,320 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     });
   }
 
+  // Issue #130/#143：跨校行事曆。同一份倒推節點三種呈現（Roy 選定三種都做）：
+  // 月曆格（學校色膠囊＋工作圖示）／週視圖／清單；手機月曆縮略＋當日清單。
+  // 點事件開 overlay 詳情抽屜，詳情可另開新分頁（?event=school|type|date|base）。
+  var CAL_ICONS = { applicationStart: "▶", prepStart: "✎", recommendInvite: "✉",
+    recommendRemind: "⏰", transcript: "🎓", draft: "✍", docCheck: "✓",
+    shipSafe: "📦", uploadCheck: "⬆", deadline: "🏁" };
+  // 學校固定色：school.id 穩定雜湊對應色盤，增減學校顏色不跳動（AGY #143 note）。
+  var CAL_PALETTE = [
+    ["#dbeafe", "#1e40af"], ["#dcfce7", "#166534"], ["#fef3c7", "#92400e"],
+    ["#fce7f3", "#9d174d"], ["#e0e7ff", "#3730a3"], ["#ccfbf1", "#115e59"],
+    ["#ffedd5", "#9a3412"], ["#f3e8ff", "#6b21a8"], ["#fee2e2", "#991b1b"],
+    ["#ecfccb", "#3f6212"]
+  ];
+  function calSchoolColorIndex(schoolId) {
+    var h = 0, s = String(schoolId || "");
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % CAL_PALETTE.length;
+  }
+  function calEventKey(n) {
+    return [n.school.id, n.type, n.date, n.base || "", n.kind || ""].join("|");
+  }
+  var calView = "month"; // month | week | list
+  var calCursor = null; // 顯示基準日 YYYY-MM-DD（月/週視圖）
+  var calSelectedDate = null;
+  var calHiddenSchools = {}; // schoolId -> true（圖例篩選）
+  var calNodesCache = [];
+  var calDetailKey = null;
+  var calQueryChecked = false;
+
+  function calNodeLabel(n) {
+    if (n.type === "deadline") {
+      if (n.kind === "documents-arrive") return STR.deadlineKindDocuments;
+      if (n.kind === "overseas-arrive") return STR.deadlineKindOverseas;
+      return STR.calKindApplication;
+    }
+    return STR["cal_" + n.type] || n.type;
+  }
+  function calNodeLinks(n) {
+    var school = n.school;
+    var prefix = PAGE_LANG === "en" ? "" : "/zh-tw";
+    var links = ['<a href="' + prefix + "/programs/" + esc(school.id) + '/">' + esc(STR.calSchoolPage) + "</a>"];
+    var official = school.applicationUrl || school.sourceUrl;
+    if (isSafeHttpUrl(official)) links.push('<a href="' + esc(official) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.calOfficial) + " ↗</a>");
+    var pdfs = (school.guidelinePdfUrls || []).filter(isSafeHttpUrl);
+    if (pdfs.length) links.push('<a href="' + esc(pdfs[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(STR.calGuidelinePdf) + " ↗</a>");
+    links.push('<a href="#prep-detail" data-cal-school="' + esc(school.id) + '">' + esc(STR.calChecklist) + "</a>");
+    if (n.type === "shipSafe" || n.type === "docCheck") links.push('<a href="#prep-shipping-guide">' + esc(STR.calShippingGuide) + "</a>");
+    return links;
+  }
+  function calWhenBadge(n) {
+    if (n.days === null) return "";
+    if (n.days < 0) return '<span class="badge b-gray">' + esc(STR.calPast) + "</span>";
+    return '<span class="badge b-blue">' + esc(daysLabel(n.days)) + "</span>";
+  }
+  function calNodeHtml(n) {
+    return '<li class="prep-cal-node' + (n.days !== null && n.days < 0 ? " prep-cal-past" : "") + '">'
+      + "<strong>" + esc(n.date) + "</strong> " + calWhenBadge(n) + " · " + esc(schoolName(n.school))
+      + " · " + esc(CAL_ICONS[n.type] || "") + " " + esc(calNodeLabel(n))
+      + (n.note ? "（" + esc(n.note) + "）" : "")
+      + '<div class="prep-cal-links">' + calNodeLinks(n).join(" · ") + "</div></li>";
+  }
+  function calVisibleNodes() {
+    return calNodesCache.filter(function (n) { return !calHiddenSchools[n.school.id]; });
+  }
+  function calNodesOn(dateStr) {
+    return calVisibleNodes().filter(function (n) { return n.date === dateStr; });
+  }
+  function calChipHtml(n) {
+    var c = CAL_PALETTE[calSchoolColorIndex(n.school.id)];
+    var label = schoolName(n.school) + " · " + calNodeLabel(n);
+    return '<button type="button" class="prep-cal-chip' + (n.days !== null && n.days < 0 ? " prep-cal-chip-past" : "") + '"'
+      + ' data-cal-event="' + esc(calEventKey(n)) + '" title="' + esc(label) + '" aria-label="' + esc(n.date + " " + label) + '"'
+      + ' style="background:' + c[0] + ";color:" + c[1] + '">'
+      + '<span class="prep-cal-chip-icon" aria-hidden="true">' + esc(CAL_ICONS[n.type] || "•") + "</span>"
+      + '<span class="prep-cal-chip-text">' + esc(schoolName(n.school)) + "</span></button>";
+  }
+  function calFmtMonth(dateStr) {
+    var ms = parseYmd(dateStr); if (ms === null) return dateStr;
+    try {
+      return new Intl.DateTimeFormat(PAGE_LANG === "en" ? "en-US" : "zh-TW",
+        { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(ms));
+    } catch (e) { return dateStr.slice(0, 7); }
+  }
+  function calWeekdayNames() {
+    var out = [], base = Date.UTC(2026, 11, 28); // 2026-12-28 是週一
+    for (var i = 0; i < 7; i++) {
+      try {
+        out.push(new Intl.DateTimeFormat(PAGE_LANG === "en" ? "en-US" : "zh-TW",
+          { weekday: "short", timeZone: "UTC" }).format(new Date(base + i * 86400000)));
+      } catch (e) { out.push(String(i + 1)); }
+    }
+    return out;
+  }
+  function calMonthGridDates(cursor) {
+    var first = cursor.slice(0, 8) + "01";
+    var dow = new Date(parseYmd(first)).getUTCDay(); // 0=Sun
+    var start = addDaysYmd(first, -((dow + 6) % 7)); // 週一起
+    var out = [];
+    for (var i = 0; i < 42; i++) out.push(addDaysYmd(start, i));
+    return out;
+  }
+  function calWeekDates(cursor) {
+    var dow = new Date(parseYmd(cursor)).getUTCDay();
+    var start = addDaysYmd(cursor, -((dow + 6) % 7));
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(addDaysYmd(start, i));
+    return out;
+  }
+  function calToolbarHtml() {
+    function viewBtn(v, label) {
+      return '<button type="button" class="prep-cal-viewbtn" data-cal-view="' + v + '" aria-pressed="'
+        + (calView === v ? "true" : "false") + '">' + esc(label) + "</button>";
+    }
+    var period = calView === "month" ? calFmtMonth(calCursor)
+      : calView === "week" ? calWeekDates(calCursor)[0] + " – " + calWeekDates(calCursor)[6] : "";
+    return '<div class="prep-cal-toolbar">'
+      + '<div class="prep-cal-views" role="group" aria-label="calendar view">'
+      + viewBtn("month", STR.calViewMonth) + viewBtn("week", STR.calViewWeek) + viewBtn("list", STR.calViewList)
+      + "</div>"
+      + (calView === "list" ? "" :
+        '<div class="prep-cal-nav">'
+        + '<button type="button" class="prep-cal-navbtn" data-cal-nav="-1" aria-label="' + esc(STR.calPrev) + '">‹</button>'
+        + '<strong class="prep-cal-period">' + esc(period) + "</strong>"
+        + '<button type="button" class="prep-cal-navbtn" data-cal-nav="1" aria-label="' + esc(STR.calNext) + '">›</button>'
+        + '<button type="button" class="prep-cal-navbtn" data-cal-today="1">' + esc(STR.calToday) + "</button>"
+        + '<button type="button" class="prep-cal-navbtn" data-cal-jump="1">' + esc(STR.calJumpNext) + "</button>"
+        + "</div>")
+      + "</div>";
+  }
+  function calLegendHtml() {
+    var seen = {}, schools = [];
+    calNodesCache.forEach(function (n) {
+      if (!seen[n.school.id]) { seen[n.school.id] = true; schools.push(n.school); }
+    });
+    if (schools.length < 2) return "";
+    return '<div class="prep-cal-legend" aria-label="' + esc(STR.calLegend) + '">'
+      + schools.map(function (school) {
+        var c = CAL_PALETTE[calSchoolColorIndex(school.id)];
+        var off = !!calHiddenSchools[school.id];
+        return '<button type="button" class="prep-cal-legend-chip' + (off ? " prep-cal-legend-off" : "") + '"'
+          + ' data-cal-legend="' + esc(school.id) + '" aria-pressed="' + (off ? "false" : "true") + '">'
+          + '<span class="prep-cal-dot" style="background:' + c[1] + '"></span>' + esc(schoolName(school)) + "</button>";
+      }).join("") + "</div>";
+  }
+  function calDayCellHtml(dateStr, inMonth) {
+    var nodes = calNodesOn(dateStr);
+    var isToday = dateStr === todayJst;
+    var isSel = dateStr === calSelectedDate;
+    var chips = nodes.slice(0, 3).map(calChipHtml).join("");
+    if (nodes.length > 3) {
+      chips += '<button type="button" class="prep-cal-more" data-cal-day="' + esc(dateStr) + '">'
+        + esc(fmt(STR.calMore, { n: nodes.length - 3 })) + "</button>";
+    }
+    return '<div class="prep-cal-cell' + (inMonth ? "" : " prep-cal-cell-out")
+      + (isToday ? " prep-cal-cell-today" : "") + (isSel ? " prep-cal-cell-sel" : "") + '">'
+      + '<button type="button" class="prep-cal-daynum" data-cal-day="' + esc(dateStr) + '"'
+      + ' aria-label="' + esc(dateStr) + (isToday ? " (" + STR.calToday + ")" : "") + '">'
+      + Number(dateStr.slice(8, 10)) + "</button>"
+      + '<div class="prep-cal-chips">' + chips + "</div></div>";
+  }
+  function calMonthHtml() {
+    var month = calCursor.slice(0, 7);
+    var head = calWeekdayNames().map(function (w) {
+      return '<div class="prep-cal-wd">' + esc(w) + "</div>";
+    }).join("");
+    var cells = calMonthGridDates(calCursor).map(function (d) {
+      return calDayCellHtml(d, d.slice(0, 7) === month);
+    }).join("");
+    return '<div class="prep-cal-grid" role="grid">' + head + cells + "</div>" + calDayListHtml();
+  }
+  function calWeekHtml() {
+    var names = calWeekdayNames();
+    var cols = calWeekDates(calCursor).map(function (d, i) {
+      var nodes = calNodesOn(d);
+      return '<div class="prep-cal-weekcol' + (d === todayJst ? " prep-cal-cell-today" : "") + '">'
+        + '<button type="button" class="prep-cal-daynum" data-cal-day="' + esc(d) + '">'
+        + esc(names[i]) + " " + Number(d.slice(8, 10)) + "</button>"
+        + '<div class="prep-cal-chips prep-cal-chips-week">'
+        + (nodes.length ? nodes.map(calChipHtml).join("") : '<span class="sub-desc">—</span>')
+        + "</div></div>";
+    }).join("");
+    return '<div class="prep-cal-week">' + cols + "</div>" + calDayListHtml();
+  }
+  function calDayListHtml() {
+    if (!calSelectedDate) return "";
+    var nodes = calNodesOn(calSelectedDate);
+    return '<div class="prep-cal-daylist"><h3>' + esc(fmt(STR.calDayEvents, { d: calSelectedDate })) + "</h3>"
+      + (nodes.length
+        ? '<ul class="prep-timeline">' + nodes.map(calNodeHtml).join("") + "</ul>"
+        : '<p class="sub-desc">' + esc(STR.calNoDayEvents) + "</p>")
+      + "</div>";
+  }
+  function calListHtml() {
+    var nodes = calVisibleNodes();
+    var upcoming = nodes.filter(function (n) { return n.days === null || n.days >= 0; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var past = nodes.filter(function (n) { return n.days !== null && n.days < 0; })
+      .sort(function (a, b) { return a.date > b.date ? -1 : a.date < b.date ? 1 : 0; });
+    var html = '<ul class="prep-timeline">' + upcoming.map(calNodeHtml).join("");
+    if (past.length) {
+      html += '<li class="prep-cal-past-group"><details><summary>'
+        + esc(fmt(STR.calPastGroupTemplate, { n: past.length })) + '</summary><ul class="prep-timeline">'
+        + past.map(calNodeHtml).join("") + "</ul></details></li>";
+    }
+    return html + "</ul>";
+  }
+  function calDetailHtml() {
+    if (!calDetailKey) return "";
+    var n = calNodesCache.filter(function (x) { return calEventKey(x) === calDetailKey; })[0];
+    if (!n) return "";
+    var c = CAL_PALETTE[calSchoolColorIndex(n.school.id)];
+    var newTab = (PAGE_LANG === "en" ? "/prep/" : "/zh-tw/prep/")
+      + "?event=" + encodeURIComponent(calEventKey(n));
+    return '<div class="prep-cal-overlay" data-cal-overlay="1">'
+      + '<div class="prep-cal-drawer" role="dialog" aria-modal="true" aria-label="' + esc(STR.calEventDetail) + '">'
+      + '<button type="button" class="prep-cal-close" data-cal-close="1" aria-label="' + esc(STR.calClose) + '">×</button>'
+      + '<p><span class="prep-cal-chip" style="background:' + c[0] + ";color:" + c[1] + '">'
+      + esc(CAL_ICONS[n.type] || "") + " " + esc(schoolName(n.school)) + "</span></p>"
+      + "<h3>" + esc(calNodeLabel(n)) + "</h3>"
+      + '<p><strong>' + esc(n.date) + "</strong> " + calWhenBadge(n)
+      + (n.days !== null && n.days < 0 ? " · " + esc(STR.calOverdue) : "") + "</p>"
+      + (n.note ? '<p class="prep-item-notes">' + esc(n.note) + "</p>" : "")
+      + '<div class="prep-cal-links">' + calNodeLinks(n).join(" · ") + "</div>"
+      + '<p><a href="' + esc(newTab) + '" target="_blank" rel="noopener noreferrer">'
+      + esc(STR.calOpenNewTab) + " ↗</a></p>"
+      + "</div></div>";
+  }
   function renderTimeline() {
     var host = $("prep-timeline");
     if (!host) return;
-    var rows = [];
+    var nodes = [];
     targetSchools.forEach(function (school) {
-      (school.deadlineDates || []).forEach(function (d) {
-        var days = todayJst ? diffDays(d, todayJst) : null;
-        if (days === null || days < 0) return;
-        rows.push({ school: school, date: d, days: days, kind: kindLabel(school, d) });
+      buildCalendarNodes(school, documentPolicies[school.id]).forEach(function (n) {
+        n.school = school;
+        n.days = todayJst ? diffDays(n.date, todayJst) : null;
+        nodes.push(n);
       });
     });
-    rows.sort(function (a, b) { return a.days - b.days || (a.date < b.date ? -1 : 1); });
-    if (rows.length === 0) {
-      host.innerHTML = '<li class="sub-desc">' + esc(STR.noDeadlines) + "</li>";
-    } else {
-      host.innerHTML = rows.map(function (r) {
-        return "<li><strong>" + esc(r.date) + "</strong>" + (r.kind ? "（" + esc(r.kind) + "）" : "") + " · " + esc(schoolName(r.school)) + " · " + esc(daysLabel(r.days)) + "</li>";
-      }).join("");
+    calNodesCache = nodes;
+    if (nodes.length === 0) {
+      host.innerHTML = '<p class="sub-desc">' + esc(STR.noDeadlines) + "</p>";
+      return;
     }
+    if (!calCursor) calCursor = todayJst || nodes[0].date;
+    if (!calSelectedDate) calSelectedDate = todayJst || nodes[0].date;
+    // ?event= 另開新分頁：自動展開該事件詳情並定位月份。
+    if (!calQueryChecked) {
+      calQueryChecked = true;
+      try {
+        var q = new URLSearchParams(window.location.search).get("event");
+        if (q) {
+          var hit = nodes.filter(function (n) { return calEventKey(n) === q; })[0];
+          if (hit) { calDetailKey = q; calCursor = hit.date; calSelectedDate = hit.date; }
+        }
+      } catch (e) { /* URLSearchParams 不可用時略過 */ }
+    }
+    var body = calView === "week" ? calWeekHtml()
+      : calView === "list" ? calListHtml() : calMonthHtml();
+    host.innerHTML = calToolbarHtml() + calLegendHtml() + body + calDetailHtml();
+  }
+  function calShiftCursor(dir) {
+    if (calView === "week") { calCursor = addDaysYmd(calCursor, dir * 7); return; }
+    var y = Number(calCursor.slice(0, 4)), m = Number(calCursor.slice(5, 7)) + dir;
+    if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+    calCursor = y + "-" + (m < 10 ? "0" : "") + m + "-01";
+  }
+  function onCalendarClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var schoolLink = t.closest("[data-cal-school]");
+    if (schoolLink) {
+      selectedSchoolId = schoolLink.getAttribute("data-cal-school");
+      activeTab = "materials";
+      calDetailKey = null;
+      renderSchoolTable();
+      renderTimeline();
+      return;
+    }
+    var viewBtn = t.closest("[data-cal-view]");
+    if (viewBtn) { calView = viewBtn.getAttribute("data-cal-view"); renderTimeline(); return; }
+    var navBtn = t.closest("[data-cal-nav]");
+    if (navBtn) { calShiftCursor(Number(navBtn.getAttribute("data-cal-nav"))); renderTimeline(); return; }
+    if (t.closest("[data-cal-today]")) {
+      if (todayJst) { calCursor = todayJst; calSelectedDate = todayJst; }
+      renderTimeline(); return;
+    }
+    if (t.closest("[data-cal-jump]")) {
+      var next = calVisibleNodes().filter(function (n) { return n.days !== null && n.days >= 0; })
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+      if (next) { calCursor = next.date; calSelectedDate = next.date; }
+      renderTimeline(); return;
+    }
+    var legendBtn = t.closest("[data-cal-legend]");
+    if (legendBtn) {
+      var sid = legendBtn.getAttribute("data-cal-legend");
+      if (calHiddenSchools[sid]) delete calHiddenSchools[sid]; else calHiddenSchools[sid] = true;
+      renderTimeline(); return;
+    }
+    var eventBtn = t.closest("[data-cal-event]");
+    if (eventBtn) { calDetailKey = eventBtn.getAttribute("data-cal-event"); renderTimeline(); return; }
+    if (t.closest("[data-cal-close]")) { calDetailKey = null; renderTimeline(); return; }
+    var overlay = t.closest("[data-cal-overlay]");
+    if (overlay && t === overlay) { calDetailKey = null; renderTimeline(); return; }
+    var dayBtn = t.closest("[data-cal-day]");
+    if (dayBtn) {
+      calSelectedDate = dayBtn.getAttribute("data-cal-day");
+      calCursor = calSelectedDate;
+      renderTimeline(); return;
+    }
+  }
+  if (typeof globalThis !== "undefined") {
+    globalThis.__prepCalendarUi = { schoolColorIndex: calSchoolColorIndex,
+      eventKey: calEventKey, monthGridDates: calMonthGridDates, weekDates: calWeekDates,
+      icons: CAL_ICONS };
   }
 
   function topicCategoryLabel(c) {
@@ -2139,6 +2604,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         fillResearchSchools(schools);
         updateResearchCharCount();
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
+        documentPolicies = prepDoc.documentPolicies || {};
         if (prog) {
           todayJst = prog.todayJst || null;
           (prog.items || []).forEach(function (it) { progress[it.schoolId + "|" + it.itemId] = it.status; });
@@ -2203,6 +2669,11 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   // Issue #125：字數計數 input 委派（涵蓋打字與貼上；欄位由 renderDetail 重建）。
   if (detailHost) detailHost.addEventListener("input", function (e) {
     if (e.target && CHAR_COUNT_FIELDS[e.target.id]) updateCharCount(e.target.id);
+  });
+  var timelineHost = $("prep-timeline");
+  if (timelineHost) timelineHost.addEventListener("click", onCalendarClick);
+  if (document.addEventListener) document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && calDetailKey) { calDetailKey = null; renderTimeline(); }
   });
   var commonHost = $("prep-common");
   if (commonHost) commonHost.addEventListener("click", onPrepClick);

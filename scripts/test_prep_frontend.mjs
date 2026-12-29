@@ -754,4 +754,94 @@ assert.ok(els['prep-reports-list'].innerHTML.includes('模擬口試'), 'report t
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-view="report-1"'), 'report view button shown');
 assert.ok(els['prep-reports-list'].innerHTML.includes('data-report-delete="report-1"'), 'report delete button shown');
 
+
+// ---- Issue #130：行事曆倒推節點＋寄送指南 ----
+const cal = sandbox.__prepCalendar;
+assert.ok(cal, 'calendar helpers exposed');
+// 同梯次線上 1/4 + 正本必着 1/8：準備節點只算一次，寄送節點對必着日。
+const kyushu = schoolsDoc.schools.find((x) => x.id === 'kyushu-qbs');
+const kn = cal.buildCalendarNodes(kyushu);
+const byType = (nodes, t) => nodes.filter((n) => n.type === t);
+assert.equal(byType(kn, 'recommendInvite').length, 1, 'same-round invite deduped');
+assert.equal(byType(kn, 'recommendInvite')[0].date, '2026-12-05', 'invite = base 2027-01-04 -30d');
+assert.equal(byType(kn, 'recommendRemind')[0].date, '2026-12-21', 'remind -14d');
+assert.equal(byType(kn, 'transcript')[0].date, '2026-12-14', 'transcript -21d');
+assert.equal(byType(kn, 'draft')[0].date, '2026-12-14', 'draft -21d');
+assert.equal(byType(kn, 'shipSafe')[0].date, '2027-01-01', 'shipSafe = must-arrive 2027-01-08 -7d');
+assert.equal(byType(kn, 'docCheck')[0].date, '2026-12-29', 'docCheck = shipSafe -3d');
+assert.equal(byType(kn, 'uploadCheck')[0].date, '2027-01-02', 'uploadCheck = online -2d');
+assert.equal(byType(kn, 'applicationStart')[0].date, '2026-12-21', 'application start from data');
+assert.equal(byType(kn, 'deadline').map((n) => n.kind).join(','), 'application,documents-arrive', 'deadline kinds distinguished');
+// 純線上截止：無寄送節點，有上傳檢查。
+const onlineOnly = cal.buildCalendarNodes({ id: 'x', deadlineDates: ['2027-02-16'] });
+assert.equal(byType(onlineOnly, 'shipSafe').length, 0, 'online-only has no ship node');
+assert.equal(byType(onlineOnly, 'uploadCheck')[0].date, '2027-02-14', 'online upload check -2d');
+// 國外必着 kind + 非法 kind 視為申請截止。
+assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'overseas-arrive' } }, '2027-01-18'), 'overseas-arrive');
+assert.equal(cal.deadlineKindOf({ deadlineKinds: { '2027-01-18': 'bogus' } }, '2027-01-18'), 'application');
+assert.equal(cal.addDaysYmd('2027-03-01', -7), '2027-02-22', 'addDays across month');
+// Issue #143 渲染：預設月曆格（todayJst stub = 2026-12-11）＋工具列＋圖例＋當日清單。
+let timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('prep-cal-grid'), 'month grid rendered by default');
+assert.ok(timelineHtml.includes('data-cal-view="month"') && timelineHtml.includes('data-cal-view="week"')
+  && timelineHtml.includes('data-cal-view="list"'), 'month/week/list switcher');
+assert.ok(timelineHtml.includes('prep-cal-legend'), 'school legend filter rendered');
+assert.ok(timelineHtml.includes('data-cal-event="kyushu-qbs|'), 'event chips with keys');
+assert.ok(timelineHtml.includes('2026-12-11 的節點'), 'selected day list (mobile C)');
+const calUi = sandbox.__prepCalendarUi;
+assert.ok(calUi, 'calendar UI helpers exposed');
+assert.equal(calUi.monthGridDates('2026-12-11').length, 42, 'month grid 42 cells');
+assert.equal(calUi.monthGridDates('2026-12-11')[0], '2026-11-30', 'month grid starts Monday');
+assert.equal(calUi.weekDates('2026-12-11').join(','), '2026-12-07,2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-12,2026-12-13', 'week Mon-Sun');
+assert.equal(calUi.schoolColorIndex('kyushu-qbs'), calUi.schoolColorIndex('kyushu-qbs'), 'school color stable by id');
+assert.equal(Object.keys(calUi.icons).length, 10, '10 node type icons');
+// 週視圖切換。
+clickOn('prep-timeline', { '[data-cal-view]': fakeEl({ 'data-cal-view': 'week' }) });
+assert.ok(els['prep-timeline'].innerHTML.includes('prep-cal-week'), 'week view rendered');
+// 事件詳情抽屜＋另開新分頁連結。
+const shipKey = 'kyushu-qbs|shipSafe|2027-01-01|2027-01-08|';
+clickOn('prep-timeline', { '[data-cal-event]': fakeEl({ 'data-cal-event': shipKey }) });
+timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('prep-cal-drawer'), 'event detail drawer');
+assert.ok(timelineHtml.includes('寄出保險日'), 'ship-safe node in drawer');
+assert.ok(timelineHtml.includes('?event=' + encodeURIComponent(shipKey)), 'open-in-new-tab event link');
+assert.ok(timelineHtml.includes('#prep-shipping-guide'), 'shipping guide anchor from ship node');
+// 清單視圖：未來優先、已過分組收合、節點連結齊全。
+clickOn('prep-timeline', { '[data-cal-view]': fakeEl({ 'data-cal-view': 'list' }) });
+timelineHtml = els['prep-timeline'].innerHTML;
+assert.ok(timelineHtml.includes('正本必着'), 'documents-arrive label rendered');
+assert.ok(timelineHtml.includes('申請截止（線上）'), 'application kind label rendered');
+assert.ok(timelineHtml.includes('已過節點（'), 'past nodes grouped in details');
+assert.ok(timelineHtml.indexOf('已過節點（') > timelineHtml.indexOf('寄出保險日'), 'upcoming before past group');
+assert.ok(timelineHtml.includes('/zh-tw/programs/kyushu-qbs/'), 'school page link');
+assert.ok(timelineHtml.includes('招生簡章 PDF'), 'guideline PDF link');
+assert.ok(timelineHtml.includes('data-cal-school="kyushu-qbs"'), 'prep checklist anchor link');
+// 空狀態：無截止日學校不產生假節點。
+assert.equal(cal.buildCalendarNodes({ id: 'y', deadlineDates: [] }).length, 0, 'no deadlines -> no fake nodes');
+// 寄送指南靜態區塊在 dashboard 外（未登入也可見）：查產出 HTML 本體。
+assert.ok(html.includes('id="prep-shipping-guide"'), 'shipping guide section present');
+assert.ok(html.indexOf('id="prep-shipping-guide"') > html.indexOf('id="prep-wrap"'), 'shipping guide outside prep-wrap/dashboard');
+assert.ok(html.includes('依招生簡章確認'), 'address confirm-from-guidelines wording');
+assert.ok(html.includes('EMS（中華郵政國際快捷）') && html.includes('DHL Express') && html.includes('FedEx') && html.includes('順豐速運（台灣）'), 'courier rows present');
+assert.ok(html.includes('查證日 2026-12-28'), 'courier checked date shown');
+const enPrepHtml130 = fs.readFileSync(path.join(ROOT, "prep/index.html"), "utf-8");
+assert.ok(enPrepHtml130.includes("Shipping guide") && enPrepHtml130.includes('safe ship-by date'), 'en shipping guide + calendar labels');
+
+// Issue #141：documentPolicies 三情境（期限/明文不限/未明文）＋行事曆效期窗。
+const pol = prepDoc.documentPolicies || {};
+assert.equal(Object.keys(pol).length, 24, 'documentPolicies pilot 24 schools');
+assert.equal(pol['chuo-cbs'].transcriptValidityMonths, 3, 'chuo 3 months');
+assert.equal(pol['meiji-mbs'].transcriptValidityMonths, 0, 'meiji explicit no limit');
+assert.equal(pol['keio-kbs'].transcriptValidityMonths, null, 'keio unspecified null');
+assert.equal(pol['keio-kbs'].electronicAccepted, 'rejected', 'keio electronic rejected');
+assert.equal(pol['yamaguchi-mot'].sealed, 'required', 'yamaguchi sealed required');
+assert.equal(pol['kobe-mba'].sealed, 'not_required', 'kobe do not seal');
+for (const v of Object.values(pol)) { assert.ok(v.sourceUrl && v.checkedAt, 'policy source+checkedAt'); }
+const calPol = (policy) => byType(cal.buildCalendarNodes({ id: 'x', deadlineDates: ['2027-04-01'] }, policy), 'transcript')[0];
+assert.ok(calPol({ transcriptValidityMonths: 3, graduationCertValidityMonths: 3 }).note.includes('2027-01-01'), 'window start base-3mo');
+assert.ok(calPol({ transcriptValidityMonths: 0, graduationCertValidityMonths: 0 }).note.includes('明文不限'), 'no-limit note');
+assert.ok(calPol({ transcriptValidityMonths: null, graduationCertValidityMonths: null }).note.includes('官方未明文'), 'unspecified note');
+assert.ok(html.includes('嚴封例外但書') && html.includes('山口 MOT'), 'shipping sealed exception zh');
+assert.ok(enPrepHtml130.includes('Sealing exception'), 'shipping sealed exception en');
+
 console.log(`PREP_FRONTEND_SMOKE_OK: table_rows=${schoolsDoc.schools.length}, pending_rows=${pendingCount}, put_calls=${putCalls.length}, post_calls=${postCalls.length}, results=${results.length} bytes`);

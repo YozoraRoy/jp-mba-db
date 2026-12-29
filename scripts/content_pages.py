@@ -1643,6 +1643,66 @@ def build_scholarships_page(lang, scholarships_doc, assets_hash, disclaimer_html
                   render_article_shell=render_article_shell)
 
 
+# Issue #139：學校特色與為什麼選擇這所（data/school_insights.json，摘要自寫＋引導連結）
+_REASON_LABELS = {
+    "international": ("International environment", "國際化環境"),
+    "case_method": ("Case method", "個案教學"),
+    "industry_network": ("Industry links", "產學連結"),
+    "alumni_network": ("Alumni network", "校友網絡"),
+    "entrepreneurship": ("Entrepreneurship", "創業創新"),
+    "faculty": ("Faculty", "教授陣容"),
+    "part_time_flex": ("Working-adult flexibility", "在職彈性"),
+    "location": ("Location", "地理區位"),
+    "tuition_value": ("Tuition value", "學費性價比"),
+    "tech_management": ("Technology management", "技術與科技管理"),
+}
+REASON_LABELS = _REASON_LABELS
+_LANG_LABELS = {"zh-TW": ("Traditional Chinese", "繁體中文"), "zh": ("Chinese", "中文"), "en": ("English", "英文"), "ja": ("Japanese", "日文")}
+
+def _render_insights_section(entry, lang):
+    if not entry:
+        return ""
+    is_en = lang == "en"
+    feats = ((entry.get("schoolFeatures") or {}).get("en" if is_en else "zh")) or []
+    sources = ((entry.get("schoolFeatures") or {}).get("sources")) or []
+    reasons = entry.get("choiceReasons") or []
+    articles = entry.get("referenceArticles") or []
+    if not feats and not articles:
+        return ""
+    title = "School Highlights and Why Students Choose This Program" if is_en else "學校特色與為什麼選擇這所"
+    feat_html = "".join(f"<li>{html.escape(str(f))}</li>" for f in feats)
+    badges = " ".join(
+        f'<span class="badge b-gray">{html.escape(_REASON_LABELS.get(r, (r, r))[0 if is_en else 1])}</span>'
+        for r in reasons if r in _REASON_LABELS)
+    src_links = " · ".join(
+        f'<a href="{html.escape(u)}" target="_blank" rel="noopener noreferrer">{"Feature source ↗" if is_en else "特色來源 ↗"}</a>'
+        for u in sources if isinstance(u, str) and u.startswith(("http://", "https://")))
+    cards = []
+    for a in articles:
+        url = a.get("url") or ""
+        if not url.startswith(("http://", "https://")):
+            continue
+        summary = ((a.get("summary") or {}).get("en" if is_en else "zh")) or ""
+        note = ((a.get("programNote") or {}).get("en" if is_en else "zh")) or ""
+        meta_bits = [x for x in [a.get("author"), a.get("sourceName"), a.get("publishedAt"),
+                                 _LANG_LABELS.get(a.get("lang"), (a.get("lang"), a.get("lang")))[0 if is_en else 1]] if x]
+        cards.append(
+            f'<section style="border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;max-width:100%;box-sizing:border-box">'
+            f'<h3 style="margin:0 0 6px;overflow-wrap:anywhere">{html.escape(str(a.get("title") or ""))}</h3>'
+            f'<p><small>{html.escape(" · ".join(str(x) for x in meta_bits))}</small></p>'
+            f'<p>{html.escape(summary)}</p>'
+            + (f'<p><strong>{"Program note" if is_en else "學制註記"}:</strong> {html.escape(note)}</p>' if note else "")
+            + f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{"Read the original ↗" if is_en else "閱讀原文 ↗"}</a>'
+            f' · {"Checked" if is_en else "查證日"} {html.escape(str(a.get("verifiedAt") or ""))}</p></section>')
+    intro = ("Original short summaries by Japan MBA DB, linking to the source articles. Read the original for the full story."
+             if is_en else "以下為本站自寫短摘要並引導至原文，完整內容請閱讀原文。")
+    return (f'<section id="school-insights" style="scroll-margin-top:80px"><h2>{title}</h2><p>{intro}</p>'
+            + (f"<ul>{feat_html}</ul>" if feat_html else "")
+            + (f"<p>{badges}</p>" if badges else "")
+            + (f"<p><small>{src_links}</small></p>" if src_links else "")
+            + "".join(cards) + "</section>\n")
+
+
 def build_program_page(
     school: dict[str, Any],
     all_schools: list[dict[str, Any]],
@@ -1656,6 +1716,7 @@ def build_program_page(
     interaction_entry: dict[str, Any] | None = None,
     events_entry: dict[str, Any] | None = None,
     events_cutoff: str = "2026-12-19",
+    insights_entry: dict[str, Any] | None = None,
 ) -> str:
     sid = school["id"]
     name = _field(school, "name", lang)
@@ -1671,6 +1732,20 @@ def build_program_page(
     src = school.get("sourceUrl") or ""
     last_verified = school.get("lastVerified") or "2026-11-29"
     teach_lang = ("Japanese-taught" if school.get("lang") == "日語" else "English-taught") if lang == "en" else (school.get("lang") or "未確認")
+    # jp-mba-crawler #95：人工查證 langText（入學梯次別授課語言）優先於 lang 推導顯示；
+    # 篩選欄位為 langs（雙語／多梯次，#134）或 lang（單語 fallback），不因 langText 改變。
+    _lang_text = (school.get("en") or {}).get("langText") if lang == "en" else school.get("langText")
+    if isinstance(_lang_text, str) and _lang_text.strip():
+        teach_lang = _lang_text.strip()
+    # jp-mba-crawler #95：sourceUrls 為人工查證補充官方來源，專頁來源區一併列出。
+    _extra_sources = [
+        u.strip() for u in (school.get("sourceUrls") or [])
+        if isinstance(u, str) and u.strip().startswith(("https://", "http://")) and u.strip() != src
+    ]
+    extra_sources_html = "".join(
+        f'<p><a href="{html.escape(u)}" target="_blank" rel="noopener noreferrer">{html.escape(u)} ↗</a></p>\n'
+        for u in _extra_sources
+    )
 
     # Issue #15：專頁 §7 補 COE 徽章，與首頁表格同一套文案與 class。
     # ui 由 build_site.py 傳入 I18N_UI[lang]；直接呼叫時退回同文案的內建值。
@@ -1700,6 +1775,7 @@ def build_program_page(
     curriculum_html = _render_curriculum_section(school, curriculum_entry, lang)
     interaction_html = _render_interaction_section(interaction_entry, lang)
     events_html = _render_events_section(events_entry, lang, events_cutoff)
+    insights_html = _render_insights_section(insights_entry, lang)
 
     if lang == "en":
         track_desc = (
@@ -1712,7 +1788,7 @@ def build_program_page(
 <p><strong>{html.escape(name)}</strong> ({html.escape(meta)}). Core curriculum focus: {html.escape(focus)}.</p>
 {curriculum_html}
 {interaction_html}
-<h2>2. Admission Requirements &amp; Applicant Tracks</h2>
+{insights_html}<h2>2. Admission Requirements &amp; Applicant Tracks</h2>
 <p><strong>Eligible Tracks:</strong> {html.escape(track_desc)}. Estimated historical ratio: {html.escape(ratio)}.</p>
 
 <h2>3. Application Period &amp; Current Status</h2>
@@ -1739,6 +1815,7 @@ def build_program_page(
 
 <h2>9. Official Sources</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+{extra_sources_html}
 
 <h2>10. Last Verified</h2>
 <p>{html.escape(last_verified)} (compiled from official university admission guidelines).</p>
@@ -1776,7 +1853,7 @@ def build_program_page(
 <p><strong>{html.escape(name)}</strong>（{html.escape(meta)}）。核心課程方向：{html.escape(focus)}。</p>
 {curriculum_html}
 {interaction_html}
-<h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
+{insights_html}<h2>2. 報考身分與申請門檻（Admission Requirements）</h2>
 <p><strong>適用身分：</strong>{html.escape(track_desc_zh)}。歷史／推估倍率：{html.escape(ratio)}。</p>
 
 <h2>3. 出願期限與當期狀態（Application Period）</h2>
@@ -1803,6 +1880,7 @@ def build_program_page(
 
 <h2>9. 官方資料來源（Official Sources）</h2>
 <p><a href="{html.escape(src)}" target="_blank" rel="noopener noreferrer">{html.escape(src)} ↗</a></p>
+{extra_sources_html}
 
 <h2>10. 最後核實日期（Last Verified）</h2>
 <p>{html.escape(last_verified)}（依據大學官方最新招生簡章整理）。</p>
@@ -1907,7 +1985,7 @@ def build_mot_vs_mba_guide(
             f"<tr><td>Programs listed</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
             f"<tr><td>Median recorded total tuition</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
             f"<tr><td>Tuition range</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
-            f"<tr><td>Japanese-taught / English-taught</td><td>{ms['japanese']} / {ms['english']}</td>"
+            f"<tr><td>Japanese-taught / English-taught<br><small>(counted by each program's primary language filter; Yamaguchi MOT also has an October English-taught intake — see the list below)</small></td><td>{ms['japanese']} / {ms['english']}</td>"
             f"<td>{os_['japanese']} / {os_['english']}</td></tr>"
             f"<tr><td>COE sponsorship confirmed</td><td>{ms['coe_confirmed']} of {ms['count']}</td>"
             f"<td>{os_['coe_confirmed']} of {os_['count']}</td></tr>"
@@ -1919,13 +1997,13 @@ def build_mot_vs_mba_guide(
 <p>An MBA trains general management: strategy, marketing, finance, accounting, organisational leadership — the toolkit for running a business unit or company. An MOT (Management of Technology, 技術経営) applies management to technology itself: R&amp;D management, intellectual-property strategy, technology commercialisation, innovation and DX. If your career asset is technical expertise and you want to lead product, R&amp;D or technology strategy, MOT builds directly on it; if you want to move into general management, marketing or finance roles, an MBA's breadth usually fits better. The boundary is porous — several business schools teach MOT themes inside an MBA, and degree titles vary by school — so judge each program by its curriculum and faculty, not the label alone.</p>
 <h2>Side by side in our database</h2>
 {summary}
-<p>Two practical consequences stand out. First, language: every MOT-leaning program we list is Japanese-taught, while the English-taught options all sit on the MBA side — if you need English instruction, start from the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>. Second, cost: the MOT median recorded total ({ms['median']}) sits below the MBA-side median ({os_['median']}), largely because most MOT programs here are national universities; see the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> for program-by-program figures. COE sponsorship also needs care on the MOT side — only {ms['coe_confirmed']} of {ms['count']} are confirmed sponsors, so check the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees.</p>
+<p>Two practical consequences stand out. First, language: the MOT-leaning programs we list are mostly Japanese-taught, with an English-taught intake exception (Yamaguchi MOT's October 2027 intake at the Ube campus is taught in English), while English-taught options are still concentrated mainly on the MBA side — if you need English instruction, start from the <a href="{prefix}/guides/english-mba-japan/">English-taught MBA comparison</a>. Second, cost: the MOT median recorded total ({ms['median']}) sits below the MBA-side median ({os_['median']}), largely because most MOT programs here are national universities; see the full <a href="{prefix}/guides/tuition-ranking/">tuition ranking</a> for program-by-program figures. COE sponsorship also needs care on the MOT side — only {ms['coe_confirmed']} of {ms['count']} are confirmed sponsors, so check the <a href="{prefix}/guides/coe-student-visa/">COE &amp; student visa guide</a> and confirm with the school before paying any fees.</p>
 <h2>The {ms['count']} MOT-leaning programs</h2>
 <table class="pro-table"><thead>{head}</thead><tbody>
 {rows_html}
 </tbody></table>
 <h2>How to decide</h2>
-<p>Ask three questions. (1) What will you sell after graduation — technical leadership (product/R&amp;D/IP strategy) or general management? (2) Can you study in Japanese? All {ms['count']} MOT-leaning programs above are Japanese-taught, so check each program page for exam format and whether an on-site written exam applies (see also <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>). (3) Does the school sponsor your COE and fit your timeline? Cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>. When in doubt, compare curricula and faculty on the individual program pages linked above rather than relying on the MOT/MBA label.</p>
+<p>Ask three questions. (1) What will you sell after graduation — technical leadership (product/R&amp;D/IP strategy) or general management? (2) Can you study in Japanese? Most of the {ms['count']} MOT-leaning programs above are Japanese-taught (the exception is Yamaguchi MOT: its April intake is Japanese-taught and its October intake at the Ube campus is English-taught), so check each program page to confirm the language of each intake, the exam format and whether an on-site written exam applies (see also <a href="{prefix}/guides/japan-mba-no-written-exam/">programs without a written exam</a>). (3) Does the school sponsor your COE and fit your timeline? Cross-check deadlines on the <a href="{prefix}/guides/japan-mba-application-timeline/">application timeline</a>. When in doubt, compare curricula and faculty on the individual program pages linked above rather than relying on the MOT/MBA label.</p>
 <p><a class="update-link" href="{prefix}/guides/tuition-ranking/">Tuition ranking →</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">Full application timeline →</a></p>
 <p><a class="update-link" href="{prefix}/manage/">Subscribe to free deadline alerts →</a></p>
@@ -1948,7 +2026,7 @@ def build_mot_vs_mba_guide(
         f"<tr><td>收錄課程數</td><td>{ms['count']}</td><td>{os_['count']}</td></tr>"
         f"<tr><td>收錄總學費中位數</td><td>{ms['median']}</td><td>{os_['median']}</td></tr>"
         f"<tr><td>學費區間</td><td>{ms['range']}</td><td>{os_['range']}</td></tr>"
-        f"<tr><td>日語授課／全英語授課</td><td>{ms['japanese']}／{ms['english']}</td>"
+        f"<tr><td>日語授課／全英語授課<br><small>（上表依主篩選欄位統計，其中山口 MOT 另有 10 月全英語梯次（詳見下方清單））</small></td><td>{ms['japanese']}／{ms['english']}</td>"
         f"<td>{os_['japanese']}／{os_['english']}</td></tr>"
         f"<tr><td>COE 代辦已確認</td><td>{ms['coe_confirmed']}／{ms['count']}</td>"
         f"<td>{os_['coe_confirmed']}／{os_['count']}</td></tr>"
@@ -1960,13 +2038,13 @@ def build_mot_vs_mba_guide(
 <p>MBA 訓練的是綜合經營管理：策略、行銷、財務、會計、組織領導——經營一個事業單位或公司所需的工具箱。MOT（Management of Technology，技術經營）則把管理用在「技術」本身：研發管理、智慧財產戰略、技術商品化、創新與 DX。若你的職涯資產是技術專業，想往產品、研發或技術戰略領導走，MOT 直接疊加在既有優勢上；若想轉向綜合管理、行銷或財務職能，MBA 的廣度通常更合適。兩者邊界並不絕對——不少商學院在 MBA 內教 MOT 主題，各校學位名稱也不同——請以課程與師資判斷，不要只看標籤。</p>
 <h2>本站資料並排比較</h2>
 {summary}
-<p>兩個實務後果最值得注意。第一是語言：本站 MOT 導向課程全為日語授課，全英語選項都在 MBA 側——需要英語授課者請先看<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>。第二是費用：MOT 收錄總學費中位數（{ms['median']}）低於 MBA 側（{os_['median']}），主因是 MOT 多為國立大學；逐校數字見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>。COE 方面 MOT 側僅 {ms['coe_confirmed']}／{ms['count']} 已確認代辦，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。</p>
+<p>兩個實務後果最值得注意。第一是語言：本站 MOT 導向課程多以日語授課，但有全英語梯次例外（如山口 MOT 2027 年 10 月宇部教室為全英語授課）；全英語選項仍主要集中在 MBA 側——需要英語授課者請先看<a href="{prefix}/guides/english-mba-japan/">全英語 MBA 比較</a>。第二是費用：MOT 收錄總學費中位數（{ms['median']}）低於 MBA 側（{os_['median']}），主因是 MOT 多為國立大學；逐校數字見<a href="{prefix}/guides/tuition-ranking/">學費排行</a>。COE 方面 MOT 側僅 {ms['coe_confirmed']}／{ms['count']} 已確認代辦，繳費前請先看<a href="{prefix}/guides/coe-student-visa/">COE 與學生簽證流程指南</a>並向校方確認。</p>
 <h2>{ms['count']} 個 MOT 導向課程</h2>
 <table class="pro-table"><thead>{head}</thead><tbody>
 {rows_html}
 </tbody></table>
 <h2>怎麼決定</h2>
-<p>問自己三個問題。（1）畢業後要賣的是什麼——技術領導（產品／研發／智財戰略）還是綜合管理？（2）能用日語上課嗎？上表 {ms['count']} 個 MOT 導向課程全為日語授課，請逐校看專頁確認選考方式與是否需現場筆試（另見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。（3）學校是否代辦 COE、時程是否配合？截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。拿不定主意時，比較上表連結的各校專頁課程與師資，比只看 MOT／MBA 標籤可靠。</p>
+<p>問自己三個問題。（1）畢業後要賣的是什麼——技術領導（產品／研發／智財戰略）還是綜合管理？（2）能用日語上課嗎？上表 {ms['count']} 個 MOT 導向課程以日語授課為主（僅山口 MOT 10 月宇部梯次為全英語），請逐校看專頁確認各梯次授課語言、選考方式與是否需現場筆試（另見<a href="{prefix}/guides/japan-mba-no-written-exam/">免現場筆試課程比較</a>）。（3）學校是否代辦 COE、時程是否配合？截止日請對照<a href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表</a>。拿不定主意時，比較上表連結的各校專頁課程與師資，比只看 MOT／MBA 標籤可靠。</p>
 <p><a class="update-link" href="{prefix}/guides/tuition-ranking/">學費排行 →</a></p>
 <p><a class="update-link" href="{prefix}/guides/japan-mba-application-timeline/">申請時程總表 →</a></p>
 <p><a class="update-link" href="{prefix}/manage/">訂閱免費截止提醒 →</a></p>
