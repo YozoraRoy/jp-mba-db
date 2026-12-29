@@ -113,17 +113,19 @@ def build_scholarships_page(lang, scholarships_doc, assets_hash, disclaimer_html
         '<span id="schol-summary" aria-live="polite"></span></div>'
     )
     import json as _json
+    colon = ": " if is_en else "："
     script = (
         '<script>(function(){'
         f'var DATA={_json.dumps(filter_data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};'
         f'var L={_json.dumps(labels, ensure_ascii=False)};'
-        f'var LANG={"en" if is_en else "zh"};'
+        f'var LANG={_json.dumps("en" if is_en else "zh")};'
         'var ageEl=document.getElementById("schol-age"),natEl=document.getElementById("schol-nationality"),courseEl=document.getElementById("schol-course"),sumEl=document.getElementById("schol-summary");'
         'function ageVerdict(rule,age){if(rule==="unknown")return"unknown";var m;'
         'if(m=/^under-(\\d+)$/.exec(rule))return age<+m[1]?"eligible":"ineligible";'
         'if(m=/^at-most-(\\d+)-childbirth$/.exec(rule))return age<=+m[1]?"eligible":"unknown";'
         'if(m=/^at-most-(\\d+)$/.exec(rule))return age<=+m[1]?"eligible":"ineligible";return"unknown";}'
         'function run(){var age=ageEl.value===""?null:+ageEl.value,nat=natEl.value,course=courseEl.value;'
+        'if(age!==null&&(isNaN(age)||age<0))age=null;'
         'var counts={eligible:0,ineligible:0,unknown:0},active=(age!==null&&!isNaN(age))||nat||course;'
         'document.querySelectorAll("[data-scholarship-id]").forEach(function(sec){'
         'var f=DATA[sec.getAttribute("data-scholarship-id")],box=sec.querySelector("[data-verdict]");'
@@ -133,7 +135,7 @@ def build_scholarships_page(lang, scholarships_doc, assets_hash, disclaimer_html
         'if(course&&f.course&&f.course[course])parts.push([L.courseLabel,f.course[course].verdict,f.course[course][LANG]]);'
         'var overall=parts.some(function(p){return p[1]==="ineligible";})?"ineligible":parts.some(function(p){return p[1]==="unknown";})?"unknown":"eligible";'
         'counts[overall]++;box.hidden=false;box.className="schol-verdict schol-verdict-"+overall;'
-        'box.innerHTML="<strong>"+L[overall]+"</strong><ul>"+parts.map(function(p){return"<li>"+p[0]+"："+L[p[1]]+" — "+p[2]+"</li>";}).join("")+"</ul>";});'
+        f'box.innerHTML="<strong>"+L[overall]+"</strong><ul>"+parts.map(function(p){{return"<li>"+p[0]+"{colon}"+L[p[1]]+" — "+p[2]+"</li>";}}).join("")+"</ul>";}});'
         'sumEl.textContent=active?(L.eligible+" "+counts.eligible+" · "+L.ineligible+" "+counts.ineligible+" · "+L.unknown+" "+counts.unknown):"";}'
         '[ageEl,natEl,courseEl].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});'
         'document.getElementById("schol-clear").addEventListener("click",function(){ageEl.value="";natEl.value="";courseEl.value="";run();});'
