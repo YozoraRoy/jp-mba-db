@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29",
   "referencePeriod": "2027 年度入學（動態更新）",
   "excludedNote": "為避免誤導赴日留學規劃，以下明確無法從海外申請學生簽證（COE）之課程皆已剔除：純線上／通信制（SBI 大學院大學、BBT 大學院）、不發 COE 之實體夜間／週末班（縣立廣島大學 HBMS、名古屋商科大學 NUCB 日語週末班、GLOBIS 經營大學院日語部、早稻田大學 WBS 夜間主、青山學院大學 ABS 夜間制）。",
   "schools": [
@@ -10,9 +10,9 @@
       "lang": "日語",
       "status": "closed",
       "statusLabel": "2027/4 已截止",
-      "deadline": "冬募集：2026/12/7–12/14 已截止（2/14 到校面試）",
+      "deadline": "冬募集：願書 2026/12/7–12/14 已截止（系統輸入 9/25–12/14；2/14 早稻田校區實體面試）",
       "exam": "no",
-      "examText": "免現場筆試：書審＋到校面試（須滿 3 年職歷）",
+      "examText": "免現場筆試：書審＋到校面試（須滿 3 年全職職歷；非日語母語者須 JLPT N1）",
       "coe": "confirmed",
       "coeText": "明確可辦 COE（早大留學中心代理；夜間主不收錄）",
       "tuitionNum": 332.1,
@@ -23,13 +23,13 @@
       "ratio": "約 3.8 倍（2026 實測 3.84 倍）",
       "focus": "綜合企業經營、策略管理、財務金融、組織領導（1 年高密度）",
       "sourceUrl": "https://www.waseda.jp/fcom/wbs/admission",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Waseda University WBS (1-Year Full-Time MBA)",
         "meta": "Private · Tokyo | Japanese-taught",
         "statusLabel": "Closed for Apr 2027",
-        "deadline": "Winter Round: Dec 7–14, 2026 — closed (On-campus interview: Feb 14)",
-        "examText": "No written exam: Document screening + on-campus interview (3+ yrs work exp.)",
+        "deadline": "Winter Round: documents Dec 7–14, 2026 — closed (online entry Sep 25–Dec 14; in-person interview Feb 14, 2027)",
+        "examText": "No written exam: Document screening + on-campus interview (3+ yrs full-time work exp.; JLPT N1 for non-native speakers)",
         "coeText": "COE supported (handled by Waseda CIE; evening track excluded)",
         "tuitionText": "1-yr ¥3.321M",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
@@ -845,15 +845,15 @@
       "examText": "免現場筆試：書審＋Essay＋線上面試（GMAT／GRE 為必備文件，另有英語能力要求）",
       "coe": "confirmed",
       "coeText": "明確可辦 COE（官方明確提供留學簽證）",
-      "tuitionNum": 93,
-      "tuitionText": "1 年制約 ¥93 萬／2 年制約 ¥156.8 萬",
+      "tuitionNum": 92.5,
+      "tuitionText": "1 年合計 ¥924,960／2 年合計 ¥1,567,920（入學金 ¥282,000＋授業料 ¥642,960/年，予定額可能改定）",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
       "ratio": "高（國立商管頂峰）",
       "focus": "國際企業策略、全球領導力與日本商業模式",
       "sourceUrl": "https://www.ics.hub.hit-u.ac.jp/mba/apply/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Hitotsubashi ICS (1-Yr / 2-Yr MBA)",
         "meta": "National · Tokyo | English-taught",
@@ -861,7 +861,7 @@
         "deadline": "Round 2: Nov 9, 2026–Feb 4, 2027 14:59 JST (Online interview: Mar 18)",
         "examText": "No written exam: Document screening + Essays + Online video interview (GMAT/GRE mandatory for all applicants)",
         "coeText": "COE explicitly supported by university",
-        "tuitionText": "1-yr approx. ¥930k / 2-yr approx. ¥1.568M",
+        "tuitionText": "Totals ¥924,960 (1-yr) / ¥1,567,920 (2-yr): matriculation ¥282,000 + tuition ¥642,960/yr (preliminary estimate, subject to revision)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Premier National)",
         "focus": "International corporate strategy, global leadership & Japanese business models",
@@ -876,7 +876,11 @@
       "schedule": "daytime",
       "scheduleNote": "平日白天開講（全日制英語 MBA）",
       "scheduleSourceUrl": "https://www.hub.hit-u.ac.jp/faq/",
-      "scheduleCheckedAt": "2026-12-29"
+      "scheduleCheckedAt": "2026-12-29",
+      "sourceUrls": [
+        "https://www.ics.hub.hit-u.ac.jp/mba/apply/",
+        "https://info.ics.hub.hit-u.ac.jp/hitotsubashiics_mba_applicationpackage"
+      ]
     },
     {
       "id": "iuj-gsim",
@@ -933,9 +937,9 @@
       "name": "名古屋商科大學 NUCB（僅限全英語全日制）",
       "meta": "私立・名古屋｜全英語授課",
       "lang": "全英語",
-      "status": "closed",
-      "statusLabel": "海外梯次已截止",
-      "deadline": "海外需簽證者：12/12（18:00 JST）已截止，12/18–19 選考（後續 1/30、2/27 梯次僅限不需簽證擔保之日本國內申請者）",
+      "status": "open_fall",
+      "statusLabel": "Fall 2027 申請中（Spring 2027 需簽證已截止）",
+      "deadline": "Spring 2027 需簽證者 2026/12/12 18:00 JST 已截止（選考 12/18–19）；2027/1/30*、2/27* 梯官方註明僅不需簽證贊助者可申請較早學期（Spring 2027）；Fall 2027 另有 2027/5/22、6/19 兩梯（18:00 JST 截止）",
       "exam": "no",
       "examText": "免現場筆試：書審＋面試（須 3 年全職經驗、GMAT/GRE 與英語成績，審查費 ¥36,000；限全英語全日制）",
       "coe": "confirmed",
@@ -948,12 +952,12 @@
       "ratio": "約 1.3 倍（參考）",
       "focus": "100% 哈佛式個案教學（Case Method）、全球策略與領導力",
       "sourceUrl": "https://mba.nucba.ac.jp/en/admission/",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "NUCB Business School (English Full-Time Only)",
         "meta": "Private · Nagoya | English-taught",
-        "statusLabel": "Overseas rounds closed",
-        "deadline": "Overseas COE applicants: Dec 12 (18:00 JST) — closed, exam Dec 18–19 (Jan 30 & Feb 27 rounds are for domestic applicants not needing visa sponsorship only)",
+        "statusLabel": "Fall 2027 open (Spring 2027 visa-sponsorship deadline closed)",
+        "deadline": "Spring 2027 applicants requiring visa sponsorship: Dec 12, 2026, 18:00 JST — closed (exams Dec 18–19). Jan 30* / Feb 27*, 2027 rounds: NUCB states only applicants not requiring visa sponsorship may apply for the earlier semester (Spring 2027). Further Fall 2027 rounds close May 22 and Jun 19, 2027 (18:00 JST).",
         "examText": "No written exam: Document screening + interview (3+ yrs work exp., GMAT/GRE & English req., fee ¥36,000; English full-time only)",
         "coeText": "COE supported (English full-time programs only)",
         "tuitionText": "1-yr ¥2.88M / 2-yr ¥3.45M",
@@ -966,12 +970,17 @@
       "examWorking": "no",
       "examGeneral": "na",
       "deadlineDates": [
-        "2026-12-12"
+        "2027-05-22",
+        "2027-06-19"
       ],
       "schedule": "evening_weekend",
       "scheduleNote": "週末授課（平日授課為 MSc，非 MBA）",
       "scheduleSourceUrl": "https://mba.nucba.ac.jp/en/event/",
-      "scheduleCheckedAt": "2026-12-29"
+      "scheduleCheckedAt": "2026-12-29",
+      "sourceUrls": [
+        "https://mba.nucba.ac.jp/en/admission/",
+        "https://mba.nucba.ac.jp/en/admission/tuition/"
+      ]
     },
     {
       "id": "globis-english",
@@ -980,7 +989,7 @@
       "lang": "全英語",
       "status": "open_fall",
       "statusLabel": "秋季梯次受理中",
-      "deadline": "2027年9月入學：2月輪 2027/02/16、4月輪 2027/04/13（18:30 JST 截止）",
+      "deadline": "2027年9月1日入學：2月輪 2027/02/16、4月輪 2027/04/13（18:30 JST 截止；資格預審適用者須提前於 1/19、3/23 前完成預審）",
       "exam": "no",
       "examText": "免現場筆試：書審（含 Essay、推薦信）＋30 分鐘 Zoom 線上面試",
       "coe": "confirmed",
@@ -992,13 +1001,13 @@
       "hspDetail": "35 分（專門職 25+日 10+無指定 0）",
       "ratio": "依各輪次審查",
       "focus": "1年全日制實務商管、科技變革（Technovate）、志向領導力（Kokorozashi）與企業實習（ILP）",
-      "sourceUrl": "https://www.globis.ac.jp/admission-fees/",
-      "lastVerified": "2026-11-29",
+      "sourceUrl": "https://www.globis.ac.jp/admission-fees/how-to-apply-to-mba/",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "GLOBIS University (English 1-Yr Full-Time Only)",
         "meta": "Private · Tokyo | English-taught",
         "statusLabel": "Rolling Rounds Open",
-        "deadline": "Full-time MBA international rounds per official site",
+        "deadline": "Sep 1, 2027 start: February round Feb 16, 2027; April round Apr 13, 2027 (18:30 JST; preliminary-screening applicants Jan 19 / Mar 23)",
         "examText": "No written exam: Document screening + Essays + online interview (JP track excluded)",
         "coeText": "COE supported (English 1-yr full-time program only)",
         "tuitionText": "1-yr ¥4.725M",
@@ -1015,7 +1024,7 @@
         "2027-04-13"
       ],
       "guidelinePdfUrls": [
-        "https://school.globis.ac.jp/public/files/English/S01_t05_admission_guide_ft.pdf"
+        "https://www.globis.ac.jp/wp-content/uploads/Full-time-Admission-Guide.pdf"
       ],
       "schedule": "daytime",
       "scheduleNote": "平日白天上課，週末與週三通常休課",
@@ -1080,8 +1089,8 @@
       "meta": "國立・東京田町｜日語授課",
       "lang": "日語",
       "status": "closed",
-      "statusLabel": "依官網年度公告",
-      "deadline": "依環境・社會理工學院 MOT 最新 Web 募集要項公告",
+      "statusLabel": "2027/4 已截止（下一輪 2027/6 出願予定）",
+      "deadline": "2027年4月入學一般募集 2026-06-10 必着、社會人募集（15名、3年以上經驗）2026-10-29 必着，均已截止；下一輪 2027年9月／2028年4月入學預定 2027-06-03–06-09 出願，要項 2027年4月下旬公布（改組構想中，屬予定）",
       "exam": "yes",
       "applicantTrack": "both",
       "examWorking": "yes",
@@ -1089,23 +1098,23 @@
       "examText": "【社會人・進學者皆須選考】書類審查＋英語成績＋專業筆試／口頭試問（社会人枠須實務經驗）",
       "coe": "check",
       "coeText": "國立大學，留學生 COE 支援體制完備；惟本課程含夜間／在職班時程，海外申請者請事前向入試課確認在留資格申請資格",
-      "tuitionNum": 135.4,
-      "tuitionText": "國立標準（2 年約 ¥135.4 萬）",
+      "tuitionNum": 155.28,
+      "tuitionText": "2 年合計 ¥155.28 萬（入學料 ¥282,000＋授業料年額 ¥635,400）",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
       "ratio": "高（國立理工頂峰）",
       "focus": "技術經營（MOT）：科技創新管理、研發商業化、智財與產業戰略",
       "sourceUrl": "https://admissions.isct.ac.jp/ja/013/graduate",
-      "lastVerified": "2026-11-29",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Institute of Science Tokyo (ex-Tokyo Tech) MOT",
         "meta": "National · Tokyo (Tamachi) | Japanese-taught",
-        "statusLabel": "Check Annual Schedule",
-        "deadline": "Per School of Environment and Society MOT Web guidelines",
+        "statusLabel": "Apr 2027 closed (next cycle Jun 2027, scheduled)",
+        "deadline": "April 2027 general round due Jun 10, 2026 and working-professionals round (15 places, 3+ years experience) due Oct 29, 2026 — both closed. Next cycle (Sep 2027 / Apr 2028) scheduled Jun 3–9, 2027, guidelines late Apr 2027 (subject to planned reorganisation).",
         "examText": "[Working & General: Exam/Oral] Document screening + English score + written/oral exam",
         "coeText": "National university with established COE support for international students; the program includes evening / working-professional schedules, so overseas applicants should confirm residence-status eligibility with the admissions office in advance",
-        "tuitionText": "National standard (2-yr approx. ¥1.354M)",
+        "tuitionText": "2-yr total ¥1,552,800 (admission ¥282,000 + tuition ¥635,400/yr)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Top National Tech)",
         "focus": "Management of Technology (MOT): R&D commercialization, IP & tech innovation",
@@ -1118,7 +1127,19 @@
       "schedule": "evening_weekend",
       "scheduleNote": "多在平日 18 時後與週六白天開課",
       "scheduleSourceUrl": "https://www.titech.ac.jp/planning-evaluation/pdf/199-2024tenken-hyoka-houkoku.pdf",
-      "scheduleCheckedAt": "2026-12-29"
+      "scheduleCheckedAt": "2026-12-29",
+      "deadlineKinds": {
+        "2026-06-10": "documents-arrive",
+        "2026-10-29": "documents-arrive"
+      },
+      "guidelinePdfUrls": [
+        "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=3176&contentsId=&contentsDataId=&prevId=&key=64d2f3f397de9d3973a46f21f493e016.pdf&fileName=2027_4_2026_9_master",
+        "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=3176&contentsId=&contentsDataId=&prevId=&key=f4c0cc7723efdf5a328b377e95661d87.pdf&fileName=20274_mot"
+      ],
+      "sourceUrls": [
+        "https://admissions.isct.ac.jp/ja/013/graduate",
+        "https://admissions.isct.ac.jp/ja/013/graduate/guideline"
+      ]
     },
     {
       "id": "kwansei-iba-imc",
@@ -1336,7 +1357,7 @@
       "lang": "全英語",
       "status": "open_fall",
       "statusLabel": "9 月／4 月梯次依官網",
-      "deadline": "TAO 線上申請（GMAT/GRE 軌）：第 2 輪 2027/01/20、第 3 輪 2027/03/31；家族企業接班軌：2027/03/31（第 1 輪 2026/10/21 已截止）",
+      "deadline": "TAO 線上申請（GMAT/GRE 軌）：第 2 輪 2027/01/20、第 3 輪 2027/03/31；家族企業接班軌：2027/03/31（2027/05/09 實體面試；第 1 輪 2026/10/21 已截止）",
       "exam": "no",
       "applicantTrack": "both",
       "examWorking": "no",
@@ -1344,23 +1365,23 @@
       "examText": "【社會人・進學者皆免筆試】TAO 線上書審（GMAT/GRE・Essay・推薦信）＋面試",
       "coe": "confirmed",
       "coeText": "明確可辦 COE（早大留學中心統一代理申請）",
-      "tuitionNum": 398,
-      "tuitionText": "2 年約 ¥398 萬",
+      "tuitionNum": 417.6,
+      "tuitionText": "2 年合計 ¥417.6 萬（登録料 ¥30 萬＋授業料 ¥383 萬＋諸会費 ¥4.6 萬）",
       "designated": "yes",
       "hspMax": 45,
       "hspDetail": "45 分（專門職 25+日 10+指定 10）",
       "ratio": "高（熱門英語 MBA）",
       "focus": "2 年制全英語國際商管、亞太商業策略與跨文化管理",
       "sourceUrl": "https://www.waseda.jp/fcom/wbs/en/admission",
-      "lastVerified": "2026-12-05",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Waseda University WBS (2-Year International MBA)",
         "meta": "Private · Tokyo | English-taught",
         "statusLabel": "Spring/Fall TAO Rounds",
-        "deadline": "TAO online application (GMAT/GRE track): Round 2 Jan 20, 2027; Round 3 Mar 31, 2027; Family Business Successors track: Mar 31, 2027 (Round 1 Oct 21, 2026 closed)",
+        "deadline": "TAO online application (GMAT/GRE track): Round 2 Jan 20, 2027; Round 3 Mar 31, 2027; Family Business Successors track: Mar 31, 2027 (in-person interview May 9, 2027; Round 1 Oct 21, 2026 closed)",
         "examText": "[Working & General: No Written Exam] TAO online screening (GMAT/GRE, Essays, Recs) + interview",
         "coeText": "COE explicitly supported (handled by Waseda CIE)",
-        "tuitionText": "2-yr approx. ¥3.98M",
+        "tuitionText": "2-yr total ¥4.176M (registration ¥300k + tuition ¥3.83M + fees ¥46k)",
         "hspDetail": "45 pts (Professional 25 + JP Grad 10 + Designated 10)",
         "ratio": "High (Popular English MBA)",
         "focus": "2-year English global management, Asia-Pacific strategy & cross-cultural leadership",
@@ -1373,7 +1394,10 @@
       "schedule": "daytime",
       "scheduleNote": "白天上課的 2 年制課程",
       "scheduleSourceUrl": "https://www.waseda.jp/fcom/wbs/en/about/program",
-      "scheduleCheckedAt": "2026-12-29"
+      "scheduleCheckedAt": "2026-12-29",
+      "guidelinePdfUrls": [
+        "https://www.waseda.jp/fcom/wbs/assets/uploads/2026/08/WBS-Application-Guide-for-International-MBA-Program-Sep.-2027.pdf"
+      ]
     },
     {
       "id": "hitotsubashi-sba",
@@ -2017,7 +2041,7 @@
       "examGeneral": "na",
       "examText": "免筆試：書類審查（含 Form B 3 題エッセイ、2 封推薦信）＋Zoom 線上面試（約 60 分鐘）；不需 GMAT，原則須滿 3 年全職實務經驗",
       "coe": "confirmed",
-      "coeText": "明確可辦 COE（官方 FAQ 明載接受國際學生並支援辦理留學簽證 COE，核發約 1–3 個月）",
+      "coeText": "明確可辦 COE（校方明文支援國際學生申請留學簽證 COE，來源 https://shizenkan.ac.jp/en/20261118_jp_en/ ）",
       "tuitionNum": 500.0,
       "tuitionText": "2 年合計 ¥500 萬（入學金 ¥20 萬＋年學費 ¥240 萬×2；檢定料 ¥3.5 萬另計；設最高 ¥480 萬獎學金）",
       "designated": "no",
@@ -2026,14 +2050,14 @@
       "ratio": "依官網公告",
       "focus": "領導力與全人經營（日語／英語雙軌，日本橋校區，週 2 次在職可兼顧，2 年専門職 MBA）",
       "sourceUrl": "https://shizenkan.ac.jp/en/admission_process_en/",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-29",
       "en": {
         "name": "Shizenkan University MBA (Leadership & Innovation)",
         "meta": "Private · Tokyo (Nihonbashi) | Japanese/English tracks (part-time, while working)",
         "statusLabel": "Open for Aug 2027",
         "deadline": "Round 1: Nov 30, 2026 (closed) / Round 2: Mar 31, 2027 / Round 3: May 31, 2027 (Aug 2027 intake, rolling review)",
         "examText": "No written exam: Document screening (incl. Form B essays & 2 recommendations) + ~60-min Zoom interview; no GMAT required; 3+ yrs full-time work experience in principle",
-        "coeText": "COE supported (official FAQ confirms student visa / COE sponsorship for international students; approx. 1–3 months)",
+        "coeText": "COE supported (university states it supports international students applying for the COE; source: shizenkan.ac.jp/en/20261118_jp_en/)",
         "tuitionText": "2-yr total ¥5.0M (Enrollment ¥200k + Tuition ¥2.4M/yr × 2; ¥35k application fee separate; scholarships up to ¥4.8M)",
         "hspDetail": "35 pts (Professional 25 + Japan degree 10 + Non-designated 0)",
         "ratio": "See official announcement",
