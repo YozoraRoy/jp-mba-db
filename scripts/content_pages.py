@@ -2833,6 +2833,13 @@ def build_example_journey_guide(
         "resume_h": "Step 1 · Sample resume" if is_en else "步驟 1 · 範例履歷",
         "resume_note": ("In the real workspace you paste text or upload a PDF/TXT; text is extracted in your browser and the original is never stored."
                         if is_en else "實際使用時在工作台貼上文字或上傳 PDF／TXT，瀏覽器端抽字、原文不儲存。"),
+        "upload_h": "Upload example: input, process and result" if is_en else "上傳範例：輸入、流程與結果呈現",
+        "upload_input_h": "Example text after upload / paste (de-identified)" if is_en else "上傳／貼上後的範例文字（已去個資）",
+        "upload_process_h": "Process" if is_en else "處理流程",
+        "upload_process": (["Upload a PDF/TXT or paste text in the prep workspace.", "Text is extracted in your browser; review and remove personal information (no de-identification code is assigned).", "Choose an optional target school and keywords, then generate research-topic directions.", "Read the result, compare schools, faculty and courses, and save the AI report if needed."] if is_en else ["在準備工作台上傳 PDF／TXT，或直接貼上經歷文字。", "瀏覽器端抽取文字；送出前自行檢查並刪除姓名、聯絡方式等個資（系統不另給去識別代號）。", "可選目標學校與關鍵字，產生研究主題方向。", "閱讀結果，對照學校、教授與課程；AI 報告可保存回顧。"]),
+        "upload_result_h": "Example result presentation (static demo)" if is_en else "結果呈現範例（靜態示範）",
+        "upload_result_note": ("This is a fictional static example of the output format, not a live AI run or a match score. The original resume text is not stored; only usage counts and AI reports may be saved." if is_en else "這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。"),
+        "upload_link": "Upload your resume in the prep workspace →" if is_en else "前往準備工作台上傳履歷 →",
         "pick_h": "Step 2 · Three schools picked" if is_en else "步驟 2 · 選出的三校",
         "eval_h": "Step 3 · Evaluation" if is_en else "步驟 3 · 評估分析結果",
         "why": "Why this school" if is_en else "挑選理由",
@@ -2883,6 +2890,12 @@ def build_example_journey_guide(
         resume_rows = "".join(
             f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in p["resume"][lk]
         )
+        upload_input = "\n".join(f"{k}：{v}" for k, v in p["resume"][lk])
+        upload_process = "".join(f"<li>{esc(x)}</li>" for x in L["upload_process"])
+        upload_result = "".join(
+            f"<li><strong>{esc(entry['topics'][lk][0])}</strong> — {esc(entry['fit'][lk])}</li>"
+            for entry in p["schools"] if entry["topics"][lk]
+        )
         compare_rows = []
         cards = []
         for entry in p["schools"]:
@@ -2922,6 +2935,17 @@ def build_example_journey_guide(
 <h3>{L['resume_h']}</h3>
 <div class="table-wrap article-table"><table class="pro-table"><tbody>{resume_rows}</tbody></table></div>
 <p>{L['resume_note']}</p>
+<div class="ej-card">
+<h3>{L['upload_h']}</h3>
+<p><a class="update-link" href="{prefix}/prep/#prep-research-section">{L['upload_link']}</a></p>
+<h4>{L['upload_input_h']}</h4>
+<pre style="white-space:pre-wrap;word-break:break-word;background:var(--primary-light);border-radius:10px;padding:14px">{esc(upload_input)}</pre>
+<h4>{L['upload_process_h']}</h4>
+<ol>{upload_process}</ol>
+<h4>{L['upload_result_h']}</h4>
+<ul>{upload_result}</ul>
+<p>{L['upload_result_note']}</p>
+</div>
 <h3>{L['pick_h']}</h3>
 <div class="table-wrap article-table"><table class="pro-table">
 <thead><tr><th>{L['school']}</th><th>{L['meta']}</th><th>{L['tuition']}</th><th>{L['deadline']}</th><th>{L['coe']}</th><th>{L['status']}</th></tr></thead>
