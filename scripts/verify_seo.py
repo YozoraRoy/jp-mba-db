@@ -49,6 +49,8 @@ PAGE_PAIRS = [
     # Issue #100：範例圖文介紹頁（公開頁數 116 → 118）。
     ("guides/example-journey/index.html", "zh-tw/guides/example-journey/index.html", "/guides/example-journey/", "/zh-tw/guides/example-journey/"),
     ("guides/admission-events/index.html", "zh-tw/guides/admission-events/index.html", "/guides/admission-events/", "/zh-tw/guides/admission-events/"),
+    # Issue #173：未收錄排除課程獨立頁。
+    ("guides/excluded-programs/index.html", "zh-tw/guides/excluded-programs/index.html", "/guides/excluded-programs/", "/zh-tw/guides/excluded-programs/"),
     ("scholarships/index.html", "zh-tw/scholarships/index.html", "/scholarships/", "/zh-tw/scholarships/"),
 ]
 
