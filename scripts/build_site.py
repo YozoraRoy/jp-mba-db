@@ -4869,7 +4869,7 @@ def render_home_journey(lang: str) -> str:
     base = "" if is_en else "/zh-tw"
     if is_en:
         title = "From a sample resume to a 3-school shortlist"
-        intro = ("See how four fictional applicants use this site end to end, "
+        intro = ("See four featured fictional applicants here, then open the case page for all eight backgrounds, "
                  "then run the same steps with your own background.")
         steps = ["1 Sample resume", "2 Filter COE / language / budget",
                  "3 Compare 3 schools", "4 Professor & course matching",
@@ -4914,7 +4914,7 @@ def render_home_journey(lang: str) -> str:
         cta_sub = "Filter 44 programs by COE, language, tuition and schedule, then build your 3-school shortlist."
     else:
         title = "貼上履歷，走到三校清單"
-        intro = "先看四個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
+        intro = "首頁先看 4 個精選案例，點進案例頁看全部 8 個背景（含 40 歲以上人物），再換你自己做一次。"
         steps = ["1 範例履歷", "2 篩 COE／語言／預算", "3 三校對照",
                  "4 教授課程配對", "5 模擬口試＋提醒"]
         cards = [
@@ -4972,6 +4972,8 @@ def render_home_journey(lang: str) -> str:
         '<div class="home-insights-grid" '
         'style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'
         f'{cards_html}</div>'
+        f'<p style="margin-top:14px"><a href="{base}/guides/example-journey/" style="font-weight:800">'
+        f'{"See all 8 background cases (including applicants in their 40s) \u2192" if is_en else "看全部 8 個背景案例（含 40 歲以上人物）\u2192"}</a></p>'
         '<div class="home-insight-card" style="margin-top:12px">'
         f"<strong>{html.escape(feat_title)}</strong>"
         f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
