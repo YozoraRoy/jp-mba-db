@@ -4409,7 +4409,7 @@ def render_prep_page(
     zh_path = "/zh-tw/prep/"
     home_href = "/" if lang == "en" else "/zh-tw/"
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
-    page_html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}">
 <head>
 <meta charset="UTF-8" />
@@ -4773,13 +4773,6 @@ def render_manage_page(
 </body>
 </html>
 """
-    # Issue #167：首頁只留引導（hero＋範例旅程＋精選），選校篩選/表格拆到 /programs/ 獨立頁。
-    if is_programs:
-        page_html = re.sub(r'<section class="home-insights home-journey".*?</section>\n', '', page_html, flags=re.S)
-    else:
-        page_html = re.sub(r'  <details class="hsp-accordion">.*?(?=<section class="home-insights" id="home-insights">|<section class="home-register")', '', page_html, flags=re.S)
-        page_html = re.sub(r'<script src="/assets/js/main\.js[^>]*></script>\n', '', page_html)
-    return page_html
 
 
 def render_highlight_bar(lang: str, updates_doc: dict[str, Any] | None) -> str:
@@ -5006,17 +4999,18 @@ def render_page(
   if (l === "zh-Hant" || l === "zh-TW" || l === "zh") {
     p.delete("lang");
     var q = p.toString();
-    window.location.replace("/zh-tw/" + (q ? "?" + q : ""));
+    window.location.replace("__ZH_REDIRECT__" + (q ? "?" + q : ""));
   }
 })();
 </script>
 """
 
+    legacy_redirect = legacy_redirect.replace("__ZH_REDIRECT__", "/zh-tw/programs/" if is_programs else "/zh-tw/")
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
     # Hero Pill Badge 只取追蹤年度（去掉「（動態更新）」等括號附註）。
     period_short = period.split("（")[0].split("(")[0].strip()
 
-    return f"""<!DOCTYPE html>
+    page_html = f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}" data-schools-hash="{schools_hash}">
 <head>
 <meta charset="UTF-8" />
@@ -5044,7 +5038,7 @@ def render_page(
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
 </head>
 <body>
-{render_topbar(lang, "home", "/programs/" if is_programs else "/", "/zh-tw/programs/" if is_programs else "/zh-tw/")}
+{render_topbar(lang, "home" if is_programs else "", "/programs/" if is_programs else "/", "/zh-tw/programs/" if is_programs else "/zh-tw/")}
 <div class="container">
   <header class="hero">
     <div class="hero-badge">{html.escape(period_short)} · {html.escape(ui['heroBadgeUpdated'])} {html.escape(updated)}</div>
