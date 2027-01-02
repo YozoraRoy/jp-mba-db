@@ -4895,6 +4895,8 @@ def render_home_journey(lang: str) -> str:
         note = ("Personas are fictional examples with no real user data; "
                 "fit notes are qualitative, not match scores.")
         cta = "Start my school search \u2192"
+        cta_title = "Now run it with your own background"
+        cta_sub = "Filter 44 programs by COE, language, tuition and schedule, then build your 3-school shortlist."
     else:
         title = "貼上履歷，走到三校清單"
         intro = "先看兩個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
@@ -4919,6 +4921,8 @@ def render_home_journey(lang: str) -> str:
                       (f"{base}/guides/admission-events/", "說明會")]
         note = "人物皆為虛構示範，不含真實使用者資料；契合度為定性說明，不是配對分數。"
         cta = "開始我的選校 \u2192"
+        cta_title = "換你開始選校"
+        cta_sub = "用 COE、語言、學費與上課時段篩選 44 個課程，走到你的三校清單。"
     steps_html = " ".join(
         f'<span class="badge b-gray">{html.escape(s)}</span>' for s in steps)
     cards_html = "".join(
@@ -4939,8 +4943,14 @@ def render_home_journey(lang: str) -> str:
         f"<strong>{html.escape(feat_title)}</strong>"
         f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
         f'<span class="home-insight-meta">{feat_links_html}</span></div></div>'
-        f"<p>{html.escape(note)} "
-        f'<a class="btn-primary hero-cta-main" href="{base}/programs/">{html.escape(cta)}</a></p>'
+        f"<p>{html.escape(note)}</p>"
+        '<div class="home-journey-cta" style="margin-top:20px;padding:28px;border-radius:16px;'
+        'background:linear-gradient(135deg,#0b2a6b,#155eef);color:#fff;text-align:center">'
+        f'<div style="font-size:1.5rem;font-weight:800;margin-bottom:8px">{html.escape(cta_title)}</div>'
+        f'<p style="margin:0 auto 20px;max-width:640px;color:#dbeafe">{html.escape(cta_sub)}</p>'
+        f'<a href="{base}/programs/" style="display:inline-block;padding:16px 40px;border-radius:999px;'
+        'background:#fff;color:#0b2a6b;font-size:1.125rem;font-weight:800;text-decoration:none;'
+        f'box-shadow:0 8px 24px rgba(0,0,0,.25)">{html.escape(cta)}</a></div>'
         "</section>\n"
     )
 
