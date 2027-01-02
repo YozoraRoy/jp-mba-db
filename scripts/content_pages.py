@@ -7,6 +7,7 @@ Phase 3 雙語內容頁面產生器（COE 指南、免現場筆試比較、About
 from __future__ import annotations
 
 import html
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 BASE_URL = "https://mba.vestential.com"
@@ -2782,8 +2783,27 @@ def build_example_journey_guide(
         return f'<span class="badge {cls}">{label}</span>'
 
     def deadlines(s: dict[str, Any]) -> str:
-        dates = [d for d in (s.get("deadlineDates") or []) if isinstance(d, str) and len(d) == 10]
-        return "<br>".join(esc(format_deadline_date(s, d, is_en)) for d in dates) if dates else missing
+        # Roy 2027-01-02：過去截止日不顯示；無未來日期時只推估月份並明示推估，不捏造精確日。
+        today = datetime.now(timezone(timedelta(hours=9))).date()
+        parsed = []
+        for d in (s.get("deadlineDates") or []):
+            if isinstance(d, str) and len(d) == 10:
+                try:
+                    parsed.append((date.fromisoformat(d), d))
+                except ValueError:
+                    pass
+        future = [(dt, d) for dt, d in sorted(parsed) if dt >= today]
+        if future:
+            return "<br>".join(esc(format_deadline_date(s, d, is_en)) for _, d in future)
+        if parsed:
+            latest = max(dt for dt, _ in parsed)
+            est_year = latest.year
+            while date(est_year, latest.month, 1) <= today:
+                est_year += 1
+            if is_en:
+                return f"Estimated: around {est_year}-{latest.month:02d} (based on the previous round's month; not an official announcement)"
+            return f"推估：約 {est_year} 年 {latest.month} 月（依上一輪月份推估，非官方公告）"
+        return "Deadline not announced yet" if is_en else "截止日未公告／整理中"
 
     def course_items(sid: str) -> str:
         courses = (curr.get(sid) or {}).get("courses") or []
@@ -2905,9 +2925,12 @@ def build_example_journey_guide(
             if sid in PROGRAM_PAGE_IDS:
                 name = f'<a href="{prefix}/programs/{esc(sid)}/">{name}</a>'
             compare_rows.append(
-                f"<tr><td><strong>{name}</strong></td><td>{sfield(s, 'meta')}</td>"
-                f"<td>{sfield(s, 'tuitionText')}</td><td>{deadlines(s)}</td>"
-                f"<td>{coe_badge(s)}</td><td>{status_badge(s)}</td></tr>"
+                f"<tr><td data-label=\"{L['school']}\"><strong>{name}</strong></td>"
+                f"<td data-label=\"{L['meta']}\">{sfield(s, 'meta')}</td>"
+                f"<td data-label=\"{L['tuition']}\">{sfield(s, 'tuitionText')}</td>"
+                f"<td class=\"ej-deadline\" data-label=\"{L['deadline']}\">{deadlines(s)}</td>"
+                f"<td data-label=\"{L['coe']}\">{coe_badge(s)}</td>"
+                f"<td data-label=\"{L['status']}\">{status_badge(s)}</td></tr>"
             )
             topics = "".join(f"<li>{esc(t)}</li>" for t in entry["topics"][lk])
             cards.append(f"""
@@ -2947,7 +2970,7 @@ def build_example_journey_guide(
 <p>{L['upload_result_note']}</p>
 </div>
 <h3>{L['pick_h']}</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>{L['school']}</th><th>{L['meta']}</th><th>{L['tuition']}</th><th>{L['deadline']}</th><th>{L['coe']}</th><th>{L['status']}</th></tr></thead>
 <tbody>{''.join(compare_rows)}</tbody></table></div>
 <h3>{L['eval_h']}</h3>
@@ -2968,6 +2991,19 @@ def build_example_journey_guide(
 .ej-card {{ border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; background:var(--card); }}
 .ej-card h3 {{ margin-bottom:8px; }}
 .ej-note {{ background:var(--amber-bg); color:var(--amber-text); border-radius:10px; padding:12px 14px; font-size:0.9rem; }}
+.ej-compare-wrap {{ overflow-x:auto; -webkit-overflow-scrolling:touch; }}
+.ej-compare {{ min-width:840px; }}
+.ej-compare th, .ej-compare td {{ vertical-align:top; }}
+.ej-compare .ej-deadline {{ min-width:132px; white-space:nowrap; }}
+@media (max-width: 720px) {{
+  .ej-compare {{ min-width:0; }}
+  .ej-compare thead {{ display:none; }}
+  .ej-compare, .ej-compare tbody, .ej-compare tr, .ej-compare td {{ display:block; width:100%; }}
+  .ej-compare tr {{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:12px; background:var(--card); }}
+  .ej-compare td {{ border:0; padding:6px 0; }}
+  .ej-compare td::before {{ content:attr(data-label); display:block; font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:2px; }}
+  .ej-compare .ej-deadline {{ min-width:0; white-space:normal; }}
+}}
 @media (max-width: 560px) {{ .ej-arrow {{ display:none; }} .ej-step {{ flex-basis:42%; }} }}
 </style>
 <p class="ej-note">{esc(L['demo_note'])}</p>
