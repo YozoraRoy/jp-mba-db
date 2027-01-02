@@ -263,7 +263,7 @@
       </div>
       <section id="prep-reports-section">
         <h2 class="prep-section-title">My AI reports</h2>
-        <p class="sub-desc">AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.</p>
+        <p class="sub-desc">AI mock interview summaries, research-topic suggestions, professor matches and personalised examples are saved here for 90 days.</p>
         <div id="prep-report-detail" hidden></div>
         <div id="prep-reports-list"></div>
       </section>
@@ -316,6 +316,37 @@
             <p id="research-remaining" class="sub-desc" hidden></p>
             <div id="research-results"></div>
             <p class="prep-disclaimer">AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school&#x27;s latest admissions guidelines; verify professors and courses on the official school pages before applying.</p>
+          </div>
+        </section>
+        <section id="prep-examples-section">
+          <h2 class="prep-section-title">Personalised application examples</h2>
+          <p class="sub-desc">Upload a resume (PDF/TXT) or paste your experience, optionally pick a target school and keywords, then generate each example separately: interview self-introduction, written-exam question types, statement-of-purpose paragraph, and research-plan example. Up to 8 generations per day (each item counts as one).</p>
+          <p class="prep-research-privacy">Do not include personal information such as your name, contact details, or ID numbers. Files are read only in your browser — the file itself is never uploaded, and the text is not stored on our server. Review and edit the text below to remove anything personal before sending.</p>
+          <div class="prep-research-box">
+            <label>Upload resume (PDF/TXT, text extracted in your browser)
+              <input type="file" id="examples-file" accept=".pdf,.txt,application/pdf,text/plain" />
+            </label>
+            <label>Experience summary (editable preview, max 12,000 characters)
+              <textarea id="examples-resume" rows="8" maxlength="12000" placeholder="e.g. Eight years in supply-chain management at a semiconductor equipment maker; led a dual-sourcing project that cut line stoppages by 60%…" aria-label="Experience summary (editable preview, max 12,000 characters)"></textarea>
+            </label>
+            <p id="examples-char-count" class="sub-desc"></p>
+            <label>Target school (optional)
+              <select id="examples-school"><option value="">No specific school (cross-school directions)</option></select>
+            </label>
+            <label>Industry / function keywords (optional)
+              <input type="text" id="examples-keywords" maxlength="200" placeholder="e.g. supply chain, semiconductors, DX" aria-label="Industry / function keywords (optional)" />
+            </label>
+            <div class="prep-match-controls">
+              <button type="button" class="btn-primary" data-example-kind="self_intro">Self-introduction script</button>
+              <button type="button" class="btn-primary" data-example-kind="written_exam">Written-exam question types</button>
+              <button type="button" class="btn-primary" data-example-kind="motivation">Statement-of-purpose paragraph</button>
+              <button type="button" class="btn-primary" data-example-kind="research_plan">Research-plan example</button>
+            </div>
+            <p id="examples-msg" class="sub-msg" role="status" aria-live="polite"></p>
+            <p id="examples-login" class="sub-desc" hidden>Sign in to use personalised examples.</p>
+            <p id="examples-remaining" class="sub-desc" hidden></p>
+            <div id="examples-results"></div>
+            <p class="prep-disclaimer">AI-generated reference only — not a guarantee of admission. Rewrite it from your real experience and follow each school&#x27;s latest admissions guidelines.</p>
           </div>
         </section>
         <section id="prep-match-section">
@@ -372,7 +403,7 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   "use strict";
   var API_BASE = "https://mba-api.vestential.com";
   var PAGE_LANG = "en";
-  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No deadlines on record for your target schools yet, so no calendar milestones can be shown. Pick schools with published deadlines, or use the general shipping guide below.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "calKindApplication": "application deadline (online)", "cal_applicationStart": "application opens", "cal_prepStart": "suggested start preparing documents (-30d)", "cal_recommendInvite": "invite recommenders (-30d)", "cal_recommendRemind": "remind recommenders (-14d)", "cal_transcript": "request transcripts / graduation certificate (-21d)", "cal_draft": "first draft of statements (-21d)", "cal_docCheck": "final document check (3 days before safe ship date)", "cal_shipSafe": "safe ship-by date (must-arrive -7d)", "cal_uploadCheck": "online upload check (-2d)", "calPast": "passed", "calPastGroupTemplate": "Past milestones ({n}) — expand", "calSchoolPage": "School page", "calOfficial": "Official application page", "calGuidelinePdf": "Guideline PDF", "calChecklist": "Prep checklist", "calShippingGuide": "Shipping guide", "docPolicyTitle": "Transcript / graduation certificate policy", "docValidityMonths": "issued within {n} months", "docValidityNone": "no issue-date limit (explicit)", "docValidityUnspecified": "officially unspecified — confirm before applying", "docTranscript": "Transcript", "docGradCert": "Graduation certificate", "docOriginal": "original required", "docOriginalAfter": "scan upload, original after admission", "docSealedRequired": "must be sealed", "docSealedNot": "do not seal / unseal", "docElectronicAccepted": "electronic accepted (see note)", "docElectronicRejected": "electronic/printouts rejected", "docUnspecified": "unspecified", "docSource": "Official source", "docChecked": "checked", "calTranscriptWindow": "validity {n} months — do not request before {d}", "calTranscriptNoLimit": "no issue-date limit", "calViewMonth": "Month", "calViewWeek": "Week", "calViewList": "List", "calPrev": "Previous", "calNext": "Next", "calToday": "Today", "calJumpNext": "Next milestone", "calMore": "+{n} more", "calDayEvents": "Milestones on {d}", "calNoDayEvents": "No milestones this day.", "calClose": "Close", "calOpenNewTab": "Open in new tab", "calEventDetail": "Milestone detail", "calLegend": "Schools (tap to filter)", "calOverdue": "overdue", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockTopicHint": "Max 500 characters", "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.", "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.", "charCountTemplate": "{n} / {m} characters", "charAtLimitTemplate": "You have reached the {m}-character limit; anything beyond it will not be sent.", "charOverLimitTemplate": "You are over the {m}-character limit. Please shorten it before sending.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.", "subQuestionEnHint": "Max 500 characters", "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying."};
+  var STR = {"error": "Something went wrong. Please try again.", "saveFailed": "Save failed — reverted. Please try again.", "status_todo": "Not started", "status_doing": "In progress", "status_done": "Done", "nextTodo": "Next up", "required": "Required", "optional": "Optional", "original": "Original required", "translation": "Translation required", "pendingData": "Materials being compiled — check back after the next crawl.", "noTopics": "No topics for this filter yet.", "noDeadlines": "No deadlines on record for your target schools yet, so no calendar milestones can be shown. Pick schools with published deadlines, or use the general shipping guide below.", "closed": "This round has closed", "all": "All", "pausedBadge": "Paused", "catStatement": "Statement of Purpose", "catResearch": "Research Plan", "catEssay": "Essay", "catOther": "Other", "daysLeftToday": "Due today", "daysLeftTemplate": "{d} days left", "progressTemplate": "{d}/{t} done", "overallLabel": "Overall progress", "nextDeadlineLabel": "Next deadline", "deadlineKindDocuments": "documents must arrive", "deadlineKindOverseas": "overseas arrive / Japan postmark", "calKindApplication": "application deadline (online)", "cal_applicationStart": "application opens", "cal_prepStart": "suggested start preparing documents (-30d)", "cal_recommendInvite": "invite recommenders (-30d)", "cal_recommendRemind": "remind recommenders (-14d)", "cal_transcript": "request transcripts / graduation certificate (-21d)", "cal_draft": "first draft of statements (-21d)", "cal_docCheck": "final document check (3 days before safe ship date)", "cal_shipSafe": "safe ship-by date (must-arrive -7d)", "cal_uploadCheck": "online upload check (-2d)", "calPast": "passed", "calPastGroupTemplate": "Past milestones ({n}) — expand", "calSchoolPage": "School page", "calOfficial": "Official application page", "calGuidelinePdf": "Guideline PDF", "calChecklist": "Prep checklist", "calShippingGuide": "Shipping guide", "docPolicyTitle": "Transcript / graduation certificate policy", "docValidityMonths": "issued within {n} months", "docValidityNone": "no issue-date limit (explicit)", "docValidityUnspecified": "officially unspecified — confirm before applying", "docTranscript": "Transcript", "docGradCert": "Graduation certificate", "docOriginal": "original required", "docOriginalAfter": "scan upload, original after admission", "docSealedRequired": "must be sealed", "docSealedNot": "do not seal / unseal", "docElectronicAccepted": "electronic accepted (see note)", "docElectronicRejected": "electronic/printouts rejected", "docUnspecified": "unspecified", "docSource": "Official source", "docChecked": "checked", "calTranscriptWindow": "validity {n} months — do not request before {d}", "calTranscriptNoLimit": "no issue-date limit", "calViewMonth": "Month", "calViewWeek": "Week", "calViewList": "List", "calPrev": "Previous", "calNext": "Next", "calToday": "Today", "calJumpNext": "Next milestone", "calMore": "+{n} more", "calDayEvents": "Milestones on {d}", "calNoDayEvents": "No milestones this day.", "calClose": "Close", "calOpenNewTab": "Open in new tab", "calEventDetail": "Milestone detail", "calLegend": "Schools (tap to filter)", "calOverdue": "overdue", "materialsLabel": "Materials done", "targetSchoolsLabel": "Target schools", "removeSchool": "Remove subscription", "removeSchoolConfirmTemplate": "Remove {name} from your subscription? You will no longer receive deadline alerts for this school.", "removeLastConfirmTemplate": "{name} is your last subscribed school. Removing it will cancel your whole subscription and stop all deadline alerts. Continue?", "removedTemplate": "Removed {name} from your subscription.", "unsubscribed": "Subscription cancelled. You will no longer receive deadline alerts.", "filtersModeNote": "Your subscription uses filter conditions, so schools cannot be removed one by one here.", "manageFilters": "Adjust filters in subscription management", "cancelAll": "Cancel entire subscription", "cancelAllConfirm": "Cancel your entire subscription? You will stop receiving all deadline alerts.", "commonSchoolsTemplate": "Needed by {n} schools", "commonRequiredAll": "Required by all", "commonRequiredSome": "Required by some schools", "commonMaxCopiesTemplate": "Up to {n} copies", "copiesTemplate": "{n} copies", "wordLimitTemplate": "Word limit: {n}", "tabMaterials": "Checklist", "tabCurriculum": "Curriculum", "tabProfessors": "Professors", "tabTopics": "Essay topics", "tabInterview": "Interview", "currPending": "Curriculum summary in preparation — please refer to the official program page.", "currStale": "Source year is older; update in progress.", "currReqLabel": "Graduation requirements", "currAreasLabel": "Core areas", "currSourceLabel": "Official curriculum / pamphlet", "currCatRequired": "Required", "currCatReqElective": "Required Elective", "currCatElective": "Elective", "currCatCore": "Core / Foundational", "currCatSeminar": "Seminar / Project", "currCatUnspecified": "Category unspecified", "selectHint": "Select a school below to view its checklist, professors, essay topics and interview questions.", "interviewGenericTitle": "General interview questions", "interviewPending": "Interview questions being compiled — check back after the next update.", "interviewFollowUps": "Follow-ups", "interviewFormat": "Interview format", "interviewMode": "Format", "interviewModeOnsite": "On-site", "interviewModeOnline": "Online", "interviewModeBoth": "Online or on-site", "interviewDuration": "Duration", "interviewDurationTemplate": "{d} min", "interviewLanguage": "Language", "interviewParticipants": "Interviewers", "interviewKeyPoints": "Key points", "mockTitle": "AI mock interview", "mockDesc": "Practice with an AI interviewer: 6 rounds per session, 1 session per day and up to 3 per month. Each approved question submission earns +5 sessions per month.", "mockNoData": "No interview data for this school yet, so the mock interview is not available.", "mockLogin": "Sign in to use the AI mock interview.", "mockQuotaTemplate": "{t} left today · {m} left this month", "mockBonusTemplate": "Including +{n} bonus sessions from approved submissions.", "mockTopicLabel": "Research topic (optional)", "mockTopicPlaceholder": "e.g. supply chain risk management (max 500 characters)", "mockStart": "Start mock interview", "mockStarting": "Starting…", "mockRoundTemplate": "Round {n} of {m}", "mockQuestionLabel": "Question", "mockAnswerLabel": "Your answer", "mockAnswerPlaceholder": "Type your answer…", "mockSend": "Send answer", "mockSending": "Sending…", "mockFeedbackLabel": "Feedback", "mockSummaryTitle": "Summary & advice", "mockDone": "Mock interview complete.", "mockNew": "Start a new session", "mockSpeak": "Read question aloud", "mockVoice": "Answer by voice", "mockVoiceListening": "Listening…", "mockEmptyAnswer": "Please type your answer first.", "mockLimit": "You have used up your mock interview sessions. Your daily quota resets tomorrow; your monthly quota resets next month.", "mockServiceError": "The mock interview is temporarily unavailable. Please try again later.", "mockSessionExpired": "Your session has expired. Please sign in again.", "mockSessionInvalid": "This mock session is no longer valid. Please start a new one.", "mockAnswerTooLong": "Your answer is over 1,000 characters. Please shorten it and send again.", "mockTopicHint": "Max 500 characters", "mockAnswerHint": "Max 1,000 characters per answer. Please answer as in an interview; instructions unrelated to the interview will be ignored.", "mockTopicTooLong": "Your research topic is over 500 characters. Please shorten it and try again.", "charCountTemplate": "{n} / {m} characters", "charAtLimitTemplate": "You have reached the {m}-character limit; anything beyond it will not be sent.", "charOverLimitTemplate": "You are over the {m}-character limit. Please shorten it before sending.", "mockEmailReport": "Email me the report link when finished", "reportsTitle": "My AI reports", "reportsDesc": "AI mock interview summaries, research-topic suggestions, professor matches and personalised examples are saved here for 90 days.", "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.", "reportsLoading": "Loading reports…", "reportsError": "Could not load reports. Please try again later.", "reportTypeMock": "Mock interview", "reportTypeResearch": "Research topics", "reportTypeProfessor": "Professor match", "reportView": "View", "reportDelete": "Delete", "reportDeleting": "Deleting…", "reportDeleted": "Report deleted.", "reportNotFound": "This report was not found. It may have expired or been deleted.", "reportBack": "Back to my reports", "subTitle": "Share an interview question", "subDesc": "Share a real question you were asked. Submissions are reviewed before publication; no personal information is collected.", "subLogin": "Sign in to share an interview question.", "subSchoolLabel": "School", "subYearLabel": "Year", "subRoundLabel": "Round", "subRoundPlaceholder": "e.g. 1st round", "subCategoryLabel": "Category", "subCatGeneral": "General", "subCatSchool": "School-specific", "subCatFollowup": "Follow-up", "subQuestionLabel": "Question", "subQuestionEnLabel": "Question (English, optional)", "subConsent": "I agree to share this question under a CC BY-NC licence, and confirm it contains no personal information.", "subConsentRequired": "Please agree to the CC BY-NC licence before submitting.", "subSubmit": "Submit for review", "subSubmitting": "Submitting…", "subPending": "Thank you! Your submission is pending review and will appear after approval.", "mockSubError": "Submission failed. Please try again.", "subQuestionTooLong": "The question is over 500 characters. Please shorten it and submit again.", "subQuestionHint": "Max 500 characters. Submissions are published after manual review; please do not include personal information, advertising, or code.", "subQuestionEnHint": "Max 500 characters", "subDailyLimit": "You have reached today's limit of 10 submissions. Please try again tomorrow.", "subMissing": "Please fill in the year, round, category and question.", "subCommunityTitle": "Community-submitted questions", "subCommunityBadge": "Community submission", "subMineTitle": "My submissions", "subStatusPending": "Pending review", "subStatusApproved": "Approved", "subStatusRejected": "Not approved", "profTitle": "Professors", "researchLabel": "Research faculty", "practitionerLabel": "Practitioner faculty", "papersLabel": "Recent works (last 5 years)", "ciniiLabel": "CiNii-indexed work", "noPapers": "No works recorded in the last 5 years.", "profPendingData": "Faculty data being compiled — check back after the next crawl.", "subjectsLabel": "Courses", "dataAsOfTemplate": "Faculty data as of {d}", "disclaimer": "Faculty lists and research directions are compiled as of the data reference date. Before applying, please confirm whether the professor is accepting students for supervision in that admission year (note retirements and personnel changes).", "researchmapLabel": "researchmap profile", "matchBtn": "Find matching professors", "matchRunning": "Matching…", "matchLogin": "Sign in to use research topic matching.", "matchNoResult": "No matching professor found for this topic. Try broader keywords.", "matchServiceError": "Matching is temporarily unavailable. Please try again later.", "matchLimit": "You have used today's 5 matches. Please try again tomorrow.", "matchAngle": "Research-plan angle", "relevanceHigh": "High relevance", "relevanceMedium": "Medium relevance", "relevanceLow": "Low relevance", "remainingTemplate": "{n} matches left today (5 per day)", "researchSchoolCross": "No specific school (cross-school directions)", "researchBtn": "Suggest research topics", "researchRunning": "Thinking…", "researchRemainingTemplate": "{t} left today · {m} left this month (3/day, 10/month)", "researchLimit": "You have used up your research-topic suggestions for now. The daily quota resets tomorrow; the monthly quota resets next month.", "researchTooShort": "Please enter at least 20 characters of experience summary.", "researchTooLong": "Your text is over 5,000 characters. Please shorten it and try again.", "researchServiceError": "Research topic suggestions are temporarily unavailable. Please try again later.", "researchSessionExpired": "Your session has expired. Please sign in again.", "researchExtracting": "Extracting text in your browser…", "researchExtractedTemplate": "Extracted {n} characters. Please review and remove personal information before sending.", "researchExtractTruncated": "The extracted text was truncated to 5,000 characters. Please review and remove personal information before sending.", "researchFileError": "Could not read this file. Please upload a text-based PDF or TXT, or paste your summary instead.", "researchFileTooLarge": "File is over 5 MB. Please upload a smaller file or paste your summary instead.", "researchCharCountTemplate": "{n} / 5,000 characters", "researchBackground": "Link to your experience", "researchQuestionLabel": "Research question", "researchProfessors": "Matching professors", "researchCourses": "Related courses", "researchFollowUps": "Likely interview follow-ups", "researchPractitioner": "Practitioner faculty", "researchBringMock": "Practice in mock interview", "researchBrought": "Brought into the mock interview topic field below.", "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying.", "examplesBtnSelfIntro": "Self-introduction script", "examplesBtnWrittenExam": "Written-exam question types", "examplesBtnMotivation": "Statement-of-purpose paragraph", "examplesBtnResearchPlan": "Research-plan example", "examplesRunning": "Generating…", "examplesRemainingTemplate": "{n} generations left today (8 per day)", "examplesLimit": "You have reached today's limit for personalised examples. Your form is kept — please try again tomorrow.", "examplesTooShort": "Please enter at least 20 characters of experience summary.", "examplesTooLong": "Your text is over 12,000 characters. Please shorten it and try again.", "examplesServiceError": "Example generation is temporarily unavailable. Your form is kept — please try again later.", "examplesExtractTruncated": "The extracted text was truncated to 12,000 characters. Please review and remove personal information before sending.", "examplesCharCountTemplate": "{n} / 12,000 characters", "examplesDisclaimer": "AI-generated reference only — not a guarantee of admission. Rewrite it from your real experience and follow each school's latest admissions guidelines.", "examplesWrittenNote": "These are common question types, not any school's official questions. Follow the admissions guidelines for the actual prompts and format.", "examplesSchoolFacts": "School facts (from this site's database)", "examplesTuition": "Tuition", "examplesDeadline": "Deadline", "examplesScript": "60–90 second script", "examplesStructureTips": "Structure tips", "examplesFollowUps": "Likely follow-ups & answer points", "examplesCautions": "Cautions", "examplesBefore": "Before matching (vague direction)", "examplesMain": "Main direction", "examplesAlternative": "Alternative", "examplesReason": "Why", "examplesTradeoff": "Trade-off", "examplesOutline": "Outline", "examplesSample": "Sample paragraph", "reportTypeExample": "Personalised example"};
   var SCHOOLS_URL = "/data/schools.json";
   var PREP_URL = "/data/prep.json";
   var FACULTY_URL = "/data/faculty_papers.json";
@@ -2395,12 +2426,186 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
     });
   }
 
+
+  // Issue #183：個人化範例產生（POST /api/prep/examples，分項各計 1 次）。
+  // 沿用履歷匯入：瀏覽器抽文字、使用者自行移除個資、確認後才送出；
+  // 超限/失敗時不清除表單。結果頁免責聲明前端寫死（STR.examplesDisclaimer）。
+  var EXAMPLES_MAX_CHARS = 12000;
+  var EXAMPLES_MIN_CHARS = 20;
+  function setExamplesMsg(text, isError) {
+    var m = $("examples-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function setExamplesRemaining(n) {
+    var el = $("examples-remaining");
+    if (!el) return;
+    if (n === null || n === undefined) { el.hidden = true; return; }
+    el.textContent = fmt(STR.examplesRemainingTemplate, { n: n });
+    el.hidden = false;
+  }
+  function updateExamplesCharCount() {
+    var el = $("examples-char-count");
+    var ta = $("examples-resume");
+    if (!el || !ta) return;
+    el.textContent = fmt(STR.examplesCharCountTemplate, { n: (ta.value || "").length });
+  }
+  function fillExamplesSchools(schools) {
+    var sel = $("examples-school");
+    if (!sel) return;
+    sel.innerHTML = '<option value="">' + esc(STR.researchSchoolCross) + "</option>"
+      + schools.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(schoolName(s)) + "</option>";
+      }).join("");
+  }
+  function handleExamplesFile() {
+    var input = $("examples-file");
+    var ta = $("examples-resume");
+    if (!input || !ta || !input.files || input.files.length === 0) return;
+    var file = input.files[0];
+    if (file.size > RESEARCH_MAX_FILE_BYTES) { setExamplesMsg(STR.researchFileTooLarge, true); return; }
+    var name = String(file.name || "").toLowerCase();
+    var isPdf = name.slice(-4) === ".pdf" || file.type === "application/pdf";
+    var isTxt = name.slice(-4) === ".txt" || file.type === "text/plain";
+    if (!isPdf && !isTxt) { setExamplesMsg(STR.researchFileError, true); return; }
+    setExamplesMsg(STR.researchExtracting, false);
+    (isPdf ? extractPdfText(file) : extractTxtText(file)).then(function (text) {
+      var cleaned = String(text || "").replace(/[ \t]+\n/g, "\n").trim();
+      if (!cleaned) { setExamplesMsg(STR.researchFileError, true); return; }
+      var truncated = cleaned.length > EXAMPLES_MAX_CHARS;
+      ta.value = cleaned.slice(0, EXAMPLES_MAX_CHARS);
+      updateExamplesCharCount();
+      setExamplesMsg(truncated ? STR.examplesExtractTruncated
+        : fmt(STR.researchExtractedTemplate, { n: ta.value.length }), false);
+    }).catch(function () {
+      setExamplesMsg(STR.researchFileError, true);
+    });
+  }
+  function exampleListHtml(items) {
+    if (!items || items.length === 0) return "";
+    return '<ul class="prep-research-followups">' + items.map(function (x) {
+      return "<li>" + esc(x) + "</li>";
+    }).join("") + "</ul>";
+  }
+  function exampleResultHtml(json) {
+    var r = json.result || {};
+    var html = '<div class="prep-research-result">';
+    if (json.kind === "self_intro") {
+      html += "<h4>" + esc(STR.examplesScript) + "</h4><p>" + esc(r.script || "") + "</p>";
+      if (r.structureTips && r.structureTips.length) {
+        html += "<h4>" + esc(STR.examplesStructureTips) + "</h4>" + exampleListHtml(r.structureTips);
+      }
+      if (r.followUps && r.followUps.length) {
+        html += "<h4>" + esc(STR.examplesFollowUps) + "</h4>"
+          + r.followUps.map(function (f) {
+            return "<p><strong>" + esc(f.question) + "</strong><br>" + esc(f.points) + "</p>";
+          }).join("");
+      }
+    } else if (json.kind === "written_exam") {
+      // 前端寫死：常見題型、非各校官方題目。
+      html += '<p class="prep-research-privacy">' + esc(STR.examplesWrittenNote) + "</p>"
+        + (r.commonTypes || []).map(function (c) {
+          return "<h4>" + esc(c.type) + "</h4><p>" + esc(c.description) + "</p>"
+            + exampleListHtml(c.outline);
+        }).join("");
+    } else if (json.kind === "motivation") {
+      html += "<h4>" + esc(STR.examplesSample) + "</h4><p>" + esc(r.sampleParagraph || "") + "</p>";
+      if (r.structureTips && r.structureTips.length) {
+        html += "<h4>" + esc(STR.examplesStructureTips) + "</h4>" + exampleListHtml(r.structureTips);
+      }
+      if (r.cautions && r.cautions.length) {
+        html += "<h4>" + esc(STR.examplesCautions) + "</h4>" + exampleListHtml(r.cautions);
+      }
+    } else if (json.kind === "research_plan") {
+      // 配對前後只質性呈現，不給分數/百分比。
+      html += "<h4>" + esc(STR.examplesBefore) + "</h4><p>" + esc(r.beforeDirection || "") + "</p>";
+      [["mainDirection", STR.examplesMain], ["alternative", STR.examplesAlternative]].forEach(function (pair) {
+        var d = r[pair[0]] || {};
+        html += "<h4>" + esc(pair[1]) + "：" + esc(d.title || "") + "</h4>"
+          + "<p><strong>" + esc(STR.examplesReason) + "：</strong>" + esc(d.reason || "") + "</p>"
+          + (d.tradeoff ? "<p><strong>" + esc(STR.examplesTradeoff) + "：</strong>" + esc(d.tradeoff) + "</p>" : "");
+      });
+      if (r.outline && r.outline.length) {
+        html += "<h4>" + esc(STR.examplesOutline) + "</h4>" + exampleListHtml(r.outline);
+      }
+      html += "<h4>" + esc(STR.examplesSample) + "</h4><p>" + esc(r.sampleParagraph || "") + "</p>";
+    }
+    var facts = json.schoolFacts;
+    if (facts) {
+      // 學校數據只顯示後端注入欄位，模型輸出無此欄位。
+      html += "<h4>" + esc(STR.examplesSchoolFacts) + "：" + esc(facts.name || "") + "</h4>"
+        + "<p>" + esc(STR.examplesTuition) + "：" + esc(facts.tuitionText || "") + "<br>"
+        + esc(STR.examplesDeadline) + "：" + esc(facts.deadlineText || "") + "</p>";
+    }
+    // 前端寫死免責聲明（每結果頁）。
+    html += '<p class="prep-disclaimer">' + esc(STR.examplesDisclaimer) + "</p></div>";
+    return html;
+  }
+  function runExample(kind, btn) {
+    var ta = $("examples-resume");
+    if (!ta || !btn) return;
+    var resumeText = (ta.value || "").trim();
+    if (resumeText.length < EXAMPLES_MIN_CHARS) { setExamplesMsg(STR.examplesTooShort, true); return; }
+    if (resumeText.length > EXAMPLES_MAX_CHARS) { setExamplesMsg(STR.examplesTooLong, true); return; }
+    var body = { kind: kind, resumeText: resumeText, locale: PAGE_LANG === "en" ? "en" : "zh-Hant" };
+    var schoolEl = $("examples-school");
+    if (schoolEl && schoolEl.value) body.schoolId = schoolEl.value;
+    var kwEl = $("examples-keywords");
+    if (kwEl && kwEl.value && kwEl.value.trim()) body.keywords = kwEl.value.trim().slice(0, 200);
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = STR.examplesRunning;
+    setExamplesMsg("", false);
+    var loginNote = $("examples-login");
+    if (loginNote) loginNote.hidden = true;
+    fetch(API_BASE + "/api/prep/examples", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (res.status === 401) {
+          if (loginNote) loginNote.hidden = false;
+          setExamplesMsg(STR.researchSessionExpired, true);
+          throw new Error("examples:401");
+        }
+        if (res.status === 429) {
+          // 超限保留表單（不清除 textarea/選單）。
+          setExamplesMsg(json.message || STR.examplesLimit, true);
+          setExamplesRemaining(json.remainingToday);
+          throw new Error("examples:429");
+        }
+        if (!res.ok) {
+          if (json.error === "resume_too_short") setExamplesMsg(STR.examplesTooShort, true);
+          else if (json.error === "resume_too_long") setExamplesMsg(STR.examplesTooLong, true);
+          else if (json.error === "keywords_too_long") setExamplesMsg(STR.examplesServiceError, true);
+          else setExamplesMsg(json.message || STR.examplesServiceError, true);
+          throw new Error("examples:" + res.status);
+        }
+        return json;
+      });
+    }).then(function (json) {
+      var host = $("examples-results");
+      if (host) host.innerHTML = exampleResultHtml(json);
+      loadReports();
+      setExamplesRemaining(json.remainingToday);
+      setExamplesMsg("", false);
+    }).catch(function () {
+      // 錯誤訊息已設定、表單保留；下方恢復按鈕。
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  }
+
   // Issue #103：我的 AI 報告（列表／?report=<id> 單筆檢視／手動刪除）。
   var myReports = null;
   function reportTypeLabel(type) {
     if (type === "mock_summary") return STR.reportTypeMock;
     if (type === "research_topics") return STR.reportTypeResearch;
     if (type === "professor_match") return STR.reportTypeProfessor;
+    if (type === "prep_example") return STR.reportTypeExample;
     return type || "";
   }
   function reportSchoolLabel(r) {
@@ -2471,6 +2676,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
           + "</div>";
       }).join("");
       if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    } else if (report.type === "prep_example") {
+      html += exampleResultHtml(p);
     } else if (report.type === "professor_match") {
       if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
       html += (p.matches || []).map(function (m) {
@@ -2603,6 +2810,8 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
         // Issue #76：研究主題方向的目標學校選單（全部學校，可選）。
         fillResearchSchools(schools);
         updateResearchCharCount();
+        fillExamplesSchools(schools);
+        updateExamplesCharCount();
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
         documentPolicies = prepDoc.documentPolicies || {};
         if (prog) {
@@ -2702,6 +2911,18 @@ window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "e
   if (researchFile) researchFile.addEventListener("change", handleResearchFile);
   var researchResume = $("research-resume");
   if (researchResume) researchResume.addEventListener("input", updateResearchCharCount);
+  // Issue #183：個人化範例（四分項按鈕、檔案抽字、字數計數）。
+  var examplesHost = $("prep-examples-section");
+  if (examplesHost) examplesHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var kindBtn = t.closest("[data-example-kind]");
+    if (kindBtn) runExample(kindBtn.getAttribute("data-example-kind"), kindBtn);
+  });
+  var examplesFile = $("examples-file");
+  if (examplesFile) examplesFile.addEventListener("change", handleExamplesFile);
+  var examplesResume = $("examples-resume");
+  if (examplesResume) examplesResume.addEventListener("input", updateExamplesCharCount);
   var researchResultsHost = $("research-results");
   if (researchResultsHost) researchResultsHost.addEventListener("click", function (e) {
     var t = e.target;

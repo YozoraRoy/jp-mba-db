@@ -335,7 +335,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         # Issue #103: AI report saving + completion email
         "mockEmailReport": "Email me the report link when finished",
         "reportsTitle": "My AI reports",
-        "reportsDesc": "AI mock interview summaries, research-topic suggestions and professor matches are saved here for 90 days.",
+        "reportsDesc": "AI mock interview summaries, research-topic suggestions, professor matches and personalised examples are saved here for 90 days.",
         "reportsEmpty": "No saved reports yet. Finish a mock interview, research-topic run or professor match and it will appear here.",
         "reportsLoading": "Loading reports…",
         "reportsError": "Could not load reports. Please try again later.",
@@ -441,6 +441,40 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "researchBringMock": "Practice in mock interview",
         "researchBrought": "Brought into the mock interview topic field below.",
         "researchDisclaimer": "AI-generated research directions are for brainstorming only. Base your plan on your real experience and each school's latest admissions guidelines; verify professors and courses on the official school pages before applying.",
+        # Issue #183: personalised examples
+        "examplesTitle": "Personalised application examples",
+        "examplesDesc": "Upload a resume (PDF/TXT) or paste your experience, optionally pick a target school and keywords, then generate each example separately: interview self-introduction, written-exam question types, statement-of-purpose paragraph, and research-plan example. Up to 8 generations per day (each item counts as one).",
+        "examplesResumeLabel": "Experience summary (editable preview, max 12,000 characters)",
+        "examplesBtnSelfIntro": "Self-introduction script",
+        "examplesBtnWrittenExam": "Written-exam question types",
+        "examplesBtnMotivation": "Statement-of-purpose paragraph",
+        "examplesBtnResearchPlan": "Research-plan example",
+        "examplesRunning": "Generating…",
+        "examplesRemaining": lambda n: f"{n} generations left today (8 per day)",
+        "examplesLimit": "You have reached today's limit for personalised examples. Your form is kept — please try again tomorrow.",
+        "examplesLogin": "Sign in to use personalised examples.",
+        "examplesTooShort": "Please enter at least 20 characters of experience summary.",
+        "examplesTooLong": "Your text is over 12,000 characters. Please shorten it and try again.",
+        "examplesServiceError": "Example generation is temporarily unavailable. Your form is kept — please try again later.",
+        "examplesExtractTruncated": "The extracted text was truncated to 12,000 characters. Please review and remove personal information before sending.",
+        "examplesCharCount": lambda n: f"{n} / 12,000 characters",
+        "examplesDisclaimer": "AI-generated reference only — not a guarantee of admission. Rewrite it from your real experience and follow each school's latest admissions guidelines.",
+        "examplesWrittenNote": "These are common question types, not any school's official questions. Follow the admissions guidelines for the actual prompts and format.",
+        "examplesSchoolFacts": "School facts (from this site's database)",
+        "examplesTuition": "Tuition",
+        "examplesDeadline": "Deadline",
+        "examplesScript": "60–90 second script",
+        "examplesStructureTips": "Structure tips",
+        "examplesFollowUps": "Likely follow-ups & answer points",
+        "examplesCautions": "Cautions",
+        "examplesBefore": "Before matching (vague direction)",
+        "examplesMain": "Main direction",
+        "examplesAlternative": "Alternative",
+        "examplesReason": "Why",
+        "examplesTradeoff": "Trade-off",
+        "examplesOutline": "Outline",
+        "examplesSample": "Sample paragraph",
+        "reportTypeExample": "Personalised example",
         "coeNotice": "※ Winter rounds announced in Feb have a tight 1.5–3 month COE timeline; verify enrollment timing with admissions before applying.",
         "thSchool": "University & Program",
         "thDeadline": "Deadlines & Status",
@@ -804,7 +838,7 @@ I18N_UI: dict[str, dict[str, Any]] = {
         # Issue #103：AI 報告保存＋完成寄信
         "mockEmailReport": "完成後寄送報告連結到信箱",
         "reportsTitle": "我的 AI 報告",
-        "reportsDesc": "AI 模擬口試總結、研究主題方向與教授配對結果會保存在這裡 90 天，可隨時回看。",
+        "reportsDesc": "AI 模擬口試總結、研究主題方向、教授配對與個人化範例結果會保存在這裡 90 天，可隨時回看。",
         "reportsEmpty": "尚無保存的報告。完成一場模擬口試、研究主題發想或教授配對後，報告會出現在這裡。",
         "reportsLoading": "報告載入中…",
         "reportsError": "報告載入失敗，請稍後再試。",
@@ -910,6 +944,40 @@ I18N_UI: dict[str, dict[str, Any]] = {
         "researchBringMock": "帶入模擬口試練習",
         "researchBrought": "已帶入下方模擬口試的研究主題欄位。",
         "researchDisclaimer": "AI 產生的研究方向僅供構思參考，請以個人真實經歷與各校最新招生簡章為準；教授與課程引用以本站資料為準，申請前請再向學校官方頁面確認。",
+        # Issue #183：個人化範例產生
+        "examplesTitle": "個人化範例產生",
+        "examplesDesc": "上傳履歷（PDF／TXT）或貼上經歷文字，可選目標學校與關鍵字，分項產生：口試自我介紹、書審題目範例、志望理由範例段、研究計畫範例。每日最多 8 次（分項產生每項算 1 次）。",
+        "examplesResumeLabel": "經歷摘要（可編輯預覽，上限 12,000 字）",
+        "examplesBtnSelfIntro": "口試自我介紹稿",
+        "examplesBtnWrittenExam": "書審題目範例",
+        "examplesBtnMotivation": "志望理由範例段",
+        "examplesBtnResearchPlan": "研究計畫範例",
+        "examplesRunning": "產生中…",
+        "examplesRemaining": lambda n: f"今日剩餘 {n} 次（每日 8 次）",
+        "examplesLimit": "今日個人化範例產生次數已達上限，表單內容已保留，請明天再試。",
+        "examplesLogin": "登入後即可使用個人化範例產生。",
+        "examplesTooShort": "請至少輸入 20 字的經歷摘要。",
+        "examplesTooLong": "文字超過 12,000 字，請縮短後再試一次。",
+        "examplesServiceError": "範例產生暫時無法使用，表單內容已保留，請稍後再試。",
+        "examplesExtractTruncated": "抽取文字已截斷為 12,000 字。送出前請檢查並刪去個人資料。",
+        "examplesCharCount": lambda n: f"{n} / 12,000 字",
+        "examplesDisclaimer": "AI 產生參考，非保證錄取。請以個人真實經歷改寫，並以各校最新募集要項為準。",
+        "examplesWrittenNote": "以下為常見題型說明，非各校官方題目；實際題目與格式請以募集要項為準。",
+        "examplesSchoolFacts": "學校資料（本站資料庫注入）",
+        "examplesTuition": "學費",
+        "examplesDeadline": "截止日",
+        "examplesScript": "60–90 秒範例稿",
+        "examplesStructureTips": "結構提示",
+        "examplesFollowUps": "常見追問與回答要點",
+        "examplesCautions": "注意事項",
+        "examplesBefore": "配對前（模糊方向）",
+        "examplesMain": "配對後主線",
+        "examplesAlternative": "備選方向",
+        "examplesReason": "推薦原因",
+        "examplesTradeoff": "取捨",
+        "examplesOutline": "大綱",
+        "examplesSample": "範例段",
+        "reportTypeExample": "個人化範例",
         "coeNotice": "※ 冬季 2 月放榜梯次辦理 COE 約需 1.5～3 個月，報考前務必向事務局確認入學時程。",
         "thSchool": "學校與專攻",
         "thDeadline": "出願期限與狀態",
@@ -3426,12 +3494,186 @@ PREP_JS = r"""
     });
   }
 
+
+  // Issue #183：個人化範例產生（POST /api/prep/examples，分項各計 1 次）。
+  // 沿用履歷匯入：瀏覽器抽文字、使用者自行移除個資、確認後才送出；
+  // 超限/失敗時不清除表單。結果頁免責聲明前端寫死（STR.examplesDisclaimer）。
+  var EXAMPLES_MAX_CHARS = 12000;
+  var EXAMPLES_MIN_CHARS = 20;
+  function setExamplesMsg(text, isError) {
+    var m = $("examples-msg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "sub-msg" + (isError ? " sub-msg-error" : "");
+  }
+  function setExamplesRemaining(n) {
+    var el = $("examples-remaining");
+    if (!el) return;
+    if (n === null || n === undefined) { el.hidden = true; return; }
+    el.textContent = fmt(STR.examplesRemainingTemplate, { n: n });
+    el.hidden = false;
+  }
+  function updateExamplesCharCount() {
+    var el = $("examples-char-count");
+    var ta = $("examples-resume");
+    if (!el || !ta) return;
+    el.textContent = fmt(STR.examplesCharCountTemplate, { n: (ta.value || "").length });
+  }
+  function fillExamplesSchools(schools) {
+    var sel = $("examples-school");
+    if (!sel) return;
+    sel.innerHTML = '<option value="">' + esc(STR.researchSchoolCross) + "</option>"
+      + schools.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(schoolName(s)) + "</option>";
+      }).join("");
+  }
+  function handleExamplesFile() {
+    var input = $("examples-file");
+    var ta = $("examples-resume");
+    if (!input || !ta || !input.files || input.files.length === 0) return;
+    var file = input.files[0];
+    if (file.size > RESEARCH_MAX_FILE_BYTES) { setExamplesMsg(STR.researchFileTooLarge, true); return; }
+    var name = String(file.name || "").toLowerCase();
+    var isPdf = name.slice(-4) === ".pdf" || file.type === "application/pdf";
+    var isTxt = name.slice(-4) === ".txt" || file.type === "text/plain";
+    if (!isPdf && !isTxt) { setExamplesMsg(STR.researchFileError, true); return; }
+    setExamplesMsg(STR.researchExtracting, false);
+    (isPdf ? extractPdfText(file) : extractTxtText(file)).then(function (text) {
+      var cleaned = String(text || "").replace(/[ \t]+\n/g, "\n").trim();
+      if (!cleaned) { setExamplesMsg(STR.researchFileError, true); return; }
+      var truncated = cleaned.length > EXAMPLES_MAX_CHARS;
+      ta.value = cleaned.slice(0, EXAMPLES_MAX_CHARS);
+      updateExamplesCharCount();
+      setExamplesMsg(truncated ? STR.examplesExtractTruncated
+        : fmt(STR.researchExtractedTemplate, { n: ta.value.length }), false);
+    }).catch(function () {
+      setExamplesMsg(STR.researchFileError, true);
+    });
+  }
+  function exampleListHtml(items) {
+    if (!items || items.length === 0) return "";
+    return '<ul class="prep-research-followups">' + items.map(function (x) {
+      return "<li>" + esc(x) + "</li>";
+    }).join("") + "</ul>";
+  }
+  function exampleResultHtml(json) {
+    var r = json.result || {};
+    var html = '<div class="prep-research-result">';
+    if (json.kind === "self_intro") {
+      html += "<h4>" + esc(STR.examplesScript) + "</h4><p>" + esc(r.script || "") + "</p>";
+      if (r.structureTips && r.structureTips.length) {
+        html += "<h4>" + esc(STR.examplesStructureTips) + "</h4>" + exampleListHtml(r.structureTips);
+      }
+      if (r.followUps && r.followUps.length) {
+        html += "<h4>" + esc(STR.examplesFollowUps) + "</h4>"
+          + r.followUps.map(function (f) {
+            return "<p><strong>" + esc(f.question) + "</strong><br>" + esc(f.points) + "</p>";
+          }).join("");
+      }
+    } else if (json.kind === "written_exam") {
+      // 前端寫死：常見題型、非各校官方題目。
+      html += '<p class="prep-research-privacy">' + esc(STR.examplesWrittenNote) + "</p>"
+        + (r.commonTypes || []).map(function (c) {
+          return "<h4>" + esc(c.type) + "</h4><p>" + esc(c.description) + "</p>"
+            + exampleListHtml(c.outline);
+        }).join("");
+    } else if (json.kind === "motivation") {
+      html += "<h4>" + esc(STR.examplesSample) + "</h4><p>" + esc(r.sampleParagraph || "") + "</p>";
+      if (r.structureTips && r.structureTips.length) {
+        html += "<h4>" + esc(STR.examplesStructureTips) + "</h4>" + exampleListHtml(r.structureTips);
+      }
+      if (r.cautions && r.cautions.length) {
+        html += "<h4>" + esc(STR.examplesCautions) + "</h4>" + exampleListHtml(r.cautions);
+      }
+    } else if (json.kind === "research_plan") {
+      // 配對前後只質性呈現，不給分數/百分比。
+      html += "<h4>" + esc(STR.examplesBefore) + "</h4><p>" + esc(r.beforeDirection || "") + "</p>";
+      [["mainDirection", STR.examplesMain], ["alternative", STR.examplesAlternative]].forEach(function (pair) {
+        var d = r[pair[0]] || {};
+        html += "<h4>" + esc(pair[1]) + "：" + esc(d.title || "") + "</h4>"
+          + "<p><strong>" + esc(STR.examplesReason) + "：</strong>" + esc(d.reason || "") + "</p>"
+          + (d.tradeoff ? "<p><strong>" + esc(STR.examplesTradeoff) + "：</strong>" + esc(d.tradeoff) + "</p>" : "");
+      });
+      if (r.outline && r.outline.length) {
+        html += "<h4>" + esc(STR.examplesOutline) + "</h4>" + exampleListHtml(r.outline);
+      }
+      html += "<h4>" + esc(STR.examplesSample) + "</h4><p>" + esc(r.sampleParagraph || "") + "</p>";
+    }
+    var facts = json.schoolFacts;
+    if (facts) {
+      // 學校數據只顯示後端注入欄位，模型輸出無此欄位。
+      html += "<h4>" + esc(STR.examplesSchoolFacts) + "：" + esc(facts.name || "") + "</h4>"
+        + "<p>" + esc(STR.examplesTuition) + "：" + esc(facts.tuitionText || "") + "<br>"
+        + esc(STR.examplesDeadline) + "：" + esc(facts.deadlineText || "") + "</p>";
+    }
+    // 前端寫死免責聲明（每結果頁）。
+    html += '<p class="prep-disclaimer">' + esc(STR.examplesDisclaimer) + "</p></div>";
+    return html;
+  }
+  function runExample(kind, btn) {
+    var ta = $("examples-resume");
+    if (!ta || !btn) return;
+    var resumeText = (ta.value || "").trim();
+    if (resumeText.length < EXAMPLES_MIN_CHARS) { setExamplesMsg(STR.examplesTooShort, true); return; }
+    if (resumeText.length > EXAMPLES_MAX_CHARS) { setExamplesMsg(STR.examplesTooLong, true); return; }
+    var body = { kind: kind, resumeText: resumeText, locale: PAGE_LANG === "en" ? "en" : "zh-Hant" };
+    var schoolEl = $("examples-school");
+    if (schoolEl && schoolEl.value) body.schoolId = schoolEl.value;
+    var kwEl = $("examples-keywords");
+    if (kwEl && kwEl.value && kwEl.value.trim()) body.keywords = kwEl.value.trim().slice(0, 200);
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = STR.examplesRunning;
+    setExamplesMsg("", false);
+    var loginNote = $("examples-login");
+    if (loginNote) loginNote.hidden = true;
+    fetch(API_BASE + "/api/prep/examples", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (res.status === 401) {
+          if (loginNote) loginNote.hidden = false;
+          setExamplesMsg(STR.researchSessionExpired, true);
+          throw new Error("examples:401");
+        }
+        if (res.status === 429) {
+          // 超限保留表單（不清除 textarea/選單）。
+          setExamplesMsg(json.message || STR.examplesLimit, true);
+          setExamplesRemaining(json.remainingToday);
+          throw new Error("examples:429");
+        }
+        if (!res.ok) {
+          if (json.error === "resume_too_short") setExamplesMsg(STR.examplesTooShort, true);
+          else if (json.error === "resume_too_long") setExamplesMsg(STR.examplesTooLong, true);
+          else if (json.error === "keywords_too_long") setExamplesMsg(STR.examplesServiceError, true);
+          else setExamplesMsg(json.message || STR.examplesServiceError, true);
+          throw new Error("examples:" + res.status);
+        }
+        return json;
+      });
+    }).then(function (json) {
+      var host = $("examples-results");
+      if (host) host.innerHTML = exampleResultHtml(json);
+      loadReports();
+      setExamplesRemaining(json.remainingToday);
+      setExamplesMsg("", false);
+    }).catch(function () {
+      // 錯誤訊息已設定、表單保留；下方恢復按鈕。
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  }
+
   // Issue #103：我的 AI 報告（列表／?report=<id> 單筆檢視／手動刪除）。
   var myReports = null;
   function reportTypeLabel(type) {
     if (type === "mock_summary") return STR.reportTypeMock;
     if (type === "research_topics") return STR.reportTypeResearch;
     if (type === "professor_match") return STR.reportTypeProfessor;
+    if (type === "prep_example") return STR.reportTypeExample;
     return type || "";
   }
   function reportSchoolLabel(r) {
@@ -3502,6 +3744,8 @@ PREP_JS = r"""
           + "</div>";
       }).join("");
       if (p.disclaimer) html += '<p class="prep-disclaimer">' + esc(p.disclaimer) + "</p>";
+    } else if (report.type === "prep_example") {
+      html += exampleResultHtml(p);
     } else if (report.type === "professor_match") {
       if (p.topic) html += '<p class="sub-desc">' + esc(p.topic) + "</p>";
       html += (p.matches || []).map(function (m) {
@@ -3634,6 +3878,8 @@ PREP_JS = r"""
         // Issue #76：研究主題方向的目標學校選單（全部學校，可選）。
         fillResearchSchools(schools);
         updateResearchCharCount();
+        fillExamplesSchools(schools);
+        updateExamplesCharCount();
         (prepDoc.schools || []).forEach(function (entry) { prepBySchool[entry.schoolId] = entry; });
         documentPolicies = prepDoc.documentPolicies || {};
         if (prog) {
@@ -3733,6 +3979,18 @@ PREP_JS = r"""
   if (researchFile) researchFile.addEventListener("change", handleResearchFile);
   var researchResume = $("research-resume");
   if (researchResume) researchResume.addEventListener("input", updateResearchCharCount);
+  // Issue #183：個人化範例（四分項按鈕、檔案抽字、字數計數）。
+  var examplesHost = $("prep-examples-section");
+  if (examplesHost) examplesHost.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var kindBtn = t.closest("[data-example-kind]");
+    if (kindBtn) runExample(kindBtn.getAttribute("data-example-kind"), kindBtn);
+  });
+  var examplesFile = $("examples-file");
+  if (examplesFile) examplesFile.addEventListener("change", handleExamplesFile);
+  var examplesResume = $("examples-resume");
+  if (examplesResume) examplesResume.addEventListener("input", updateExamplesCharCount);
   var researchResultsHost = $("research-results");
   if (researchResultsHost) researchResultsHost.addEventListener("click", function (e) {
     var t = e.target;
@@ -3991,6 +4249,36 @@ def render_prep_script(lang: str, ui: dict[str, Any]) -> str:
         "researchBringMock": ui["researchBringMock"],
         "researchBrought": ui["researchBrought"],
         "researchDisclaimer": ui["researchDisclaimer"],
+        # Issue #183：個人化範例
+        "examplesBtnSelfIntro": ui["examplesBtnSelfIntro"],
+        "examplesBtnWrittenExam": ui["examplesBtnWrittenExam"],
+        "examplesBtnMotivation": ui["examplesBtnMotivation"],
+        "examplesBtnResearchPlan": ui["examplesBtnResearchPlan"],
+        "examplesRunning": ui["examplesRunning"],
+        "examplesRemainingTemplate": ui["examplesRemaining"](12345).replace("12345", "{n}"),
+        "examplesLimit": ui["examplesLimit"],
+        "examplesTooShort": ui["examplesTooShort"],
+        "examplesTooLong": ui["examplesTooLong"],
+        "examplesServiceError": ui["examplesServiceError"],
+        "examplesExtractTruncated": ui["examplesExtractTruncated"],
+        "examplesCharCountTemplate": ui["examplesCharCount"](12345).replace("12345", "{n}"),
+        "examplesDisclaimer": ui["examplesDisclaimer"],
+        "examplesWrittenNote": ui["examplesWrittenNote"],
+        "examplesSchoolFacts": ui["examplesSchoolFacts"],
+        "examplesTuition": ui["examplesTuition"],
+        "examplesDeadline": ui["examplesDeadline"],
+        "examplesScript": ui["examplesScript"],
+        "examplesStructureTips": ui["examplesStructureTips"],
+        "examplesFollowUps": ui["examplesFollowUps"],
+        "examplesCautions": ui["examplesCautions"],
+        "examplesBefore": ui["examplesBefore"],
+        "examplesMain": ui["examplesMain"],
+        "examplesAlternative": ui["examplesAlternative"],
+        "examplesReason": ui["examplesReason"],
+        "examplesTradeoff": ui["examplesTradeoff"],
+        "examplesOutline": ui["examplesOutline"],
+        "examplesSample": ui["examplesSample"],
+        "reportTypeExample": ui["reportTypeExample"],
     }
     js = (
         PREP_JS.replace("__API_BASE__", API_BASE)
@@ -4519,6 +4807,37 @@ def render_prep_page(
             <p id="research-remaining" class="sub-desc" hidden></p>
             <div id="research-results"></div>
             <p class="prep-disclaimer">{html.escape(ui['researchDisclaimer'])}</p>
+          </div>
+        </section>
+        <section id="prep-examples-section">
+          <h2 class="prep-section-title">{html.escape(ui['examplesTitle'])}</h2>
+          <p class="sub-desc">{html.escape(ui['examplesDesc'])}</p>
+          <p class="prep-research-privacy">{html.escape(ui['researchPrivacy'])}</p>
+          <div class="prep-research-box">
+            <label>{html.escape(ui['researchFileLabel'])}
+              <input type="file" id="examples-file" accept=".pdf,.txt,application/pdf,text/plain" />
+            </label>
+            <label>{html.escape(ui['examplesResumeLabel'])}
+              <textarea id="examples-resume" rows="8" maxlength="12000" placeholder="{html.escape(ui['researchResumePlaceholder'])}" aria-label="{html.escape(ui['examplesResumeLabel'])}"></textarea>
+            </label>
+            <p id="examples-char-count" class="sub-desc"></p>
+            <label>{html.escape(ui['researchSchoolLabel'])}
+              <select id="examples-school"><option value="">{html.escape(ui['researchSchoolCross'])}</option></select>
+            </label>
+            <label>{html.escape(ui['researchKeywordsLabel'])}
+              <input type="text" id="examples-keywords" maxlength="200" placeholder="{html.escape(ui['researchKeywordsPlaceholder'])}" aria-label="{html.escape(ui['researchKeywordsLabel'])}" />
+            </label>
+            <div class="prep-match-controls">
+              <button type="button" class="btn-primary" data-example-kind="self_intro">{html.escape(ui['examplesBtnSelfIntro'])}</button>
+              <button type="button" class="btn-primary" data-example-kind="written_exam">{html.escape(ui['examplesBtnWrittenExam'])}</button>
+              <button type="button" class="btn-primary" data-example-kind="motivation">{html.escape(ui['examplesBtnMotivation'])}</button>
+              <button type="button" class="btn-primary" data-example-kind="research_plan">{html.escape(ui['examplesBtnResearchPlan'])}</button>
+            </div>
+            <p id="examples-msg" class="sub-msg" role="status" aria-live="polite"></p>
+            <p id="examples-login" class="sub-desc" hidden>{html.escape(ui['examplesLogin'])}</p>
+            <p id="examples-remaining" class="sub-desc" hidden></p>
+            <div id="examples-results"></div>
+            <p class="prep-disclaimer">{html.escape(ui['examplesDisclaimer'])}</p>
           </div>
         </section>
         <section id="prep-match-section">

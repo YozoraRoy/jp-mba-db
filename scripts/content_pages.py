@@ -3318,6 +3318,7 @@ def build_example_journey_guide(
         "upload_result_h": "Example result presentation (static demo)" if is_en else "結果呈現範例（靜態示範）",
         "upload_result_note": ("This is a fictional static example of the output format, not a live AI run or a match score. The original resume text is not stored; only usage counts and AI reports may be saved." if is_en else "這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。"),
         "upload_link": "Upload your resume in the prep workspace →" if is_en else "前往準備工作台上傳履歷 →",
+        "examples_link": "Generate personalised examples (self-introduction / written-exam types / statement of purpose / research plan) →" if is_en else "依你的經歷產生個人化範例（口試自我介紹／書審題目／志望理由／研究計畫）→",
         "pick_h": "Step 2 · Three schools picked" if is_en else "步驟 2 · 選出的三校",
         "eval_h": "Step 3 · Evaluation" if is_en else "步驟 3 · 評估分析結果",
         "why": "Why this school" if is_en else "挑選理由",
@@ -3455,6 +3456,7 @@ def build_example_journey_guide(
 <div class="ej-card">
 <h3>{L['upload_h']}</h3>
 <p><a class="update-link" href="{prefix}/prep/#prep-research-section">{L['upload_link']}</a></p>
+<p><a class="update-link" href="{prefix}/prep/#prep-examples-section">{L['examples_link']}</a></p>
 <h4>{L['upload_input_h']}</h4>
 <pre style="white-space:pre-wrap;word-break:break-word;background:var(--primary-light);border-radius:10px;padding:14px">{esc(upload_input)}</pre>
 <h4>{L['upload_process_h']}</h4>
