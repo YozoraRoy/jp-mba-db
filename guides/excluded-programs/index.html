@@ -44,6 +44,15 @@
       <a class="lang-btn active" href="/guides/excluded-programs/" hreflang="en">EN</a>
       <a class="lang-btn" href="/zh-tw/guides/excluded-programs/" hreflang="zh-TW">繁中</a>
     </nav>
+    <div class="header-auth">
+      <button type="button" class="btn-secondary header-login-btn" id="header-login-btn">Sign in</button>
+      <span id="header-account" class="header-account" hidden></span>
+      <a id="header-manage-link" class="header-manage-link" href="/manage/" hidden>My subscription</a>
+    </div>
+  </div>
+</nav><script>
+(function(){var a=document.querySelector("[data-updates-link]");if(!a)return;var latest=a.getAttribute("data-latest-update");if(!latest)return;var KEY="updatesSeen";try{if(/\/updates\/$/.test(location.pathname)){sessionStorage.setItem(KEY,latest);return;}if(sessionStorage.getItem(KEY)===latest)return;}catch(e){}var p=latest.split("-");var then=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());var diff=Math.round((today-then)/86400000);if(diff>=0&&diff<=7){var d=a.querySelector("[data-updates-dot]");if(d)d.hidden=false;a.setAttribute("aria-label",a.textContent.trim()+" ("+a.getAttribute("data-new-label")+")");}})();
+</script>
 <div class="container">
   <header>
     <h1>Excluded Programs (Do Not Sponsor Japanese Student Visa COE)</h1>
@@ -80,6 +89,9 @@
   </footer>
 </div>
 
-
+<script>
+window.MBA_SUB_CONFIG = {"apiBase": "https://mba-api.vestential.com", "lang": "en", "strings": {"saving": "Saving…", "saved": "Subscription saved.", "subscribeBtn": "Subscribe to alerts", "subscribeBtnLogin": "Sign in to subscribe", "error": "Something went wrong. Please try again.", "loginFailed": "Google sign-in did not complete. Please try again.", "unsubConfirm": "Cancel this subscription? You will stop receiving all deadline alerts.", "signedInAs": "Signed in as ", "statusPrefix": "Status: ", "statusActive": "Active", "statusPaused": "Paused", "statusUnsub": "Cancelled", "modalDesc": "Get email reminders 30 / 7 / 1 day(s) before the deadlines of programs matching these filters, plus alerts for new programs and deadline changes. One subscription per Google account.", "modalDescExisting": "Edit the filters or notification settings for your current subscription.", "pickSchool": "Please select at least one school."}, "pendingKey": "mba_pending_subscription_v1"};
+</script>
+<script src="/assets/js/subscription.js?v=60eee7c3"></script>
 </body>
 </html>
