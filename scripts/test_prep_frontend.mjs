@@ -257,7 +257,8 @@ const firstSchool = sortedSchools[0];
 assert.equal((tableHtml().match(/data-select-school="([^"]+)"/g) || []).length, schoolsDoc.schools.length, 'table has one row per target school');
 assert.equal(tableHtml().match(/data-select-school="([^"]+)"/)[1], firstSchool.id, 'first table row is the nearest-deadline school');
 assert.ok(tableHtml().includes(firstSchool.name), 'first school name in table');
-assert.ok(tableHtml().includes('剩 24 天') || tableHtml().includes('2027-01-04'), 'countdown shown in table');
+const firstDeadline = (firstSchool.deadlineDates || []).filter((d) => d >= TODAY).sort()[0];
+assert.ok((firstDeadline && tableHtml().includes(firstDeadline)) || /剩 \d+ 天/.test(tableHtml()), 'countdown/deadline shown in table');
 const pendingZh = '資料整理中，待下次爬蟲更新後再回來看。';
 const pendingCount = schoolsDoc.schools.filter((s) => {
   const e = prepDoc.schools.find((x) => x.schoolId === s.id);
@@ -272,11 +273,17 @@ assert.ok(detailHtml().includes(firstSchool.name), 'detail defaults to nearest-d
 for (const tab of ['待辦清單', '教授一覽', '書類題目', '面試']) {
   assert.ok(detailHtml().includes(tab), `tab label present: ${tab}`);
 }
+// 再點已選中學校收起 detail（刻意 toggle 行為，#178）；再點一次重新選中。
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': firstSchool.id }) });
+assert.equal(detailHtml(), '', 're-clicking selected school collapses detail');
+clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': firstSchool.id }) });
+assert.ok(detailHtml().includes(firstSchool.name), 're-clicking collapsed school re-selects it');
 
 // ---- Issue #40：點總表列切換學校（無 prep 資料的學校：材料 pending、無題目）----
 // 2026-12-13 抽取後 tus-mot 已有材料，改動態挑一間 prep.json 缺席的學校。
 const prepIds = new Set(prepDoc.schools.map((s) => s.schoolId || s.id));
-const emptySchool = schoolsDoc.schools.find((s) => !prepIds.has(s.id));
+// 排除預設選中的 firstSchool，否則點擊觸發 toggle 收起而非切換（#178）。
+const emptySchool = schoolsDoc.schools.find((s) => !prepIds.has(s.id) && s.id !== firstSchool.id);
 assert.ok(emptySchool, 'a school without prep data exists for pending-state test');
 clickOn('prep-cards', { '[data-select-school]': fakeEl({ 'data-select-school': emptySchool.id }) });
 assert.ok(detailHtml().includes(emptySchool.name.split(' ')[0]), 'detail switched to empty-prep school');
