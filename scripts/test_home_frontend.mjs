@@ -329,9 +329,10 @@ async function runHome({ mobile = false, stored = null } = {}) {
     assert.ok(journeyIdx > htmlText.indexOf('class="highlight-bar"'), `${file} journey after highlight-bar`);
     assert.ok(!htmlText.includes('id="filters"'), `${file} no filters on home`);
     const journeySection = htmlText.slice(journeyIdx, htmlText.indexOf('id="home-insights"'));
-    assert.ok(journeySection.includes("#persona-a") && journeySection.includes("#persona-b"), `${file} journey personas`);
+    assert.ok(["#persona-a","#persona-b","#persona-c","#persona-d"].every((h) => journeySection.includes(h)), `${file} journey personas`);
+    assert.equal([...journeySection.matchAll(/\/assets\/img\/persona-[abcd]\.jpg/g)].length, 4, `${file} journey persona images`);
     assert.ok(journeySection.includes(`href="${prefix}"`), `${file} journey programs cta`);
-    assert.equal([...journeySection.matchAll(/class="home-insight-card home-journey-card"/g)].length, 2, `${file} journey card count`);
+    assert.equal([...journeySection.matchAll(/class="home-insight-card home-journey-card"/g)].length, 4, `${file} journey card count`);
   }
 }
 

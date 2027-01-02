@@ -2466,7 +2466,7 @@ def build_tokyo_mba_guide(
 
 # ---------------------------------------------------------------------------
 # Issue #100：範例圖文介紹頁（/guides/example-journey/）
-# 三個人物分頁：範例履歷 → 選三校 → 評估分析結果。
+# 四個人物分頁：範例履歷 → 選三校 → 評估分析結果。
 # 人物履歷／研究主題示範／定性契合度與缺口文案為靜態示範（虛構人物）；
 # 學校學費／截止日／COE／狀態／代表課程原名／教授與論文／書類件數
 # 全由四份 JSON 於 build 時注入，不硬編碼數字，避免與主站漂移。
@@ -2632,6 +2632,59 @@ _EXAMPLE_PERSONAS: list[dict[str, Any]] = [
                       "en": "COE sponsorship needs confirmation with the school (see badge below); private tuition exceeds the two national options, so budget trade-offs apply."}},
         ],
     },
+    {
+        "key": "d",
+        "tab": {"zh": "D 軟體 PM 做 AI 事業", "en": "D · Software PM, AI business"},
+        "title": {"zh": "人物 D：軟體產品經理，想在日本做 AI 產品與事業開發",
+                  "en": "Persona D: Software product manager aiming for AI product and business development in Japan"},
+        "resume": {
+            "zh": [("背景", "30 歲，軟體公司產品經理 6 年，主導 B2B SaaS 與 AI 功能從 0 到 1"),
+                   ("技能", "產品策略、數據分析、跨國團隊協作、客戶訪談與定價"),
+                   ("代表成就", "AI 功能上線帶動付費轉換；建立產品指標儀表板；主導海外市場試點"),
+                   ("語言", "英文流利、日文 N4 學習中"),
+                   ("申請動機", "補上經營與財務全貌，轉向 AI 事業開發與跨國產品領導")],
+            "en": [("Background", "30, software product manager for 6 years; led B2B SaaS and AI features from zero to one"),
+                   ("Skills", "Product strategy, data analysis, cross-border team collaboration, customer discovery and pricing"),
+                   ("Highlights", "Launched AI features that lifted paid conversion; built product metrics dashboards; led an overseas market pilot"),
+                   ("Languages", "Fluent English; Japanese JLPT N4 in progress"),
+                   ("Motivation", "Add a full management and finance picture and move into AI business development and cross-border product leadership")],
+        },
+        "schools": [
+            {"id": "hitotsubashi-ics",
+             "why": {"zh": "國立全英語＋東京據點：全球經營視角與學費負擔的平衡點。",
+                     "en": "National university, English-taught, in Tokyo: a balance of global-management perspective and tuition burden."},
+             "topics": {"zh": ["AI 產品的跨國市場進入與定價策略",
+                               "平台型事業的生態系經營與合作夥伴策略"],
+                        "en": ["Cross-border market entry and pricing strategy for AI products",
+                               "Ecosystem management and partner strategy for platform businesses"]},
+             "fit": {"zh": "全英語環境直接放大英文與產品經驗，全球經營課程補上事業開發需要的策略與財務。",
+                     "en": "The English-taught setting plays directly to her English and product experience; global-management courses add the strategy and finance business development needs."},
+             "gaps": {"zh": "研究計畫書要把產品經驗寫成經營課題；想留日本科技業，日文要同步累積。",
+                      "en": "The research plan must reframe product experience as a management question; Japanese needs parallel investment for Japan tech roles."}},
+            {"id": "globis-english",
+             "why": {"zh": "全英語 1 年全日制：離職時間最短，實務導向課程貼近創業與事業開發現場。",
+                     "en": "One-year full-time English-taught program: shortest time out of work, practice-oriented courses close to venturing and business development."},
+             "topics": {"zh": ["AI 新創的事業模式驗證與募資敘事",
+                               "企業導入 AI 的組織變革與人才策略"],
+                        "en": ["Business-model validation and fundraising narratives for AI startups",
+                               "Organizational change and talent strategy for enterprise AI adoption"]},
+             "fit": {"zh": "案例與實務課程能直接對照她的產品現場，同儕的產業多樣性有助跨界事業機會。",
+                     "en": "Case and practitioner courses map directly onto her product floor; peer industry diversity helps cross-sector business opportunities."},
+             "gaps": {"zh": "1 年制節奏緊湊，申請書類與英文面試要提早準備；學費需與國立選項對照取捨。",
+                      "en": "The one-year pace is intense, so documents and English interviews need early preparation; tuition needs weighing against the national option."}},
+            {"id": "waseda-imba",
+             "why": {"zh": "全英語 2 年制＋綜合大學資源：時間換深度，校友與跨領域連結最廣。",
+                     "en": "Two-year English-taught program with full-university resources: depth over speed, with the broadest alumni and cross-field connections."},
+             "topics": {"zh": ["生成式 AI 時代的產品組織與治理",
+                               "日本企業數位轉型的事業開發機會"],
+                        "en": ["Product organization and governance in the generative-AI era",
+                               "Business-development opportunities in Japanese firms' digital transformation"]},
+             "fit": {"zh": "兩年時間能把經營基礎打深，也留出在日本實習與累積人脈的空間。",
+                     "en": "Two years deepens management foundations and leaves room for internships and network-building in Japan."},
+             "gaps": {"zh": "修業期間較長，機會成本與生活費要先算清楚；英文書類與推薦信需提早佈局。",
+                      "en": "The longer program means opportunity cost and living expenses need clear math first; English documents and recommendations need early planning."}},
+        ],
+    },
 ]
 
 
@@ -2649,7 +2702,7 @@ def build_example_journey_guide(
 ) -> str:
     """範例圖文介紹頁（/guides/example-journey/，Issue #100）。
 
-    三個人物分頁各走「範例履歷 → 選三校 → 評估分析結果」。
+    四個人物分頁各走「範例履歷 → 選三校 → 評估分析結果」。
     靜態示範：人物履歷、研究主題方向、定性契合度與準備缺口（虛構人物、
     無配對分數）。build 時動態注入：學費、截止日、COE 與狀態徽章、
     代表課程原名、教授與代表論文、書類清單件數——全來自四份 JSON，
@@ -2885,9 +2938,9 @@ def build_example_journey_guide(
             lang="en", en_path="/guides/example-journey/",
             zh_path="/zh-tw/guides/example-journey/",
             title="Example Journey: Sample Resume → 3 Schools → Evaluation | Japan MBA DB",
-            description="Three fictional applicants walk through resume import, picking three Japanese MBA/MOT programs, and reading the evaluation — with live tuition, deadlines, COE status, courses and faculty data.",
+            description="Four fictional applicants walk through resume import, picking three Japanese MBA/MOT programs, and reading the evaluation — with live tuition, deadlines, COE status, courses and faculty data.",
             h1="Example Journey: From Resume to Shortlist in One Minute",
-            subtitle="Three fictional personas — engineer to PM, finance going global, hospitality successor — each picks three programs and reads the evaluation.",
+            subtitle="Four fictional personas — engineer to PM, finance going global, hospitality successor, software PM building an AI business — each picks three programs and reads the evaluation.",
             updated=updated, body_html=body, disclaimer_html=disclaimer_html,
             assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
         )
@@ -2895,9 +2948,9 @@ def build_example_journey_guide(
         lang="zh-Hant", en_path="/guides/example-journey/",
         zh_path="/zh-tw/guides/example-journey/",
         title="範例旅程：範例履歷 → 選三校 → 評估分析結果 | Japan MBA DB",
-        description="三位虛構申請者示範履歷匯入、挑選三間日本 MBA／MOT、閱讀評估結果的完整流程，學費、截止日、COE 狀態、課程與教授資料皆與主站同步。",
+        description="四位虛構申請者示範履歷匯入、挑選三間日本 MBA／MOT、閱讀評估結果的完整流程，學費、截止日、COE 狀態、課程與教授資料皆與主站同步。",
         h1="範例旅程：1 分鐘看懂從履歷到短名單",
-        subtitle="工程師轉 PM、金融業國際化、服務業創業接班三位虛構人物，各選三校並讀評估結果。",
+        subtitle="工程師轉 PM、金融業國際化、服務業創業接班、軟體 PM 做 AI 事業四位虛構人物，各選三校並讀評估結果。",
         updated=updated, body_html=body, disclaimer_html=disclaimer_html,
         assets_hash=assets_hash, topbar_html=topbar_html, auth_script=auth_script,
     )
