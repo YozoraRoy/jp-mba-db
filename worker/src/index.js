@@ -71,6 +71,7 @@ import {
   handleListAiReports,
 } from './reports.js';
 import { handleResearchTopics } from './research.js';
+import { handlePrepExamples } from './examples.js';
 import { callLlmJsonWithFallback } from './llm.js';
 import {
   handleCreateInterviewSubmission,
@@ -1069,6 +1070,13 @@ export default {
         // Issue #76：履歷／經歷 → AI 研究主題方向（見 worker/src/research.js）。
         // 履歷原文不落盤、不進 D1；sendAlert／reportUsage 注入同 mock 模式。
         response = await handleResearchTopics(env, request, {
+          ctx,
+          reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
+          sendAlert,
+        });
+      } else if (request.method === 'POST' && url.pathname === '/api/prep/examples') {
+        // Issue #183：個人化範例產生（見 worker/src/examples.js）。原文不落地。
+        response = await handlePrepExamples(env, request, {
           ctx,
           reportUsage: (e, f, u) => reportUsageToControlCenter(e, f, u),
           sendAlert,

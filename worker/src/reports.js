@@ -32,7 +32,7 @@ import {
   verifySessionJwt,
 } from './core.js';
 
-export const AI_REPORT_TYPES = ['mock_summary', 'research_topics', 'professor_match'];
+export const AI_REPORT_TYPES = ['mock_summary', 'research_topics', 'professor_match', 'prep_example'];
 /** 報告保留天數（Roy 定案 90 天）。 */
 export const AI_REPORT_RETENTION_DAYS = 90;
 /** 「我的報告」列表上限（新到舊）。 */
