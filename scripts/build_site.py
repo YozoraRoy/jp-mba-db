@@ -4858,7 +4858,7 @@ def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc:
 def render_home_journey(lang: str) -> str:
     """Issue #164（Roy 挑 B 範例旅程型）：首頁 hero 後的範例旅程區。
 
-    5 步流程＋2 個既有範例人物卡（A 工程師轉 PM／B 金融業國際化，
+    5 步流程＋4 個範例人物卡（A 工程師轉 PM／B 金融業國際化／C 服務業創業接班／D 軟體 PM 做 AI 事業，每卡一張無文字 JPG 插圖，
     與 /guides/example-journey/ 同一組虛構人物，卡片直連對應分頁）
     ＋功能入口卡，最後 CTA 引導進入獨立選校頁（/programs/）。
     人物為虛構示範、契合度定性非分數；不硬編碼學校數字。
@@ -4868,7 +4868,7 @@ def render_home_journey(lang: str) -> str:
     base = "" if is_en else "/zh-tw"
     if is_en:
         title = "From a sample resume to a 3-school shortlist"
-        intro = ("See how two fictional applicants use this site end to end, "
+        intro = ("See how four fictional applicants use this site end to end, "
                  "then run the same steps with your own background.")
         steps = ["1 Sample resume", "2 Filter COE / language / budget",
                  "3 Compare 3 schools", "4 Professor & course matching",
@@ -4879,12 +4879,26 @@ def render_home_journey(lang: str) -> str:
              "32, seven years in equipment engineering, JLPT N2 in progress. "
              "Compares an MOT route, a national-university MBA and an English-taught MBA "
              "on COE, tuition and language bar.",
-             "See Persona A's journey \u2192"),
+             "See Persona A's journey \u2192",
+             "/assets/img/persona-a.jpg", "Illustration of a semiconductor engineer in a cleanroom"),
             (f"{base}/guides/example-journey/#persona-b",
              "Example B · Corporate banking RM going global",
              "28, five years in corporate banking, fluent English, JLPT N3 in progress. "
              "Weighs an English-taught MBA against Japanese-taught name schools.",
-             "See Persona B's journey \u2192"),
+             "See Persona B's journey \u2192",
+             "/assets/img/persona-b.jpg", "Illustration of a banking relationship manager meeting clients in Tokyo"),
+            (f"{base}/guides/example-journey/#persona-c",
+             "Example C · Family inn successor & guesthouse founder",
+             "35, second-generation hot-spring inn operator with her own guesthouse brand, JLPT N2. "
+             "Looks for evening/weekend and regional-management routes that fit running the family business.",
+             "See Persona C's journey \u2192",
+             "/assets/img/persona-c.jpg", "Illustration of a ryokan inn successor welcoming guests"),
+            (f"{base}/guides/example-journey/#persona-d",
+             "Example D · Software PM building an AI business",
+             "30, six years as a software product manager, fluent English, JLPT N4 in progress. "
+             "Compares English-taught MBAs in Tokyo for AI product and business-development roles.",
+             "See Persona D's journey \u2192",
+             "/assets/img/persona-d.jpg", "Illustration of a product manager leading an AI workshop"),
         ]
         feat_title = "Everything else on this site"
         feat_text = ("Compare programs, track deadlines, prepare documents, "
@@ -4899,7 +4913,7 @@ def render_home_journey(lang: str) -> str:
         cta_sub = "Filter 44 programs by COE, language, tuition and schedule, then build your 3-school shortlist."
     else:
         title = "貼上履歷，走到三校清單"
-        intro = "先看兩個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
+        intro = "先看四個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
         steps = ["1 範例履歷", "2 篩 COE／語言／預算", "3 三校對照",
                  "4 教授課程配對", "5 模擬口試＋提醒"]
         cards = [
@@ -4907,12 +4921,26 @@ def render_home_journey(lang: str) -> str:
              "範例 A｜半導體工程師轉 PM",
              "32 歲、7 年設備工程經驗、日文 N2 學習中。對照 MOT、國立 MBA 與全英語 MBA "
              "三條路線的 COE、學費與語言門檻。",
-             "看人物 A 的完整旅程 \u2192"),
+             "看人物 A 的完整旅程 \u2192",
+             "/assets/img/persona-a.jpg", "半導體工程師在無塵室的插圖"),
             (f"{base}/guides/example-journey/#persona-b",
              "範例 B｜銀行企金 RM 國際化",
              "28 歲、5 年企業金融經驗、英文流利、日文 N3 學習中。"
              "比較全英語 MBA 與日語名校兩條路怎麼取捨。",
-             "看人物 B 的完整旅程 \u2192"),
+             "看人物 B 的完整旅程 \u2192",
+             "/assets/img/persona-b.jpg", "銀行企金 RM 與客戶開會的插圖"),
+            (f"{base}/guides/example-journey/#persona-c",
+             "範例 C｜家族旅館二代＋民宿創業者",
+             "35 歲、家族溫泉旅館二代兼民宿品牌創辦人、日文 N2。找邊工作邊讀的夜間週末與地域管理路線，"
+             "把家業與地方觀光一起升級。",
+             "看人物 C 的完整旅程 \u2192",
+             "/assets/img/persona-c.jpg", "溫泉旅館二代迎接客人的插圖"),
+            (f"{base}/guides/example-journey/#persona-d",
+             "範例 D｜軟體產品經理做 AI 事業",
+             "30 歲、6 年軟體產品經理、英文流利、日文 N4 學習中。比較東京全英語 MBA，"
+             "為 AI 產品與事業開發職涯鋪路。",
+             "看人物 D 的完整旅程 \u2192",
+             "/assets/img/persona-d.jpg", "產品經理主持 AI 工作坊的插圖"),
         ]
         feat_title = "網站其他功能"
         feat_text = "選校比較、截止提醒、申請工作台、教授配對、獎學金與說明會，一站完成。"
@@ -4927,10 +4955,12 @@ def render_home_journey(lang: str) -> str:
         f'<span class="badge b-gray">{html.escape(s)}</span>' for s in steps)
     cards_html = "".join(
         f'<a class="home-insight-card home-journey-card" href="{html.escape(href)}">'
+        f'<img src="{html.escape(img)}" alt="{html.escape(alt)}" loading="lazy" '
+        'style="width:100%;height:150px;object-fit:cover;border-radius:10px">'
         f"<strong>{html.escape(name)}</strong>"
         f'<span class="home-insight-summary">{html.escape(text)}</span>'
         f'<span class="home-insight-meta">{html.escape(meta)}</span></a>'
-        for href, name, text, meta in cards)
+        for href, name, text, meta, img, alt in cards)
     feat_links_html = " · ".join(
         f'<a href="{html.escape(href)}">{html.escape(label)}</a>'
         for href, label in feat_links)
@@ -4942,7 +4972,7 @@ def render_home_journey(lang: str) -> str:
         '<div class="home-insight-card">'
         f"<strong>{html.escape(feat_title)}</strong>"
         f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
-        f'<span class="home-insight-meta">{feat_links_html}</span></div></div>'
+        f'<span class="home-insight-meta">{feat_links_html}</span></div>'
         f"<p>{html.escape(note)}</p>"
         '<div class="home-journey-cta" style="margin-top:20px;padding:28px;border-radius:16px;'
         'background:linear-gradient(135deg,#0b2a6b,#155eef);color:#fff;text-align:center">'
