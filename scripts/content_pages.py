@@ -2738,6 +2738,460 @@ _EXAMPLE_PERSONAS: list[dict[str, Any]] = [
 ]
 
 
+# Issue #181: per-persona deep examples — research-direction matching
+# (before/after with reasons), realistic hypothetical scenario, oral
+# self-introduction sample, common essay prompt types with outlines and
+# sample paragraphs. Fictional personas, qualitative only, no scores;
+# essay prompts are common types, not any school's official prompts.
+_EXAMPLE_DEEP: dict[str, Any] = {'a': {'zh': {'before': '配對前只有履歷時，方向停在「半導體 × 經營」這種大詞：想研究技術管理，卻說不清要解決哪個現場問題、對應哪門課。',
+              'after': '配對後收斂成一條主線＋一條備選：主線「設備廠商的服務化轉型——從賣機台到賣稼動率保證」，備選「製造業 DX 導入的現場阻力」。前者接理科大 MOT '
+                       '的技術經營與創新事業，後者接九州 QBS 的企業變革。',
+              'why': '推薦原因：主線直接用得上他 7 '
+                     '年裝機與良率改善的第一手經驗，研究材料（客戶抱怨停機、保養合約談判）就在手邊；備選則在日文衝刺不如預期、全英語路線優先時，仍能改寫成跨國專案領導題目，不必重寫整份計畫。',
+              'scenario': '仿真實情境：假設他負責的產線稼動率連續兩季低於客戶目標，客戶要求降價續約，業務想讓利、工程想加派駐點人力。研究問題就從這裡長出來——設備廠該用什麼合約與數據服務，把「賣設備」改成「賣保證產能」，同時不讓服務成本失控？',
+              'oral': '「我有 7 '
+                      '年半導體設備工程經驗，負責跨國裝機與良率改善。過去我解決的是『機器怎麼跑得更好』，但在與客戶談保養合約時，我發現真正的決策在經營層：服務模式、定價與風險分配。我想在日本的 '
+                      'MOT 課程把技術經驗轉成事業開發能力，畢業後先進設備廠商或科技公司的產品／事業開發部門，長期把服務化模式帶回台灣供應鏈。」（約 75 秒）',
+              'followups': ['為什麼不留在台灣讀 EMBA？→ 回答要點：目標客戶與設備廠總部多在日本，想近距離理解日系廠商的服務與事業邏輯，並累積日文工作能力。',
+                            '研究計畫的資料從哪來？→ 以公開財報、產業報告與訪談為主，不使用前雇主未公開數據，先講清楚研究倫理邊界。',
+                            '日文目前 N2，上課跟得上嗎？→ 誠實說明衝刺計畫與全英語備選校，不誇大。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：現場轉折事件 → 缺的能力 → 為何此校課程對應 → 畢業後路徑。',
+                          '範例段：「在一次續約談判中，客戶問的不是機台規格，而是『你們能保證多少稼動率』。那一刻我意識到，設備業的競爭已從硬體轉向服務與數據，而這正是我想在貴校 MOT '
+                          '學習的技術經營課題。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：問題意識 → 先行研究 → 研究方法（案例比較＋訪談）→ 預期貢獻。',
+                          '範例段：「本研究比較日台設備廠商的服務合約模式，探討稼動率保證型合約的定價與風險分擔，並提出台灣供應鏈可導入的服務化路徑。」')]},
+       'en': {'before': 'Before matching, with only a resume, the direction stays a vague slogan — '
+                        "'semiconductors × management' — with no concrete floor problem or course link.",
+              'after': "After matching it narrows to one main line plus a backup: main, 'servitization at "
+                       "equipment makers — from selling machines to selling uptime'; backup, 'shop-floor "
+                       "resistance in manufacturing DX'. The first fits TUS MOT technology management; the "
+                       'second fits Kyushu QBS corporate transformation.',
+              'why': 'Why this order: the main line uses his seven years of installation and yield work '
+                     'first-hand — client downtime complaints and maintenance-contract talks are ready '
+                     'research material. The backup can be rewritten for an English-taught route without '
+                     'redoing the whole plan.',
+              'scenario': "Realistic scenario: suppose his line's uptime misses the client target two "
+                          'quarters running; the client demands a discount, sales wants to concede, '
+                          'engineering wants more resident staff. The research question grows from there — '
+                          "what contract and data service turns 'selling equipment' into 'selling guaranteed "
+                          "capacity' without service costs exploding?",
+              'oral': "'I have seven years in semiconductor equipment, leading cross-border installations "
+                      'and yield improvement. I used to solve how machines run better; negotiating '
+                      'maintenance contracts showed me the real decisions are managerial — service models, '
+                      'pricing, risk sharing. In a Japanese MOT I want to turn technical experience into '
+                      'business-development capability, then join a product or BD team at an equipment or '
+                      "tech firm, and eventually bring servitization models back to Taiwan's supply chain.' "
+                      '(about 75 seconds)',
+              'followups': ['Why not an EMBA in Taiwan? → Key clients and equipment HQs are in Japan; he '
+                            'wants first-hand understanding of Japanese service/business logic plus working '
+                            'Japanese.',
+                            'Where will research data come from? → Public filings, industry reports and '
+                            'interviews — no former-employer non-public data; state the ethics boundary up '
+                            'front.',
+                            'Is N2 Japanese enough? → Give an honest study plan and the English-taught '
+                            'backup; do not overclaim.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          "Outline: turning-point episode → missing capability → why this program's courses "
+                          '→ post-graduation path.',
+                          "Sample: 'In a renewal negotiation the client did not ask about machine specs but "
+                          '"how much uptime can you guarantee?" That moment showed me competition has '
+                          'shifted from hardware to services and data — exactly the technology-management '
+                          "agenda I want to study in your MOT.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: problem → prior research → method (case comparison + interviews) → '
+                          'expected contribution.',
+                          "Sample: 'This study compares service-contract models at Japanese and Taiwanese "
+                          'equipment makers, examining pricing and risk sharing in uptime-guarantee '
+                          "contracts and a servitization path for Taiwan's supply chain.'")]}},
+ 'b': {'zh': {'before': '配對前方向是「金融 × ESG」兩個熱門詞拼在一起，看不出與她企金 RM 日常的關係，教授會追問：你實際碰過什麼案子？',
+              'after': '配對後主線：「ESG 連結貸款在亞洲企業融資的定價與授信條件設計」，備選：「日本企業資本政策與股東價值」。主線接同志社 GMBA 永續與全球經營，備選接慶應 KBS '
+                       '個案與財務。',
+              'why': '推薦原因：主線把她聯貸協調經驗變成研究資產——ESG '
+                     '條款怎麼寫進授信條件、利率優惠如何交換揭露承諾，都是她談過的現場；備選保留日語名校路線，若日文衝刺達標可切換，不浪費準備。',
+              'scenario': '仿真實情境：假設一家製造業客戶想申請永續連結貸款，財務長只想拿利率優惠、不想承諾減碳 KPI，授信部門擔心漂綠風險。她在中間協調——研究問題正是：銀行如何設計 '
+                          'KPI 與驗證機制，讓優惠有對價、風險可控？',
+              'oral': '「我擔任企業金融 RM 五年，服務中大型企業授信與財務規劃，主導過聯貸案件協調。近年客戶最常問的，不只是利率，而是 ESG 要求會如何改變融資條件。我想透過全英語 MBA '
+                      '補上經營全貌與永續金融專業，畢業後進跨國金融機構或企業財務部門，負責亞洲市場的永續融資與資本策略。」（約 70 秒）',
+              'followups': ['為什麼現在離職讀書？→ 用職涯節點回答：RM 做到能獨立承作後，缺的是經營與策略視角，現在補最划算。',
+                            'GMAT／英文書類準備如何？→ 給具體時間表，不空談。',
+                            '畢業後留日本還是回台灣？→ 兩條路都準備：日文同步衝刺，但不把話說死。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：客戶現場問題 → 能力缺口 → 課程對應 → 職涯目標。',
+                          '範例段：「當客戶財務長問我『減碳承諾能不能換到更低利率』時，我能回答產品條件，卻答不出這背後的價值創造邏輯。這是我想在貴校學習永續金融與公司治理的原因。」'),
+                         ('職涯目標（常見題型）',
+                          '大綱：短期職位 → 中期專業定位 → 長期貢獻，並與課程連結。',
+                          '範例段：「短期我希望進入跨國金融機構的企業融資部門，中期成為能設計永續連結融資架構的專家，長期協助亞洲企業把減碳投資轉成可融資的計畫。」')]},
+       'en': {'before': "Before matching, 'finance × ESG' is two buzzwords glued together; faculty will ask "
+                        'what deals she has actually touched.',
+              'after': "After matching: main line, 'pricing and covenant design of sustainability-linked "
+                       "loans in Asian corporate lending'; backup, 'capital policy and shareholder value at "
+                       "Japanese firms'. The first fits Doshisha GMBA sustainability/global management; the "
+                       'second fits Keio KBS cases and finance.',
+              'why': 'Why: the main line turns her syndicated-loan coordination into a research asset — how '
+                     'ESG clauses enter covenants and how rate discounts trade against disclosure '
+                     'commitments are negotiations she has run. The backup keeps the Japanese-taught '
+                     'prestige route open if her Japanese sprint lands.',
+              'scenario': 'Realistic scenario: a manufacturing client wants a sustainability-linked loan; '
+                          'the CFO wants the discount without decarbonization KPIs, credit officers fear '
+                          'greenwashing. She mediates — the research question: how should banks design KPIs '
+                          'and verification so discounts have consideration and risk stays controlled?',
+              'oral': "'I have been a corporate banking RM for five years, handling credit and financial "
+                      'planning for mid-to-large clients and coordinating syndicated loans. Recently clients '
+                      'ask not only about rates but how ESG requirements change financing terms. Through an '
+                      'English-taught MBA I want the full management picture and sustainable-finance '
+                      'expertise, then join a multinational financial firm or corporate treasury team '
+                      "working on sustainable finance and capital strategy in Asia.' (about 70 seconds)",
+              'followups': ['Why leave work now? → Career-node logic: after running deals independently, the '
+                            'missing piece is management/strategy perspective.',
+                            'GMAT and English documents? → Give a concrete timetable.',
+                            'Stay in Japan or return? → Prepare both: Japanese in parallel, no absolute '
+                            'promises.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: client-floor problem → capability gap → course fit → career goal.',
+                          "Sample: 'When a CFO asked whether decarbonization commitments could earn a lower "
+                          'rate, I could quote product terms but not the value-creation logic behind them. '
+                          "That is why I want to study sustainable finance and governance at your school.'"),
+                         ('Career goals (common prompt type)',
+                          'Outline: short-term role → mid-term specialization → long-term contribution, '
+                          'linked to courses.',
+                          "Sample: 'Short term, corporate lending at a multinational financial firm; mid "
+                          'term, a specialist who designs sustainability-linked structures; long term, '
+                          'helping Asian firms turn decarbonization investment into financeable '
+                          "projects.'")]}},
+ 'c': {'zh': {'before': '配對前方向是「地方創生 × 觀光」，太像政策口號，落不到她家旅館與民宿的帳本和人力問題。',
+              'after': '配對後主線：「家族旅館接班的組織革新——從二代個人能力到可複製的營運系統」，備選：「旅館服務體驗的商業設計」。主線接小樽 OBS '
+                       '創業與中小企業經營，備選接立教商業設計。',
+              'why': '推薦原因：主線同時回答她最痛的兩個問題——家業接班要制度化、自己民宿要規模化；研究成果畢業就能用。備選在 COE 或通勤條件不利時，仍能以東京據點的設計視角切入同一課題。',
+              'scenario': '仿真實情境：假設旺季住房率創新高，但老員工離職、訂房平台抽成上升，父親堅持傳統服務流程、她想導入自助入住與體驗行程。研究問題：接班者如何用數據與小步試驗，讓長輩與員工接受流程革新，而不是硬碰硬？',
+              'oral': '「我是家族溫泉旅館的二代，也自己創辦民宿品牌，負責營運與行銷。過去幾年我把民宿做到穩定住房率，也和地方農家、餐廳合作體驗行程。但我發現，靠個人經驗撐起的營運無法複製，接班更需要組織與財務的系統能力。我想在日本學習創業與中小企業經營，把家業和地方觀光一起升級。」（約 '
+                      '75 秒）',
+              'followups': ['讀書期間家業誰顧？→ 說明夜間週六制／家人分工的具體安排，展現可行性。',
+                            '為什麼選日本而不是台灣觀光研究所？→ 日本旅館業接班與地方振興案例豐富，且日文已達 N2 可直接田野訪談。',
+                            '畢業後計畫？→ 回家業導入營運系統，並把民宿模式授權或展店，給時間軸。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：接班現場衝突 → 系統能力缺口 → 課程對應 → 回鄉實踐。',
+                          '範例段：「旺季滿房的那個月，我同時失去了兩位資深員工。我意識到，旅館的瓶頸不在客人，而在組織——這是我想學習中小企業經營與組織革新的起點。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：接班課題 → 案例研究設計 → 訪談對象 → 預期產出（營運手冊框架）。',
+                          '範例段：「本研究以日台家族旅館接班案例為對象，分析流程制度化與員工接受度的關係，提出接班期組織革新的步驟模型。」')]},
+       'en': {'before': "Before matching, 'regional revitalization × tourism' reads like a policy slogan, "
+                        "detached from her inn's ledger and staffing problems.",
+              'after': "After matching: main line, 'organizational renewal in family-inn succession — from "
+                       "one successor's ability to a replicable operating system'; backup, 'business design "
+                       "of inn service experiences'. The first fits Otaru OBS entrepreneurship/SME "
+                       'management; the second fits Rikkyo business design.',
+              'why': 'Why: the main line answers her two sharpest pains — institutionalizing succession and '
+                     'scaling her own guesthouse — with results usable right after graduation. The backup '
+                     'keeps a Tokyo-based design angle if COE or commuting conditions turn unfavorable.',
+              'scenario': 'Realistic scenario: peak-season occupancy hits a record, but veteran staff quit, '
+                          'platform commissions rise, her father defends traditional service flow while she '
+                          'wants self check-in and experience tours. Research question: how does a successor '
+                          'use data and small experiments to win family and staff acceptance instead of '
+                          'head-on conflict?',
+              'oral': "'I am the second generation of a family hot-spring inn and also founded my own "
+                      'guesthouse brand, running operations and marketing. I built stable occupancy and '
+                      'co-created experience tours with local farms and restaurants. But operations held up '
+                      'by personal experience cannot scale, and succession needs organizational and '
+                      'financial systems. In Japan I want to study entrepreneurship and SME management to '
+                      "upgrade both the family business and local tourism.' (about 75 seconds)",
+              'followups': ['Who runs the business while you study? → Concrete evening/Saturday format and '
+                            'family division of labor.',
+                            'Why Japan, not a Taiwan tourism program? → Rich inn-succession and '
+                            'regional-revitalization cases; N2 Japanese enables field interviews.',
+                            'After graduation? → Install the operating system at home, license or expand the '
+                            'guesthouse model, with a timeline.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: succession-floor conflict → systems gap → course fit → hometown '
+                          'practice.',
+                          "Sample: 'In our fullest month I also lost two veteran staff. I realized the "
+                          'bottleneck was not guests but organization — the starting point for studying SME '
+                          "management and organizational renewal.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: succession problem → case-study design → interviewees → output '
+                          '(operations-manual framework).',
+                          "Sample: 'Comparing family-inn succession cases in Japan and Taiwan, this study "
+                          'analyzes process institutionalization and staff acceptance, proposing a step '
+                          "model for succession-period renewal.'")]}},
+ 'd': {'zh': {'before': '配對前方向是「AI × 產品」，和每個 PM 的申請書長得一樣，沒有她的獨特現場。',
+              'after': '配對後主線：「AI 功能的定價與付費轉換——B2B SaaS 從免費試用到企業合約的跨國差異」，備選：「企業導入 AI 的組織變革」。主線接一橋 ICS '
+                       '全球經營，備選接 GLOBIS 實務課程。',
+              'why': '推薦原因：定價是她親手做過、又最少 PM 能講深的題目，面試追問時有真實決策可講；備選則把視角從產品端換到客戶端，適合想轉事業開發的敘事。',
+              'scenario': '仿真實情境：假設 AI 功能上線後試用熱烈、付費卻卡住，日本客戶要求地端部署與更長評估期，美國客戶卻接受雲端月費。研究問題：同一 AI '
+                          '功能在不同市場，定價單位（席位／用量／成果）與合約型態該如何設計？',
+              'oral': '「我擔任軟體產品經理六年，主導 B2B SaaS 與 AI 功能從 0 到 '
+                      '1，負責產品策略、定價與海外市場試點。我發現產品做得出來只是開始，定價、通路與組織導入決定它能不能變成事業。我想在日本的全英語 MBA 補上經營與財務全貌，畢業後從事 '
+                      'AI 事業開發與跨國產品領導，把台灣的產品經驗帶進日本市場。」（約 75 秒）',
+              'followups': ['為什麼不直接去日本工作？→ 說明簽證與職級現實：MBA 是補經營能力與在地網絡的跳板，不是逃避。',
+                            'AI 產品經驗如何驗證？→ 用可公開的指標區間與決策過程回答，不洩漏公司未公開數字。',
+                            '日文 N4 夠嗎？→ 全英語課程先行＋在學期間日文目標，誠實給計畫。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：產品現場轉折 → 經營能力缺口 → 課程對應 → 跨國職涯。',
+                          '範例段：「AI '
+                          '功能試用數創新高、付費轉換卻不如預期時，我第一次被迫回答產品以外的問題：定價單位、合約型態與客戶組織的導入成本。這些正是貴校全球經營課程要訓練的判斷。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：定價問題 → 跨國案例比較 → 訪談與公開資料 → 定價設計框架。',
+                          '範例段：「本研究比較日美 B2B SaaS 的 AI 功能定價模式，探討席位制、用量制與成果制在不同企業文化下的適用條件。」')]},
+       'en': {'before': "Before matching, 'AI × product' looks like every PM application, with none of her "
+                        'specific floor experience.',
+              'after': "After matching: main line, 'AI-feature pricing and paid conversion — cross-border "
+                       "differences from free trials to enterprise contracts in B2B SaaS'; backup, "
+                       "'organizational change in enterprise AI adoption'. The first fits Hitotsubashi ICS "
+                       'global management; the second fits GLOBIS practitioner courses.',
+              'why': 'Why: pricing is something she has personally owned and few PMs can discuss deeply — '
+                     'real decisions to talk about under follow-up questions. The backup flips the lens from '
+                     'product side to client side, fitting a business-development narrative.',
+              'scenario': 'Realistic scenario: AI features draw hot trials but paid conversion stalls; '
+                          'Japanese clients demand on-premise deployment and longer evaluation, US clients '
+                          'accept cloud subscriptions. Research question: how should pricing units (seat / '
+                          'usage / outcome) and contract forms differ by market for the same AI feature?',
+              'oral': "'I have been a software product manager for six years, leading B2B SaaS and AI "
+                      'features from zero to one — product strategy, pricing and overseas pilots. Building '
+                      'the product is only the start; pricing, channels and organizational adoption decide '
+                      'whether it becomes a business. In an English-taught MBA in Japan I want the full '
+                      'management and finance picture, then work in AI business development and cross-border '
+                      "product leadership, bringing Taiwan product experience into the Japanese market.' "
+                      '(about 75 seconds)',
+              'followups': ['Why not just work in Japan? → Visa and seniority reality: the MBA builds '
+                            'management capability and local networks.',
+                            'How to verify AI product experience? → Public metric ranges and decision '
+                            'process, no non-public company numbers.',
+                            'Is N4 Japanese enough? → English-taught first plus in-program Japanese targets, '
+                            'honestly stated.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: product-floor turning point → management gap → course fit → cross-border '
+                          'career.',
+                          "Sample: 'When AI trials hit records but paid conversion lagged, I first had to "
+                          'answer beyond product: pricing units, contract forms, client adoption costs. '
+                          "Those are exactly the judgments your global-management courses train.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: pricing problem → cross-border case comparison → interviews/public data '
+                          '→ pricing framework.',
+                          "Sample: 'Comparing AI-feature pricing in Japanese and US B2B SaaS, this study "
+                          'examines when seat-based, usage-based and outcome-based models fit different '
+                          "corporate cultures.'")]}},
+ 'e': {'zh': {'before': '配對前方向是「醫療 × 數位轉型」，42 歲申請者最怕被問：這和你 15 年營運經驗有什麼具體關係？',
+              'after': '配對後主線：「遠距照護導入的營運設計——候診、人力與品質指標如何同時改善」，備選：「醫院數據治理與價值醫療」。主線接 APU 全英語國際環境，備選接法政創新管理。',
+              'why': '推薦原因：主線把年資變資產——她帶過 20 人團隊、真的導入過遠距流程，教授追問細節時答得出來；備選把題目拉高到治理層，適合想往事業開發走的第二敘事。',
+              'scenario': '仿真實情境：假設遠距照護上線後，醫師抱怨系統多一步、行政抱怨資料要重複輸入、病患卻很滿意。研究問題：導入設計如何分配「方便」與「負擔」，才不會讓第一線 '
+                          'quietly 抵制、最後專案無疾而終？',
+              'oral': '「我在醫院營運與品質改善領域工作 15 年，帶領 20 人團隊，主導遠距照護流程導入，縮短候診與行政作業時間。42 歲決定讀 '
+                      'MBA，是因為我看到高齡社會的照護需求正在重塑醫療事業，而營運經驗需要加上產品與事業開發能力。我希望在日本學習數位健康與服務管理，畢業後投入數位健康產品或跨國醫療服務事業。」（約 '
+                      '80 秒）',
+              'followups': ['42 歲讀書，機會成本怎麼看？→ 直接算給教授聽：離職期間、家庭安排、畢業後回收路徑，成熟申請者的優勢是想清楚。',
+                            '英文／日文程度？→ 全英語課程為主、日文目標明確，不誇大。',
+                            '研究資料涉及病患隱私？→ 說明只用流程與彙總指標、去識別化，先講倫理邊界。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：營運現場 → 事業能力缺口 → 課程對應 → 數位健康職涯。',
+                          '範例段：「遠距照護上線那天，病患滿意度上升，第一線同仁卻多了一倍輸入工作。我學到醫療創新的成敗不在技術，而在營運設計——這是我想在貴校深入研究的課題。」'),
+                         ('職涯目標（常見題型）',
+                          '大綱：短期產品／事業開發職 → 中期跨國醫療服務 → 長期高齡照護模式輸出。',
+                          '範例段：「短期我希望進入數位健康企業的事業開發部門，中期協助台灣醫療服務模式進入日本高齡市場，長期建立可複製的遠距照護營運框架。」')]},
+       'en': {'before': "Before matching, 'healthcare × digital transformation' invites the 42-year-old "
+                        "applicant's hardest question: how exactly does this connect to 15 years of "
+                        'operations?',
+              'after': "After matching: main line, 'operations design for telehealth adoption — improving "
+                       "waiting time, staffing and quality metrics together'; backup, 'hospital data "
+                       "governance and value-based care'. The first fits APU's English-taught international "
+                       'setting; the second fits Hosei innovation management.',
+              'why': 'Why: the main line turns seniority into an asset — she has led a team of 20 and '
+                     'actually launched telehealth workflows, so detail follow-ups are answerable. The '
+                     'backup lifts the topic to governance level for a business-development second '
+                     'narrative.',
+              'scenario': 'Realistic scenario: after telehealth launch, physicians complain about an extra '
+                          'step, admin staff re-enter data, patients are delighted. Research question: how '
+                          'should adoption design distribute convenience and burden so frontline staff do '
+                          'not quietly resist until the project dies?',
+              'oral': "'I have worked in hospital operations and quality improvement for 15 years, leading a "
+                      'team of 20 and launching telehealth workflows that cut waiting and administrative '
+                      'time. At 42 I chose an MBA because aging-society care demand is reshaping healthcare '
+                      'business, and operations experience needs product and business-development capability '
+                      'added. In Japan I want to study digital health and service management, then work in '
+                      "digital-health products or cross-border healthcare services.' (about 80 seconds)",
+              'followups': ['Opportunity cost at 42? → Show the math: leave period, family arrangements, '
+                            'payback path — maturity is the advantage.',
+                            'English/Japanese level? → English-taught main route with clear Japanese '
+                            'targets, no overclaiming.',
+                            'Patient privacy in research data? → Process and aggregate metrics only, '
+                            'de-identified; state ethics first.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: operations floor → business-capability gap → course fit → digital-health '
+                          'career.',
+                          "Sample: 'On telehealth launch day patient satisfaction rose while frontline data "
+                          'entry doubled. I learned healthcare innovation succeeds or fails on operations '
+                          "design, not technology — the agenda I want to study at your school.'"),
+                         ('Career goals (common prompt type)',
+                          'Outline: short-term product/BD role → mid-term cross-border services → long-term '
+                          'aging-care model export.',
+                          "Sample: 'Short term, business development at a digital-health firm; mid term, "
+                          "bringing Taiwan healthcare service models into Japan's aging market; long term, a "
+                          "replicable telehealth operations framework.'")]}},
+ 'f': {'zh': {'before': '配對前方向是「供應鏈韌性」，45 歲主管講這個題目，教授只會問：然後呢？你想做什麼決策？',
+              'after': '配對後主線：「多來源採購的投資決策——韌性溢價多少才合理」，備選：「智慧工廠導入的組織變革」。主線接東科大 MOT 技術經營，備選接理科大 MOT 創新事業。',
+              'why': '推薦原因：主線把他的採購現場變成可量化研究——多來源、庫存預警、供應商分級都是他建過的機制；備選保留組織面，讓申請敘事不只談成本、也談人。',
+              'scenario': '仿真實情境：假設關鍵零件單一供應商產能吃緊，業務要求保供、財務要求壓庫存、工程要求規格不變。他在會議裡要拍板：多付多少溢價換第二來源？研究問題正是把這種拍板變成可複製的決策框架。',
+              'oral': '「我在電子製造供應鏈工作 18 年，負責跨國採購與物流，建立多來源採購與庫存預警機制。45 歲讀 '
+                      'MBA，不是為了轉行，而是從功能主管走向事業經營：我需要財務、策略與組織領導的完整訓練，才能參與全球布局與投資決策。日本的 MOT '
+                      '課程結合技術與經營，正是我把供應鏈現場經驗升級成經營判斷的地方。」（約 80 秒）',
+              'followups': ['年資這麼深，還需要學位嗎？→ 回答缺口而非年資：投資決策與事業部經營是他沒被訓練過的。',
+                            '離職讀書家庭與財務？→ 給具體安排，展現成熟申請者的規劃。',
+                            '研究會不會只是工作報告？→ 說明案例比較與決策框架的學術化設計。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：拍板現場 → 決策能力缺口 → MOT 課程對應 → 事業領導目標。',
+                          '範例段：「當供應商產能吃緊，我要在保供與成本之間拍板，卻發現自己缺的是投資決策的框架，而不只是採購經驗。這是我選擇貴校 MOT 的原因。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：韌性溢價問題 → 案例與公開資料 → 決策模型 → 實務貢獻。',
+                          '範例段：「本研究探討電子製造業多來源採購的溢價合理區間，結合供應中斷機率與庫存成本，提出供應鏈韌性投資的決策框架。」')]},
+       'en': {'before': "Before matching, 'supply-chain resilience' from a 45-year-old executive draws one "
+                        'question: so what decision do you want to make?',
+              'after': "After matching: main line, 'investment decisions in multi-sourcing — how much "
+                       "resilience premium is rational'; backup, 'organizational change in smart-factory "
+                       "adoption'. The first fits Institute of Science Tokyo MOT; the second fits TUS MOT "
+                       'venturing.',
+              'why': 'Why: the main line turns his sourcing floor into quantifiable research — '
+                     'multi-sourcing, inventory early-warning and supplier tiering are mechanisms he built. '
+                     'The backup keeps a people/organization angle so the narrative is not only about cost.',
+              'scenario': 'Realistic scenario: a sole-source key component tightens; sales demands supply '
+                          'assurance, finance demands lower inventory, engineering demands unchanged specs. '
+                          'He must decide how much premium a second source is worth — the research question '
+                          'turns that call into a replicable decision framework.',
+              'oral': "'I have worked in electronics supply chains for 18 years across global sourcing and "
+                      'logistics, building multi-sourcing and inventory early-warning systems. At 45, an MBA '
+                      'is not a career change but a move from functional leadership to business management: '
+                      'I need full training in finance, strategy and organizational leadership to join '
+                      'global-footprint and investment decisions. A Japanese MOT integrating technology and '
+                      'management is where I upgrade supply-chain floor experience into management '
+                      "judgment.' (about 80 seconds)",
+              'followups': ['With this seniority, why a degree? → Name the gap, not the years: investment '
+                            'decisions and business-unit management are untrained.',
+                            'Family and finances while studying? → Concrete arrangements show mature '
+                            'planning.',
+                            'Will research be just a work report? → Explain case comparison and '
+                            'decision-framework design.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: decision-floor moment → decision-capability gap → MOT course fit → '
+                          'business-leadership goal.',
+                          "Sample: 'When supplier capacity tightened and I had to choose between assurance "
+                          'and cost, I found I lacked an investment-decision framework, not sourcing '
+                          "experience. That is why I chose your MOT.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: resilience-premium problem → cases/public data → decision model → '
+                          'practical contribution.',
+                          "Sample: 'This study examines rational premium ranges for multi-sourcing in "
+                          'electronics manufacturing, combining disruption probability and inventory cost '
+                          "into a resilience-investment decision framework.'")]}},
+ 'g': {'zh': {'before': '配對前方向是「品牌 × 日本市場」，聽起來像想去日本做行銷，而不是讀經營。',
+              'after': '配對後主線：「台灣品牌進入日本市場的在地化決策——通路、定價與訊息如何取捨」，備選：「D2C 品牌成長與顧客旅程設計」。主線接青山 ABS '
+                       '行銷與綜合管理，備選接立教商業設計。',
+              'why': '推薦原因：主線用她海外試點的真實取捨當研究材料，教授能追問、她能答；備選把題目拉回體驗設計，適合強調消費者洞察的學校。',
+              'scenario': '仿真實情境：假設台灣品牌在日本電商試點點擊率高、轉換低，通路夥伴要求降價促銷，總部堅持品牌定位。她要決定先改訊息、改通路還是改價格——研究問題就是這三者的優先順序與證據標準。',
+              'oral': '「我從事消費品牌行銷 14 年，負責產品上市與電商成長，也做過海外市場試點。41 歲讀 '
+                      'MBA，是想從行銷功能走向事業負責人：我需要財務、組織與策略的完整訓練，才能對損益負責。日本市場是我長期想深耕的舞台，我希望在東京學習綜合管理，同時用日文理解消費者與通路夥伴。」（約 '
+                      '75 秒）',
+              'followups': ['行銷人為什麼讀綜合管理？→ 回答損益責任與跨部門決策的缺口。',
+                            '日文 N2 學習中跟得上嗎？→ 給衝刺計畫與備選校，不誇大。',
+                            '畢業後進日本企業還是回台灣品牌？→ 兩條路的邏輯都講清楚，重點是事業負責人定位。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：海外試點取捨 → 經營能力缺口 → 課程對應 → 事業負責人目標。',
+                          '範例段：「日本試點點擊率高、轉換卻低時，我發現問題不在廣告，而在通路、定價與定位的整體決策——這正是我想在貴校學習的綜合管理。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：在地化決策問題 → 案例比較 → 消費者與通路訪談 → 決策順序框架。',
+                          '範例段：「本研究比較台灣消費品牌進入日本市場的在地化策略，探討訊息、通路與定價調整的優先順序與成效條件。」')]},
+       'en': {'before': "Before matching, 'brand × Japan market' sounds like wanting a marketing job in "
+                        'Japan, not studying management.',
+              'after': "After matching: main line, 'localization decisions for Taiwanese brands entering "
+                       "Japan — trade-offs among channel, pricing and message'; backup, 'D2C brand growth "
+                       "and customer-journey design'. The first fits Aoyama ABS marketing/general "
+                       'management; the second fits Rikkyo business design.',
+              'why': 'Why: the main line uses real trade-offs from her overseas pilots as research material '
+                     '— faculty can probe, she can answer. The backup returns to experience design for '
+                     'schools emphasizing consumer insight.',
+              'scenario': "Realistic scenario: a Taiwanese brand's Japan e-commerce pilot gets high clicks, "
+                          'low conversion; channel partners demand discount promotions, HQ defends '
+                          'positioning. She must choose whether to change message, channel or price first — '
+                          'the research question is that priority order and its evidence standard.',
+              'oral': "'I have worked in consumer-brand marketing for 14 years across product launches and "
+                      'e-commerce growth, including overseas market pilots. At 41, an MBA moves me from '
+                      'marketing function to business owner: I need full training in finance, organization '
+                      'and strategy to own P&L. Japan is the market I want to cultivate long term, studying '
+                      'general management in Tokyo while understanding consumers and channel partners in '
+                      "Japanese.' (about 75 seconds)",
+              'followups': ['Why general management for a marketer? → P&L responsibility and '
+                            'cross-functional decision gaps.',
+                            'Japanese still in progress — can you keep up? → Sprint plan and backup schools, '
+                            'no overclaiming.',
+                            'Japanese firm or back to a Taiwan brand? → Logic for both paths, anchored on '
+                            'business-owner positioning.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: overseas-pilot trade-off → management gap → course fit → business-owner '
+                          'goal.',
+                          "Sample: 'When our Japan pilot drew clicks but not conversion, the problem was not "
+                          'advertising but the whole decision across channel, pricing and positioning — the '
+                          "general management I want to study at your school.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: localization problem → case comparison → consumer/channel interviews → '
+                          'decision-sequence framework.',
+                          "Sample: 'Comparing localization strategies of Taiwanese consumer brands entering "
+                          'Japan, this study examines the priority order and effectiveness conditions of '
+                          "message, channel and pricing adjustments.'")]}},
+ 'h': {'zh': {'before': '配對前方向是「ESG × 氣候科技」，顧問講這個太理所當然，教授會問：你想從顧問變成什麼？',
+              'after': '配對後主線：「企業減碳投資的價值創造——從合規成本到事業機會的決策條件」，備選：「供應鏈減碳治理」。主線接京都 GSM 經營與永續，備選接神戶 MBA 組織變革。',
+              'why': '推薦原因：主線正面回答轉型問題——她做過減碳路徑與再生能源採購，研究的是客戶為什麼願意投資；備選把題目放進組織與供應鏈，適合強調變革管理的學校。',
+              'scenario': '仿真實情境：假設製造業客戶減碳路徑做完了，財務長卻把預算砍半，理由是客戶沒要求、法規還沒到。她要說服董事會：哪些投資現在做是成本、哪些是搶先的事業機會？研究問題就是這個判斷標準。',
+              'oral': '「我擔任永續與能源顧問 16 年，協助企業減碳與 ESG 策略，主導製造業減碳路徑與再生能源採購。43 歲讀 '
+                      'MBA，是想從顧問走向事業經營：我需要財務、策略與組織領導訓練，才能把減碳建議變成可投資、可營運的事業。日本企業在供應鏈減碳的壓力與經驗，是我最想近距離學習的現場。」（約 '
+                      '80 秒）',
+              'followups': ['顧問收入不錯，為什麼讀書？→ 回答職涯天花板與事業經營目標，不談逃避。',
+                            '研究與顧問工作如何區隔？→ 公開資料與案例比較，不用客戶未公開資訊。',
+                            '日文 N3 夠嗎？→ 全英語備選＋日文目標，誠實說明。'],
+              'essays': [('志望理由（常見題型）',
+                          '大綱：董事會說服現場 → 經營能力缺口 → 課程對應 → 氣候科技事業目標。',
+                          '範例段：「減碳路徑完成後預算被砍半的那天，我明白顧問的建議需要經營者的語言：投資回收、風險與事業機會。這是我想在貴校學習的判斷。」'),
+                         ('研究計畫（常見題型）',
+                          '大綱：減碳投資決策問題 → 日台企業案例 → 訪談與揭露資料 → 決策條件框架。',
+                          '範例段：「本研究探討製造業減碳投資從合規成本轉為事業機會的條件，比較日台企業的投資決策與供應鏈要求。」')]},
+       'en': {'before': "Before matching, 'ESG × climate tech' from a consultant is too obvious; faculty "
+                        'will ask what she wants to become beyond consulting.',
+              'after': "After matching: main line, 'value creation in corporate decarbonization investment — "
+                       "when compliance cost becomes business opportunity'; backup, 'supply-chain "
+                       "decarbonization governance'. The first fits Kyoto GSM management/sustainability; the "
+                       'second fits Kobe MBA organizational change.',
+              'why': 'Why: the main line answers the transition question head-on — she has built '
+                     'decarbonization roadmaps and renewable procurement, and studies why clients invest. '
+                     'The backup places the topic in organization and supply chains for change-management '
+                     'schools.',
+              'scenario': "Realistic scenario: a manufacturer's decarbonization roadmap is done, but the CFO "
+                          'halves the budget — clients have not asked, regulation has not arrived. She must '
+                          'persuade the board which investments are cost now and which are first-mover '
+                          'opportunity. That judgment standard is the research question.',
+              'oral': "'I have been a sustainability and energy consultant for 16 years, leading "
+                      'manufacturing decarbonization roadmaps and renewable-energy procurement. At 43, an '
+                      'MBA moves me from consulting to business management: I need finance, strategy and '
+                      'organizational leadership to turn decarbonization advice into investable, operable '
+                      "businesses. Japanese firms' supply-chain decarbonization pressure and experience are "
+                      "the floor I most want to learn from up close.' (about 80 seconds)",
+              'followups': ['Consulting pays well — why study? → Career ceiling and business-management '
+                            'goal, not escape.',
+                            'How is research separated from client work? → Public data and case comparison, '
+                            'no client non-public information.',
+                            'Is N3 Japanese enough? → English-taught backup plus Japanese targets, honestly '
+                            'stated.'],
+              'essays': [('Statement of purpose (common prompt type)',
+                          'Outline: boardroom persuasion floor → management gap → course fit → climate-tech '
+                          'business goal.',
+                          "Sample: 'The day our decarbonization budget was halved after the roadmap was "
+                          "finished, I understood consultant advice needs an operator's language: payback, "
+                          'risk and business opportunity. That judgment is what I want to study at your '
+                          "school.'"),
+                         ('Research plan (common prompt type)',
+                          'Outline: decarbonization-investment problem → Japan/Taiwan cases → '
+                          'interviews/disclosures → decision-condition framework.',
+                          "Sample: 'This study examines when manufacturing decarbonization investment shifts "
+                          'from compliance cost to business opportunity, comparing investment decisions and '
+                          "supply-chain requirements in Japan and Taiwan.'")]}}}
+
+
 def build_example_journey_guide(
     lang: str,
     schools_doc: dict[str, Any],
@@ -2887,6 +3341,15 @@ def build_example_journey_guide(
         "cta_prep": "Open the prep workspace →" if is_en else "開啟申請準備工作台 →",
         "cta_alerts": "Subscribe to free deadline alerts →" if is_en else "訂閱免費截止提醒 →",
         "cta_schools": "Compare all programs →" if is_en else "比較全部課程 →",
+        "deep_h": "Step 3.5 · Deep dive: research matching, oral intro, essay examples" if is_en else "步驟 3.5 · 深化範例：研究配對前後、口試自我介紹、書審題目",
+        "deep_before": "Before matching (resume only)" if is_en else "配對前（只有履歷時）",
+        "deep_after": "After matching (narrowed direction)" if is_en else "配對後（收斂後的研究方向）",
+        "deep_why": "Why this recommendation / trade-off" if is_en else "推薦原因與取捨",
+        "deep_scenario": "Realistic hypothetical scenario" if is_en else "仿真實情境假設",
+        "deep_oral": "Oral self-introduction sample (60–90 seconds)" if is_en else "口試自我介紹範例（60–90 秒）",
+        "deep_followups": "Common follow-up questions & answer points" if is_en else "常見追問與回答要點",
+        "deep_essays": "Document essay examples (common prompt types)" if is_en else "書審題目範例（常見題型）",
+        "deep_essay_note": ("These are common prompt types for illustration, not any school's official prompts — always check the official application guidelines. All personas and scenarios are fictional." if is_en else "以下為常見題型示範，不是各校官方題目，出願前請以官方募集要項為準。人物與情境皆為虛構假設。"),
     }
 
     step_icons = [
@@ -2954,6 +3417,33 @@ def build_example_journey_guide(
 <strong>{L['deadline']}：</strong>{deadlines(s)}<br>
 <strong>{L['prep']}：</strong>{prep_count(sid)}</p>
 </div>""")
+        deep = (_EXAMPLE_DEEP.get(p["key"]) or {}).get(lk) or {}
+        deep_html = ""
+        if deep:
+            followups = "".join(f"<li>{esc(x)}</li>" for x in deep.get("followups") or [])
+            essays = "".join(
+                f"<h4>{esc(t)}</h4><p>{esc(o)}</p><blockquote>{esc(sample)}</blockquote>"
+                for t, o, sample in deep.get("essays") or []
+            )
+            deep_html = f"""
+<h3>{L['deep_h']}</h3>
+<div class="ej-card">
+<p><strong>{L['deep_before']}：</strong>{esc(deep.get('before', ''))}</p>
+<p><strong>{L['deep_after']}：</strong>{esc(deep.get('after', ''))}</p>
+<p><strong>{L['deep_why']}：</strong>{esc(deep.get('why', ''))}</p>
+<p><strong>{L['deep_scenario']}：</strong>{esc(deep.get('scenario', ''))}</p>
+</div>
+<div class="ej-card">
+<h4>{L['deep_oral']}</h4>
+<blockquote>{esc(deep.get('oral', ''))}</blockquote>
+<p><strong>{L['deep_followups']}：</strong></p>
+<ul>{followups}</ul>
+</div>
+<div class="ej-card">
+<h4>{L['deep_essays']}</h4>
+<p>{esc(L['deep_essay_note'])}</p>
+{essays}
+</div>"""
         hidden = "" if idx == 0 else " hidden"
         sections.append(f"""
 <section class="ej-persona" id="persona-{p['key']}" data-persona="{p['key']}"{hidden}>
@@ -2979,6 +3469,7 @@ def build_example_journey_guide(
 <tbody>{''.join(compare_rows)}</tbody></table></div>
 <h3>{L['eval_h']}</h3>
 {''.join(cards)}
+{deep_html}
 </section>""")
 
     body = f"""
