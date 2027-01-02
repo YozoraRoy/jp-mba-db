@@ -4853,6 +4853,97 @@ def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc:
             f'<div class="home-insights-grid">{"".join(cards)}</div></section>\n')
 
 
+
+def render_home_journey(lang: str) -> str:
+    """Issue #164（Roy 挑 B 範例旅程型）：首頁 hero 後的範例旅程區。
+
+    5 步流程＋2 個既有範例人物卡（A 工程師轉 PM／B 金融業國際化，
+    與 /guides/example-journey/ 同一組虛構人物，卡片直連對應分頁）
+    ＋功能入口卡，最後 CTA 引導進入同頁選校表（#filters）。
+    人物為虛構示範、契合度定性非分數；不硬編碼學校數字。
+    樣式重用 home-insights 卡片（#146），不新增 CSS、避免 assets hash 全站 churn。
+    """
+    is_en = lang == "en"
+    base = "" if is_en else "/zh-tw"
+    if is_en:
+        title = "From a sample resume to a 3-school shortlist"
+        intro = ("See how two fictional applicants use this site end to end, "
+                 "then run the same steps with your own background.")
+        steps = ["1 Sample resume", "2 Filter COE / language / budget",
+                 "3 Compare 3 schools", "4 Professor & course matching",
+                 "5 Mock interview + alerts"]
+        cards = [
+            (f"{base}/guides/example-journey/#persona-a",
+             "Example A · Semiconductor engineer to PM",
+             "32, seven years in equipment engineering, JLPT N2 in progress. "
+             "Compares an MOT route, a national-university MBA and an English-taught MBA "
+             "on COE, tuition and language bar.",
+             "See Persona A's journey \u2192"),
+            (f"{base}/guides/example-journey/#persona-b",
+             "Example B · Corporate banking RM going global",
+             "28, five years in corporate banking, fluent English, JLPT N3 in progress. "
+             "Weighs an English-taught MBA against Japanese-taught name schools.",
+             "See Persona B's journey \u2192"),
+        ]
+        feat_title = "Everything else on this site"
+        feat_text = ("Compare programs, track deadlines, prepare documents, "
+                     "match professors and check scholarships and info sessions.")
+        feat_links = [("#filters", "Compare schools"), (f"{base}/prep/", "Prep workspace"),
+                      (f"{base}/scholarships/", "Scholarships"),
+                      (f"{base}/guides/admission-events/", "Info sessions")]
+        note = ("Personas are fictional examples with no real user data; "
+                "fit notes are qualitative, not match scores.")
+        cta = "Start my school search \u2193"
+    else:
+        title = "貼上履歷，走到三校清單"
+        intro = "先看兩個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
+        steps = ["1 範例履歷", "2 篩 COE／語言／預算", "3 三校對照",
+                 "4 教授課程配對", "5 模擬口試＋提醒"]
+        cards = [
+            (f"{base}/guides/example-journey/#persona-a",
+             "範例 A｜半導體工程師轉 PM",
+             "32 歲、7 年設備工程經驗、日文 N2 學習中。對照 MOT、國立 MBA 與全英語 MBA "
+             "三條路線的 COE、學費與語言門檻。",
+             "看人物 A 的完整旅程 \u2192"),
+            (f"{base}/guides/example-journey/#persona-b",
+             "範例 B｜銀行企金 RM 國際化",
+             "28 歲、5 年企業金融經驗、英文流利、日文 N3 學習中。"
+             "比較全英語 MBA 與日語名校兩條路怎麼取捨。",
+             "看人物 B 的完整旅程 \u2192"),
+        ]
+        feat_title = "網站其他功能"
+        feat_text = "選校比較、截止提醒、申請工作台、教授配對、獎學金與說明會，一站完成。"
+        feat_links = [("#filters", "選校比較"), (f"{base}/prep/", "準備工作台"),
+                      (f"{base}/scholarships/", "獎學金"),
+                      (f"{base}/guides/admission-events/", "說明會")]
+        note = "人物皆為虛構示範，不含真實使用者資料；契合度為定性說明，不是配對分數。"
+        cta = "開始我的選校 \u2193"
+    steps_html = " ".join(
+        f'<span class="badge b-gray">{html.escape(s)}</span>' for s in steps)
+    cards_html = "".join(
+        f'<a class="home-insight-card" href="{html.escape(href)}">'
+        f"<strong>{html.escape(name)}</strong>"
+        f'<span class="home-insight-summary">{html.escape(text)}</span>'
+        f'<span class="home-insight-meta">{html.escape(meta)}</span></a>'
+        for href, name, text, meta in cards)
+    feat_links_html = " · ".join(
+        f'<a href="{html.escape(href)}">{html.escape(label)}</a>'
+        for href, label in feat_links)
+    return (
+        '<section class="home-insights home-journey" id="home-journey">'
+        f"<h2>{html.escape(title)}</h2><p>{html.escape(intro)}</p>"
+        f'<p class="home-journey-steps">{steps_html}</p>'
+        f'<div class="home-insights-grid">{cards_html}'
+        '<div class="home-insight-card">'
+        f"<strong>{html.escape(feat_title)}</strong>"
+        f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
+        f'<span class="home-insight-meta">{feat_links_html}</span></div></div>'
+        f"<p>{html.escape(note)} "
+        f'<a class="btn-primary hero-cta-main" href="#filters">{html.escape(cta)}</a></p>'
+        "</section>\n"
+    )
+
+
 def render_page(
     lang: str,
     schools_doc: dict[str, Any],
@@ -4954,8 +5045,7 @@ def render_page(
     </div>
     <div class="trust-strip">{html.escape(ui['trustBar'].format(total=len(schools), coe_confirmed=coe_confirmed, open_noexam=open_noexam, desig=desig_count))}</div>
   </header>
-{render_highlight_bar(lang, updates_doc)}
-  <details class="hsp-accordion">
+{render_highlight_bar(lang, updates_doc)}{render_home_journey(lang)}  <details class="hsp-accordion">
     <summary><span>{html.escape(ui['hspSummary'])}</span><span class="hsp-arrow" aria-hidden="true">▸</span></summary>
     <div class="hsp-content">{ui['hspBoxHtml']}</div>
   </details>
