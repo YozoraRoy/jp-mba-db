@@ -33,6 +33,7 @@ from content_pages import (
     build_coe_guide,
     build_coe_student_visa_guide,
     build_english_mba_guide,
+    build_excluded_programs_page,
     build_events_page,
     build_example_journey_guide,
     build_hsp_calculator_page,
@@ -5018,17 +5019,14 @@ def render_page(
     desig_count = sum(1 for s in schools if s.get("designated") == "yes")
     coe_confirmed = sum(1 for s in schools if s.get("coe") == "confirmed")
 
-    if excluded_doc and isinstance(excluded_doc.get("excluded"), list):
-        sep = "; " if lang == "en" else "、"
-        excl_html = sep.join(
-            f'<strong>{html.escape(e.get("nameEn") if lang == "en" else e.get("name", ""))}</strong>'
-            f'（{html.escape(e.get("reasonEn") if lang == "en" else e.get("reason", ""))}）'
-            for e in excluded_doc["excluded"]
-        )
+    # Issue #173：完整排除清單拆到獨立頁，原處僅簡短提醒＋連結。
+    _excl_href = f"{prefix}/guides/excluded-programs/"
+    if lang == "en":
+        excl_html = (f'Some commonly asked-about programs are not included because they do not sponsor a '
+                     f'Japanese Student Visa (COE). <a href="{_excl_href}">See the excluded programs list →</a>')
     else:
-        excl_html = html.escape(
-            schools_doc.get("excludedNoteEn") if lang == "en" else schools_doc.get("excludedNote", "")
-        )
+        excl_html = (f'部分常見課程因不核發日本留學簽證（COE）未收錄於本表。'
+                     f'<a href="{_excl_href}">查看未收錄排除課程清單 →</a>')
 
     rows_html = "\n".join(render_school_row(s, lang, ui, today, (interaction_by_id or {}).get(s.get("id")), living_doc) for s in schools)
 
@@ -5257,6 +5255,8 @@ def build_sitemap(
         (f"{BASE_URL}/zh-tw/", lastmod),
         (f"{BASE_URL}/programs/", lastmod),
         (f"{BASE_URL}/zh-tw/programs/", lastmod),
+        (f"{BASE_URL}/guides/excluded-programs/", lastmod),
+        (f"{BASE_URL}/zh-tw/guides/excluded-programs/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-student-visa-coe/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/japan-mba-student-visa-coe/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-no-written-exam/", lastmod),
@@ -5385,6 +5385,14 @@ def main() -> None:
     zh_disc = I18N_UI["zh-Hant"]["footerHtml"](updated_str)
     # Issue #31：文章頁與首頁共用同一套 topbar＋登入狀態腳本（initialMe() 共用）。
     pages_to_write = [
+        (ROOT / "guides" / "excluded-programs" / "index.html", build_excluded_programs_page(
+            "en", schools_doc, excluded_doc, assets_hash, en_disc,
+            topbar_html=render_topbar("en", "", "/guides/excluded-programs/", "/zh-tw/guides/excluded-programs/"),
+            auth_script=render_subscription_script("en", I18N_UI["en"], assets_hash))),
+        (ROOT / "zh-tw" / "guides" / "excluded-programs" / "index.html", build_excluded_programs_page(
+            "zh-Hant", schools_doc, excluded_doc, assets_hash, zh_disc,
+            topbar_html=render_topbar("zh-Hant", "", "/guides/excluded-programs/", "/zh-tw/guides/excluded-programs/"),
+            auth_script=render_subscription_script("zh-Hant", I18N_UI["zh-Hant"], assets_hash))),
         (ROOT / "guides" / "japan-mba-student-visa-coe" / "index.html", build_coe_guide(
             "en", schools_doc, excluded_doc, assets_hash, en_disc,
             topbar_html=render_topbar("en", "coe", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),

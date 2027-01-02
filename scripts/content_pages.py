@@ -367,6 +367,51 @@ def build_no_exam_guide(
     )
 
 
+def build_excluded_programs_page(lang, schools_doc, excluded_doc, assets_hash, disclaimer_html, topbar_html="", auth_script=""):
+    """Issue #173: excluded (non-COE) programs on their own page."""
+    updated = schools_doc.get("lastUpdated") or "2026-11-29"
+    excluded = (excluded_doc or {}).get("excluded", [])
+    is_en = lang == "en"
+    prefix = "" if is_en else "/zh-tw"
+    items = "\n".join(
+        f"<li><strong>{html.escape(e.get('nameEn') if is_en else e.get('name',''))}</strong>"
+        f" — {html.escape(e.get('reasonEn') if is_en else e.get('reason',''))}</li>"
+        for e in excluded if isinstance(e, dict))
+    if not items:
+        items = f"<li>{html.escape(schools_doc.get('excludedNoteEn') if is_en else schools_doc.get('excludedNote',''))}</li>"
+    back = (f'<p><a href="{prefix}/programs/">← {"Back to program comparison" if is_en else "回上一頁：選校比較"}</a>'
+            f' · <a href="{prefix}/">{"Home" if is_en else "回首頁"}</a></p>')
+    if is_en:
+        body = back + f"""
+<h2>Why these programs are excluded</h2>
+<p>This database only lists programs that can support a Japanese Student Visa (COE) application, or whose COE status is flagged for advance confirmation. The commonly asked-about programs below do not sponsor a Student Visa (COE) — for example 100% online/correspondence, evening/weekend working-professional tracks, or tracks whose guidelines state overseas COE filing is not supported — so they are not included in the comparison table. Always confirm with the university's latest official guidelines before applying.</p>
+<ul>
+{items}
+</ul>
+""" + back
+        return render_article_shell(lang="en", en_path="/guides/excluded-programs/", zh_path="/zh-tw/guides/excluded-programs/",
+            title="Excluded Programs (No Student Visa COE) | Japan MBA Database",
+            description="Programs excluded from this Japan MBA/MOT database because they do not sponsor a Japanese Student Visa (COE), with reasons per program.",
+            h1="Excluded Programs (Do Not Sponsor Japanese Student Visa COE)",
+            subtitle="Commonly asked-about programs not included in the comparison table, and why.",
+            updated=updated, body_html=body, disclaimer_html=disclaimer_html, assets_hash=assets_hash,
+            topbar_html=topbar_html, auth_script=auth_script)
+    body = back + f"""
+<h2>為什麼未收錄</h2>
+<p>本資料庫僅收錄可支援日本留學簽證（COE）申請、或 COE 狀態標示需事前確認之課程。以下常見被詢問的課程不核發／不代辦留學簽證（COE）——例如純線上／通信制、夜間／週末在職專班，或簡章明示不支援海外 COE 申請者——因此未列入選校比較表。報考前請務必以各校最新官方募集要項為準。</p>
+<ul>
+{items}
+</ul>
+""" + back
+    return render_article_shell(lang="zh-Hant", en_path="/guides/excluded-programs/", zh_path="/zh-tw/guides/excluded-programs/",
+        title="未收錄排除課程（不核發留學簽證 COE）｜日本 MBA／MOT 選校資料庫",
+        description="本資料庫未收錄之常見排除課程清單：不核發日本留學簽證（COE）之課程與逐項原因。",
+        h1="本資料庫「未收錄」之常見排除課程（不核發日本留學簽證 COE）",
+        subtitle="常見被詢問但未列入選校比較表的課程，及其排除原因。",
+        updated=updated, body_html=body, disclaimer_html=disclaimer_html, assets_hash=assets_hash,
+        topbar_html=topbar_html, auth_script=auth_script)
+
+
 def build_about_page(
     lang: str,
     schools_doc: dict[str, Any],
