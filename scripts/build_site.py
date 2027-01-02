@@ -4968,8 +4968,10 @@ def render_home_journey(lang: str) -> str:
         '<section class="home-insights home-journey" id="home-journey">'
         f"<h2>{html.escape(title)}</h2><p>{html.escape(intro)}</p>"
         f'<p class="home-journey-steps">{steps_html}</p>'
-        f'<div class="home-insights-grid">{cards_html}'
-        '<div class="home-insight-card">'
+        '<div class="home-insights-grid" '
+        'style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'
+        f'{cards_html}</div>'
+        '<div class="home-insight-card" style="margin-top:12px">'
         f"<strong>{html.escape(feat_title)}</strong>"
         f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
         f'<span class="home-insight-meta">{feat_links_html}</span></div>'
