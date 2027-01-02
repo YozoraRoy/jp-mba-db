@@ -4217,6 +4217,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     # 雙語路徑規律：中文版一律為 "/zh-tw" + 英文路徑，共用 prefix 即可。
     prefix = "" if lang == "en" else "/zh-tw"
     home_href = prefix + "/"
+    programs_href = prefix + "/programs/"
     manage_href = prefix + "/manage/"
     coe_href = prefix + "/guides/japan-mba-student-visa-coe/"
     exam_href = prefix + "/guides/japan-mba-no-written-exam/"
@@ -4228,7 +4229,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
     updates_href = prefix + "/updates/"
     if lang == "en":
         links = [
-            ("home", home_href, "Compare schools"),
+            ("home", programs_href, "Compare schools"),
             ("coe", coe_href, "COE Guide"),
             ("exam", exam_href, "No Exam"),
             ("hsp", hsp_href, "HSP Calculator"),
@@ -4240,7 +4241,7 @@ def render_topbar(lang: str, active: str, en_path: str, zh_path: str) -> str:
         ]
     else:
         links = [
-            ("home", home_href, "選校比較"),
+            ("home", programs_href, "選校比較"),
             ("coe", coe_href, "COE 指南"),
             ("exam", exam_href, "免筆試"),
             ("hsp", hsp_href, "HSP 試算"),
@@ -4408,7 +4409,7 @@ def render_prep_page(
     zh_path = "/zh-tw/prep/"
     home_href = "/" if lang == "en" else "/zh-tw/"
     manage_href = "/manage/" if lang == "en" else "/zh-tw/manage/"
-    return f"""<!DOCTYPE html>
+    page_html = f"""<!DOCTYPE html>
 <html lang="{ui['htmlLang']}">
 <head>
 <meta charset="UTF-8" />
@@ -4772,6 +4773,13 @@ def render_manage_page(
 </body>
 </html>
 """
+    # Issue #167：首頁只留引導（hero＋範例旅程＋精選），選校篩選/表格拆到 /programs/ 獨立頁。
+    if is_programs:
+        page_html = re.sub(r'<section class="home-insights home-journey".*?</section>\n', '', page_html, flags=re.S)
+    else:
+        page_html = re.sub(r'  <details class="hsp-accordion">.*?(?=<section class="home-insights" id="home-insights">|<section class="home-register")', '', page_html, flags=re.S)
+        page_html = re.sub(r'<script src="/assets/js/main\.js[^>]*></script>\n', '', page_html)
+    return page_html
 
 
 def render_highlight_bar(lang: str, updates_doc: dict[str, Any] | None) -> str:
@@ -4846,9 +4854,9 @@ def render_home_insights(lang: str, schools: list[dict[str, Any]], insights_doc:
     title = "School Highlights: Why Students Choose These Programs" if is_en else "學校特色精選：為什麼選這所"
     total = len(insights_doc.get("schools") or [])
     intro = (f"Featured 9 of {total} school-insight pages, with student stories and reference articles on each program page. "
-             f'<a href="#homeTable">Browse all programs in the table above</a> for the rest.'
+             f'<a href="/programs/">Browse all programs</a> for the rest.'
              if is_en else f"精選 9 校（共 {total} 校學校特色頁），點卡片看完整特色、選擇理由與參考文章；"
-             f'其餘學校請由<a href="#homeTable">上方主表查看全部學校</a>點入專頁。')
+             f'其餘學校請由<a href="/zh-tw/programs/">選校頁查看全部學校</a>點入專頁。')
     return (f'<section class="home-insights" id="home-insights"><h2>{title}</h2><p>{intro}</p>'
             f'<div class="home-insights-grid">{"".join(cards)}</div></section>\n')
 
@@ -4859,7 +4867,7 @@ def render_home_journey(lang: str) -> str:
 
     5 步流程＋2 個既有範例人物卡（A 工程師轉 PM／B 金融業國際化，
     與 /guides/example-journey/ 同一組虛構人物，卡片直連對應分頁）
-    ＋功能入口卡，最後 CTA 引導進入同頁選校表（#filters）。
+    ＋功能入口卡，最後 CTA 引導進入獨立選校頁（/programs/）。
     人物為虛構示範、契合度定性非分數；不硬編碼學校數字。
     樣式重用 home-insights 卡片（#146），不新增 CSS、避免 assets hash 全站 churn。
     """
@@ -4888,12 +4896,12 @@ def render_home_journey(lang: str) -> str:
         feat_title = "Everything else on this site"
         feat_text = ("Compare programs, track deadlines, prepare documents, "
                      "match professors and check scholarships and info sessions.")
-        feat_links = [("#filters", "Compare schools"), (f"{base}/prep/", "Prep workspace"),
+        feat_links = [(f"{base}/programs/", "Compare schools"), (f"{base}/prep/", "Prep workspace"),
                       (f"{base}/scholarships/", "Scholarships"),
                       (f"{base}/guides/admission-events/", "Info sessions")]
         note = ("Personas are fictional examples with no real user data; "
                 "fit notes are qualitative, not match scores.")
-        cta = "Start my school search \u2193"
+        cta = "Start my school search \u2192"
     else:
         title = "貼上履歷，走到三校清單"
         intro = "先看兩個虛構人物怎麼用這個網站完成選校，再換你自己做一次。"
@@ -4913,11 +4921,11 @@ def render_home_journey(lang: str) -> str:
         ]
         feat_title = "網站其他功能"
         feat_text = "選校比較、截止提醒、申請工作台、教授配對、獎學金與說明會，一站完成。"
-        feat_links = [("#filters", "選校比較"), (f"{base}/prep/", "準備工作台"),
+        feat_links = [(f"{base}/programs/", "選校比較"), (f"{base}/prep/", "準備工作台"),
                       (f"{base}/scholarships/", "獎學金"),
                       (f"{base}/guides/admission-events/", "說明會")]
         note = "人物皆為虛構示範，不含真實使用者資料；契合度為定性說明，不是配對分數。"
-        cta = "開始我的選校 \u2193"
+        cta = "開始我的選校 \u2192"
     steps_html = " ".join(
         f'<span class="badge b-gray">{html.escape(s)}</span>' for s in steps)
     cards_html = "".join(
@@ -4939,7 +4947,7 @@ def render_home_journey(lang: str) -> str:
         f'<span class="home-insight-summary">{html.escape(feat_text)}</span>'
         f'<span class="home-insight-meta">{feat_links_html}</span></div></div>'
         f"<p>{html.escape(note)} "
-        f'<a class="btn-primary hero-cta-main" href="#filters">{html.escape(cta)}</a></p>'
+        f'<a class="btn-primary hero-cta-main" href="{base}/programs/">{html.escape(cta)}</a></p>'
         "</section>\n"
     )
 
@@ -4955,8 +4963,13 @@ def render_page(
     interaction_by_id: dict[str, dict[str, Any]] | None = None,
     living_doc: dict[str, Any] | None = None,
     insights_doc: dict[str, Any] | None = None,
+    page: str = "home",
 ) -> str:
     ui = I18N_UI[lang]
+    is_programs = page == "programs"
+    prefix = "" if lang == "en" else "/zh-tw"
+    canonical = f"{BASE_URL}{prefix}/programs/" if is_programs else ui["canonical"]
+    page_title = ("Compare Japan MBA & MOT Programs | COE, Tuition & Admissions" if lang == "en" else "選校比較｜日本 MBA／MOT 學校 COE、學費與入學條件") if is_programs else ui["title"]
     schools = schools_doc.get("schools", [])
     updated = schools_doc.get("lastUpdated") or "2026-11-29"
     period = (
@@ -5008,18 +5021,18 @@ def render_page(
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{html.escape(ui['title'])}</title>
+<title>{html.escape(page_title)}</title>
 <meta name="description" content="{html.escape(ui['description'])}" />
-<link rel="canonical" href="{ui['canonical']}" />
-<link rel="alternate" hreflang="en" href="{BASE_URL}/" />
-<link rel="alternate" hreflang="zh-TW" href="{BASE_URL}/zh-tw/" />
-<link rel="alternate" hreflang="x-default" href="{BASE_URL}/" />
+<link rel="canonical" href="{canonical}" />
+<link rel="alternate" hreflang="en" href="{BASE_URL}{"/programs/" if is_programs else "/"}" />
+<link rel="alternate" hreflang="zh-TW" href="{BASE_URL}/zh-tw{"/programs/" if is_programs else "/"}" />
+<link rel="alternate" hreflang="x-default" href="{BASE_URL}{"/programs/" if is_programs else "/"}" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="{html.escape(ui['title'])}" />
+<meta property="og:title" content="{html.escape(page_title)}" />
 <meta property="og:description" content="{html.escape(ui['description'])}" />
-<meta property="og:url" content="{ui['canonical']}" />
+<meta property="og:url" content="{canonical}" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="{html.escape(ui['title'])}" />
+<meta name="twitter:title" content="{html.escape(page_title)}" />
 <meta name="twitter:description" content="{html.escape(ui['description'])}" />
 {legacy_redirect}<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQC6TWRVX"></script>
 <script>
@@ -5031,14 +5044,14 @@ def render_page(
 <link rel="stylesheet" href="/assets/css/main.css?v={assets_hash}" />
 </head>
 <body>
-{render_topbar(lang, "home", "/", "/zh-tw/")}
+{render_topbar(lang, "home", "/programs/" if is_programs else "/", "/zh-tw/programs/" if is_programs else "/zh-tw/")}
 <div class="container">
   <header class="hero">
     <div class="hero-badge">{html.escape(period_short)} · {html.escape(ui['heroBadgeUpdated'])} {html.escape(updated)}</div>
     <h1>{html.escape(ui['h1'])}</h1>
     <p>{html.escape(ui['desc'].format(total=len(schools), coe_confirmed=coe_confirmed))}</p>
     <div class="hero-cta">
-      <a class="btn-primary hero-cta-main" href="#filters">{html.escape(ui['heroCtaMain'])}</a>
+      <a class="btn-primary hero-cta-main" href="{"#filters" if is_programs else prefix + "/programs/"}">{html.escape(ui['heroCtaMain'])}</a>
       <button type="button" class="btn-secondary hero-cta-sub" id="hero-signin-btn">{html.escape(ui['heroSubscribe'])}</button>
       <a class="btn-secondary hero-cta-sub" id="hero-manage-cta" href="{manage_href}" hidden>{html.escape(ui['headerMySub'])}</a>
       <a class="btn-secondary hero-cta-sub" href="{('/guides/example-journey/' if lang == 'en' else '/zh-tw/guides/example-journey/')}">{html.escape(ui['exampleJourneyCta'])}</a>
@@ -5172,6 +5185,13 @@ def render_page(
 </body>
 </html>
 """
+    # Issue #167：首頁只留引導（hero＋範例旅程＋精選），選校篩選/表格拆到 /programs/ 獨立頁。
+    if is_programs:
+        page_html = re.sub(r'<section class="home-insights home-journey".*?</section>\n', '', page_html, flags=re.S)
+    else:
+        page_html = re.sub(r'  <details class="hsp-accordion">.*?(?=<section class="home-insights" id="home-insights">|<section class="home-register")', '', page_html, flags=re.S)
+        page_html = re.sub(r'<script src="/assets/js/main\.js[^>]*></script>\n', '', page_html)
+    return page_html
 
 
 _YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -5199,6 +5219,8 @@ def build_sitemap(
     base_urls = [
         (f"{BASE_URL}/", lastmod),
         (f"{BASE_URL}/zh-tw/", lastmod),
+        (f"{BASE_URL}/programs/", lastmod),
+        (f"{BASE_URL}/zh-tw/programs/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-student-visa-coe/", lastmod),
         (f"{BASE_URL}/zh-tw/guides/japan-mba-student-visa-coe/", lastmod),
         (f"{BASE_URL}/guides/japan-mba-no-written-exam/", lastmod),
@@ -5299,6 +5321,14 @@ def main() -> None:
         render_page("zh-Hant", schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc, insights_doc),
         encoding="utf-8",
     )
+
+    # Issue #167：選校獨立頁（篩選＋44 校表格），首頁 CTA/topbar 引導至此。
+    for p_lang, out_path in [("en", ROOT / "programs" / "index.html"), ("zh-Hant", zh_dir / "programs" / "index.html")]:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            render_page(p_lang, schools_doc, excluded_doc, schools_hash, assets_hash, baseline_date, updates_doc, interaction_by_id, living_doc, insights_doc, page="programs"),
+            encoding="utf-8",
+        )
 
     # Issue #49：/updates/ 最後更新日取最新一筆合法 entry 日期（無 entries 時退回資料基準日）。
     updates_updated = _latest_update_date(updates_doc, updated_str)

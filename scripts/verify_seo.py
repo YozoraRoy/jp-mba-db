@@ -30,6 +30,8 @@ BASE_URL = "https://mba.vestential.com"
 
 PAGE_PAIRS = [
     ("index.html", "zh-tw/index.html", "/", "/zh-tw/"),
+    # Issue #167：選校獨立頁。
+    ("programs/index.html", "zh-tw/programs/index.html", "/programs/", "/zh-tw/programs/"),
     ("guides/japan-mba-student-visa-coe/index.html", "zh-tw/guides/japan-mba-student-visa-coe/index.html", "/guides/japan-mba-student-visa-coe/", "/zh-tw/guides/japan-mba-student-visa-coe/"),
     ("guides/japan-mba-no-written-exam/index.html", "zh-tw/guides/japan-mba-no-written-exam/index.html", "/guides/japan-mba-no-written-exam/", "/zh-tw/guides/japan-mba-no-written-exam/"),
     ("about/index.html", "zh-tw/about/index.html", "/about/", "/zh-tw/about/"),
@@ -144,7 +146,7 @@ def main() -> int:
         expected_sitemap_urls.extend([en_url, zh_url])
 
     # 4. 首頁 SSG 預先輸出檢查
-    for home_rel in ("index.html", "zh-tw/index.html"):
+    for home_rel in ("programs/index.html", "zh-tw/programs/index.html"):
         home_html = (ROOT / home_rel).read_text(encoding="utf-8")
         row_count = len(re.findall(r'<tr data-school-id="', home_html))
         assert row_count == len(schools), f"{home_rel} 預渲染筆數 ({row_count}) 與 JSON ({len(schools)}) 不符"
