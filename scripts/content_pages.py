@@ -2801,8 +2801,12 @@ def build_example_journey_guide(
             while date(est_year, latest.month, 1) <= today:
                 est_year += 1
             if is_en:
-                return f"Estimated: around {est_year}-{latest.month:02d} (based on the previous round's month; not an official announcement)"
-            return f"推估：約 {est_year} 年 {latest.month} 月（依上一輪月份推估，非官方公告）"
+                month_name = ["January", "February", "March", "April", "May", "June",
+                              "July", "August", "September", "October", "November",
+                              "December"][latest.month - 1]
+                return (f'<span class="ej-est">Estimated: around {month_name} {est_year} '
+                        f"(based on the previous round's month; not an official announcement)</span>")
+            return f'<span class="ej-est">推估：約 {est_year} 年 {latest.month} 月（依上一輪月份推估，非官方公告）</span>'
         return "Deadline not announced yet" if is_en else "截止日未公告／整理中"
 
     def course_items(sid: str) -> str:
@@ -2995,6 +2999,7 @@ def build_example_journey_guide(
 .ej-compare {{ min-width:840px; }}
 .ej-compare th, .ej-compare td {{ vertical-align:top; }}
 .ej-compare .ej-deadline {{ min-width:132px; white-space:nowrap; }}
+.ej-compare .ej-deadline .ej-est {{ display:inline-block; min-width:160px; white-space:normal; }}
 @media (max-width: 720px) {{
   .ej-compare {{ min-width:0; }}
   .ej-compare thead {{ display:none; }}
