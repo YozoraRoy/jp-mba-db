@@ -78,6 +78,20 @@
 .ej-card { border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; background:var(--card); }
 .ej-card h3 { margin-bottom:8px; }
 .ej-note { background:var(--amber-bg); color:var(--amber-text); border-radius:10px; padding:12px 14px; font-size:0.9rem; }
+.ej-compare-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.ej-compare { min-width:840px; }
+.ej-compare th, .ej-compare td { vertical-align:top; }
+.ej-compare .ej-deadline { min-width:132px; white-space:nowrap; }
+.ej-compare .ej-deadline .ej-est { display:inline-block; min-width:160px; white-space:normal; }
+@media (max-width: 720px) {
+  .ej-compare { min-width:0; }
+  .ej-compare thead { display:none; }
+  .ej-compare, .ej-compare tbody, .ej-compare tr, .ej-compare td { display:block; width:100%; }
+  .ej-compare tr { border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:12px; background:var(--card); }
+  .ej-compare td { border:0; padding:6px 0; }
+  .ej-compare td::before { content:attr(data-label); display:block; font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:2px; }
+  .ej-compare .ej-deadline { min-width:0; white-space:normal; }
+}
 @media (max-width: 560px) { .ej-arrow { display:none; } .ej-step { flex-basis:42%; } }
 </style>
 <p class="ej-note">以下人物皆為虛構範例，僅供示範，不含任何真實使用者資料；契合度為定性示範，不是配對分數。各校學費、截止日、COE／狀態徽章、課程、教授與論文皆於 build 時由本站資料庫生成，與主站同步。</p>
@@ -106,9 +120,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/tus-mot/">東京理科大學 MOT（技術經營專攻）</a></strong></td><td>私立・東京神樂坂｜日語授課</td><td>2年總計約314.3萬日圓（初年度1,672,740日圓［含入學金20萬、授業料117萬、教育充實費30萬、傷害共濟補償費2,740日圓］，第2年約147萬日圓）</td><td>2027-01-18（國外必着／國內消印）<br>2027-02-22（國外必着／國內消印）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">春季招生中（第3〜4期）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/kyushu-qbs/">九州大學 QBS（特別選拔）</a></strong></td><td>國立・福岡｜日語授課</td><td>2 年約 ¥135.4 萬（入學金 ¥28.2 萬＋年學費 ¥53.58 萬×2）</td><td>2027-01-04<br>2027-01-08（正本必着）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 尚可申請</span></td></tr><tr><td><strong><a href="/zh-tw/programs/doshisha-gmba/">同志社大學 Global MBA（GBMS 全英語）</a></strong></td><td>私立・京都｜全英語授課（全日制）</td><td>2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）</td><td>2026-11-17（正本必着）<br>2026-12-22（正本必着）<br>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/9 入學受理中</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/tus-mot/">東京理科大學 MOT（技術經營專攻）</a></strong></td><td data-label="類型／語言">私立・東京神樂坂｜日語授課</td><td data-label="學費">2年總計約314.3萬日圓（初年度1,672,740日圓［含入學金20萬、授業料117萬、教育充實費30萬、傷害共濟補償費2,740日圓］，第2年約147萬日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-18（國外必着／國內消印）<br>2027-02-22（國外必着／國內消印）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">春季招生中（第3〜4期）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/kyushu-qbs/">九州大學 QBS（特別選拔）</a></strong></td><td data-label="類型／語言">國立・福岡｜日語授課</td><td data-label="學費">2 年約 ¥135.4 萬（入學金 ¥28.2 萬＋年學費 ¥53.58 萬×2）</td><td class="ej-deadline" data-label="出願截止日">2027-01-04<br>2027-01-08（正本必着）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/doshisha-gmba/">同志社大學 Global MBA（GBMS 全英語）</a></strong></td><td data-label="類型／語言">私立・京都｜全英語授課（全日制）</td><td data-label="學費">2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）</td><td class="ej-deadline" data-label="出願截止日">2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/9 入學受理中</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -156,7 +170,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li><strong>吉田悦章</strong>（國際金融、永續經營、AI）<br><a href="https://cir.nii.ac.jp/crid/1010588205190127489" target="_blank" rel="noopener noreferrer">中期的経済改革の優等生ベナン</a>（2024）</li><li><strong>大串葉子</strong>（管理會計、企業價值評估、IT事業經營）<br><a href="https://cir.nii.ac.jp/crid/1390584508741657600" target="_blank" rel="noopener noreferrer">生成的AIサービスの文脈における野中の統一的な動的知識創造モデルの再考</a>（2025）</li></ul>
 <p><strong>學費：</strong>2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）<br>
-<strong>出願截止日：</strong>2026-11-17（正本必着）<br>2026-12-22（正本必着）<br>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）<br>
+<strong>出願截止日：</strong>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）<br>
 <strong>書類準備：</strong>書類清單 11 項</p>
 </div>
 </section>
@@ -182,9 +196,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/doshisha-gmba/">同志社大學 Global MBA（GBMS 全英語）</a></strong></td><td>私立・京都｜全英語授課（全日制）</td><td>2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）</td><td>2026-11-17（正本必着）<br>2026-12-22（正本必着）<br>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td><strong><a href="/zh-tw/programs/keio-kbs/">慶應義塾大學 KBS（全日制 2 年 MBA）</a></strong></td><td>私立・神奈川日吉｜日語授課</td><td>2 年約 ¥445 萬（參考 2026 年度入學者：初年度納付金 ¥2,227,600，次年度約 ¥2,226,000）</td><td>2027-01-12</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">春期募集 即將開放（2026/12/25～2027/01/12）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/chuo-cbs/">中央大學 CBS</a></strong></td><td>私立・東京｜日語授課</td><td>約 340 萬日圓（初年度 185 萬日圓，2 年修業合計約 340 萬日圓）</td><td>2027-01-12<br>2027-02-02</td><td><span class="badge b-amber">COE 需向校方確認</span></td><td><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/doshisha-gmba/">同志社大學 Global MBA（GBMS 全英語）</a></strong></td><td data-label="類型／語言">私立・京都｜全英語授課（全日制）</td><td data-label="學費">2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）</td><td class="ej-deadline" data-label="出願截止日">2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/keio-kbs/">慶應義塾大學 KBS（全日制 2 年 MBA）</a></strong></td><td data-label="類型／語言">私立・神奈川日吉｜日語授課</td><td data-label="學費">2 年約 ¥445 萬（參考 2026 年度入學者：初年度納付金 ¥2,227,600，次年度約 ¥2,226,000）</td><td class="ej-deadline" data-label="出願截止日">2027-01-12</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">春期募集 即將開放（2026/12/25～2027/01/12）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/chuo-cbs/">中央大學 CBS</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">約 340 萬日圓（初年度 185 萬日圓，2 年修業合計約 340 萬日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-12<br>2027-02-02</td><td data-label="留學簽證（COE）"><span class="badge b-amber">COE 需向校方確認</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -200,7 +214,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li><strong>吉田悦章</strong>（國際金融、永續經營、AI）<br><a href="https://cir.nii.ac.jp/crid/1010588205190127489" target="_blank" rel="noopener noreferrer">中期的経済改革の優等生ベナン</a>（2024）</li><li><strong>大串葉子</strong>（管理會計、企業價值評估、IT事業經營）<br><a href="https://cir.nii.ac.jp/crid/1390584508741657600" target="_blank" rel="noopener noreferrer">生成的AIサービスの文脈における野中の統一的な動的知識創造モデルの再考</a>（2025）</li></ul>
 <p><strong>學費：</strong>2 年合計 ¥183.6 萬（入學金 ¥20 萬、授業料年1 ¥58.6 萬／年2 ¥78.6 萬、施設費 ¥13.2 萬/年）<br>
-<strong>出願截止日：</strong>2026-11-17（正本必着）<br>2026-12-22（正本必着）<br>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）<br>
+<strong>出願截止日：</strong>2027-02-02（正本必着）<br>2027-03-09（正本必着）<br>2027-03-30（正本必着）<br>2027-04-23（正本必着）<br>
 <strong>書類準備：</strong>書類清單 11 項</p>
 </div>
 <div class="ej-card">
@@ -258,9 +272,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/otaru-obs/">小樽商科大學 OBS（創業專攻）</a></strong></td><td>國立・北海道（札幌／小樽）｜日語授課</td><td>2 年約 ¥135.4 萬（入學金 28.2 萬、年授業料 53.58 萬×2）</td><td>2027-01-05（正本必着）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 後期即將開放</span></td></tr><tr><td><strong><a href="/zh-tw/programs/kagawa-gsm/">香川大學 地域管理專攻（MBA）</a></strong></td><td>國立・香川（高松）｜日語授課（平日夜間＋週六）</td><td>2 年約 135.4 萬日圓（入學料 28.2 萬、年授業料 53.58 萬日圓）</td><td>2026-06-26<br>2026-09-25<br>2027-01-22</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 入學冬期即將受理</span></td></tr><tr><td><strong><a href="/zh-tw/programs/rikkyo-mba/">立教大學 MBA（ビジネスデザイン研究科）</a></strong></td><td>私立・東京｜日語授課</td><td>2 年約 ¥231.8 萬</td><td>2027-01-12</td><td><span class="badge b-amber">COE 需向校方確認</span></td><td><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/otaru-obs/">小樽商科大學 OBS（創業專攻）</a></strong></td><td data-label="類型／語言">國立・北海道（札幌／小樽）｜日語授課</td><td data-label="學費">2 年約 ¥135.4 萬（入學金 28.2 萬、年授業料 53.58 萬×2）</td><td class="ej-deadline" data-label="出願截止日">2027-01-05（正本必着）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 後期即將開放</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/kagawa-gsm/">香川大學 地域管理專攻（MBA）</a></strong></td><td data-label="類型／語言">國立・香川（高松）｜日語授課（平日夜間＋週六）</td><td data-label="學費">2 年約 135.4 萬日圓（入學料 28.2 萬、年授業料 53.58 萬日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-22</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 入學冬期即將受理</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/rikkyo-mba/">立教大學 MBA（ビジネスデザイン研究科）</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">2 年約 ¥231.8 萬</td><td class="ej-deadline" data-label="出願截止日">2027-01-12</td><td data-label="留學簽證（COE）"><span class="badge b-amber">COE 需向校方確認</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -292,7 +306,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li><strong>中村正伸</strong>（管理會計、會計、監察）<br><a href="https://cir.nii.ac.jp/crid/1390587915157323008" target="_blank" rel="noopener noreferrer">ウォーターフォール・アジャイルを通じた両利きの経営とP2M</a>（2025）</li><li><strong>原真志</strong>（區域管理、地域營造、經濟地理學）<br><a href="https://cir.nii.ac.jp/crid/1390295669572639744" target="_blank" rel="noopener noreferrer">エウダイモニック・ウェルビーイングの地理学</a>（2023）</li></ul>
 <p><strong>學費：</strong>2 年約 135.4 萬日圓（入學料 28.2 萬、年授業料 53.58 萬日圓）<br>
-<strong>出願截止日：</strong>2026-06-26<br>2026-09-25<br>2027-01-22<br>
+<strong>出願截止日：</strong>2027-01-22<br>
 <strong>書類準備：</strong>書類清單 13 項</p>
 </div>
 <div class="ej-card">
@@ -334,9 +348,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/hitotsubashi-ics/">一橋大學 Hitotsubashi ICS（1 年／2 年制）</a></strong></td><td>國立・東京｜全英語授課</td><td>1 年合計 ¥924,960／2 年合計 ¥1,567,920（入學金 ¥282,000＋授業料 ¥642,960/年，予定額可能改定）</td><td>2027-02-04</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td><strong><a href="/zh-tw/programs/globis-english/">GLOBIS 經營大學院（僅限全英語 1 年全日制）</a></strong></td><td>私立・東京｜全英語授課</td><td>1 年制總額 472.5 萬日圓（入學金 22.5 萬＋學費 450 萬日圓，最高可申請 50% 學費減免獎學金或教育貸款）</td><td>2027-02-16<br>2027-04-13</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">秋季梯次受理中</span></td></tr><tr><td><strong><a href="/zh-tw/programs/waseda-imba/">早稻田大學 WBS（全英語 2 年制 IMBA）</a></strong></td><td>私立・東京｜全英語授課</td><td>2 年合計 ¥417.6 萬（登録料 ¥30 萬＋授業料 ¥383 萬＋諸会費 ¥4.6 萬）</td><td>2027-01-20<br>2027-03-31</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">9 月／4 月梯次依官網</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/hitotsubashi-ics/">一橋大學 Hitotsubashi ICS（1 年／2 年制）</a></strong></td><td data-label="類型／語言">國立・東京｜全英語授課</td><td data-label="學費">1 年合計 ¥924,960／2 年合計 ¥1,567,920（入學金 ¥282,000＋授業料 ¥642,960/年，予定額可能改定）</td><td class="ej-deadline" data-label="出願截止日">2027-02-04</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/globis-english/">GLOBIS 經營大學院（僅限全英語 1 年全日制）</a></strong></td><td data-label="類型／語言">私立・東京｜全英語授課</td><td data-label="學費">1 年制總額 472.5 萬日圓（入學金 22.5 萬＋學費 450 萬日圓，最高可申請 50% 學費減免獎學金或教育貸款）</td><td class="ej-deadline" data-label="出願截止日">2027-02-16<br>2027-04-13</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">秋季梯次受理中</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/waseda-imba/">早稻田大學 WBS（全英語 2 年制 IMBA）</a></strong></td><td data-label="類型／語言">私立・東京｜全英語授課</td><td data-label="學費">2 年合計 ¥417.6 萬（登録料 ¥30 萬＋授業料 ¥383 萬＋諸会費 ¥4.6 萬）</td><td class="ej-deadline" data-label="出願截止日">2027-01-20<br>2027-03-31</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">9 月／4 月梯次依官網</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -410,9 +424,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/apu-mba/">立命館亞洲太平洋大學 APU MBA</a></strong></td><td>私立・大分（別府）｜英語授課</td><td>2 年合計 ¥440 萬（入學金 ¥20 萬、學費總額 ¥420 萬；學費減免獎學金 30–100% 可於出願時申請；出願費海外申請者 ¥5,500，信用卡）</td><td>2026-09-15<br>2026-10-07<br>2026-11-05<br>2027-01-08<br>2027-03-19</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td><strong><a href="/zh-tw/programs/hosei-im/">法政大學 IM（1 年／2 年制）</a></strong></td><td>私立・東京｜日語授課</td><td>1 年制 MBA 總額為 292.4 萬日圓（MBA 特別專案為 312.4 萬日圓）；2 年制 MBA 總額為 312.4 萬日圓（第 1 年 169.7 萬日圓、第 2 年 142.7 萬日圓）</td><td>2027-01-20<br>2027-02-10</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 尚可申請</span></td></tr><tr><td><strong><a href="/zh-tw/programs/ritsumeikan-rbs/">立命館大學 RBS（MBA・外國留學生 RJ 方式）</a></strong></td><td>私立・大阪梅田｜日語授課</td><td>2 年約 ¥304.1 萬（詳見研究科共通要項）</td><td>2026-07-30<br>2026-10-22</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-gray">2027/4 RJ 已截止</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/apu-mba/">立命館亞洲太平洋大學 APU MBA</a></strong></td><td data-label="類型／語言">私立・大分（別府）｜英語授課</td><td data-label="學費">2 年合計 ¥440 萬（入學金 ¥20 萬、學費總額 ¥420 萬；學費減免獎學金 30–100% 可於出願時申請；出願費海外申請者 ¥5,500，信用卡）</td><td class="ej-deadline" data-label="出願截止日">2027-01-08<br>2027-03-19</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/9 入學受理中</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/hosei-im/">法政大學 IM（1 年／2 年制）</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">1 年制 MBA 總額為 292.4 萬日圓（MBA 特別專案為 312.4 萬日圓）；2 年制 MBA 總額為 312.4 萬日圓（第 1 年 169.7 萬日圓、第 2 年 142.7 萬日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-20<br>2027-02-10</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/ritsumeikan-rbs/">立命館大學 RBS（MBA・外國留學生 RJ 方式）</a></strong></td><td data-label="類型／語言">私立・大阪梅田｜日語授課</td><td data-label="學費">2 年約 ¥304.1 萬（詳見研究科共通要項）</td><td class="ej-deadline" data-label="出願截止日"><span class="ej-est">推估：約 2027 年 10 月（依上一輪月份推估，非官方公告）</span></td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-gray">2027/4 RJ 已截止</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -428,7 +442,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li>資料整理中</li></ul>
 <p><strong>學費：</strong>2 年合計 ¥440 萬（入學金 ¥20 萬、學費總額 ¥420 萬；學費減免獎學金 30–100% 可於出願時申請；出願費海外申請者 ¥5,500，信用卡）<br>
-<strong>出願截止日：</strong>2026-09-15<br>2026-10-07<br>2026-11-05<br>2027-01-08<br>2027-03-19<br>
+<strong>出願截止日：</strong>2027-01-08<br>2027-03-19<br>
 <strong>書類準備：</strong>書類清單 15 項</p>
 </div>
 <div class="ej-card">
@@ -460,7 +474,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li><strong>水野由香里</strong>（經營戰略、創新管理）<br><a href="https://cir.nii.ac.jp/crid/1390308365645665152" target="_blank" rel="noopener noreferrer">“ 中小企業淘汰論 ” の一考察</a>（2026）</li><li><strong>肥塚浩</strong>（經營戰略、醫療經營）<br><a href="https://cir.nii.ac.jp/crid/1390307746624488960" target="_blank" rel="noopener noreferrer">半導体企業を取り巻く環境の変化と戦略的要因</a>（2025）</li></ul>
 <p><strong>學費：</strong>2 年約 ¥304.1 萬（詳見研究科共通要項）<br>
-<strong>出願截止日：</strong>2026-07-30<br>2026-10-22<br>
+<strong>出願截止日：</strong><span class="ej-est">推估：約 2027 年 10 月（依上一輪月份推估，非官方公告）</span><br>
 <strong>書類準備：</strong>書類清單 9 項</p>
 </div>
 </section>
@@ -486,9 +500,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/isct-mot/">東京科學大學（原東工大）MOT（技術經營專門職）</a></strong></td><td>國立・東京田町｜日語授課</td><td>2 年合計 ¥155.28 萬（入學料 ¥282,000＋授業料年額 ¥635,400）</td><td>2026-06-10（正本必着）<br>2026-10-29（正本必着）</td><td><span class="badge b-amber">COE 需向校方確認</span></td><td><span class="badge b-gray">2027/4 已截止（下一輪 2027/6 出願予定）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/tus-mot/">東京理科大學 MOT（技術經營專攻）</a></strong></td><td>私立・東京神樂坂｜日語授課</td><td>2年總計約314.3萬日圓（初年度1,672,740日圓［含入學金20萬、授業料117萬、教育充實費30萬、傷害共濟補償費2,740日圓］，第2年約147萬日圓）</td><td>2027-01-18（國外必着／國內消印）<br>2027-02-22（國外必着／國內消印）</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">春季招生中（第3〜4期）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/kwansei-iba-imc/">關西學院大學 IBA（國際經營課程 IMC）</a></strong></td><td>私立・兵庫西宮／大阪｜全英語授課</td><td>2 年約 ¥353 萬（入學金 ¥20 萬＋每學期學費 ¥72 萬＋每學期教育充實費 ¥11.25 萬，雜費另計）</td><td>2027-01-20</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">春季第2次受理中</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/isct-mot/">東京科學大學（原東工大）MOT（技術經營專門職）</a></strong></td><td data-label="類型／語言">國立・東京田町｜日語授課</td><td data-label="學費">2 年合計 ¥155.28 萬（入學料 ¥282,000＋授業料年額 ¥635,400）</td><td class="ej-deadline" data-label="出願截止日"><span class="ej-est">推估：約 2027 年 10 月（依上一輪月份推估，非官方公告）</span></td><td data-label="留學簽證（COE）"><span class="badge b-amber">COE 需向校方確認</span></td><td data-label="當期狀態"><span class="badge b-gray">2027/4 已截止（下一輪 2027/6 出願予定）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/tus-mot/">東京理科大學 MOT（技術經營專攻）</a></strong></td><td data-label="類型／語言">私立・東京神樂坂｜日語授課</td><td data-label="學費">2年總計約314.3萬日圓（初年度1,672,740日圓［含入學金20萬、授業料117萬、教育充實費30萬、傷害共濟補償費2,740日圓］，第2年約147萬日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-18（國外必着／國內消印）<br>2027-02-22（國外必着／國內消印）</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">春季招生中（第3〜4期）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/kwansei-iba-imc/">關西學院大學 IBA（國際經營課程 IMC）</a></strong></td><td data-label="類型／語言">私立・兵庫西宮／大阪｜全英語授課</td><td data-label="學費">2 年約 ¥353 萬（入學金 ¥20 萬＋每學期學費 ¥72 萬＋每學期教育充實費 ¥11.25 萬，雜費另計）</td><td class="ej-deadline" data-label="出願截止日">2027-01-20</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">春季第2次受理中</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -504,7 +518,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li>資料整理中</li></ul>
 <p><strong>學費：</strong>2 年合計 ¥155.28 萬（入學料 ¥282,000＋授業料年額 ¥635,400）<br>
-<strong>出願截止日：</strong>2026-06-10（正本必着）<br>2026-10-29（正本必着）<br>
+<strong>出願截止日：</strong><span class="ej-est">推估：約 2027 年 10 月（依上一輪月份推估，非官方公告）</span><br>
 <strong>書類準備：</strong>資料整理中</p>
 </div>
 <div class="ej-card">
@@ -562,9 +576,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/aoyama-abs/">青山學院大學 ABS（日間全日制）</a></strong></td><td>私立・東京｜日語授課</td><td>2年修業總額約349.6萬日圓（含入學金29萬日圓、學費、在籍基本料、教育活動料及各類諸會費）</td><td>2027-01-19</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 尚可申請（第3期）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/meiji-mbs/">明治大學 MBS（Ⅱ 期）</a></strong></td><td>私立・東京｜日語授課</td><td>2 年總計約 ¥336.6 萬（入學金 20 萬、每年學費 130 萬、教育充實費每年 28 萬、諸會費每年 3,000 日圓）</td><td>2027-01-18</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">2027/4 尚可申請（Ⅱ期）</span></td></tr><tr><td><strong><a href="/zh-tw/programs/rikkyo-mba/">立教大學 MBA（ビジネスデザイン研究科）</a></strong></td><td>私立・東京｜日語授課</td><td>2 年約 ¥231.8 萬</td><td>2027-01-12</td><td><span class="badge b-amber">COE 需向校方確認</span></td><td><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/aoyama-abs/">青山學院大學 ABS（日間全日制）</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">2年修業總額約349.6萬日圓（含入學金29萬日圓、學費、在籍基本料、教育活動料及各類諸會費）</td><td class="ej-deadline" data-label="出願截止日">2027-01-19</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請（第3期）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/meiji-mbs/">明治大學 MBS（Ⅱ 期）</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">2 年總計約 ¥336.6 萬（入學金 20 萬、每年學費 130 萬、教育充實費每年 28 萬、諸會費每年 3,000 日圓）</td><td class="ej-deadline" data-label="出願截止日">2027-01-18</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請（Ⅱ期）</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/rikkyo-mba/">立教大學 MBA（ビジネスデザイン研究科）</a></strong></td><td data-label="類型／語言">私立・東京｜日語授課</td><td data-label="學費">2 年約 ¥231.8 萬</td><td class="ej-deadline" data-label="出願截止日">2027-01-12</td><td data-label="留學簽證（COE）"><span class="badge b-amber">COE 需向校方確認</span></td><td data-label="當期狀態"><span class="badge b-blue">2027/4 尚可申請</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -638,9 +652,9 @@
 <p>這是虛構人物的靜態輸出格式示範，不是即時 AI 執行結果，也不是配對分數。履歷原文不儲存；僅用量計數與 AI 報告可能保存。</p>
 </div>
 <h3>步驟 2 · 選出的三校</h3>
-<div class="table-wrap article-table"><table class="pro-table">
+<div class="table-wrap article-table ej-compare-wrap"><table class="pro-table ej-compare">
 <thead><tr><th>學校</th><th>類型／語言</th><th>學費</th><th>出願截止日</th><th>留學簽證（COE）</th><th>當期狀態</th></tr></thead>
-<tbody><tr><td><strong><a href="/zh-tw/programs/kyoto-gsm/">京都大學 MBA（經營管理大學院）</a></strong></td><td>國立・京都｜日語授課</td><td>國立標準（入學金 28.2 萬＋年學費 53.58 萬，2 年合計約 135.4 萬日圓）</td><td>2026-10-13<br>2026-11-10</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-gray">2027/4 已截止</span></td></tr><tr><td><strong><a href="/zh-tw/programs/kobe-mba/">神戶大學 MBA</a></strong></td><td>國立・兵庫神戶｜日語授課</td><td>國立標準（2 年約 ¥135.4 萬）</td><td>2026-11-12</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-gray">2027/4 已截止</span></td></tr><tr><td><strong><a href="/zh-tw/programs/nucb-english/">名古屋商科大學 NUCB（僅限全英語全日制）</a></strong></td><td>私立・名古屋｜全英語授課</td><td>1 年制 ¥288 萬／2 年制 ¥345 萬</td><td>2027-05-22<br>2027-06-19</td><td><span class="badge b-green">COE 可辦（confirmed）</span></td><td><span class="badge b-blue">Fall 2027 申請中（Spring 2027 需簽證已截止）</span></td></tr></tbody></table></div>
+<tbody><tr><td data-label="學校"><strong><a href="/zh-tw/programs/kyoto-gsm/">京都大學 MBA（經營管理大學院）</a></strong></td><td data-label="類型／語言">國立・京都｜日語授課</td><td data-label="學費">國立標準（入學金 28.2 萬＋年學費 53.58 萬，2 年合計約 135.4 萬日圓）</td><td class="ej-deadline" data-label="出願截止日"><span class="ej-est">推估：約 2027 年 11 月（依上一輪月份推估，非官方公告）</span></td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-gray">2027/4 已截止</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/kobe-mba/">神戶大學 MBA</a></strong></td><td data-label="類型／語言">國立・兵庫神戶｜日語授課</td><td data-label="學費">國立標準（2 年約 ¥135.4 萬）</td><td class="ej-deadline" data-label="出願截止日"><span class="ej-est">推估：約 2027 年 11 月（依上一輪月份推估，非官方公告）</span></td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-gray">2027/4 已截止</span></td></tr><tr><td data-label="學校"><strong><a href="/zh-tw/programs/nucb-english/">名古屋商科大學 NUCB（僅限全英語全日制）</a></strong></td><td data-label="類型／語言">私立・名古屋｜全英語授課</td><td data-label="學費">1 年制 ¥288 萬／2 年制 ¥345 萬</td><td class="ej-deadline" data-label="出願截止日">2027-05-22<br>2027-06-19</td><td data-label="留學簽證（COE）"><span class="badge b-green">COE 可辦（confirmed）</span></td><td data-label="當期狀態"><span class="badge b-blue">Fall 2027 申請中（Spring 2027 需簽證已截止）</span></td></tr></tbody></table></div>
 <h3>步驟 3 · 評估分析結果</h3>
 
 <div class="ej-card">
@@ -656,7 +670,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li><strong>大庭哲治</strong>（都市計畫、地域規劃）<br><a href="https://cir.nii.ac.jp/crid/1390028597565337728" target="_blank" rel="noopener noreferrer">データセンター立地にみる用途区分の制度的曖昧性と大域的・局所的集積性</a>（2026）</li><li><strong>安達貴教</strong>（產業組織論、競爭政策、應用個體經濟學）<br><a href="https://cir.nii.ac.jp/crid/1390013397233705344" target="_blank" rel="noopener noreferrer">&lt;研究ノート&gt;不完全競争の一般均衡モデルで考える競争政策の意義</a>（2022）</li></ul>
 <p><strong>學費：</strong>國立標準（入學金 28.2 萬＋年學費 53.58 萬，2 年合計約 135.4 萬日圓）<br>
-<strong>出願截止日：</strong>2026-10-13<br>2026-11-10<br>
+<strong>出願截止日：</strong><span class="ej-est">推估：約 2027 年 11 月（依上一輪月份推估，非官方公告）</span><br>
 <strong>書類準備：</strong>書類清單 7 項</p>
 </div>
 <div class="ej-card">
@@ -672,7 +686,7 @@
 <p><strong>相關教授與代表論文（經稽核資料）：</strong></p>
 <ul><li>資料整理中</li></ul>
 <p><strong>學費：</strong>國立標準（2 年約 ¥135.4 萬）<br>
-<strong>出願截止日：</strong>2026-11-12<br>
+<strong>出願截止日：</strong><span class="ej-est">推估：約 2027 年 11 月（依上一輪月份推估，非官方公告）</span><br>
 <strong>書類準備：</strong>書類清單 7 項</p>
 </div>
 <div class="ej-card">
