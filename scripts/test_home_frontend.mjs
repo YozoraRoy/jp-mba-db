@@ -322,22 +322,22 @@ async function runHome({ mobile = false, stored = null } = {}) {
       assert.ok(programHtml.includes('id="school-insights"'), `${entry.schoolId} anchor`);
       assert.ok(programHtml.includes("scroll-margin-top"), `${entry.schoolId} scroll margin`);
     }
-    assert.ok(htmlText.indexOf('class="table-wrap"') < htmlText.indexOf('id="home-insights"'), `${file} after table`);
+    assert.ok(!htmlText.includes('class="table-wrap"'), `${file} no table on home (#167)`);
     assert.ok(htmlText.indexOf('id="home-insights"') < htmlText.indexOf('id="home-register"'), `${file} before register`);
-    // Issue #164：範例旅程區在 highlight-bar 後、table-wrap 前，含 2 人物卡與 #filters CTA。
+    // Issue #167：範例旅程區在 highlight-bar 後，含 2 人物卡與獨立選校頁 CTA；首頁無篩選/表格。
     const journeyIdx = htmlText.indexOf('id="home-journey"');
     assert.ok(journeyIdx > htmlText.indexOf('class="highlight-bar"'), `${file} journey after highlight-bar`);
-    assert.ok(journeyIdx < htmlText.indexOf('class="table-wrap"'), `${file} journey before table-wrap`);
-    const journeySection = htmlText.slice(journeyIdx, htmlText.indexOf('hsp-accordion'));
+    assert.ok(!htmlText.includes('id="filters"'), `${file} no filters on home`);
+    const journeySection = htmlText.slice(journeyIdx, htmlText.indexOf('id="home-insights"'));
     assert.ok(journeySection.includes("#persona-a") && journeySection.includes("#persona-b"), `${file} journey personas`);
-    assert.ok(journeySection.includes('href="#filters"'), `${file} journey filters cta`);
+    assert.ok(journeySection.includes(`href="${prefix}"`), `${file} journey programs cta`);
     assert.equal([...journeySection.matchAll(/class="home-insight-card home-journey-card"/g)].length, 2, `${file} journey card count`);
   }
 }
 
 // Issue #149 生成頁：雙語首頁 schedule 篩選＋44 校 schedule 欄；學校頁顯示時段＋官方來源。
 {
-  for (const file of ["index.html", "zh-tw/index.html"]) {
+  for (const file of ["programs/index.html", "zh-tw/programs/index.html"]) {
     const htmlText = fs.readFileSync(path.join(ROOT, file), "utf-8");
     assert.ok(htmlText.includes('<select id="schedule">'), `${file} schedule filter`);
     assert.ok(htmlText.includes('data-col-toggle="schedule"'), `${file} schedule column toggle`);
