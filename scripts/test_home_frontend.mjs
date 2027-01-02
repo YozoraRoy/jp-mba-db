@@ -309,7 +309,9 @@ async function runHome({ mobile = false, stored = null } = {}) {
   assert.ok(css.includes(".home-insights-grid { grid-template-columns: minmax(0, 1fr); }"), "mobile 1-col grid");
   for (const [file, prefix] of [["index.html", "/programs/"], ["zh-tw/index.html", "/zh-tw/programs/"]]) {
     const htmlText = fs.readFileSync(path.join(ROOT, file), "utf-8");
-    const cards = [...htmlText.matchAll(/class="home-insight-card" href="([^"]+)"/g)].map((m) => m[1]);
+    // Issue #164：精選卡只計 id="home-insights" 區塊內，避免範例旅程人物卡誤計。
+    const insightsSection = htmlText.slice(htmlText.indexOf('id="home-insights"'), htmlText.indexOf('id="home-register"'));
+    const cards = [...insightsSection.matchAll(/class="home-insight-card" href="([^"]+)"/g)].map((m) => m[1]);
     // Issue #151：首頁精選上限 9 張；全部 insights 校仍須有專頁 anchor。
     assert.equal(cards.length, Math.min(9, insightsDoc.schools.length), `${file} insight card count`);
     for (const entry of insightsDoc.schools.slice(0, 9)) {
@@ -322,6 +324,14 @@ async function runHome({ mobile = false, stored = null } = {}) {
     }
     assert.ok(htmlText.indexOf('class="table-wrap"') < htmlText.indexOf('id="home-insights"'), `${file} after table`);
     assert.ok(htmlText.indexOf('id="home-insights"') < htmlText.indexOf('id="home-register"'), `${file} before register`);
+    // Issue #164：範例旅程區在 highlight-bar 後、table-wrap 前，含 2 人物卡與 #filters CTA。
+    const journeyIdx = htmlText.indexOf('id="home-journey"');
+    assert.ok(journeyIdx > htmlText.indexOf('class="highlight-bar"'), `${file} journey after highlight-bar`);
+    assert.ok(journeyIdx < htmlText.indexOf('class="table-wrap"'), `${file} journey before table-wrap`);
+    const journeySection = htmlText.slice(journeyIdx, htmlText.indexOf('hsp-accordion'));
+    assert.ok(journeySection.includes("#persona-a") && journeySection.includes("#persona-b"), `${file} journey personas`);
+    assert.ok(journeySection.includes('href="#filters"'), `${file} journey filters cta`);
+    assert.equal([...journeySection.matchAll(/class="home-insight-card home-journey-card"/g)].length, 2, `${file} journey card count`);
   }
 }
 

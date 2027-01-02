@@ -4921,7 +4921,7 @@ def render_home_journey(lang: str) -> str:
     steps_html = " ".join(
         f'<span class="badge b-gray">{html.escape(s)}</span>' for s in steps)
     cards_html = "".join(
-        f'<a class="home-insight-card" href="{html.escape(href)}">'
+        f'<a class="home-insight-card home-journey-card" href="{html.escape(href)}">'
         f"<strong>{html.escape(name)}</strong>"
         f'<span class="home-insight-summary">{html.escape(text)}</span>'
         f'<span class="home-insight-meta">{html.escape(meta)}</span></a>'
